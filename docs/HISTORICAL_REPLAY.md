@@ -8,6 +8,12 @@ Written by hand from the report text. It holds: anonymised statements for Party 
 
 Two packets exist: *Maula Bux v. Union of India* [1970] 1 SCR 928 and *Murlidhar Chiranjilal v. Harishchandra Dwarkadas* [1962] 1 SCR 653. The brief's target of 50 scenarios is **not met**: a packet has to be written by a person reading the report, with page references, and that was done for two. Generating packets with a model would put a model's reading of the judgment in place of the judgment and was not done.
 
+## Candidate packets (semi-automated)
+
+`replay/candidates.py` prepares a candidate from any Supreme Court report with a recognised headnote: the reporter's narrative before "HELD", with everything up to the bench line removed (cause title, appeal number, date, judges), party names replaced by Party A and Party B, sentences that state this Court's result removed, reporter citations removed, and a leakage report listing any identifying or outcome word still present. No model writes any of it. `GET /replay/candidates` lists them; 207 pass their own leakage check.
+
+A candidate is **not** a verified evaluation packet. It cannot be run until a declared reviewer approves it in the reviewer workspace, and an approved candidate is still labelled "prepared by rule, reviewer-approved". No candidate has been approved: there is no reviewer. Candidates carry no issue-by-issue court findings, so a replay from one compares the reporter's holdings with the system's findings side by side without scoring direction.
+
 ## Controls that are enforced
 
 - The target judgment is excluded from retrieval and cannot be cited (the reference checker's allowed set omits it).

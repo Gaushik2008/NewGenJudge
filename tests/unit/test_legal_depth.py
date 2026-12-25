@@ -276,3 +276,43 @@ def test_citation_levels_are_separate_questions(session):
     s = levels.summarise([s73, off_topic, old, staged])
     assert s["exists"]["yes"] == 4 and s["supports_proposition"] == {"yes": 3, "no": 1, "not_determined": 0}
     assert s["legally_applicable"] == {"yes": 2, "no": 1, "not_determined": 1} and s["professionally_reviewed"]["yes"] == 0
+
+
+def test_manual_import_is_unverified_authority_until_reviewed(session, tmp_path):
+    import shutil
+    import sys
+
+    from ngj.legal_engine.loader import LEGAL_DATA
+    from ngj.precedent_engine.corpus import load_judgments
+    sys.path.insert(0, "scripts")
+    from fpdf import FPDF
+    from import_judgment import import_pdf
+    (tmp_path / "manifests").mkdir()
+    shutil.copy(LEGAL_DATA / "manifests/judgments-hc.lock.json", tmp_path / "manifests/judgments-hc.lock.json")   # for duplicate detection
+    pdf = FPDF()
+    pdf.add_page()
+    pdf.set_font("Helvetica", size=10)
+    for n, text in enumerate(("The complainant booked a flat and paid the full price under the builder buyer agreement.",
+                              "The builder delayed possession by three years without any explanation that the agreement allows.",
+                              "Deficiency in service within the meaning of the Consumer Protection Act is made out on these facts.",
+                              "Refund of the amount paid with interest is the appropriate relief in the circumstances.",
+                              "Costs of the complaint are awarded to the complainant.",
+                              "The complaint is disposed of in these terms and the file is consigned to the record room."), 1):
+        pdf.multi_cell(0, 5, f"{n}. {text}", new_x="LMARGIN", new_y="NEXT")
+    data = bytes(pdf.output())
+    kw = {"court": "National Consumer Disputes Redressal Commission", "title": "Complainant v. Builder", "decided": "2022-03-14",
+              "case_number": "CC/123/2019", "obtained_from": "downloaded by hand from the Commission's site"}
+    key = import_pdf(data, root=tmp_path, **kw)
+    assert key == "manual-cc-123-2019-2022-03-14"
+    with pytest.raises(ValueError, match="already in the corpus"):
+        import_pdf(data, root=tmp_path, **kw)
+    with pytest.raises(ValueError, match="not a PDF"):
+        import_pdf(b"MZ not a pdf", root=tmp_path, **kw)
+    (tmp_path / "manifests/judgments-hc.lock.json").unlink()
+    assert load_judgments(session, tmp_path) == 1
+    j = J(session, key)
+    assert j.verification_status == "manual_import_unreviewed" and [p.number for p in j.paragraphs][:3] == ["1", "2", "3"]
+    a = authority.classify(j, "Tamil Nadu", session)
+    assert a.status == "unverified" and a.requires_review                    # searchable, but not relied on as authority
+    session.delete(j)
+    session.commit()

@@ -1,6 +1,6 @@
 # Deployment
 
-Nothing in this repository has been deployed publicly. The Docker files below were written and linted (Trivy: no medium or higher findings) but **have not been built or run**, because Docker is not available on the development machine.
+Nothing in this repository has been deployed publicly. Docker is not available on the development machine, so the container stack is verified in CI instead: on every push the `docker` job builds both images, starts PostgreSQL, the API, the worker and the web server with Compose, runs a complete workflow through nginx (`infrastructure/docker/smoke.sh`), checks the worker is running, restarts the stack and checks that the case, the report and the evidence file survived (`restart_check.sh`).
 
 ## Local development (verified)
 
@@ -32,7 +32,7 @@ printf 'FROM qwen3.5:4b\nPARAMETER num_ctx 16384\n' > Modelfile && ollama create
 
 The model must be one the endpoint lists at `/v1/models`; otherwise the proceeding fails with the list of available models. With a non-local endpoint every party must tick "external AI" consent or the proceeding halts. Hosted providers may charge; none has been used.
 
-## Docker Compose (not verified)
+## Docker Compose (verified in CI on GitHub's runners; not run locally)
 
 ```bash
 echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env
