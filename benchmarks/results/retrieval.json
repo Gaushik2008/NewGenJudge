@@ -1,0 +1,36 @@
+{
+ "dataset": "benchmarks/retrieval/queries.jsonl",
+ "queries": 50,
+ "k": 10,
+ "embedding_model": null,
+ "corpus": {
+  "provisions": 1869,
+  "judgments": 620,
+  "judgment_pages": 12076,
+  "headnotes": 480
+ },
+ "results": {
+  "statutes": {
+   "bm25": {
+    "recall@5": 0.193,
+    "recall@10": 0.252,
+    "precision@5": 0.056,
+    "mrr": 0.196,
+    "ndcg@10": 0.175,
+    "queries": 25
+   }
+  },
+  "judgments": {
+   "bm25": {
+    "recall@5": 0.348,
+    "recall@10": 0.407,
+    "precision@5": 0.103,
+    "mrr": 0.249,
+    "ndcg@10": 0.269,
+    "queries": 29
+   }
+  }
+ },
+ "labels": "Provisions named in the reporter's headnote; earlier corpus judgments the report cites. Proxy labels: recall against them is a lower bound, and uncited or unnamed items may also be relevant.",
+ "semantic_note": "Semantic ranking of judgments uses one vector per judgment (its headnote), not per page."
+}
