@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (third set): invented parties, facts and documents, written so that the supported direction is known in advance. Written after the fact attribution guard and the abstention safeguard were added and never used to change them.",
+ "expected": {
+  "direction": "A",
+  "why": "B admits the loan note and the ledger, and the ledger shows only two part-payments; B's own message asks for time to pay the rest. B offers no document showing full repayment."
+ },
+ "case": {
+  "title": "Loan said to be fully repaid",
+  "state": "Maharashtra",
+  "dispute_date": "2026-09-20",
+  "amount_claimed": "90000.00",
+  "summary": "A lender claims the unpaid balance of a loan; the borrower says the loan was repaid in full."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I lent Rs 1,50,000. Only Rs 60,000 has come back in two payments. Rs 90,000 is still due.",
+   "relief_sought": "Payment of Rs 90,000."
+  },
+  "B": {
+   "statement": "I have repaid the loan in full. Nothing is due.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Loan note",
+   "stance": "admitted",
+   "text": "LOAN NOTE dated 10 January 2026: The Lender has lent Rs. 1,50,000 to the Borrower, repayable by 30 June 2026."
+  },
+  {
+   "side": "A",
+   "kind": "payment_record",
+   "title": "Lender's ledger",
+   "stance": "admitted",
+   "text": "Ledger of the Lender, account of the Borrower: 15 April 2026 received Rs. 40,000 (part-payment). 20 June 2026 received Rs. 20,000 (part-payment). Balance outstanding Rs. 90,000."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Borrower's message of 5 July",
+   "stance": "admitted",
+   "text": "Message from the Borrower dated 05 July 2026: I know the balance is still pending. Please give me two more months for the remaining amount."
+  }
+ ]
+}

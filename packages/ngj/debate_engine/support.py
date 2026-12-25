@@ -233,6 +233,7 @@ _META = frozenset(["invoice", "receipt", "policy", "agreement", "contract", "war
 _NUMWORD = {w: str(i) for i, w in enumerate(["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"])}
 _NEGW = frozenset(["not", "no", "never", "neither", "nor", "none", "cannot", "unable"])
 _MODAL = frozenset(["shall", "must", "will", "would", "may", "can", "could", "should", "might", "entitled", "payable"])
+_MONTH_MAY = re.compile(r"\b\d{1,2}(?:st|nd|rd|th)? May\b|\bMay \d{4}\b")
 _NAME = re.compile(r"(?<![.!?:] )(?<!^)\b[A-Z][a-z]{2,}\b")
 _NOT_NAMES = frozenset(["The", "Rs", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "Party", "Act", "Section", "Clause"])
 
@@ -248,7 +249,8 @@ def restates(claim: str, unit: dict) -> bool:
     if len(core.split()) >= 3 and re.search(re.escape(core) + r"\s*(?:[.;:]|$)", re.sub(r"\s+", " ", text.lower())):
         return True
     words = _content(claim) - set(_ROLES.split("|")) - _META - set(_NUMWORD)
-    if len(words) < 3 or len(words & _content(text)) / len(words) < 0.75:
+    # a short claim ("The monthly rent is Rs. 20,000") is still a restatement; who wrote the passage counts as part of it
+    if not words or (len(words) < 2 and not _amounts(bare) & _amounts(text)) or len(words & _content(text + " " + (unit.get("speaker_name") or ""))) / len(words) < 0.75:
         return False
 
     def low(s: str) -> set[str]:
@@ -258,9 +260,16 @@ def restates(claim: str, unit: dict) -> bool:
         return set(re.findall(r"\d+", s.replace(",", ""))) | {_NUMWORD[w] for w in low(s) if w in _NUMWORD}
     entry = {str(int(x)) for x in re.findall(r"\d+", str(unit.get("entry") or ""))}
     mine, theirs = {str(int(x)) for x in nums(bare)}, {str(int(x)) for x in nums(text)}
-    if not mine <= theirs | entry or not theirs <= mine | entry:    # the passage's figures and the claim's are the same figures
+    # Every figure in the claim is in the passage. A claim may leave out the passage's dates and rupee amounts ("Message
+    # of 4 July 2026: ..."), but not its bare counts: "one of the two bathrooms" is not "the bathrooms".
+    for m in parse_dates(text):
+        text = text.replace(m.raw, " ")
+    counts = {str(int(x)) for x in nums(_AMOUNT.sub(" ", text))}
+    if not mine <= theirs | entry or not counts <= mine | entry:
         return False
-    if (low(bare) & _MODAL) != (low(text) & _MODAL):                # "shall not" is not "may", and "will be ready" is not "was ready"
+    mine_modal, their_modal = low(_MONTH_MAY.sub(" ", bare)) & _MODAL, low(text) & _MODAL    # dates are already out of `text`
+    text = unit["text"]
+    if not mine_modal <= their_modal or bool(mine_modal) != bool(their_modal):   # "shall not" is not "may", and "will be ready" is not "was ready"
         return False
     if _COND.search(text) and not _COND.search(bare):
         return False

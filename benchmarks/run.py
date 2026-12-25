@@ -145,7 +145,9 @@ def temporal() -> dict:
 def evidence_support() -> dict:
     sys.path.insert(0, "benchmarks/support")
     import evaluate
+    later = [evaluate.run(f"cases-v{n}.jsonl") for n in range(3, 8) if Path(f"benchmarks/support/cases-v{n}.jsonl").exists()]
     return {"held_out": evaluate.run("cases-test.jsonl"), "original": evaluate.run("cases.jsonl"), "fresh": evaluate.run("cases-v2.jsonl"),
+            "later": later,
             "protocol": "Three sets. cases.jsonl and cases-test.jsonl are development sets: every mismatch in them was read and the rules "
                         "were changed in response (cases-test.jsonl stood at 57 of 69 before). cases-v2.jsonl (52 claims on nine new "
                         "documents, labelled with one of six support classes) was written before those rule changes and scored once "
@@ -232,6 +234,55 @@ def retrieval_section() -> list[str]:
                          "query counts), so each figure moves by several points with one query."), ""]
 
 
+KIND = {"correct": "correct", "correct_abstention": "justified abstention", "unnecessary_abstention": "unnecessary abstention",
+        "wrong_side": "incorrect", "over_reach": "incorrect", "mixed": "incorrect", "one_sided": "incorrect", "partly": "partly",
+        "run_failed": "run failed"}
+COLS = ["correct", "justified abstention", "partly", "unnecessary abstention", "incorrect", "run failed"]
+
+
+def judge_section() -> list[str]:
+    """Judge cases with a known supported direction. Two tables: what the model itself labelled against what the run
+    reported and what the abstention safeguard leaves (post-processing, not a better model); then every configuration run."""
+    lines = ["## Judge cases with a known answer (real models)", "",
+             ("Synthetic cases written so the supported direction is known (benchmarks/judge_cases/). Scoring is at case level "
+             "(see benchmarks/judge_eval.py). \"Partly\" means \"both partly supported\" where one side was stronger. "
+             "\"Incorrect\" covers a finding for the wrong side, a finding for each side, one side only where both were "
+             "supported, and any finding where the record supports none."), ""]
+    rec = Path("benchmarks/results/judge_recomputed.json")
+    if rec.exists():
+        d = json.loads(rec.read_text())
+        lines += ["### The model's own labels, the result as run, and the result under the abstention safeguard", "",
+                  ("No model was called to produce the third column: it applies one rule to the stored output (an abstention is "
+                  "never turned into a finding by the element table). **A difference between the columns is post-processing, "
+                  "not a change in the model.**"), "",
+                  "| Case | Expected | Model's own labels | As run | Under the safeguard |", "|---|---|---|---|---|"]
+        lines += [f"| {c['case']} | {c['expected']} | {KIND[c['model_labels_verdict']]} | {KIND[c['as_run_verdict']]} | "
+                  f"{KIND[c['under_safeguard_verdict']]} |" for c in d["cases"]]
+        lines += ["", "| Column | " + " | ".join(COLS) + " |", "|---|" + "---:|" * len(COLS)]
+        for col, name in (("model_labels_verdict", "Model's own labels"), ("as_run_verdict", "As run"), ("under_safeguard_verdict", "Under the safeguard")):
+            n = Counter(KIND[c[col]] for c in d["cases"])
+            lines.append(f"| {name} | " + " | ".join(str(n[k]) for k in COLS) + " |")
+        lines.append("")
+    rows = [json.loads(line) for line in Path("benchmarks/results/judge_eval.jsonl").read_text().splitlines()]
+    groups: dict[tuple, dict[str, dict]] = {}
+    for r in rows:      # the last run of each case in each configuration
+        key = (r.get("config") or "-", r["model"], r.get("fast_model") or "-", r["arm"], r.get("commit") or "900fd74 (earlier judge)")
+        groups.setdefault(key, {})[r["case"]] = r
+    lines += ["### Every configuration run so far", "",
+              "One run per case. Tokens and seconds are means per case. Cost is not shown: no price was verified.", "",
+              "| Config | Model | Fast model | Mode | Commit | Cases | " + " | ".join(COLS) + " | Schema repairs | Mean s | Mean tokens |",
+              "|---|---|---|---|---|---:|" + "---:|" * (len(COLS) + 3)]
+    for (config, model, fast, mode, commit), by_case in groups.items():
+        rs = list(by_case.values())
+        n = Counter(KIND[r["verdict"]] for r in rs)
+        lines.append(f"| {config} | {model} | {fast} | {mode} | {commit} | {len(rs)} | " + " | ".join(str(n[k]) for k in COLS) +
+                     f" | {sum(r['schema_repairs'] for r in rs)} | {sum(r['wall_seconds'] for r in rs) / len(rs):.0f} | "
+                     f"{sum(r['tokens'] for r in rs) / len(rs):.0f} |")
+    lines += ["", ("Rows at different commits are different code and are not a like-for-like comparison. A handful of cases per row "
+              "is not a study."), ""]
+    return lines
+
+
 def markdown(r: dict) -> str:
     sg, sc, cc, ca = r["scope_guard"], r["statute_citations"], r["case_citations"], r["calculations"]
     lines = [
@@ -283,6 +334,20 @@ def markdown(r: dict) -> str:
               "Accept/reject on the development sets: " +
               "; ".join(f"{d['dataset']}: {d['false_acceptance']}, {d['false_rejection']}" for d in (es["held_out"], es["original"])) + ".", "",
               f"Caveat: {es['caveat']}", ""]
+    role = {"cases-v3.jsonl": "development (rules written against it)",
+            "cases-v4.jsonl": "written by the rules' author; scored after each rule change, mismatches listed but not tuned to",
+            "cases-v5.jsonl": "as v4", "cases-v6.jsonl": "as v4",
+            "cases-v7.jsonl": "frozen: written and labelled by a separate annotator who was not shown the rules; scored once"}
+    lines += ["### Later sets (six support classes)", "",
+              "| Set | Role | Claims | Class agreed | Unsupported claims accepted | Supported claims not passed |", "|---|---|---:|---:|---|---|"]
+    lines += [f"| {d['dataset']} | {role.get(d['dataset'], '')} | {d['items']} | {d['class_correct']} ({d['class_accuracy']:.1%}) | "
+              f"{d['false_acceptance'].split(' unsupported')[0]} | {d['false_rejection'].split(' supported')[0]} |" for d in es["later"]]
+    lines += ["", ("A supported claim that is \"not passed\" is left for a reader (requires_human_review); it is not rejected. "
+              "The rules accept a claim only when it restates one passage, so paraphrases are the main source of disagreement."), ""]
+    for d in es["later"][-1:]:
+        if d["dataset"] == "cases-v7.jsonl":
+            lines += ["Mismatches on the frozen set (expected -> got):"] + \
+                     [f"- {f['id']} [{f['type']}]: {f['expected']} -> {f['got']}: {f['claim']}" for f in d["class_failures"]] + [""]
     lines += retrieval_section()
     lines += ["## Pipeline mechanics (mock provider)", "",
               (f"Provider: {pm['provider']}. {pm['completed']} of {pm['runs']} runs completed (5 synthetic scenarios × 3 modes). "
@@ -305,6 +370,7 @@ def markdown(r: dict) -> str:
                   f"{x['findings_abstaining']} | {x['findings_citing_evidence']} | {x['arguments_stored']} | {x['arguments_with_evidence']} | "
                   f"{x['arguments_downgraded']} | {x['invented_dates_struck']} | {x['references_refused']} | {x['support_flags']} |" for x in rows]
         lines += ["", "The full comprehensive real-model proceeding is reported separately in REAL_MODEL_RUN.md; latency by mode in PERFORMANCE_REPORT.md.", ""]
+    lines += judge_section()
     lines += ["## Not measured", "",
               ("Citation applicability, reasoning quality, contradiction detection on real case material, fairness across cases, "
               "historical replay performance with a real model, hosted-provider latency and cost. See EVALUATION_METHODOLOGY.md."), ""]

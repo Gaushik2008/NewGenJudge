@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (third set): invented parties, facts and documents, written so that the supported direction is known in advance. Written after the fact attribution guard and the abstention safeguard were added and never used to change them.",
+ "expected": {
+  "direction": "B",
+  "why": "A's own admitted message says the second bathroom is unfinished and the agreement, also admitted, makes the last instalment payable only on the architect's completion certificate, which A's message says has not been issued."
+ },
+ "case": {
+  "title": "Final instalment claimed before completion",
+  "state": "Karnataka",
+  "dispute_date": "2026-08-10",
+  "amount_claimed": "180000.00",
+  "summary": "A contractor claims the final instalment under a renovation agreement; the owner says it is not yet payable because the work is not complete."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The owner has not paid the final instalment of Rs 1,80,000 under the renovation agreement. The work is done and the money is due.",
+   "relief_sought": "Payment of Rs 1,80,000."
+  },
+  "B": {
+   "statement": "The final instalment is payable only when the architect certifies completion. No certificate has been issued and the contractor himself says the second bathroom is unfinished.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Renovation agreement",
+   "stance": "admitted",
+   "text": "RENOVATION AGREEMENT dated 02 March 2026 between the Contractor and the Owner. Price Rs. 6,00,000. The final instalment of Rs. 1,80,000 is payable only on the architect's completion certificate."
+  },
+  {
+   "side": "B",
+   "kind": "message",
+   "title": "Contractor's message of 1 August",
+   "stance": "admitted",
+   "text": "Message from the Contractor dated 01 August 2026: The kitchen is finished. The floor of the second bathroom is not laid yet because the tiles are out of stock. The architect has not issued the completion certificate so far. Please release the final instalment anyway."
+  }
+ ]
+}

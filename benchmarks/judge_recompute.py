@@ -1,12 +1,12 @@
 """Judge cases as the model answered them, and the same answers under the abstention safeguard.
 
-    uv run python benchmarks/judge_recompute.py var/q-judge-new3.db
+    uv run python benchmarks/judge_recompute.py var/q-judge-new3.db var/q-judge-new4.db
 
 No model is called. For each finding the database holds what the model said (`model_state`) and
 what the run reported (`state`). The run of commit 3b1b459 let the element table turn an
 abstention into a finding; the safeguard added afterwards forbids that. "Recomputed" applies only
 that one rule to the stored output: where the model abstained and the table made a finding, the
-abstention stands. Nothing else is changed, so the difference between the two columns is
+abstention stands. Runs made after the safeguard was added already obey it, so their two columns agree. Nothing else is changed, so the difference between the two columns is
 post-processing, not a better model. Writes benchmarks/results/judge_recomputed.json.
 """
 import json
@@ -35,9 +35,9 @@ KIND = {"correct": "correct finding", "correct_abstention": "justified abstentio
 
 
 def main() -> None:
-    db = sqlite3.connect(sys.argv[1])
-    rows = db.execute("select c.title, p.state, p.tokens_used from proceedings p join cases c on c.id = p.case_id "
-                      "where p.status = 'completed' order by p.rowid").fetchall()
+    rows = [r for path in sys.argv[1:] for r in sqlite3.connect(path).execute(      # several databases: a run resumed in a new one
+        "select c.title, p.state, p.tokens_used from proceedings p join cases c on c.id = p.case_id "
+        "where p.status = 'completed' order by p.rowid").fetchall()]
     expected = {json.loads(f.read_text())["case"]["title"]: (f.stem, json.loads(f.read_text())["expected"]["direction"])
                 for f in Path("benchmarks/judge_cases").glob("*.json")}
     out = []
@@ -57,7 +57,7 @@ def main() -> None:
     for r in out:
         for col, counts in summary.items():
             counts[KIND[r[col]]] = counts.get(KIND[r[col]], 0) + 1
-    Path("benchmarks/results/judge_recomputed.json").write_text(json.dumps({"database": sys.argv[1], "cases": out, "summary": summary}, indent=1))
+    Path("benchmarks/results/judge_recomputed.json").write_text(json.dumps({"databases": sys.argv[1:], "cases": out, "summary": summary}, indent=1))
     for r in out:
         print(f"{r['case']:28} expected {r['expected']:12} model: {r['model_labels_verdict']:22} as run: {r['as_run_verdict']:22} safeguard: {r['under_safeguard_verdict']}")
     print(json.dumps(summary, indent=1))

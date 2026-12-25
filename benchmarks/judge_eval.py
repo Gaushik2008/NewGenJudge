@@ -73,7 +73,9 @@ def main() -> None:
             findings = (p.state.get("assessment") or {}).get("findings", [])
             row = {"case": name, "expected": case["expected"]["direction"], "arm": mode,
                    "verdict": score(case["expected"]["direction"], [f["state"] for f in findings]) if p.status == "completed" else "run_failed",
-                   "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commit": COMMIT, **m,
+                   "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commit": COMMIT,
+                   # which arm of benchmarks/model_matrix.sh this is, and the model used for reading and structuring
+                   "config": os.environ.get("NGJ_EVAL_CONFIG", ""), "fast_model": os.environ.get("NGJ_LLM_MODEL_FAST", ""), **m,
                    "findings_detail": [{"issue": f["issue_id"], "state": f["state"], "evidence": f["evidence_ids"], "guards": f.get("guards", []),
                                         "reasoning": f["reasoning"][:400]} for f in findings]}
         with out.open("a") as f:

@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (third set): invented parties, facts and documents, written so that the supported direction is known in advance. Written after the fact attribution guard and the abstention safeguard were added and never used to change them.",
+ "expected": {
+  "direction": "B",
+  "why": "A's own admitted bank statement shows the Rs 80,000 went to a broker, not to B, and the broker's admitted receipt says he took it as his own commission. Nothing shows B received or asked for the money."
+ },
+ "case": {
+  "title": "Booking amount paid to a broker",
+  "state": "Gujarat",
+  "dispute_date": "2026-07-25",
+  "amount_claimed": "80000.00",
+  "summary": "A buyer claims back a booking amount from a flat owner; the owner says he never received it because it was paid to a broker."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I paid Rs 80,000 as a booking amount for the owner's flat. The sale did not happen. The owner must return the Rs 80,000 he received.",
+   "relief_sought": "Refund of Rs 80,000."
+  },
+  "B": {
+   "statement": "I never received Rs 80,000 or any money from the buyer. Whatever he paid, he paid to a broker I did not appoint.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "payment_record",
+   "title": "Buyer's bank statement",
+   "stance": "admitted",
+   "text": "Bank statement of the Buyer: 10 May 2026 transfer of Rs. 80,000 to Mr Dinesh, narration FLAT BOOKING."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Broker's receipt",
+   "stance": "admitted",
+   "text": "Receipt from Mr Dinesh, property broker, dated 10 May 2026: Received Rs. 80,000 from the Buyer as my brokerage commission. No amount has been passed on to the Owner."
+  }
+ ]
+}

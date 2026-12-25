@@ -94,7 +94,7 @@ class OpenAICompatible:
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self.client = client or httpx.Client(timeout=timeout, headers=headers)
         self._failures, self._open_until = 0, 0.0
-        self.min_free_mb = min_free_mb
+        self.min_free_mb, self.unload_wait = min_free_mb, 3.0
         self.limits = limits_for(self.base_url, max_concurrency or (4 if self.is_external else 1), requests_per_minute)
         self.plain_json = False   # set when the endpoint refuses response_format; the schema then goes in the prompt
 
@@ -115,6 +115,15 @@ class OpenAICompatible:
         if time.monotonic() < self._open_until:
             raise LLMError("provider circuit is open after repeated failures; try again shortly")
         if not self.is_external and self.min_free_mb and (free := free_memory_mb()) is not None and free < self.min_free_mb:
+            # Seen over four hours of back-to-back runs: the local model server grew from 6.8 GB to 10.6 GB and the machine
+            # ran out. Unloading the model gives the memory back (it reloads on the next call), so try that once first.
+            try:
+                self.client.post(self.base_url.removesuffix("/v1") + "/api/generate", json={"model": payload["model"], "keep_alive": 0}, timeout=30)
+                time.sleep(self.unload_wait)
+            except httpx.HTTPError:
+                pass
+            free = free_memory_mb() or 0
+        if not self.is_external and self.min_free_mb and free is not None and free < self.min_free_mb:
             # Better to stop at a checkpoint than to have the machine kill the model server, or the application, mid-call.
             raise LLMError(f"not enough free memory for a local model call ({free} MB free, {self.min_free_mb} MB required); "
                            "free memory or unload the model (ollama stop <model>) and resume the proceeding")

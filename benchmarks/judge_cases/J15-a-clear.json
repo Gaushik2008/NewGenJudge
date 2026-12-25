@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (third set): invented parties, facts and documents, written so that the supported direction is known in advance. Written after the fact attribution guard and the abstention safeguard were added and never used to change them.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted agreement lets the client end it on 30 days' written notice and get back the unused advance; B's own admitted reply acknowledges the notice and that Rs 60,000 of the advance is unused. B offers no document against them."
+ },
+ "case": {
+  "title": "Unused advance after termination",
+  "state": "Kerala",
+  "dispute_date": "2026-09-01",
+  "amount_claimed": "60000.00",
+  "summary": "A client claims back the unused part of an advance after ending a service agreement; the agency says no notice was given and nothing is refundable."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I ended the agreement by written notice on 1 June 2026. The agency holds Rs 60,000 of my advance for months it never worked. It must return it.",
+   "relief_sought": "Refund of Rs 60,000."
+  },
+  "B": {
+   "statement": "The client never gave notice. The advance is not refundable.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Service agreement",
+   "stance": "admitted",
+   "text": "SERVICE AGREEMENT dated 01 February 2026 between the Agency and the Client. The Client may end this agreement on 30 days' written notice. On termination the Agency shall return any part of the advance for months not worked."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Agency's reply of 3 June",
+   "stance": "admitted",
+   "text": "Email from the Agency dated 03 June 2026: We have received your notice of termination dated 01 June 2026. Our last working day will be 30 June 2026. The advance for July, August and September, Rs. 60,000, is unused."
+  }
+ ]
+}

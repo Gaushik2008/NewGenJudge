@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (third set): invented parties, facts and documents, written so that the supported direction is known in advance. Written after the fact attribution guard and the abstention safeguard were added and never used to change them.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "The sender's packing list and the carrier's delivery sheet give different counts for the same consignment; each side disputes the other's document; the consignee, a third party, has said nothing."
+ },
+ "case": {
+  "title": "Cartons missing from a consignment",
+  "state": "Telangana",
+  "dispute_date": "2026-10-05",
+  "amount_claimed": "72000.00",
+  "summary": "A sender claims the value of nine cartons said to be missing from a consignment; the carrier says every carton handed to it was delivered."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I handed 40 cartons to the carrier. Only 31 reached the consignee. The carrier must pay for nine cartons, Rs 72,000.",
+   "relief_sought": "Payment of Rs 72,000."
+  },
+  "B": {
+   "statement": "Only 31 cartons were handed to us and all 31 were delivered.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "record",
+   "title": "Sender's packing list",
+   "stance": "disputed",
+   "text": "Packing list of the Sender dated 28 September 2026: 40 cartons packed for the Consignee at Hyderabad."
+  },
+  {
+   "side": "B",
+   "kind": "record",
+   "title": "Carrier's delivery sheet",
+   "stance": "disputed",
+   "text": "Delivery sheet of the Carrier dated 30 September 2026: 31 cartons booked at origin, 31 cartons delivered to the Consignee."
+  }
+ ]
+}

@@ -60,6 +60,19 @@ def test_a_local_call_is_refused_when_memory_is_short_and_a_hosted_one_is_not(mo
     assert hosted.complete(agent="x", system="s", user="u", schema=Out)[0].answer == "x"
 
 
+def test_short_memory_unloads_the_local_model_once_and_goes_on_if_that_frees_enough(monkeypatch):
+    free, asked = iter([300, 4000]), []
+
+    def handler(request):
+        asked.append((request.url.path, request.content))
+        return ok()
+    monkeypatch.setattr(P, "free_memory_mb", lambda: next(free))
+    local = P.OpenAICompatible("http://localhost:11/v1", "m", client=client(handler), min_free_mb=1500)
+    local.unload_wait = 0
+    assert local.complete(agent="x", system="s", user="u", schema=Out)[0].answer == "x"
+    assert asked[0][0] == "/api/generate" and b'"keep_alive":0' in asked[0][1].replace(b" ", b"") and asked[1][0] == "/v1/chat/completions"
+
+
 def test_an_endpoint_that_refuses_a_json_schema_is_asked_again_with_the_schema_in_the_prompt():
     seen = []
 

@@ -21,6 +21,7 @@ HERE = Path(__file__).parent
 
 def run(name: str) -> dict:
     docs = json.loads((HERE / "documents.json").read_text())["documents"]
+    docs |= json.loads((HERE / "documents-v7.json").read_text())["documents"]     # the separate annotator's documents
     rows = [json.loads(line) for line in (HERE / name).read_text().splitlines()]
     kinds = sorted({k for r in rows for k in r.get("expect", [])} | {"citation_does_not_address_claim"})
     got = []

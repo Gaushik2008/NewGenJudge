@@ -45,7 +45,7 @@ def build(client: TestClient, demo: dict) -> tuple[str, dict]:
     token = client.post(f"/cases/{cid}/invitations", json={"email": b["email"], "role": "party_b"}, headers=a).json()["token"]
     client.post("/invitations/accept", json={"token": token}, headers=b).raise_for_status()
     for h in (a, b):
-        client.post(f"/cases/{cid}/consent", json={"process_case": True}, headers=h)
+        client.post(f"/cases/{cid}/consent", json={"process_case": True, "external_ai": True}, headers=h)   # synthetic parties: a hosted model may read them
     for side, h in (("A", a), ("B", b)):
         client.post(f"/cases/{cid}/submissions", json=demo["submissions"][side], headers=h).raise_for_status()
     for e in demo["evidence"]:
