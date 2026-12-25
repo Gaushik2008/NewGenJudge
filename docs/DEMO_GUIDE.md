@@ -1,31 +1,55 @@
 # Demo guide
 
-All scenarios are synthetic and labelled so in their files (`benchmarks/demos/`), except the replay, which uses a real reported judgment.
+All scenarios in `benchmarks/demos/` are synthetic and labelled so. The replays use real reported judgments.
+
+## Before the demo (5 minutes, once)
 
 ```bash
-uv run python scripts/demo.py 01-freelance-payment      # prints a summary, writes the report to benchmarks/demo_runs/
+uv sync && uv run alembic upgrade head && uv run python scripts/load_legal_data.py
+PYTHONPATH=packages:apps/api:apps/worker NGJ_LLM_PROVIDER=<provider> NGJ_LLM_MODEL=<model> uv run uvicorn ngj_api.main:app --port 8000
+cd apps/web && pnpm install && pnpm dev          # http://localhost:5173
 ```
 
-| # | Brief's demo | How to show it | Status |
+- **Live AI needs a fast provider.** Express mode makes four model calls. On a hosted OpenAI-compatible endpoint that is a few minutes; on this project's CPU-only laptop one call takes 2–15 minutes, so a live run there does not fit a 5-minute slot. See PERFORMANCE_REPORT.md for measured times.
+- With a hosted provider every party must tick "external AI provider" consent or the run halts at intake. That is itself worth showing.
+- **Fallback:** a recorded real-model proceeding is in `benchmarks/demo_runs/` (report, summary) and described in `docs/REAL_MODEL_RUN.md`. If you show it, say "this was recorded earlier with model X"; the report itself names the model and date. Never present it, or a MOCK run, as live inference. Mock runs carry a MOCK RUN notice on every screen and report.
+
+Prepare two browser profiles signed in as two users, with the case, statements and documents of `01-freelance-payment` already entered (or run `uv run python scripts/demo.py 01-freelance-payment` to see the whole flow from the command line).
+
+## The 3–5 minute demonstration
+
+| Minute | Show | Say |
+|---|---|---|
+| 0:00 | Cases → New case. Paste "Bail application after an FIR for theft" | "Civil only. Criminal matters are refused by fixed rules before any model sees them." |
+| 0:25 | Open the prepared freelance-payment case. Summary and Evidence tabs: two parties, consent, four documents with hashes, one disputed | "Two real parties. A hash proves a file is unchanged, not that it is true; the screen says so." |
+| 0:50 | Proceedings → choose **Express**, read the "omits" list, start | "Three modes. The safeguards are the same in all three; only the depth changes, and the run says what it skipped." |
+| 1:10 | Courtroom while it runs: stage list, live events | "Advocate A and Advocate B prepare separately, with separate retrieval. Neither sees confidential material; names are masked." |
+| 2:00 | Advocate columns: an argument labelled "Allegation: no evidence cited" or "Downgraded by reference checks" | "It cited evidence that does not back the claim, so the system reclassified it as an allegation. That is the unsupported-claim rejection." |
+| 2:40 | Click a statute citation, then a case citation | "Every citation opens the verified source: India Code text with its checksum, or the Supreme Court report page. An authority that is not in the corpus cannot be cited at all." |
+| 3:20 | Bench: findings, "Safeguard applied", "References the system refused" | "The judge takes each issue separately and may take no view. Here is what the system refused, including any date a model wrote that is not in the documents." |
+| 4:00 | Legal Library → Check citations: paste `Section 12 of the Digital Contracts Enforcement Act, 2021 and [2031] 4 SCR 1` | "Invented law is caught." |
+| 4:30 | Export PDF, verify integrity | "Non-binding, hashed, and it lists its own limits." |
+
+If the live run is still going at 2:00, switch to the recorded comprehensive proceeding for the argument and bench steps, and say so.
+
+## Historical replay demonstration (separate, 3 minutes)
+
+1. Historical Replay → *Maula Bux* → Start. The packet shows Party A and Party B, no names, no court, no result.
+2. Courtroom: point at the HISTORICAL REPLAY notice (law frozen before 19 August 1969, target hidden) and at the retrieved cases: only decisions that existed then, such as *Fateh Chand*.
+3. Reveal: the Court's disposition, issue-by-issue comparison (same direction / opposite / we took no side), which provisions and authorities the Court used and whether the advocates found them, and the contamination controls.
+4. Read the limitations aloud: a model may know the case; a match is not proof of correctness.
+
+`uv run python scripts/demo.py --replay maula-bux-1969` does the same from the command line. A second packet, *Murlidhar Chiranjilal* (1961), has almost no earlier case law in the corpus, which shows the temporal cutoff biting.
+
+## The eight demonstrations in the brief
+
+| # | Demonstration | How | Status |
 |---|---|---|---|
-| 1 | Freelance payment dispute | `scripts/demo.py 01-freelance-payment` or build it in the UI | Runs (mock and one real-model run) |
-| 2 | Consumer refund | `scripts/demo.py 02-consumer-refund` (limitation is computed from s. 69 of the 2019 Act) | Runs with mock |
-| 3 | Rental deposit | `scripts/demo.py 03-rental-deposit` (deposit calculation; Tamil Nadu tenancy law is flagged as missing) | Runs with mock |
-| 4 | Commercial contract | `scripts/demo.py 04-commercial-supply` (Commercial Court pointer, s. 12A flag) | Runs with mock |
-| 5 | Historical replay | `scripts/demo.py --replay maula-bux-1969`, or Historical Replay in the UI | Runs with mock |
-| 6 | Fabricated precedent attack | `uv run pytest tests/integration/test_proceedings.py -k fabricated -q`; in the UI, Legal Library → Check citations with `Section 12 of the Digital Contracts Enforcement Act, 2021 and [2031] 4 SCR 1` | Test passes |
-| 7 | ReverseTrial | Part of every proceeding; see the Bench column and report section 13 | Runs |
-| 8 | Insufficient evidence | `scripts/demo.py 08-insufficient-evidence` → every finding "Insufficient evidence" | Runs with mock |
-
-## A ten-minute walkthrough
-
-1. Register two users in two browser profiles. User 1 creates a case; try a criminal description first to see the refusal.
-2. Invite user 2 as Party B with the one-time token. Both give consent and add statements; upload a document each; admit or dispute the other's document.
-3. Start a proceeding. Watch the Courtroom fill. Click any citation to open the source in the inspector.
-4. Answer a cross-examination question as the party it was put to (the other party cannot answer it).
-5. Open the report; export PDF; verify its integrity hash.
-6. Run a what-if excluding a document; request reconsideration; propose a settlement and approve it from both sides.
-7. Legal Library: open section 73 of the Contract Act; open *Kailash Nath* and follow its citation to *Fateh Chand*; compare two decisions by bench strength; set the timeline to 2016.
-8. Historical Replay: run *Maula Bux*, then reveal the comparison and read the limitations aloud.
-
-With the mock provider (the default) the text is extractive and labelled MOCK; the mechanics are real. With a real model, expect minutes per proceeding on a CPU.
+| 1 | Freelance payment | `scripts/demo.py 01-freelance-payment` or the UI | Runs; one full real-model run recorded |
+| 2 | Consumer refund | `scripts/demo.py 02-consumer-refund` (limitation from s. 69 of the 2019 Act) | Runs (mock) |
+| 3 | Rental deposit | `scripts/demo.py 03-rental-deposit` (Tamil Nadu tenancy law flagged as missing) | Runs (mock) |
+| 4 | Commercial contract | `scripts/demo.py 04-commercial-supply` (retrieves s. 74, *Fateh Chand*, *Maula Bux*, *Kailash Nath*) | Runs (mock) |
+| 5 | Historical replay | above | Runs (mock); 2 packets |
+| 6 | Fabricated precedent attack | `uv run pytest tests/integration/test_proceedings.py -k "fabricated or fast_mode" -q`; UI: Check citations | Tests pass |
+| 7 | ReverseTrial | part of every comprehensive proceeding; Bench column and report section 13 | Runs |
+| 8 | Insufficient evidence | `scripts/demo.py 08-insufficient-evidence` → every finding "no view taken" | Runs (mock) |
