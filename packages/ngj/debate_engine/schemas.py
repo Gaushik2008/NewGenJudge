@@ -145,3 +145,15 @@ class Review(BaseModel):
                      "legal_review_required"]
     reasons: list[str] = []
     changed_findings: list[Finding] = []
+
+
+class Repair(BaseModel):
+    index: int
+    evidence_ids: list[int] = []
+    statutes: list[StatuteRef] = []
+    judgments: list[JudgmentRef] = []
+    unsupported: bool = Field(False, description="True when nothing in the record or the lists supports the point")
+
+
+class Repairs(BaseModel):
+    repairs: list[Repair] = Field(max_length=10)

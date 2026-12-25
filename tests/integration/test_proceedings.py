@@ -373,7 +373,7 @@ def test_provider_retries_then_gives_up(fail_times, expected, monkeypatch):
             llm.complete(agent="x", system="s", user="u", schema=Issues)
 
 
-def test_failed_stress_test_reopens_the_assessment(client, ready_case, session, new_proceeding):
+def test_failed_stress_test_reopens_only_the_failed_issue(client, ready_case, session, new_proceeding):
     case_id, *_ = ready_case
     seen = {"judge_calls": 0}
 
@@ -383,19 +383,23 @@ def test_failed_stress_test_reopens_the_assessment(client, ready_case, session, 
             out["items"][0]["verdict"] = "fails"
         if schema.__name__ == "Assessment" and agent == "NeutralJudge":
             seen["judge_calls"] += 1
-            if seen["judge_calls"] == 2:  # the re-opened assessment after the stress test
+            if seen["judge_calls"] > seen["issues"]:          # the re-assessment after the stress test
                 out["findings"][0]["state"] = "both_partially_supported"
+        if schema.__name__ == "Issues":
+            seen["issues"] = len(out["issues"])
         return out
 
     p = advance(session, new_proceeding(case_id, label_swap_test=False), MockProvider(harsh))
-    assert p.status == "completed" and seen["judge_calls"] == 2
+    assert p.status == "completed"
+    assert seen["judge_calls"] == seen["issues"] + 1         # one call per issue, then one for the single reopened issue
     first_issue = p.state["stress_test"]["reopened"][0]
     history = p.state["assessment_history"]
     assert [h["version"] for h in history][:2] == [1, 2] and "after stress test" in history[1]["by"]
-    before = next(f for f in history[0]["findings"] if f["issue_id"] == first_issue)
-    after = next(f for f in history[1]["findings"] if f["issue_id"] == first_issue)
-    assert (before["state"], after["state"]) == ("a_better_supported", "both_partially_supported")
-    assert p.state["report"]["assessment"]["version"] >= 2 and len(p.state["report"]["assessment_history"]) >= 2
+    before = {f["issue_id"]: f["state"] for f in history[0]["findings"]}
+    after = {f["issue_id"]: f["state"] for f in history[1]["findings"]}
+    assert (before[first_issue], after[first_issue]) == ("a_better_supported", "both_partially_supported")
+    assert all(after[i] == before[i] for i in before if i != first_issue)     # the other findings were not touched
+    assert p.state["report"]["assessment"]["version"] >= 2
 
 
 # ---- temporal safeguards, evidence support, modes ------------------------------------------------
@@ -468,11 +472,11 @@ def test_citing_a_real_document_that_does_not_back_the_claim_is_downgraded(clien
     assert "legal conclusion without citing any authority" in problems and "SCR page 515 does not appear to address" in problems
 
 
-@pytest.mark.parametrize("mode,calls,absent", [
-    ("express", {"LegalResearcher": 1, "AdvocateA": 1, "AdvocateB": 1, "NeutralJudge": 1}, ("reverse_trial", "stress_test", "review", "closings")),
-    ("standard", {"LegalResearcher": 1, "AdvocateA": 3, "AdvocateB": 3, "NeutralJudge": 1}, ("reverse_trial", "stress_test", "review")),
+@pytest.mark.parametrize("mode,advocate_calls,absent", [
+    ("express", 1, ("reverse_trial", "stress_test", "review", "closings")),
+    ("standard", 3, ("reverse_trial", "stress_test", "review")),
 ])
-def test_faster_modes_run_fewer_stages_and_say_so(client, ready_case, session, new_proceeding, mode, calls, absent):
+def test_faster_modes_run_fewer_stages_and_say_so(client, ready_case, session, new_proceeding, mode, advocate_calls, absent):
     from collections import Counter
 
     from ngj.orchestration.runner import MODES
@@ -480,7 +484,11 @@ def test_faster_modes_run_fewer_stages_and_say_so(client, ready_case, session, n
     llm = MockProvider()
     p = advance(session, new_proceeding(case_id, mode=mode), llm)
     assert p.status == "completed"
-    assert dict(Counter(c["agent"] for c in llm.calls)) == calls
+    calls = Counter(c["agent"] for c in llm.calls)
+    repairs = sum(c["schema"] == "Repairs" for c in llm.calls)
+    assert set(calls) == {"LegalResearcher", "AdvocateA", "AdvocateB", "NeutralJudge"}
+    assert calls["LegalResearcher"] == 1 and calls["NeutralJudge"] == len(p.state["issues"])      # one judge call per issue
+    assert calls["AdvocateA"] + calls["AdvocateB"] == 2 * advocate_calls + repairs
     assert all(k not in p.state for k in absent)
     label = next(x for x in p.state["labels"] if x.startswith(f"{mode.upper()} MODE"))
     assert "Independent review" in label and "ReverseTrial" in label
@@ -550,18 +558,62 @@ def test_possessive_apostrophes_are_not_read_as_quotations():
     assert "misquotation" not in r["kinds"]
 
 
-def test_court_order_wording_in_a_recommendation_is_flagged(client, ready_case, session, new_proceeding):
+def test_the_recommendation_is_composed_by_rule_and_court_wording_is_flagged(client, ready_case, session, new_proceeding):
     case_id, *_ = ready_case
 
     def court_voice(agent, schema, ctx):
         out = default_script(agent, schema, ctx)
         if schema.__name__ == "Assessment":
             out["recommendation"] = "The court should not rule at this stage. A stay of proceedings is recommended."   # seen in the real run
+            out["findings"][0]["reasoning"] += " The court should therefore decree the claim."
         return out
 
     p = advance(session, new_proceeding(case_id, mode="express"), MockProvider(court_voice))
     rec = p.state["assessment"]["recommendation"]
-    assert rec.startswith("[Read as a suggestion to the parties only. NewGenJudge is not a court")
+    assert "stay of proceedings" not in rec and "court should" not in rec          # the model's own recommendation is never used
+    assert "non-binding" in rec and "not an order" in rec and "On I1" in rec
+    assert any("language of a court order" in g for f in p.state["assessment"]["findings"] for g in f["guards"])
     assert any("language of a court order" in pr for r in p.state["rejected"] for pr in r["problems"])
-    plain = advance(session, new_proceeding(case_id, mode="express"), MockProvider())
-    assert not plain.state["assessment"]["recommendation"].startswith("[Read as")
+
+
+def test_a_document_named_only_in_the_prose_is_recovered_as_a_citation(client, ready_case, session, new_proceeding):
+    case_id, _a, _b, inv, _msg = ready_case
+
+    def prose_only(agent, schema, ctx):
+        out = default_script(agent, schema, ctx)
+        if schema.__name__ == "Opening" and ctx["side"] == "A":
+            out["points"][0].update(evidence_ids=[], basis="allegation",
+                                    claim=f"The final invoice (id={inv}) shows the final milestone of Rs. 30,000 payable on delivery.",
+                                    reasoning=f"See evidence {inv}; evidence 987654 does not exist.")
+        return out
+
+    p = advance(session, new_proceeding(case_id, mode="express"), MockProvider(prose_only))
+    first = session.scalar(select(Argument).where(Argument.proceeding_id == p.id, Argument.ref == "A-open-1"))
+    assert first.refs["evidence_ids"] == [inv] and first.basis == "evidence"        # named document recovered; the invented id is not
+    assert first.refs["support"]["level"] in ("lexical_support", "partial")
+    assert p.state["recovered_evidence_mentions"] >= 1
+
+
+def test_unsupported_points_get_one_repair_chance_and_nothing_is_attached_for_them(client, two_party_case, session, new_proceeding):
+    import io
+    case_id, a, b = two_party_case
+    client.post(f"/cases/{case_id}/submissions", headers=a, json={"statement": "The final invoice under the contract is unpaid."})
+    client.post(f"/cases/{case_id}/submissions", headers=b, json={"statement": "The work under the contract was never finished."})
+    inv = client.post(f"/cases/{case_id}/evidence", headers=a, data={"title": "Invoice", "kind": "invoice"},
+                      files={"file": ("i.txt", io.BytesIO(b"Invoice 17: final invoice under the contract, Rs. 30,000 unpaid."), "text/plain")}).json()["id"]
+
+    def forgetful(agent, schema, ctx):
+        out = default_script(agent, schema, ctx)
+        if schema.__name__ == "Opening":
+            for pt in out["points"]:
+                pt.update(evidence_ids=[], statutes=[], judgments=[], basis="allegation")
+        return out
+
+    llm = MockProvider(forgetful)
+    p = advance(session, new_proceeding(case_id, mode="express"), llm)
+    stats = p.state["repairs"]
+    assert stats["points_without_support"] >= 4 and stats["given_support"] >= 2 and stats["marked_unsupported"] >= 2
+    assert sum(c["schema"] == "Repairs" for c in llm.calls) == 2                    # one repair call a side, never more
+    args = {x.ref: x for x in session.scalars(select(Argument).where(Argument.proceeding_id == p.id))}
+    assert args["A-open-1"].refs["evidence_ids"] == [inv]                           # A had a document and cited it on repair
+    assert args["B-open-1"].refs["evidence_ids"] == [] and args["B-open-1"].basis == "allegation"   # B had none: stays an allegation

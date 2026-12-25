@@ -34,6 +34,31 @@ def _lock_digest(name: str) -> str | None:
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
 
 
+def source_coverage(args: list[dict]) -> dict:
+    """Share of material assertions that carry validated support.
+
+    Denominator: every stored argument except a rebuttal that concedes or accepts the other side's
+    point (those assert nothing). Numerator: arguments with at least one evidence reference that
+    passed the support check (not "support not shown") or at least one verified statute or judgment.
+    """
+    material = [a for a in args if a.get("outcome") not in ("conceded", "accepted")]
+
+    def ok(a):
+        r = a["refs"]
+        return bool((r["evidence_ids"] and r.get("support", {}).get("level") != "not_shown") or r["statutes"] or r["judgments"])
+
+    kinds = {}
+    for a in material:
+        k = kinds.setdefault(a["kind"], {"assertions": 0, "supported": 0})
+        k["assertions"] += 1
+        k["supported"] += ok(a)
+    n, m = len(material), sum(ok(a) for a in material)
+    return {"material_assertions": n, "with_validated_support": m, "share": round(m / n, 3) if n else None, "by_kind": kinds,
+            "unsupported_refs": [a["ref"] for a in material if not ok(a)],
+            "definition": "Supported = an evidence reference that passed the support check, or a verified statute or judgment. "
+                          "Unsupported points are kept, labelled as allegations or inferences, and never treated as established."}
+
+
 def build(c) -> dict:
     st, case, mask = c.state, c.case, name_mask(c.case)
     view = c.view("neutral")
@@ -69,6 +94,8 @@ def build(c) -> dict:
                         "finds candidates; whether an authority truly governs this dispute needs a lawyer's review."},
         "advocates": {s: {**st.get("openings", {}).get(s, {}), "closing": st.get("closings", {}).get(s),
                           "arguments": [a for a in args if a["side"] == s]} for s in "AB"},
+        "source_coverage": source_coverage(args), "repairs": st.get("repairs"),
+        "recovered_evidence_mentions": st.get("recovered_evidence_mentions", 0),
         "cross_examination": st.get("questions", []),
         "debate": {"rounds": st.get("round", 0), "ended": st.get("debate_ended"),
                    "unanswered_challenges": st.get("unanswered_challenges", []),

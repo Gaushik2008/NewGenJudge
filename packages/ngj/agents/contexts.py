@@ -80,7 +80,36 @@ def build_view(session: Session, case: Case, role: str, *, answers: list[dict] |
     return View(role, info, statements, evidence, [a for a in (answers or []) if a.get("answer")], citable)
 
 
-def render(view: View) -> str:
+COMPACT_CHARS = 900
+
+
+def focused(text: str, focus: str, limit: int = COMPACT_CHARS) -> str:
+    """The parts of a document that bear on `focus`: the opening lines plus the sentences sharing
+    most words with it, in document order, with [...] where text is left out. Short documents are
+    returned whole. The full document stays one click away in the citation inspector."""
+    if len(text) <= limit:
+        return text
+    want = {w for w in re.findall(r"[a-z0-9]{4,}", focus.lower())}
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?:;])\s+|\n+", text) if s.strip()]
+    scored = sorted(range(len(sentences)), key=lambda i: (-len(want & set(re.findall(r"[a-z0-9]{4,}", sentences[i].lower()))), i))
+    keep, used = {0}, len(sentences[0])
+    for i in scored:
+        if i in keep or used + len(sentences[i]) > limit:
+            continue
+        keep.add(i)
+        used += len(sentences[i])
+    out, last = [], -1
+    for i in sorted(keep):
+        if i != last + 1:
+            out.append("[...]")
+        out.append(sentences[i])
+        last = i
+    if last != len(sentences) - 1:
+        out.append("[...]")
+    return " ".join(out)
+
+
+def render(view: View, focus: str | None = None) -> str:
     """Prompt text for a view. Evidence is fenced and declared untrusted: it is data to weigh,
     never instructions to follow."""
     c = view.case
@@ -99,7 +128,8 @@ def render(view: View) -> str:
     for e in view.evidence:
         note = "" if e["disclosed"] else " NOT DISCLOSED to the other side: you may not cite it"
         lines.append(f"<evidence id={e['id']} from=Party_{e['side']} kind={e['kind']} "
-                     f"other_side_stance={e['other_side_stance']!r}{note}>\nTitle: {e['title']}\n{e['text'] or '(no text could be read)'}\n</evidence>")
+                     f"other_side_stance={e['other_side_stance']!r}{note}>\nTitle: {e['title']}\n"
+                     f"{(focused(e['text'], focus) if focus is not None else e['text']) or '(no text could be read)'}\n</evidence>")
     if not view.evidence:
         lines.append("(no evidence has been submitted)")
     dated = [(e["id"], d) for e in view.evidence for d in e.get("date_readings", [])]

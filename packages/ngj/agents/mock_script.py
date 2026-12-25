@@ -122,6 +122,9 @@ def default_script(agent: str, schema, ctx: dict) -> dict:
                              "burden": "", "unresolved": [] if a or b else ["No undisputed document addresses this issue."]})
         return {"findings": findings, "settlement_may_help": True,
                 "recommendation": "[MOCK] This run used the deterministic mock provider and is not an assessment."}
+    if name == "Repairs":
+        _, evidence = _own(view, side)
+        return {"repairs": [{"index": b["index"], "evidence_ids": evidence, "unsupported": not evidence} for b in ctx.get("bare", [])]}
     if name == "StressTest":
         return {"items": [{"issue_id": f["issue_id"], "hidden_assumptions": ["That the documents are genuine."],
                            "strongest_counter": "The documents relied on have not been admitted by the other side.",

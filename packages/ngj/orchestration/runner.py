@@ -35,6 +35,13 @@ DEFAULTS = {"max_rounds": 2, "token_budget": 250_000, "skip_human": False, "labe
 SUPPORTED_STATES = ("a_better_supported", "b_better_supported", "both_partially_supported")
 
 
+_EVIDENCE_MENTION = re.compile(r"(?:evidence|exhibit|document|doc\.?)?\s*\(?(?:\bid\s*[=:#]?\s*|#)(\d{1,6})\)?|\bevidence\s+(\d{1,6})\b", re.IGNORECASE)
+
+
+def _mentions(text: str) -> set[int]:
+    return {int(a or b) for a, b in _EVIDENCE_MENTION.findall(text)}
+
+
 class Pause(Exception):
     def __init__(self, status: str):
         self.status = status
@@ -154,6 +161,15 @@ class Ctx:
         if point.issue_id not in known_issues:
             self.reject(agent, point.claim, [f"unknown issue {point.issue_id!r}"])
             return False
+        # Models often name a document in the sentence ("the email (id=3)") and leave the field empty.
+        named = _mentions(f"{point.claim} {point.reasoning}") & citable
+        recovered = sorted(named - set(point.evidence_ids))
+        if recovered:
+            point.evidence_ids = sorted(set(point.evidence_ids) | named)
+            self.state.setdefault("recovered_evidence_mentions", 0)
+            self.state["recovered_evidence_mentions"] += len(recovered)
+            if point.basis in ("allegation", "inference"):
+                point.basis = "evidence"
         keep, problems = check(self.corpus, point, citable)
         if not keep:
             self.reject(agent, point.claim, problems)
@@ -327,10 +343,54 @@ def _issues_block(c: Ctx) -> str:
     return "\nISSUES:\n" + "\n".join(f"- {i['id']}: {i['question']}" for i in c.state["issues"])
 
 
+def _supported(p: S.Point, citable: set[int]) -> bool:
+    return bool((set(p.evidence_ids) | _mentions(f"{p.claim} {p.reasoning}")) & citable or p.statutes or p.judgments)
+
+
+def _repair(c: Ctx, side: str, points: list[S.Point], focus: str) -> None:
+    """Evidence-first repair: points that reached us with no usable support go back once, with the
+    documents and the law in front of the advocate, to be given a real reference or marked
+    unsupported. Nothing is attached by the system itself. Points stay in place; only their
+    references change, and every reference is validated afterwards like any other."""
+    view = c.view(side)
+    bare = [i for i, p in enumerate(points) if not _supported(p, view.citable_evidence_ids)]
+    stats = c.state.setdefault("repairs", {"points_without_support": 0, "given_support": 0, "marked_unsupported": 0})
+    stats["points_without_support"] += len(bare)
+    if not bare or not (view.evidence or c.state["research"][side]["statutes"]):
+        stats["marked_unsupported"] += len(bare)
+        return
+    other = "B" if side == "A" else "A"
+    listing = "\n".join(f"- index {i}: {points[i].claim}" for i in bare)
+    user = (render(view, focus) + prompts.law_block(c.state["research"][side]) +
+            "\n\nThese points of yours cite nothing:\n" + listing +
+            "\n\nTASK: for each index, give the evidence ids and/or the statutes or judgments from the lists above that "
+            "actually support it. If nothing does, set unsupported=true. Do not cite a document that does not say it.")
+    out = c.ask(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Repairs,
+                {"view": view.dict(), "side": side, "bare": [{"index": i, "claim": points[i].claim} for i in bare],
+                 "research": c.state["research"][side]})
+    for r in out.repairs:
+        if r.index not in bare:
+            continue
+        p = points[r.index]
+        if r.unsupported or not (r.evidence_ids or r.statutes or r.judgments):
+            stats["marked_unsupported"] += 1
+            continue
+        p.evidence_ids, p.statutes, p.judgments = r.evidence_ids, r.statutes, r.judgments
+        if r.evidence_ids and p.basis in ("allegation", "inference"):
+            p.basis = "evidence"
+        elif not r.evidence_ids and p.basis != "law":
+            p.basis = "law"
+        stats["given_support"] += 1
+
+
+def _focus(c: Ctx, extra: str = "") -> str:
+    return f"{_issue_text(c)} {extra}"
+
+
 def _opening_job(c: Ctx, side: str, persona: str | None = None) -> dict:
     other = "B" if side == "A" else "A"
     view, law = c.view(side), c.state["research"][side] if persona is None else c.law(_issue_text(c))
-    user = (render(view) + _issues_block(c) + prompts.law_block(law) +
+    user = (render(view, _focus(c)) + _issues_block(c) + prompts.law_block(law) +
             f"\n\nTASK: give Party {side}'s opening: position, one point per issue with its evidence and law, "
             "the resolution sought, the weaknesses of your own case, and any listed authority against you.")
     return c._job(persona or f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Opening,
@@ -342,6 +402,7 @@ def s_openings(c: Ctx):
     c.state["openings"] = {}
     for side, out in zip("AB", results, strict=True):
         citable = c.view(side).citable_evidence_ids
+        _repair(c, side, out.points, _focus(c))
         stored = sum(c.store(ref=f"{side}-open-{n}", agent=f"Advocate{side}", side=side, stage="openings",
                              kind="opening", point=p, citable=citable) for n, p in enumerate(out.points, 1))
         adverse = [j.model_dump() for j in out.adverse_authorities if j.key in c.corpus.judgment_pages]
@@ -393,17 +454,21 @@ def s_debate(c: Ctx):
             [a for a in c.arguments(side=other, kind="rebuttal", round=rnd - 1) if a["outcome"] in ("refuted", "partially_refuted")]
         targets[side] = pool
         view = c.view(side)
-        user = (render(view) + _issues_block(c) + prompts.law_block(c.state["research"][side]) +
-                prompts.transcript_block(c.arguments()) +
+        target_refs = {a["ref"] for a in pool}
+        user = (render(view, _focus(c, " ".join(a["claim"] for a in pool))) + _issues_block(c) +
+                prompts.law_block(c.state["research"][side]) + prompts.transcript_block(c.arguments(), target_refs) +
                 f"\n\nTASK (round {rnd}): challenge Advocate {other}'s points listed below where they are unsupported, "
                 "contradicted, legally incomplete, or rest on a distinguishable or inapplicable authority. "
-                "Challenge only what matters; return none if nothing does.\nTARGETS: " + ", ".join(a["ref"] for a in pool))
+                "Challenge only what matters; return none if nothing does. Each challenge must name the document or authority "
+                "that shows the point is wrong or unsupported; if your ground is simply that the other side cites nothing, "
+                "say so and cite the document that would have had to exist.\nTARGETS: " + ", ".join(a["ref"] for a in pool))
         jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Challenges,
                            {"view": view.dict(), "side": side, "issues": c.state["issues"],
                             "research": c.state["research"][side], "targets": pool}))
     new = {"A": [], "B": []}
     for side, out in zip("AB", c.ask_many(jobs), strict=True):
         valid = {a["ref"] for a in targets[side]}
+        _repair(c, side, [ch.point for ch in out.challenges], _focus(c))
         for n, ch in enumerate(out.challenges, 1):
             if ch.target_argument_id not in valid:
                 c.reject(f"Advocate{side}", ch.point.claim, [f"challenged unknown argument {ch.target_argument_id!r}"])
@@ -421,8 +486,9 @@ def s_debate(c: Ctx):
         if not against:
             continue
         view = c.view(side)
-        user = (render(view) + _issues_block(c) + prompts.law_block(c.state["research"][side]) +
-                prompts.transcript_block(c.arguments()) +
+        answer_refs = {a["ref"] for a in against} | {a["responds_to"] for a in against}
+        user = (render(view, _focus(c, " ".join(a["claim"] for a in against))) + _issues_block(c) +
+                prompts.law_block(c.state["research"][side]) + prompts.transcript_block(c.arguments(), answer_refs) +
                 f"\n\nTASK (round {rnd}): answer every challenge listed. For each say whether you accept it, refute it, "
                 "partly refute it, concede the point, cannot resolve it, or need more evidence. Concede what you "
                 "cannot support.\nCHALLENGES TO ANSWER: " + ", ".join(a["ref"] for a in against))
@@ -434,6 +500,7 @@ def s_debate(c: Ctx):
     if jobs:
         for (side, against), out in zip(order, c.ask_many(jobs), strict=True):
             answered = set()
+            _repair(c, side, [rb.point for rb in out.rebuttals if rb.outcome not in ("conceded", "accepted")], _focus(c))
             for n, rb in enumerate(out.rebuttals, 1):
                 if rb.challenge_id not in {a["ref"] for a in against} or rb.challenge_id in answered:
                     continue
@@ -492,7 +559,7 @@ def s_closings(c: Ctx):
         other = "B" if side == "A" else "A"
         view = c.view(side)
         own = c.arguments(side=side)
-        user = (render(view) + _issues_block(c) + prompts.transcript_block(c.arguments()) +
+        user = (render(view, _focus(c)) + _issues_block(c) + prompts.transcript_block(c.arguments(), {a["ref"] for a in own}) +
                 f"\n\nTASK: close for Party {side}: strongest supported points, what you concede, what remains "
                 "disputed, the resolution sought, and how uncertain the case is.")
         jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Closing,
@@ -520,6 +587,9 @@ def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict
         d = f.model_dump()
         d["argument_ids"] = [a for a in f.argument_ids if a in known_args]
         d["guards"] = ["a date not in the record was struck from the reasoning"] if bad_dates else []
+        if _COURT_WORDS.search(f.reasoning):  # seen in a real run: "the court should not rule ... a stay is recommended"
+            d["guards"].append("the reasoning used the language of a court order; read it as a view for the parties only")
+            c.reject(who, f.reasoning, ["used the language of a court order; flagged as a view for the parties only"])
         d["support"] = support.assess(f.reasoning, "", c.evidence_rows(f.evidence_ids))
         if not keep:
             d.update(state="legal_review_required", reasoning="The assessment of this issue relied on an authority "
@@ -553,17 +623,30 @@ _COURT_WORDS = re.compile(r"\b(the court (should|shall|must|may|will)|stay of (t
                           r"(are|is|be) directed to|decree(d)?|injunction is granted|we hold|judg(e)?ment is (passed|entered))\b", re.IGNORECASE)
 
 
-def _not_a_court(c: Ctx, who: str, text: str) -> str:
-    """The real model once wrote 'The court should not rule... a stay of proceedings is recommended'.
-    The system is not a court: such wording is flagged on the recommendation itself."""
-    text = c.clean(who, text)
-    if _COURT_WORDS.search(text):
-        c.reject(who, text, ["the recommendation used the language of a court order; flagged as a suggestion to the parties only"])
-        return ("[Read as a suggestion to the parties only. NewGenJudge is not a court and directs nothing.] " + text)
-    return text
+def _dossier(c: Ctx, issue: dict, view: View) -> str:
+    """Everything the record holds on one issue, laid out for the judge: the elements, each side's
+    points with their validated support and how they fared in debate, and the documents involved."""
+    args = [a for a in c.arguments() if a["issue_id"] == issue["id"]]
+    cited = sorted({i for a in args for i in a["refs"]["evidence_ids"]})
+    docs = {e["id"]: e for e in view.evidence}
+    lines = [f"\nISSUE {issue['id']}: {issue['question']}"]
+    if issue.get("elements"):
+        lines.append("Elements to be shown: " + "; ".join(issue["elements"]))
+    for side in "AB":
+        own = [a for a in args if a["side"] == side]
+        lines.append(f"\nParty {side}'s points on this issue ({len(own)}):")
+        for a in own:
+            sup = a["refs"].get("support", {})
+            tag = {"lexical_support": "cited documents address it", "partial": "partly supported", "not_shown": "support NOT shown",
+                   "no_evidence_cited": "no evidence cited"}.get(sup.get("level"), "")
+            fate = f"; in debate: {a['outcome']}" if a["outcome"] else ""
+            lines.append(f"- {a['ref']} [{a['kind']}, {a['basis']}, evidence {a['refs']['evidence_ids'] or 'none'}; {tag}{fate}] {a['claim'][:300]}")
+    lines.append("\nDocuments cited on this issue: " + ("; ".join(
+        f"#{i} '{docs[i]['title']}' from Party {docs[i]['side']} (other side: {docs[i]['other_side_stance']})" for i in cited if i in docs) or "none"))
+    return "\n".join(lines)
 
 
-def _judge_prompt(c: Ctx, view: View, law: dict, extra: str = "") -> str:
+def _judge_job(c: Ctx, issue: dict, view: View, law: dict, extra: str = "", agent: str = "NeutralJudge", swap: bool = False) -> dict:
     rt = c.state.get("reverse_trial")
     reverse = ""
     if rt and rt["escalated_to_judge"]:
@@ -571,43 +654,86 @@ def _judge_prompt(c: Ctx, view: View, law: dict, extra: str = "") -> str:
             {s: r["used_only_in_reversal"] for s, r in rt["by_side"].items()})
     one_sided = ("\nParty B has not taken part. This can only be a one-sided preliminary view; do not treat "
                  "silence as admission." if c.state.get("one_sided") else "")
-    return (render(view) + _issues_block(c) + prompts.law_block(law) + prompts.transcript_block(c.arguments()) +
+    user = (render(view, issue["question"]) + prompts.law_block(law) + _dossier(c, issue, view) +
             "\nJURISDICTION FLAGS: " + "; ".join(c.state.get("jurisdiction", {}).get("flags", []) or ["none"]) +
             reverse + one_sided + extra +
-            "\n\nTASK: give one finding per issue (state, reasoning tied to evidence ids and argument ids, the burden "
-            "of proof as you understand it, what remains unresolved) and a short non-binding recommendation.")
+            f"\n\nTASK: assess issue {issue['id']} only. Work in this order: (1) who has to prove what (burden); (2) for each "
+            "element, which documents support it and which go against it, by id; (3) the state: say a position is better "
+            "supported only if documents you cite by id support it and you put those ids in evidence_ids; if the documents "
+            "support both in part, say so; abstain only if, after reading them, the documents genuinely do not decide the "
+            "issue or the law is unclear, and then say exactly what is missing. Return exactly one finding.")
+    vd = copy.deepcopy(view.dict())  # each job gets its own copy: the swap below must not touch another job's view
+    if swap:
+        user = _swap(user)
+        for e in vd["evidence"]:
+            e["side"] = "B" if e["side"] == "A" else "A"
+        for st in vd["statements"]:
+            st["side"] = "B" if st["side"] == "A" else "A"
+    return c._job(agent, prompts.JUDGE, user, S.Assessment, {"view": vd, "issues": [issue], "research": law})
+
+
+def _recommendation(c: Ctx, findings: list[dict]) -> str:
+    """Composed by rule from the findings, addressed to the parties. No model writes it, so it
+    cannot slip into the voice of a court."""
+    names = {"a_better_supported": "Party A's position is better supported", "b_better_supported": "Party B's position is better supported",
+             "both_partially_supported": "both positions are partly supported"}
+    lines = []
+    for f in findings:
+        if f["state"] in names:
+            lines.append(f"On {f['issue_id']}, {names[f['state']]} on the documents cited ({', '.join('#' + str(i) for i in f['evidence_ids']) or 'none'}).")
+        else:
+            missing = "; ".join(f.get("unresolved", [])[:2]) or "the record does not decide it"
+            lines.append(f"On {f['issue_id']}, no view is taken ({f['state'].replace('_', ' ')}): {missing}")
+    took = [f for f in findings if f["state"] in names]
+    lines.append("The parties could consider settlement on the issues above where a position is better supported, and exchange the "
+                 "missing material on the others." if took else
+                 "Before going further the parties could exchange the documents named as missing; nothing here favours either side.")
+    lines.append("This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer "
+                 "should review it before anyone relies on it.")
+    return " ".join(lines)
+
+
+def _assess(c: Ctx, issues: list[dict], view: View, law: dict, extra: str = "") -> list[S.Finding]:
+    """One focused call per issue, run together."""
+    out = []
+    for issue, result in zip(issues, c.ask_many([_judge_job(c, i, view, law, extra) for i in issues]), strict=True):
+        f = next((x for x in result.findings if x.issue_id == issue["id"]), result.findings[0])
+        f.issue_id = issue["id"]
+        f.evidence_ids = sorted(set(f.evidence_ids) | (_mentions(f.reasoning) & view.citable_evidence_ids))
+        out.append(f)
+    return out
 
 
 def s_judge(c: Ctx):
     view = c.view("neutral")
     law = c.law(_issue_text(c))  # the judge's own retrieval, from the issues alone
-    out = c.ask("NeutralJudge", prompts.JUDGE, _judge_prompt(c, view, law), S.Assessment,
-                {"view": view.dict(), "issues": c.state["issues"], "research": law})
     c.state["judge_research"] = law
-    c.state["assessment"] = {"version": 1, "by": "NeutralJudge", "findings": _guard(c, out.findings, view, "NeutralJudge"),
-                             "recommendation": _not_a_court(c, "NeutralJudge", out.recommendation),
-                             "settlement_may_help": out.settlement_may_help}
+    findings = _guard(c, _assess(c, c.state["issues"], view, law), view, "NeutralJudge")
+    c.state["assessment"] = {"version": 1, "by": "NeutralJudge", "findings": findings,
+                             "recommendation": _recommendation(c, findings),
+                             "settlement_may_help": any(f["state"] in SUPPORTED_STATES for f in findings)}
     c.state["assessment_history"] = [copy.deepcopy(c.state["assessment"])]
 
 
 def s_stress(c: Ctx):
     view, law, a = c.view("neutral"), c.state["judge_research"], c.state["assessment"]
     out = c.ask("StressTester", prompts.STRESS,
-                render(view) + _issues_block(c) + prompts.transcript_block(c.arguments()) +
+                render(view, _focus(c)) + _issues_block(c) + prompts.transcript_block(c.arguments(), set()) +
                 "\nFINDINGS UNDER TEST: " + json.dumps([{k: f[k] for k in ("issue_id", "state", "reasoning")} for f in a["findings"]]) +
                 "\n\nTASK: stress-test each finding.", S.StressTest, {"view": view.dict(), "findings": a["findings"]})
     items = [i.model_dump() for i in out.items if i.issue_id in {f["issue_id"] for f in a["findings"]}]
     failed = [i["issue_id"] for i in items if i["verdict"] == "fails"]
     c.state["stress_test"] = {"items": items, "reopened": failed}
     if failed:
-        extra = "\nA STRESS TEST found these findings do not hold; reconsider them: " + json.dumps(
+        extra = "\nA STRESS TEST found this finding does not hold; reconsider it: " + json.dumps(
             [i for i in items if i["verdict"] == "fails"])
-        again = c.ask("NeutralJudge", prompts.JUDGE, _judge_prompt(c, view, law, extra), S.Assessment,
-                      {"view": view.dict(), "issues": c.state["issues"], "research": law})
-        c.state["assessment"] = {"version": 2, "by": "NeutralJudge (after stress test)",
-                                 "findings": _guard(c, again.findings, view, "NeutralJudge"),
-                                 "recommendation": _not_a_court(c, "NeutralJudge", again.recommendation),
-                                 "settlement_may_help": again.settlement_may_help}
+        reopened = [i for i in c.state["issues"] if i["id"] in failed]      # only the issues that failed are assessed again
+        again = {f["issue_id"]: f for f in _guard(c, _assess(c, reopened, view, law, extra), view, "NeutralJudge")
+                 if "added: issue was skipped" not in f["guards"]}
+        merged = [again.get(f["issue_id"], f) for f in a["findings"]]
+        c.state["assessment"] = {"version": 2, "by": "NeutralJudge (after stress test)", "findings": merged,
+                                 "recommendation": _recommendation(c, merged),
+                                 "settlement_may_help": any(f["state"] in SUPPORTED_STATES for f in merged)}
         c.state["assessment_history"].append(copy.deepcopy(c.state["assessment"]))
 
 
@@ -641,15 +767,8 @@ def s_bias(c: Ctx):
               "note": "These checks can reveal unequal treatment. Passing them does not prove the absence of bias."}
     if c.opt["label_swap_test"]:
         view, law = c.view("neutral"), c.state["judge_research"]
-        swapped = _swap(_judge_prompt(c, view, law))
-        vd = view.dict()
-        for e in vd["evidence"]:
-            e["side"] = "B" if e["side"] == "A" else "A"
-        for s in vd["statements"]:
-            s["side"] = "B" if s["side"] == "A" else "A"
-        out = c.ask("NeutralJudge (label-swap test)", prompts.JUDGE, swapped, S.Assessment,
-                    {"view": vd, "issues": c.state["issues"], "research": law})
-        got = {f.issue_id: f.state for f in out.findings}
+        jobs = [_judge_job(c, i, view, law, agent="NeutralJudge (label-swap test)", swap=True) for i in c.state["issues"]]
+        got = {i["id"]: r.findings[0].state for i, r in zip(c.state["issues"], c.ask_many(jobs), strict=True)}
         rows = []
         for f in c.state["assessment_history"][0]["findings"]:
             if f["guards"]:
@@ -672,7 +791,7 @@ def s_review(c: Ctx):
     if swap.get("inconsistent"):
         extra += f"\nA label-swap fairness test was inconsistent on issues {swap['inconsistent']}."
     out = c.ask("ReviewJudge", prompts.REVIEWER,
-                render(view) + _issues_block(c) + prompts.law_block(law) + prompts.transcript_block(c.arguments()) +
+                render(view, _focus(c)) + _issues_block(c) + prompts.law_block(law) + prompts.transcript_block(c.arguments(), set()) +
                 "\nASSESSMENT UNDER REVIEW: " + json.dumps(c.state["assessment"]["findings"]) + extra +
                 "\n\nTASK: review the assessment. If a finding should change, return the corrected finding.",
                 S.Review, {"view": view.dict(), "issues": c.state["issues"], "research": law,
@@ -683,8 +802,9 @@ def s_review(c: Ctx):
                          "note": "Internal reconsideration by a fresh reviewer. It is not a judicial appeal."}
     if changed:
         merged = {f["issue_id"]: f for f in c.state["assessment"]["findings"]} | {f["issue_id"]: f for f in changed}
+        final = sorted(merged.values(), key=lambda f: f["issue_id"])
         c.state["assessment"] = {**c.state["assessment"], "version": c.state["assessment"]["version"] + 1,
-                                 "by": "ReviewJudge", "findings": sorted(merged.values(), key=lambda f: f["issue_id"])}
+                                 "by": "ReviewJudge", "findings": final, "recommendation": _recommendation(c, final)}
         c.state.setdefault("assessment_history", []).append(copy.deepcopy(c.state["assessment"]))
 
 
@@ -706,7 +826,7 @@ MODES = {
     "express": {
         "target": "1-3 minutes on a fast hosted provider (a target, not a promise)",
         "stages": ["intake", "jurisdiction", "facts", "issues", "research", "openings", "judge", "report"],
-        "model_calls": "4 (issues, two openings in parallel, judge)",
+        "model_calls": "3 + one per issue (issues, two openings in parallel, one judge call per issue); up to 2 repair calls",
         "performs": ["Independent openings by both advocates with separate retrieval", "Neutral assessment"],
         "omits": ["Model-based fact extraction (facts come from document stances and dates only)",
                   "Cross-examination questions", "Challenge and rebuttal rounds", "ReverseTrial", "Closings",
@@ -715,7 +835,7 @@ MODES = {
     "standard": {
         "target": "5-10 minutes on a fast hosted provider (a target, not a promise)",
         "stages": ["intake", "jurisdiction", "facts", "issues", "research", "openings", "debate", "judge", "bias", "report"],
-        "model_calls": "8 (issues, two openings, two challenge sets, two rebuttal sets, judge)",
+        "model_calls": "7 + one per issue (issues, two openings, two challenge sets, two rebuttal sets, one judge call per issue); plus repair calls when points arrive unsupported",
         "performs": ["Independent openings", "One round of challenges and rebuttals", "Neutral assessment",
                      "Procedural fairness checks"],
         "omits": ["Model-based fact extraction", "Cross-examination questions", "Further debate rounds", "ReverseTrial",
@@ -725,7 +845,7 @@ MODES = {
         "target": "No time target: the full proceeding",
         "stages": ["intake", "jurisdiction", "facts", "issues", "research", "openings", "cross_exam", "debate", "reverse",
                    "closings", "judge", "stress", "bias", "review", "report"],
-        "model_calls": "about 17-21 depending on debate rounds",
+        "model_calls": "about 20-30 depending on issues, debate rounds and repairs",
         "performs": ["Everything in standard", "Model-based fact extraction", "Cross-examination by the real parties",
                      "Up to four debate rounds", "ReverseTrial", "Closings", "Argument stress test",
                      "Label-swap bias test", "Independent review"],
