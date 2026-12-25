@@ -6,6 +6,7 @@ _tmp = tempfile.mkdtemp(prefix="ngj-test-")
 os.environ.setdefault("NGJ_DATABASE_URL", f"sqlite:///{_tmp}/test.db")
 os.environ["NGJ_STORAGE_DIR"] = f"{_tmp}/storage"
 os.environ["NGJ_LLM_PROVIDER"] = "mock"
+os.environ["NGJ_MALWARE_SCAN"] = "false"  # ClamAV takes ~15 s a file; exercised separately
 
 import pytest
 from fastapi.testclient import TestClient

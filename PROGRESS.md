@@ -52,6 +52,25 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Model-assisted scope classification on top of the rules | Not implemented |
 | Email delivery of invitations | Not implemented (token is returned to the inviter) |
 
-## Phases 3, 5–12
+## Phase 5 — EvidenceGraph (and calculation engine from Phase 8)
+
+| Item | Status |
+|---|---|
+| Upload with real file-type sniffing (PDF, PNG, JPEG, text), 15 MB limit, content-addressed storage | Implemented, verified by tests |
+| SHA-256 integrity; tampered stored file detected on download | Implemented, verified by tests |
+| Path traversal neutralised; executables/archives rejected whatever their name | Implemented, verified by tests |
+| ClamAV scanning when installed | Implemented; checked by hand once (not in the automated suite) |
+| Text extraction: PDF text layer, plain text, OCR for images via Tesseract | Implemented; PDF/text verified by tests, OCR checked by hand once |
+| Date and rupee-amount extraction; sourced chronology | Implemented, verified by tests |
+| Disclosure control: undisclosed evidence invisible to the other side everywhere | Implemented, verified by tests |
+| Duplicates, versions, opposing-side admit/dispute stance | Implemented, verified by tests |
+| Chain of custody through audit events | Implemented, verified by tests |
+| Typed graph (closed node/relation sets, no cross-case edges) | Implemented, verified by tests |
+| Decimal money calculations with formula, inputs, assumptions | Implemented, verified by tests |
+| Automated contradiction detection between documents | Not implemented yet (planned with the Investigator agent) |
+| Expiring document URLs | Not implemented (downloads require a live session instead) |
+| Encryption at rest | Not implemented (relies on disk/database encryption of the host) |
+
+## Phases 3, 6–12
 
 Phase 3 (judgments) in progress. Others not started.

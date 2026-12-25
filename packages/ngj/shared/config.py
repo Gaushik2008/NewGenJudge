@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./var/ngj.db"
     cors_origins: list[str] = ["http://localhost:5173"]
     storage_dir: str = "./var/storage"
+    malware_scan: bool = True  # uses ClamAV when installed
     llm_provider: str = "mock"
     llm_base_url: str = "http://localhost:11434/v1"
     llm_model: str = ""
