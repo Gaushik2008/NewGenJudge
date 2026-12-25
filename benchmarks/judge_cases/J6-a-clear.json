@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (second set): invented parties, facts and documents, written so that the supported direction is known in advance. Written after the judge's prompt and element table were changed and never used to change them.",
+ "expected": {
+  "direction": "A",
+  "why": "B admits the signed delivery note and the invoice, and its own email accepts the chairs were received and the invoice is unpaid; B offers no document against them."
+ },
+ "case": {
+  "title": "Unpaid invoice for office chairs",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-08-10",
+  "amount_claimed": "125000.00",
+  "summary": "A furniture supplier delivered office chairs under an invoice; the buyer received them and has not paid the invoice."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I supplied 50 office chairs for Rs 1,25,000. They were delivered and signed for. The invoice has not been paid.",
+   "relief_sought": "Payment of Rs 1,25,000."
+  },
+  "B": {
+   "statement": "We received the chairs. We have not paid yet because our accounts department is short of staff. We will pay later.",
+   "relief_sought": "More time."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice for 50 chairs",
+   "stance": "admitted",
+   "text": "INVOICE No. 204 dated 02 June 2026. 50 office chairs at Rs. 2,500 each. Total Rs. 1,25,000. Payable within 30 days of delivery."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Signed delivery note",
+   "stance": "admitted",
+   "text": "DELIVERY NOTE dated 05 June 2026: 50 office chairs delivered to the Buyer's office. Received in good condition. Signed by the Buyer's store manager."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Buyer's email of 20 July",
+   "stance": "admitted",
+   "text": "Email from the Buyer dated 20 July 2026: We confirm the 50 chairs were received. Invoice 204 for Rs. 1,25,000 is unpaid. Our accounts department is short-staffed; we will clear it next month."
+  }
+ ]
+}

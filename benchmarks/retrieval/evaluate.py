@@ -1,6 +1,12 @@
-"""Compare lexical, semantic and hybrid retrieval on benchmarks/retrieval/queries.jsonl.
+"""Compare plain BM25, the retrieval the product uses, and (optionally) semantic and hybrid retrieval.
 
-    uv run python benchmarks/retrieval/evaluate.py                                  # BM25 only
+    uv run python benchmarks/retrieval/evaluate.py dev       # queries-dev.jsonl: used while tuning
+    uv run python benchmarks/retrieval/evaluate.py frozen    # queries-frozen.jsonl: never tuned against
+    uv run python benchmarks/retrieval/evaluate.py v1        # queries.jsonl: the first 50, with their original labels
+
+"bm25" is the retrieval before this work (kept here as the baseline). "pipeline" calls the
+functions the product calls: search_provisions and search_judgments, with the query's own
+judgment excluded and nothing decided on or after it used.
     NGJ_LLM_BASE_URL=http://localhost:11434/v1 NGJ_EMBED_MODEL=nomic-embed-text:latest uv run python benchmarks/retrieval/evaluate.py
 
 Statute task: rank provisions for the query (all Acts). Judgment task: rank judgments decided
@@ -20,7 +26,8 @@ from sqlalchemy import select
 from ngj import models  # noqa: F401
 from ngj.legal_engine import embeddings
 from ngj.legal_engine.models import Act, Provision
-from ngj.legal_engine.search import BM25, tokens
+from ngj.legal_engine.search import BM25, search_provisions, tokens
+from ngj.precedent_engine.corpus import search_judgments
 from ngj.precedent_engine.models import Judgment, JudgmentHolding, JudgmentPage
 from ngj.shared.config import get_settings
 from ngj.shared.db import SessionLocal
@@ -42,7 +49,9 @@ def mean(rows: list[dict]) -> dict:
 
 
 def main() -> None:
-    queries = [json.loads(line) for line in Path("benchmarks/retrieval/queries.jsonl").read_text().splitlines()]
+    name = sys.argv[1] if len(sys.argv) > 1 else "dev"
+    dataset = "benchmarks/retrieval/queries.jsonl" if name == "v1" else f"benchmarks/retrieval/queries-{name}.jsonl"
+    queries = [json.loads(line) for line in Path(dataset).read_text().splitlines()]
     model = get_settings().embed_model
     with SessionLocal() as s:
         provs = [(f"{k}:{n}", f"{t} {t} {x}") for k, n, t, x in s.execute(
@@ -66,13 +75,17 @@ def main() -> None:
         vec = cache
         print(f"embedded {len(todo)} new passages with {model}", flush=True)
     out = {"statutes": {}, "judgments": {}}
-    rows = {task: {"bm25": [], "semantic": [], "hybrid": []} for task in out}
+    rows = {task: {"bm25": [], "pipeline": [], "semantic": [], "hybrid": []} for task in out}
+    session = SessionLocal()
+    every_act = [k for k in {p.split(":")[0] for p, _ in provs}]
     for q in queries:
         qv = embeddings.embed([q["query"][:1800]])[0] if vec else None
         if q["relevant_provisions"]:
             rel = set(q["relevant_provisions"])
             lex = [provs[i][0] for i, _ in p_index.search(q["query"], None, 50)]
             rows["statutes"]["bm25"].append(metrics(lex, rel))
+            rows["statutes"]["pipeline"].append(metrics([f"{h['act_key']}:{h['number']}" for h in search_provisions(
+                session, q["query"], every_act, K, exclude_judgments={q["id"]})], rel))
             if vec:
                 sem = [provs[i][0] for i, _ in vec.rank(qv, {i: embeddings.passage_key(t[:1800]) for i, (_, t) in enumerate(provs)}, 50)]
                 rows["statutes"]["semantic"].append(metrics(sem, rel))
@@ -86,6 +99,8 @@ def main() -> None:
             allowed = {i for i, (jk, _) in enumerate(pages) if jk in ok}
             lex = list(dict.fromkeys(pages[i][0] for i, _ in j_index.search(q["query"], allowed, 300)))[:50]
             rows["judgments"]["bm25"].append(metrics(lex, rel))
+            rows["judgments"]["pipeline"].append(metrics([h["key"] for h in search_judgments(
+                session, q["query"], decided_before=cutoff, exclude_keys={q["id"]}, k=K)], rel))
             if vec:
                 cands = {n: embeddings.passage_key(heads[k][:1800]) for n, k in enumerate(heads) if k in ok}
                 names_h = list(heads)
@@ -97,13 +112,13 @@ def main() -> None:
                 rows["judgments"]["hybrid"].append(metrics([names[i] for i, _ in fused], rel))
     for task in out:
         out[task] = {cfg: mean(r) for cfg, r in rows[task].items() if r}
-    result = {"dataset": "benchmarks/retrieval/queries.jsonl", "queries": len(queries), "k": K, "embedding_model": model or None,
+    result = {"dataset": dataset, "queries": len(queries), "k": K, "embedding_model": model or None,
               "corpus": {"provisions": len(provs), "judgments": len(judgments), "judgment_pages": len(pages), "headnotes": len(heads)},
               "results": out,
               "labels": "Provisions named in the reporter's headnote; earlier corpus judgments the report cites. Proxy labels: "
                         "recall against them is a lower bound, and uncited or unnamed items may also be relevant.",
               "semantic_note": "Semantic ranking of judgments uses one vector per judgment (its headnote), not per page."}
-    Path("benchmarks/results/retrieval.json").write_text(json.dumps(result, indent=1))
+    Path(f"benchmarks/results/retrieval-{name}.json").write_text(json.dumps(result, indent=1))
     print(json.dumps(result["results"], indent=1))
 
 

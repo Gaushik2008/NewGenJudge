@@ -10,7 +10,16 @@
   "loan": "Loan note dated 5 January 2026: Rs. 2,00,000 lent to the borrower, repayable in ten monthly instalments of Rs. 20,000. Three instalments have been received. Interest is not payable unless an instalment is more than 30 days late.",
   "delivery": "Goods received note, 20 May 2026: 480 of the 500 cartons ordered were received. 12 cartons were damaged in transit. The buyer has not accepted the damaged cartons.",
   "minutes": "Minutes of call, 14 February 2026: the parties discussed a possible extension of about two weeks. No extension was agreed. The supplier said it may be able to deliver earlier if the port reopens.",
-  "policy": "Refund policy: a refund is available within 10 days of delivery if the product is unused. Opened products are not refundable. Shipping charges are never refunded."
+  "policy": "Refund policy: a refund is available within 10 days of delivery if the product is unused. Opened products are not refundable. Shipping charges are never refunded.",
+  "po": "Purchase order PO-88 dated 4 April 2026. Buyer: Meenakshi Textiles. Supplier: Kaveri Yarns. 200 bales of cotton yarn at Rs. 18,000 per bale. Delivery at the Buyer's Coimbatore mill on or before 30 April 2026. Payment within 30 days of delivery. The Buyer may reject any bale that fails the moisture test, provided the rejection is notified within 3 days of delivery.",
+  "challan": "Delivery challan dated 6 May 2026: 180 bales delivered to the Coimbatore mill. Received by the storekeeper. Remark by the storekeeper: 20 bales short; 6 bales wet.",
+  "ledger": "Ledger of Kaveri Yarns, account of Meenakshi Textiles: 12 May 2026 received Rs. 10,00,000; 2 June 2026 received Rs. 8,00,000. Balance outstanding as on 30 June 2026: Rs. 14,40,000.",
+  "chat": "WhatsApp message from the landlord, 3 July 2026: I will return the deposit once the keys are handed over and the electricity bill is cleared. Message from the tenant, 4 July 2026: Keys were handed over to the watchman today. I have not received the final electricity bill yet.",
+  "notice": "Legal notice dated 20 July 2026 sent on behalf of the tenant: the landlord is called upon to refund the security deposit of Rs. 1,50,000 within 15 days, failing which the tenant will file proceedings. The landlord has not replied to this notice.",
+  "service": "Service agreement dated 1 February 2026 between Arun Designs (the Designer) and Lotus Cafe (the Client). Fee: Rs. 90,000, payable 50% in advance and 50% on delivery of the final files. The Designer shall deliver the final files within 45 days of receiving the advance. Either party may terminate by 15 days' written notice. Up to two rounds of revision are included; further revisions are charged at Rs. 2,500 per round.",
+  "emailc": "Email from Lotus Cafe to Arun Designs, 25 March 2026: We received the first draft on 20 March. The logo colours are not what we asked for. We would probably be willing to accept the design if the colours are corrected by the end of the month. We have paid the advance of Rs. 45,000 on 5 February 2026.",
+  "settlement": "Without prejudice email from the supplier, 10 July 2026: To close this matter we are prepared to consider a credit note of around Rs. 1,00,000 for the wet bales, subject to our director's approval. This is not an admission of liability.",
+  "invoice2": "Tax invoice of Kaveri Yarns dated 6 May 2026: 180 bales of cotton yarn at Rs. 17,500 per bale."
  },
- "note": "Synthetic documents for the evidence-support evaluation."
+ "note": "Synthetic documents for the evidence-support evaluation. The second group (po ... invoice2) belongs to cases-v2.jsonl."
 }

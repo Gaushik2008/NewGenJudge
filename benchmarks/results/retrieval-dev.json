@@ -1,0 +1,52 @@
+{
+ "dataset": "benchmarks/retrieval/queries-dev.jsonl",
+ "queries": 77,
+ "k": 10,
+ "embedding_model": null,
+ "corpus": {
+  "provisions": 1869,
+  "judgments": 620,
+  "judgment_pages": 12076,
+  "headnotes": 480
+ },
+ "results": {
+  "statutes": {
+   "bm25": {
+    "recall@5": 0.235,
+    "recall@10": 0.356,
+    "precision@5": 0.061,
+    "mrr": 0.23,
+    "ndcg@10": 0.241,
+    "queries": 62
+   },
+   "pipeline": {
+    "recall@5": 0.468,
+    "recall@10": 0.613,
+    "precision@5": 0.116,
+    "mrr": 0.333,
+    "ndcg@10": 0.388,
+    "queries": 62
+   }
+  },
+  "judgments": {
+   "bm25": {
+    "recall@5": 0.348,
+    "recall@10": 0.407,
+    "precision@5": 0.103,
+    "mrr": 0.249,
+    "ndcg@10": 0.269,
+    "queries": 29
+   },
+   "pipeline": {
+    "recall@5": 0.419,
+    "recall@10": 0.476,
+    "precision@5": 0.117,
+    "mrr": 0.311,
+    "ndcg@10": 0.333,
+    "queries": 29
+   }
+  }
+ },
+ "labels": "Provisions named in the reporter's headnote; earlier corpus judgments the report cites. Proxy labels: recall against them is a lower bound, and uncited or unnamed items may also be relevant.",
+ "semantic_note": "Semantic ranking of judgments uses one vector per judgment (its headnote), not per page."
+}

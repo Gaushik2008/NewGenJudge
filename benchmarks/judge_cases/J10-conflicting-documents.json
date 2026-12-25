@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (second set): invented parties, facts and documents, written so that the supported direction is known in advance. Written after the judge's prompt and element table were changed and never used to change them.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "A delivery note and a gate register give different quantities for the same delivery; each side disputes the other's document and nothing else resolves it."
+ },
+ "case": {
+  "title": "Two records of one delivery",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-06-20",
+  "amount_claimed": "32000.00",
+  "summary": "A seller and a buyer dispute how many bags of cement were delivered under a contract of sale; each produces a different record of the delivery."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I delivered 100 bags of cement on 10 June 2026. The buyer paid for only 60. The price of 40 bags, Rs 32,000, is due.",
+   "relief_sought": "Payment of Rs 32,000."
+  },
+  "B": {
+   "statement": "Only 60 bags were delivered on 10 June 2026 and I paid for them. The delivery note is not signed by anyone from my site.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Seller's delivery note",
+   "stance": "disputed",
+   "text": "DELIVERY NOTE dated 10 June 2026: 100 bags of cement delivered to site. Signature of receiver: illegible."
+  },
+  {
+   "side": "B",
+   "kind": "register",
+   "title": "Buyer's gate register",
+   "stance": "disputed",
+   "text": "GATE REGISTER of the Buyer's site, entry dated 10 June 2026: cement, 60 bags received from the Seller."
+  }
+ ]
+}

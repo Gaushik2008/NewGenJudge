@@ -1,0 +1,54 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (second set): invented parties, facts and documents, written so that the supported direction is known in advance. Written after the judge's prompt and element table were changed and never used to change them.",
+ "expected": {
+  "direction": "both",
+  "why": "Admitted documents show the premises were returned with no arrears (supporting refund of the deposit) and that the tenant accepts the countertop damage costing Rs 12,000 (supporting a deduction, not withholding all of it)."
+ },
+ "case": {
+  "title": "Deposit withheld in full for one item of damage",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-09-01",
+  "amount_claimed": "60000.00",
+  "summary": "A tenant claims refund of the whole security deposit under a rental agreement; the landlord withheld all of it for damage to the kitchen."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I vacated and handed over the flat. The landlord has kept my whole deposit of Rs 60,000. I want it back.",
+   "relief_sought": "Refund of Rs 60,000."
+  },
+  "B": {
+   "statement": "The tenant cracked the kitchen countertop. I had to replace it. I am entitled to keep the deposit.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Rental agreement",
+   "stance": "admitted",
+   "text": "RENTAL AGREEMENT. Security deposit Rs. 60,000, refundable within 30 days of vacating, less unpaid rent and the cost of repairing damage beyond normal wear and tear."
+  },
+  {
+   "side": "A",
+   "kind": "handover_note",
+   "title": "Handover note signed by both",
+   "stance": "admitted",
+   "text": "HANDOVER NOTE dated 31 July 2026, signed by Landlord and Tenant: premises returned in good condition except a cracked kitchen countertop. No rent arrears."
+  },
+  {
+   "side": "B",
+   "kind": "invoice",
+   "title": "Repair invoice",
+   "stance": "admitted",
+   "text": "INVOICE dated 10 August 2026 from a stone works: replacement of kitchen countertop, Rs. 12,000. Paid by the Landlord."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Tenant's email of 2 August",
+   "stance": "admitted",
+   "text": "Email from the Tenant dated 02 August 2026: I accept that the kitchen countertop cracked while we lived there."
+  }
+ ]
+}

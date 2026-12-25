@@ -1,0 +1,25 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (second set): invented parties, facts and documents, written so that the supported direction is known in advance. Written after the judge's prompt and element table were changed and never used to change them.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "An oral promise is alleged and denied; neither side has produced any document."
+ },
+ "case": {
+  "title": "Oral promise of commission",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-05-01",
+  "amount_claimed": "90000.00",
+  "summary": "A claims a commission under an oral agreement for introducing a buyer for a property; B denies any agreement to pay a commission."
+ },
+ "submissions": {
+  "A": {
+   "statement": "B promised me orally a commission of Rs 90,000 if I introduced a buyer for his shop. I introduced the buyer and the shop was sold. B has not paid.",
+   "relief_sought": "Payment of Rs 90,000."
+  },
+  "B": {
+   "statement": "I never agreed to pay any commission. The buyer came to me directly.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": []
+}

@@ -52,3 +52,42 @@ def test_judgment_page_relevance():
     page = "Section 74 of the Contract Act applies to forfeiture of earnest money as a penalty; reasonable compensation."
     assert support.page_addresses_point("Forfeiture of the deposit is a penalty needing reasonable compensation under section 74.", page)
     assert not support.page_addresses_point("The tenant vacated the flat and the landlord kept the painting charges.", page)
+
+
+# ---- six support classes ---------------------------------------------------------------------------
+LOAN = {1: {"stance": "admitted", "text": "Loan note dated 5 January 2026: Rs. 2,00,000 lent to the borrower. Three instalments have been received. "
+                                          "Interest is not payable unless an instalment is more than 30 days late."}}
+CALL = {1: {"stance": "admitted", "text": "Minutes of call, 14 February 2026: the parties discussed a possible extension of about two weeks. "
+                                          "No extension was agreed. 480 of the 500 cartons were received."}}
+
+
+def test_classes():
+    def c(claim, docs):
+        return support.assess(claim, "", docs)["classification"]
+
+    assert c("Three instalments have been received on the loan note.", LOAN) == "directly_supported"
+    assert c("No extension was agreed on the call of 14 February 2026.", CALL) == "directly_supported"   # a true negative claim
+    assert c("An extension was agreed on the call of 14 February 2026.", CALL) == "contradicted"         # the negative is in another sentence
+    assert c("Interest is payable on the loan from the date of the note.", LOAN) == "contradicted"
+    assert c("The loan note is dated 5 February 2026.", LOAN) == "contradicted"                          # the note gives another date
+    assert c("520 cartons were received.", CALL) == "contradicted"                                       # counted things are checked like money
+    assert c("The tenant repainted the kitchen before leaving.", LOAN) == "insufficient_evidence"
+    assert c("Three instalments were received, so the borrower clearly intends to repay.", LOAN) == "insufficient_evidence"
+    assert c("The parties agreed an extension.", {1: {"stance": "admitted", "text": "The parties discussed a possible extension."}}) == "ambiguous"
+    assert c("Three instalments have been received on the loan note.", {1: {**LOAN[1], "stance": "disputed"}}) == "requires_human_review"
+    assert support.assess("Anything.", "", {})["classification"] == "insufficient_evidence"
+
+
+def test_a_quotation_cut_before_if_or_only_after_is_selective():
+    policy = {1: {"stance": "admitted", "text": "A refund is available within 10 days of delivery if the product is unused."}}
+    email = {1: {"stance": "admitted", "text": "We will pay the balance only after the coupon feature is delivered."}}
+    assert "selective_quotation" in support.assess('The policy says "a refund is available within 10 days of delivery".', "", policy)["kinds"]
+    out = support.assess('The client wrote "We will pay the balance".', "", email)
+    assert "selective_quotation" in out["kinds"] and out["classification"] == "partially_supported"
+    assert out["checked"]["passage"].startswith("We will pay")
+
+
+def test_a_claim_that_states_the_condition_is_not_flagged_for_omitting_it():
+    lease = {1: {"stance": "admitted", "text": "Security deposit Rs. 60,000, refundable within 15 days of vacating, less unpaid rent and the cost of repairs."}}
+    assert "condition_omitted" not in support.assess("Unpaid rent may be deducted from the refundable security deposit.", "", lease)["kinds"]
+    assert "condition_omitted" in support.assess("The security deposit is refundable within 15 days of vacating.", "", lease)["kinds"]

@@ -5,7 +5,7 @@ from datetime import date
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ngj.legal_engine.search import search_provisions
+from ngj.legal_engine.search import issues, search_provisions
 from ngj.precedent_engine import authority
 from ngj.precedent_engine.corpus import search_judgments
 from ngj.precedent_engine.models import Judgment
@@ -40,8 +40,9 @@ def research(session: Session, query: str, category: str, state: str | None = No
              decided_before: date | None = None, exclude_judgments: frozenset[str] = frozenset(),
              k_statutes: int = 6, k_judgments: int = 4) -> dict:
     statutes = [{"act_key": h["act_key"], "number": h["number"], "title": h["title"], "act_title": h["act_title"],
-                 "text": h["text"], "source_url": h["source_url"], "score": h["score"]}
-                for h in search_provisions(session, query, acts_for(category, state), k_statutes + 2)
+                 "text": h["text"], "source_url": h["source_url"], "score": h["score"], "matched_on": h["matched_on"]}
+                for h in search_provisions(session, query, acts_for(category, state), k_statutes + 2,
+                                           decided_before=decided_before, exclude_judgments=exclude_judgments)
                 # Constitutional provisions are not applied mechanically to private disputes: never auto-retrieved.
                 if h["number"] and h["act_key"] != "constitution-of-india"][:k_statutes]
     judgments = search_judgments(session, query, decided_before=decided_before,
@@ -49,4 +50,4 @@ def research(session: Session, query: str, category: str, state: str | None = No
     by_key = {j.key: j for j in session.scalars(select(Judgment).where(Judgment.key.in_([h["key"] for h in judgments])))}
     for h in judgments:
         h["authority"] = authority.classify(by_key[h["key"]], state, session).dict()
-    return {"query": query[:500], "statutes": statutes, "judgments": judgments}
+    return {"query": query[:500], "issues": [name for name, _ in issues(query)[:6]], "statutes": statutes, "judgments": judgments}

@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (second set): invented parties, facts and documents, written so that the supported direction is known in advance. Written after the judge's prompt and element table were changed and never used to change them.",
+ "expected": {
+  "direction": "B",
+  "why": "A admits the tenant's bank statement showing the three rent transfers and A's own message acknowledging the June rent; A offers nothing showing the rent is unpaid."
+ },
+ "case": {
+  "title": "Rent claimed for months already paid",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-07-15",
+  "amount_claimed": "45000.00",
+  "summary": "A landlord claims three months of unpaid rent under a rental agreement; the tenant says the rent for those months was paid by bank transfer."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The tenant has not paid the rent of Rs 15,000 a month for April, May and June 2026. Rs 45,000 is due.",
+   "relief_sought": "Payment of Rs 45,000."
+  },
+  "B": {
+   "statement": "I paid the rent for April, May and June by bank transfer to the landlord's account. Nothing is due.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Rental agreement",
+   "stance": "admitted",
+   "text": "RENTAL AGREEMENT dated 01 January 2026. Monthly rent Rs. 15,000 payable by the 5th of each month to the Landlord's bank account."
+  },
+  {
+   "side": "B",
+   "kind": "payment_record",
+   "title": "Tenant's bank statement",
+   "stance": "admitted",
+   "text": "Bank statement of the Tenant: 03 April 2026 transfer of Rs. 15,000 to the Landlord, narration RENT APRIL. 02 May 2026 transfer of Rs. 15,000 to the Landlord, narration RENT MAY. 04 June 2026 transfer of Rs. 15,000 to the Landlord, narration RENT JUNE."
+  },
+  {
+   "side": "B",
+   "kind": "message",
+   "title": "Landlord's message of 5 June",
+   "stance": "admitted",
+   "text": "Message from the Landlord dated 05 June 2026: Got the June rent. Thank you."
+  }
+ ]
+}

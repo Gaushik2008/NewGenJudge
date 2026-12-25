@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from datetime import date, datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from sqlalchemy import func, select
@@ -11,8 +12,9 @@ from sqlalchemy.orm import Session
 
 from ngj.legal_engine import embeddings
 from ngj.legal_engine.citations import SCR_PATTERN as _SCR
+from ngj.legal_engine.citations import extract
 from ngj.legal_engine.loader import LEGAL_DATA, PackIntegrityError
-from ngj.legal_engine.search import BM25, tokens
+from ngj.legal_engine.search import BM25, rrf, tokens
 from ngj.precedent_engine import structure
 from ngj.precedent_engine.models import (
     Judgment,
@@ -161,30 +163,59 @@ def _index(session: Session) -> tuple[BM25, dict]:
     return _cache[1], _cache[2]
 
 
+_PARTIES = re.compile(r"\b([A-Z][\w.&'-]+(?: [A-Z][\w.&'-]+){0,3}) (?:v|vs|versus)\.? ([A-Z][\w.&'-]+)")
+
+
+def named_in(session: Session, query: str) -> list[int]:
+    """Judgments the query names outright: by report or neutral citation, or as "X v. Y"."""
+    found = [j.id for c in extract(query) if c.kind == "case" and (j := find_by_citation(session, c.raw))]
+    for first, second in _PARTIES.findall(query):
+        a, b = first.split()[-1].lower(), second.lower()
+        for i, title in session.execute(select(Judgment.id, Judgment.title)):
+            m = re.search(rf"\b{re.escape(a)}\W+v(?:s|ersus)?\.?\s+(?:m/s\.?\s+)?([\w.&'-]+)", title.lower())
+            # reports are scanned: "BALKLSHAN" for "Balkishan" still has to match
+            if m and SequenceMatcher(None, m.group(1), b).ratio() >= 0.8:
+                found.append(i)
+    return list(dict.fromkeys(found))
+
+
 def search_judgments(session: Session, query: str, *, decided_before: date | None = None,
                      exclude_keys: set[str] = frozenset(), k: int = 8) -> list[dict]:
-    """Best-matching pages, at most two per judgment. `decided_before` and `exclude_keys` let a
-    historical replay see only what existed before the target decision."""
+    """The best-matching page of each judgment. Judgments are ranked by their best page (BM25),
+    fused with the earlier corpus judgments that the leading matches themselves cite, and a
+    judgment named in the query comes first. `decided_before` and `exclude_keys` are applied
+    before any ranking, so a historical replay sees only what existed before the target decision."""
     index, page_to_judgment = _index(session)
     allowed_judgments = {j.id: j for j in session.scalars(select(Judgment))
                          if j.key not in exclude_keys and (decided_before is None or j.decision_date < decided_before)}
     allowed_pages = {p for p, j in page_to_judgment.items() if j in allowed_judgments}
-    hits, per_judgment, out = index.search(query, allowed_pages, k * 6), {}, []
+    hits = index.search(query, allowed_pages, 300)
     texts = dict(session.execute(select(JudgmentPage.id, JudgmentPage.text).where(JudgmentPage.id.in_(allowed_pages or [0]))).all()) \
         if get_settings().embed_model else {}
     meaning = embeddings.semantic_ranking(query, {i: embeddings.passage_key(t) for i, t in texts.items()}, k * 6)
-    if meaning:  # temporal and exclusion filters were applied before ranking, so fusion cannot leak a later case
-        hits = embeddings.fuse([i for i, _ in hits], meaning, k=k * 6)
-    pages = {p.id: p for p in session.scalars(select(JudgmentPage).where(JudgmentPage.id.in_([i for i, _ in hits])))}
-    for page_id, score in hits:
-        j = allowed_judgments[page_to_judgment[page_id]]
-        if per_judgment.get(j.id, 0) >= 2:
-            continue
-        per_judgment[j.id] = per_judgment.get(j.id, 0) + 1
-        out.append({"score": round(score, 3), **summary(j), "scr_page": pages[page_id].scr_page,
-                    "excerpt": re.sub(r"\s+", " ", pages[page_id].text)[:700]})
-        if len(out) >= k:
-            break
+    if meaning:
+        hits = embeddings.fuse([i for i, _ in hits], meaning, k=300)
+    best_page: dict[int, int] = {}
+    for page_id, _ in hits:
+        best_page.setdefault(page_to_judgment[page_id], page_id)
+    by_text = list(best_page)
+    cited: dict[int, float] = {}   # what the ten leading matches cite; only allowed judgments cite or are cited here
+    for rank, jid in enumerate(by_text[:10]):
+        for target in session.scalars(select(JudgmentLink.cited_id).where(JudgmentLink.citing_id == jid, JudgmentLink.cited_id.is_not(None))):
+            if target in allowed_judgments and target != jid:
+                cited[target] = cited.get(target, 0.0) + 1 / (rank + 1)
+    named = [i for i in named_in(session, query) if i in allowed_judgments]
+    scores = dict(rrf([by_text, sorted(cited, key=lambda i: -cited[i])]))
+    order = named + [i for i in scores if i not in named]
+    out = []
+    for jid in order[:k]:
+        j = allowed_judgments[jid]
+        page_id = best_page.get(jid) or next(iter(i for i, _ in index.search(query, {p for p, x in page_to_judgment.items() if x == jid}, 1)), None)
+        page = session.get(JudgmentPage, page_id) if page_id else session.scalar(select(JudgmentPage).where(JudgmentPage.judgment_id == jid))
+        out.append({"score": round(scores.get(jid, 1.0), 3), **summary(j), "scr_page": page.scr_page,
+                    "excerpt": re.sub(r"\s+", " ", page.text)[:700],
+                    "matched_on": [w for w, yes in (("named in the query", jid in named), ("wording", jid in best_page),
+                                                    ("cited by a leading match", jid in cited)) if yes]})
     return out
 
 

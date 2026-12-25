@@ -25,11 +25,15 @@ ALIASES = {
     "partnership act": "partnership-act-1932", "msmed act": "msmed-act-2006", "rera": "rera-2016",
     "it act": "it-act-2000", "information technology act": "it-act-2000", "dpdp act": "dpdp-act-2023",
     "legal services authorities act": "legal-services-authorities-act-1987",
+    "c p c": "cpc-1908", "civil procedure code": "cpc-1908", "sra": "specific-relief-act-1963", "soga": "sale-of-goods-act-1930",
+    "cpa": "consumer-protection-act-2019", "tpa": "transfer-of-property-act-1882", "t p act": "transfer-of-property-act-1882",
+    "a c act": "arbitration-act-1996", "msme act": "msmed-act-2006", "real estate act": "rera-2016",
+    "sakshya adhiniyam": "bsa-2023", "tamil nadu tenancy act": "tn-tenancy-act-2017", "tn tenancy act": "tn-tenancy-act-2017",
 }
 
 _STATUTE = re.compile(
     r"\b(?:Section|Sec\.|S\.|s\.|u/s)\s*(?P<num>\d+[A-Z]{0,2})(?P<sub>(?:\s*\(\w+\))*)\s+"
-    r"(?:of|,)\s+(?:the\s+)?(?P<act>[A-Z][A-Za-z,()&\s]*?(?:Act|Adhiniyam|Code|Procedure)(?:,?\s*\d{4})?|CPC|BSA|RERA)",
+    r"(?:of|,)\s+(?:the\s+)?(?P<act>[A-Z][A-Za-z,()&\s]*?(?:Act|Adhiniyam|Code|Procedure)(?:,?\s*\d{4})?|CPC|C\.P\.C\.?|BSA|RERA|SRA|TPA|CPA|SOGA)",
 )
 _ARTICLE = re.compile(r"\bArticle\s+(?P<num>\d+[A-Z]?)\b")
 # Reports write SCR citations many ways: [1964] 1 S.C.R. 515, (1964) 1 SCR 515, 1964 SCR (1) 515,

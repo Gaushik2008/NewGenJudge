@@ -1,0 +1,2000 @@
+{
+ "note": "Legal issue lexicon used by retrieval. Written by hand from the section headings of the Acts in this corpus: it maps the words people use for a legal issue to the provisions that deal with it. It widens what is retrieved; it does not decide relevance, and a provision listed here still has to pass verification like any other. Not reviewed by a lawyer.",
+ "concepts": [
+  {
+   "concept": "formation of contract: offer and acceptance",
+   "triggers": [
+    "offer and acceptance",
+    "counter offer",
+    "counter-offer",
+    "acceptance of proposal",
+    "concluded contract",
+    "acceptance must be absolute",
+    "conditional acceptance"
+   ],
+   "provisions": [
+    "contract-act-1872:2",
+    "contract-act-1872:4",
+    "contract-act-1872:5",
+    "contract-act-1872:7",
+    "contract-act-1872:8",
+    "contract-act-1872:10"
+   ]
+  },
+  {
+   "concept": "capacity to contract",
+   "triggers": [
+    "minor's agreement",
+    "agreement with a minor",
+    "unsound mind",
+    "competent to contract"
+   ],
+   "provisions": [
+    "contract-act-1872:11",
+    "contract-act-1872:12"
+   ]
+  },
+  {
+   "concept": "free consent: coercion, undue influence",
+   "triggers": [
+    "coercion",
+    "undue influence",
+    "unconscionable",
+    "dominate the will"
+   ],
+   "provisions": [
+    "contract-act-1872:14",
+    "contract-act-1872:15",
+    "contract-act-1872:16",
+    "contract-act-1872:19",
+    "contract-act-1872:19A"
+   ]
+  },
+  {
+   "concept": "fraud and misrepresentation",
+   "triggers": [
+    "fraud",
+    "fraudulent",
+    "misrepresentation",
+    "misrepresented",
+    "false representation",
+    "concealment of fact",
+    "deceive"
+   ],
+   "provisions": [
+    "contract-act-1872:17",
+    "contract-act-1872:18",
+    "contract-act-1872:19"
+   ]
+  },
+  {
+   "concept": "mistake",
+   "triggers": [
+    "mutual mistake",
+    "mistake of fact",
+    "mistake of law",
+    "under a mistake"
+   ],
+   "provisions": [
+    "contract-act-1872:20",
+    "contract-act-1872:21",
+    "contract-act-1872:22",
+    "contract-act-1872:72"
+   ]
+  },
+  {
+   "concept": "unlawful object, public policy",
+   "triggers": [
+    "opposed to public policy",
+    "unlawful object",
+    "unlawful consideration",
+    "forbidden by law",
+    "immoral"
+   ],
+   "provisions": [
+    "contract-act-1872:23",
+    "contract-act-1872:24"
+   ]
+  },
+  {
+   "concept": "agreement without consideration",
+   "triggers": [
+    "without consideration",
+    "no consideration",
+    "past consideration",
+    "natural love and affection"
+   ],
+   "provisions": [
+    "contract-act-1872:2",
+    "contract-act-1872:25"
+   ]
+  },
+  {
+   "concept": "restraint of trade",
+   "triggers": [
+    "restraint of trade",
+    "non-compete",
+    "non compete",
+    "restrictive covenant"
+   ],
+   "provisions": [
+    "contract-act-1872:27"
+   ]
+  },
+  {
+   "concept": "restraint of legal proceedings",
+   "triggers": [
+    "restraint of legal proceedings",
+    "exclusive jurisdiction clause",
+    "ouster of jurisdiction",
+    "extinguish the right"
+   ],
+   "provisions": [
+    "contract-act-1872:28"
+   ]
+  },
+  {
+   "concept": "agreement void for uncertainty",
+   "triggers": [
+    "uncertain",
+    "uncertainty",
+    "vague",
+    "vagueness",
+    "agreement to agree"
+   ],
+   "provisions": [
+    "contract-act-1872:29"
+   ]
+  },
+  {
+   "concept": "contingent contract",
+   "triggers": [
+    "contingent contract",
+    "condition precedent",
+    "subject to approval",
+    "subject to sanction"
+   ],
+   "provisions": [
+    "contract-act-1872:31",
+    "contract-act-1872:32",
+    "contract-act-1872:33",
+    "contract-act-1872:35"
+   ]
+  },
+  {
+   "concept": "obligation to perform; refusal to perform",
+   "triggers": [
+    "refused to perform",
+    "refusal to perform",
+    "repudiat",
+    "anticipatory breach",
+    "failed to perform",
+    "non-performance",
+    "non performance"
+   ],
+   "provisions": [
+    "contract-act-1872:37",
+    "contract-act-1872:39"
+   ]
+  },
+  {
+   "concept": "reciprocal promises",
+   "triggers": [
+    "reciprocal promise",
+    "ready and willing",
+    "readiness and willingness",
+    "prevented from performing",
+    "prevention of performance"
+   ],
+   "provisions": [
+    "contract-act-1872:51",
+    "contract-act-1872:52",
+    "contract-act-1872:53",
+    "contract-act-1872:54"
+   ]
+  },
+  {
+   "concept": "time as essence of contract; delay",
+   "triggers": [
+    "time was the essence",
+    "time is the essence",
+    "time was not the essence",
+    "essence of the contract",
+    "extension of time",
+    "delay in completion",
+    "delayed delivery",
+    "late delivery",
+    "delay in performance",
+    "did not complete the work in time"
+   ],
+   "provisions": [
+    "contract-act-1872:55",
+    "contract-act-1872:46",
+    "contract-act-1872:47"
+   ]
+  },
+  {
+   "concept": "frustration and impossibility",
+   "triggers": [
+    "frustrat",
+    "impossibility",
+    "impossible to perform",
+    "force majeure",
+    "supervening"
+   ],
+   "provisions": [
+    "contract-act-1872:56",
+    "contract-act-1872:32"
+   ]
+  },
+  {
+   "concept": "novation, alteration, waiver, accord and satisfaction",
+   "triggers": [
+    "novation",
+    "novated",
+    "superseded",
+    "supersession",
+    "substituted agreement",
+    "waiver",
+    "waived",
+    "accord and satisfaction",
+    "full and final settlement",
+    "remission",
+    "dispense with performance",
+    "alteration of contract"
+   ],
+   "provisions": [
+    "contract-act-1872:62",
+    "contract-act-1872:63"
+   ]
+  },
+  {
+   "concept": "rescission and restitution",
+   "triggers": [
+    "rescind",
+    "rescission",
+    "restitution",
+    "restore the benefit",
+    "refund of advance",
+    "return of advance",
+    "advance paid",
+    "void agreement",
+    "contract becomes void",
+    "voidable contract"
+   ],
+   "provisions": [
+    "contract-act-1872:64",
+    "contract-act-1872:65",
+    "contract-act-1872:75"
+   ]
+  },
+  {
+   "concept": "quasi-contract, unjust enrichment, quantum meruit",
+   "triggers": [
+    "quantum meruit",
+    "unjust enrichment",
+    "unjustly enriched",
+    "non-gratuitous",
+    "not intending to do so gratuitously",
+    "work done without contract",
+    "extra work",
+    "additional work",
+    "money paid under mistake",
+    "paid by mistake",
+    "reimbursement"
+   ],
+   "provisions": [
+    "contract-act-1872:68",
+    "contract-act-1872:69",
+    "contract-act-1872:70",
+    "contract-act-1872:72"
+   ]
+  },
+  {
+   "concept": "damages for breach of contract",
+   "triggers": [
+    "damages for breach",
+    "compensation for breach",
+    "breach of contract",
+    "loss of profit",
+    "remoteness",
+    "mitigat",
+    "claim for damages",
+    "compensation for loss"
+   ],
+   "provisions": [
+    "contract-act-1872:73"
+   ]
+  },
+  {
+   "concept": "liquidated damages, penalty, forfeiture of earnest money",
+   "triggers": [
+    "liquidated damages",
+    "penalty",
+    "penal clause",
+    "forfeit",
+    "earnest money",
+    "security deposit forfeited",
+    "stipulated by way of penalty",
+    "pre-estimate"
+   ],
+   "provisions": [
+    "contract-act-1872:74",
+    "contract-act-1872:73"
+   ]
+  },
+  {
+   "concept": "indemnity",
+   "triggers": [
+    "indemnity",
+    "indemnif",
+    "hold harmless"
+   ],
+   "provisions": [
+    "contract-act-1872:124",
+    "contract-act-1872:125"
+   ]
+  },
+  {
+   "concept": "guarantee and surety",
+   "triggers": [
+    "guarantee",
+    "guarantor",
+    "surety",
+    "bank guarantee",
+    "co-extensive"
+   ],
+   "provisions": [
+    "contract-act-1872:126",
+    "contract-act-1872:127",
+    "contract-act-1872:128",
+    "contract-act-1872:133",
+    "contract-act-1872:134",
+    "contract-act-1872:135",
+    "contract-act-1872:139",
+    "contract-act-1872:140",
+    "contract-act-1872:141",
+    "contract-act-1872:145"
+   ]
+  },
+  {
+   "concept": "bailment and pledge",
+   "triggers": [
+    "bailment",
+    "bailee",
+    "bailor",
+    "pledge",
+    "pawn",
+    "goods entrusted",
+    "deposited goods",
+    "lien on goods"
+   ],
+   "provisions": [
+    "contract-act-1872:148",
+    "contract-act-1872:151",
+    "contract-act-1872:152",
+    "contract-act-1872:160",
+    "contract-act-1872:170",
+    "contract-act-1872:171",
+    "contract-act-1872:172",
+    "contract-act-1872:176"
+   ]
+  },
+  {
+   "concept": "agency",
+   "triggers": [
+    "agent",
+    "agency",
+    "principal",
+    "power of attorney",
+    "ostensible authority",
+    "ratif",
+    "undisclosed principal",
+    "commission agent"
+   ],
+   "provisions": [
+    "contract-act-1872:182",
+    "contract-act-1872:186",
+    "contract-act-1872:187",
+    "contract-act-1872:188",
+    "contract-act-1872:196",
+    "contract-act-1872:201",
+    "contract-act-1872:211",
+    "contract-act-1872:215",
+    "contract-act-1872:226",
+    "contract-act-1872:230",
+    "contract-act-1872:237"
+   ]
+  },
+  {
+   "concept": "specific performance of contract",
+   "triggers": [
+    "specific performance",
+    "agreement to sell",
+    "agreement for sale",
+    "sale agreement",
+    "execute the sale deed",
+    "execution of sale deed"
+   ],
+   "provisions": [
+    "specific-relief-act-1963:10",
+    "specific-relief-act-1963:14",
+    "specific-relief-act-1963:15",
+    "specific-relief-act-1963:16",
+    "specific-relief-act-1963:20",
+    "specific-relief-act-1963:21",
+    "specific-relief-act-1963:22",
+    "transfer-of-property-act-1882:54"
+   ]
+  },
+  {
+   "concept": "readiness and willingness (specific performance)",
+   "triggers": [
+    "ready and willing",
+    "readiness and willingness",
+    "balance sale consideration",
+    "balance consideration",
+    "failed to pay the balance"
+   ],
+   "provisions": [
+    "specific-relief-act-1963:16"
+   ]
+  },
+  {
+   "concept": "specific performance against subsequent purchaser",
+   "triggers": [
+    "subsequent purchaser",
+    "bona fide purchaser",
+    "purchaser for value without notice",
+    "third party purchaser",
+    "sold to third party",
+    "sold the property to another"
+   ],
+   "provisions": [
+    "specific-relief-act-1963:19",
+    "transfer-of-property-act-1882:3",
+    "transfer-of-property-act-1882:52"
+   ]
+  },
+  {
+   "concept": "substituted performance; discretion",
+   "triggers": [
+    "substituted performance",
+    "third party or by his own agency",
+    "discretion to decree specific performance",
+    "discretionary relief",
+    "hardship"
+   ],
+   "provisions": [
+    "specific-relief-act-1963:20"
+   ]
+  },
+  {
+   "concept": "compensation in a suit for specific performance",
+   "triggers": [
+    "compensation in lieu",
+    "compensation in addition",
+    "damages in lieu of specific performance",
+    "alternative relief of refund",
+    "refund of earnest money",
+    "compensation in certain cases"
+   ],
+   "provisions": [
+    "specific-relief-act-1963:21",
+    "specific-relief-act-1963:22",
+    "specific-relief-act-1963:23"
+   ]
+  },
+  {
+   "concept": "recovery of possession; dispossession",
+   "triggers": [
+    "dispossess",
+    "dispossession",
+    "recovery of possession",
+    "suit for possession",
+    "possessory title",
+    "settled possession"
+   ],
+   "provisions": [
+    "specific-relief-act-1963:5",
+    "specific-relief-act-1963:6"
+   ]
+  },
+  {
+   "concept": "rectification of instrument",
+   "triggers": [
+    "rectification",
+    "rectify the deed",
+    "mutual mistake in the deed"
+   ],
+   "provisions": [
+    "specific-relief-act-1963:26"
+   ]
+  },
+  {
+   "concept": "rescission of contract by court",
+   "triggers": [
+    "rescission of contract",
+    "rescind the contract",
+    "failure to deposit",
+    "failed to deposit the balance",
+    "extension of time to deposit",
+    "deposit the balance sale consideration"
+   ],
+   "provisions": [
+    "specific-relief-act-1963:27",
+    "specific-relief-act-1963:28"
+   ]
+  },
+  {
+   "concept": "cancellation of instrument",
+   "triggers": [
+    "cancellation of sale deed",
+    "cancellation of deed",
+    "cancellation of instrument",
+    "cancellation of written instrument",
+    "cancellation of document",
+    "void or voidable instrument",
+    "deed be cancelled",
+    "set aside the sale deed"
+   ],
+   "provisions": [
+    "specific-relief-act-1963:31",
+    "specific-relief-act-1963:32",
+    "specific-relief-act-1963:33"
+   ]
+  },
+  {
+   "concept": "declaratory relief",
+   "triggers": [
+    "declaration of title",
+    "suit for declaration",
+    "declaratory decree",
+    "declaratory relief",
+    "declaration that",
+    "further relief",
+    "consequential relief"
+   ],
+   "provisions": [
+    "specific-relief-act-1963:34",
+    "specific-relief-act-1963:35"
+   ]
+  },
+  {
+   "concept": "injunctions",
+   "triggers": [
+    "injunction",
+    "restrain the defendant",
+    "restraining the defendant",
+    "interference with possession"
+   ],
+   "provisions": [
+    "specific-relief-act-1963:36",
+    "specific-relief-act-1963:37",
+    "specific-relief-act-1963:38",
+    "specific-relief-act-1963:39",
+    "specific-relief-act-1963:41",
+    "specific-relief-act-1963:42"
+   ]
+  },
+  {
+   "concept": "bar of limitation",
+   "triggers": [
+    "barred by limitation",
+    "time barred",
+    "time-barred",
+    "barred by time",
+    "period of limitation",
+    "within limitation",
+    "limitation period",
+    "beyond limitation",
+    "filed after"
+   ],
+   "provisions": [
+    "limitation-act-1963:3",
+    "limitation-act-1963:2"
+   ]
+  },
+  {
+   "concept": "condonation of delay",
+   "triggers": [
+    "condonation of delay",
+    "condone the delay",
+    "delay condonation",
+    "condoning the delay",
+    "sufficient cause",
+    "delay in filing",
+    "delay of"
+   ],
+   "provisions": [
+    "limitation-act-1963:5",
+    "limitation-act-1963:3"
+   ]
+  },
+  {
+   "concept": "legal disability",
+   "triggers": [
+    "minor plaintiff",
+    "legal disability",
+    "insane",
+    "attained majority"
+   ],
+   "provisions": [
+    "limitation-act-1963:6",
+    "limitation-act-1963:7",
+    "limitation-act-1963:8"
+   ]
+  },
+  {
+   "concept": "computation and exclusion of time",
+   "triggers": [
+    "exclusion of time",
+    "time requisite for obtaining",
+    "certified copy",
+    "computing the period",
+    "computation of limitation"
+   ],
+   "provisions": [
+    "limitation-act-1963:12",
+    "limitation-act-1963:15"
+   ]
+  },
+  {
+   "concept": "exclusion of time: proceeding in wrong forum",
+   "triggers": [
+    "wrong forum",
+    "without jurisdiction",
+    "court without jurisdiction",
+    "bona fide",
+    "prosecuting with due diligence",
+    "return of plaint",
+    "defect of jurisdiction"
+   ],
+   "provisions": [
+    "limitation-act-1963:14"
+   ]
+  },
+  {
+   "concept": "effect of fraud or mistake on limitation",
+   "triggers": [
+    "discovered the fraud",
+    "discovery of fraud",
+    "knowledge of the fraud",
+    "concealed",
+    "came to know"
+   ],
+   "provisions": [
+    "limitation-act-1963:17"
+   ]
+  },
+  {
+   "concept": "acknowledgment and part payment extend limitation",
+   "triggers": [
+    "acknowledg",
+    "part payment",
+    "part-payment",
+    "balance confirmation",
+    "balance sheet",
+    "admitted the liability",
+    "admission of liability",
+    "payment on account"
+   ],
+   "provisions": [
+    "limitation-act-1963:18",
+    "limitation-act-1963:19",
+    "contract-act-1872:25"
+   ]
+  },
+  {
+   "concept": "continuing breach or wrong",
+   "triggers": [
+    "continuing breach",
+    "continuing wrong",
+    "continuing tort",
+    "recurring cause of action"
+   ],
+   "provisions": [
+    "limitation-act-1963:22"
+   ]
+  },
+  {
+   "concept": "adverse possession; extinguishment of right",
+   "triggers": [
+    "adverse possession",
+    "hostile possession",
+    "perfected title",
+    "extinguishment of right",
+    "open and continuous possession"
+   ],
+   "provisions": [
+    "limitation-act-1963:27"
+   ]
+  },
+  {
+   "concept": "limitation under special or local law",
+   "triggers": [
+    "special law",
+    "local law",
+    "special statute",
+    "different period of limitation"
+   ],
+   "provisions": [
+    "limitation-act-1963:29"
+   ]
+  },
+  {
+   "concept": "conditions and warranties in sale of goods",
+   "triggers": [
+    "warranty",
+    "condition and warranty",
+    "implied condition",
+    "merchantable",
+    "fitness for purpose",
+    "fit for the purpose",
+    "defective goods",
+    "defective product",
+    "defective machine",
+    "faulty goods",
+    "sub-standard",
+    "substandard",
+    "inferior quality",
+    "not of the quality",
+    "sale by description",
+    "sale by sample"
+   ],
+   "provisions": [
+    "sale-of-goods-act-1930:12",
+    "sale-of-goods-act-1930:13",
+    "sale-of-goods-act-1930:15",
+    "sale-of-goods-act-1930:16",
+    "sale-of-goods-act-1930:17",
+    "sale-of-goods-act-1930:59"
+   ]
+  },
+  {
+   "concept": "title and transfer of property in goods; risk",
+   "triggers": [
+    "passing of property",
+    "property in the goods",
+    "title to the goods",
+    "risk passes",
+    "goods damaged in transit",
+    "ascertained goods",
+    "unascertained goods"
+   ],
+   "provisions": [
+    "sale-of-goods-act-1930:14",
+    "sale-of-goods-act-1930:18",
+    "sale-of-goods-act-1930:19",
+    "sale-of-goods-act-1930:20",
+    "sale-of-goods-act-1930:21",
+    "sale-of-goods-act-1930:23",
+    "sale-of-goods-act-1930:26",
+    "sale-of-goods-act-1930:27"
+   ]
+  },
+  {
+   "concept": "delivery, examination, acceptance and rejection of goods",
+   "triggers": [
+    "rejected the goods",
+    "rejection of goods",
+    "reject the goods",
+    "accepted the goods",
+    "acceptance of goods",
+    "examining the goods",
+    "short delivery",
+    "short supply",
+    "wrong quantity",
+    "delivery of goods",
+    "non-delivery",
+    "not delivered",
+    "instalment deliveries"
+   ],
+   "provisions": [
+    "sale-of-goods-act-1930:31",
+    "sale-of-goods-act-1930:32",
+    "sale-of-goods-act-1930:33",
+    "sale-of-goods-act-1930:36",
+    "sale-of-goods-act-1930:37",
+    "sale-of-goods-act-1930:38",
+    "sale-of-goods-act-1930:41",
+    "sale-of-goods-act-1930:42",
+    "sale-of-goods-act-1930:43",
+    "sale-of-goods-act-1930:57"
+   ]
+  },
+  {
+   "concept": "unpaid seller; price of goods",
+   "triggers": [
+    "unpaid seller",
+    "price of goods",
+    "unpaid invoice",
+    "goods sold and delivered",
+    "suit for price",
+    "non-payment of price",
+    "refused to pay for the goods",
+    "stoppage in transit",
+    "resale"
+   ],
+   "provisions": [
+    "sale-of-goods-act-1930:45",
+    "sale-of-goods-act-1930:46",
+    "sale-of-goods-act-1930:47",
+    "sale-of-goods-act-1930:54",
+    "sale-of-goods-act-1930:55",
+    "sale-of-goods-act-1930:56",
+    "sale-of-goods-act-1930:61"
+   ]
+  },
+  {
+   "concept": "consumer complaint: defect, deficiency, unfair trade practice",
+   "triggers": [
+    "consumer",
+    "defective product",
+    "defective goods",
+    "deficiency in service",
+    "deficient service",
+    "unfair trade practice",
+    "refund",
+    "replacement",
+    "refused to refund",
+    "refuses to refund",
+    "misleading advertisement",
+    "manufacturing defect",
+    "after-sales",
+    "warranty claim",
+    "seller refus"
+   ],
+   "provisions": [
+    "consumer-protection-act-2019:2",
+    "consumer-protection-act-2019:34",
+    "consumer-protection-act-2019:35",
+    "consumer-protection-act-2019:38",
+    "consumer-protection-act-2019:39",
+    "consumer-protection-act-2019:69"
+   ]
+  },
+  {
+   "concept": "consumer forum jurisdiction and appeal",
+   "triggers": [
+    "district commission",
+    "state commission",
+    "national commission",
+    "consumer forum",
+    "consumer court",
+    "pecuniary jurisdiction"
+   ],
+   "provisions": [
+    "consumer-protection-act-2019:34",
+    "consumer-protection-act-2019:41",
+    "consumer-protection-act-2019:47",
+    "consumer-protection-act-2019:51",
+    "consumer-protection-act-2019:58",
+    "consumer-protection-act-2019:67"
+   ]
+  },
+  {
+   "concept": "product liability",
+   "triggers": [
+    "product liability",
+    "harm caused by",
+    "injury caused by a defective",
+    "manufacturer liable",
+    "product seller",
+    "product manufacturer"
+   ],
+   "provisions": [
+    "consumer-protection-act-2019:2",
+    "consumer-protection-act-2019:82",
+    "consumer-protection-act-2019:83",
+    "consumer-protection-act-2019:84",
+    "consumer-protection-act-2019:85",
+    "consumer-protection-act-2019:86",
+    "consumer-protection-act-2019:87"
+   ]
+  },
+  {
+   "concept": "unfair contract terms",
+   "triggers": [
+    "unfair contract",
+    "one-sided clause",
+    "one sided agreement",
+    "unreasonable charge",
+    "standard form"
+   ],
+   "provisions": [
+    "consumer-protection-act-2019:2",
+    "consumer-protection-act-2019:47",
+    "consumer-protection-act-2019:49",
+    "consumer-protection-act-2019:58",
+    "consumer-protection-act-2019:59"
+   ]
+  },
+  {
+   "concept": "enforcement of consumer orders",
+   "triggers": [
+    "non-compliance of order",
+    "enforcement of order of the commission",
+    "execution of the order of the commission"
+   ],
+   "provisions": [
+    "consumer-protection-act-2019:71",
+    "consumer-protection-act-2019:72"
+   ]
+  },
+  {
+   "concept": "consumer mediation",
+   "triggers": [
+    "consumer mediation",
+    "mediation cell"
+   ],
+   "provisions": [
+    "consumer-protection-act-2019:37",
+    "consumer-protection-act-2019:74",
+    "consumer-protection-act-2019:79",
+    "consumer-protection-act-2019:80",
+    "consumer-protection-act-2019:81"
+   ]
+  },
+  {
+   "concept": "lis pendens",
+   "triggers": [
+    "lis pendens",
+    "pendente lite",
+    "during pendency of the suit",
+    "transfer pending suit",
+    "transferee pendente"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:52"
+   ]
+  },
+  {
+   "concept": "part performance",
+   "triggers": [
+    "part performance",
+    "put in possession under the agreement",
+    "possession in part performance"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:53A",
+    "registration-act-1908:17",
+    "registration-act-1908:49"
+   ]
+  },
+  {
+   "concept": "fraudulent transfer",
+   "triggers": [
+    "fraudulent transfer",
+    "defeat or delay creditors",
+    "defraud creditors"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:53"
+   ]
+  },
+  {
+   "concept": "transfer by ostensible owner or without title",
+   "triggers": [
+    "ostensible owner",
+    "benami",
+    "no title to transfer",
+    "subsequently acquires",
+    "feeding the grant"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:41",
+    "transfer-of-property-act-1882:43"
+   ]
+  },
+  {
+   "concept": "transfer by co-owner",
+   "triggers": [
+    "co-owner",
+    "co owner",
+    "joint owner",
+    "undivided share",
+    "co-sharer"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:44",
+    "transfer-of-property-act-1882:47"
+   ]
+  },
+  {
+   "concept": "sale of immovable property",
+   "triggers": [
+    "sale deed",
+    "sale of immovable property",
+    "conveyance",
+    "vendor and purchaser",
+    "rights of buyer and seller",
+    "encumbrance",
+    "vendor's lien",
+    "charge for unpaid purchase money"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:54",
+    "transfer-of-property-act-1882:55"
+   ]
+  },
+  {
+   "concept": "mortgage and redemption",
+   "triggers": [
+    "mortgage",
+    "mortgagor",
+    "mortgagee",
+    "redemption",
+    "redeem",
+    "foreclosure",
+    "equitable mortgage",
+    "deposit of title deeds",
+    "clog on redemption",
+    "conditional sale"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:58",
+    "transfer-of-property-act-1882:59",
+    "transfer-of-property-act-1882:60",
+    "transfer-of-property-act-1882:67",
+    "transfer-of-property-act-1882:91",
+    "transfer-of-property-act-1882:92"
+   ]
+  },
+  {
+   "concept": "charge on property",
+   "triggers": [
+    "charge on the property",
+    "charge over property",
+    "statutory charge"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:100"
+   ]
+  },
+  {
+   "concept": "lease: creation, notice to quit, termination",
+   "triggers": [
+    "lease",
+    "lessee",
+    "lessor",
+    "tenant",
+    "tenancy",
+    "landlord",
+    "notice to quit",
+    "termination of tenancy",
+    "determination of lease",
+    "holding over",
+    "month to month",
+    "monthly tenancy",
+    "forfeiture",
+    "eviction",
+    "arrears of rent",
+    "sub-let",
+    "sublet"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:105",
+    "transfer-of-property-act-1882:106",
+    "transfer-of-property-act-1882:107",
+    "transfer-of-property-act-1882:108",
+    "transfer-of-property-act-1882:109",
+    "transfer-of-property-act-1882:111",
+    "transfer-of-property-act-1882:112",
+    "transfer-of-property-act-1882:113",
+    "transfer-of-property-act-1882:114",
+    "transfer-of-property-act-1882:116"
+   ]
+  },
+  {
+   "concept": "gift",
+   "triggers": [
+    "gift deed",
+    "gift",
+    "donor",
+    "donee",
+    "revocation of gift",
+    "settlement deed"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:122",
+    "transfer-of-property-act-1882:123",
+    "transfer-of-property-act-1882:126"
+   ]
+  },
+  {
+   "concept": "exchange and actionable claim",
+   "triggers": [
+    "exchange of property",
+    "actionable claim",
+    "assignment of debt"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:118",
+    "transfer-of-property-act-1882:130",
+    "transfer-of-property-act-1882:3"
+   ]
+  },
+  {
+   "concept": "restraint on alienation; what may be transferred",
+   "triggers": [
+    "restraint on alienation",
+    "condition restraining alienation",
+    "spes successionis",
+    "chance of an heir",
+    "transfer of property defined",
+    "living person"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:5",
+    "transfer-of-property-act-1882:6",
+    "transfer-of-property-act-1882:7",
+    "transfer-of-property-act-1882:8",
+    "transfer-of-property-act-1882:10",
+    "transfer-of-property-act-1882:11"
+   ]
+  },
+  {
+   "concept": "notice, constructive notice",
+   "triggers": [
+    "constructive notice",
+    "notice of prior",
+    "actual notice",
+    "wilful abstention"
+   ],
+   "provisions": [
+    "transfer-of-property-act-1882:3"
+   ]
+  },
+  {
+   "concept": "compulsory registration; effect of non-registration",
+   "triggers": [
+    "unregistered",
+    "not registered",
+    "non-registration",
+    "compulsorily registrable",
+    "compulsory registration",
+    "registration of document",
+    "required to be registered",
+    "admissibility of document",
+    "collateral purpose",
+    "family settlement",
+    "family arrangement",
+    "memorandum of settlement",
+    "memorandum of partition",
+    "rent note",
+    "unregistered lease",
+    "unregistered sale deed"
+   ],
+   "provisions": [
+    "registration-act-1908:17",
+    "registration-act-1908:49"
+   ]
+  },
+  {
+   "concept": "registration: time, priority, effect",
+   "triggers": [
+    "time for presenting",
+    "date of registration",
+    "operates from",
+    "priority of registered",
+    "registered document against oral"
+   ],
+   "provisions": [
+    "registration-act-1908:23",
+    "registration-act-1908:25",
+    "registration-act-1908:47",
+    "registration-act-1908:48",
+    "registration-act-1908:50"
+   ]
+  },
+  {
+   "concept": "stamp duty: chargeability and admissibility",
+   "triggers": [
+    "stamp duty",
+    "insufficiently stamped",
+    "not duly stamped",
+    "unstamped",
+    "impound",
+    "deficit stamp",
+    "deficient stamp",
+    "stamp penalty",
+    "collector of stamps",
+    "chargeable with duty"
+   ],
+   "provisions": [
+    "stamp-act-1899:2",
+    "stamp-act-1899:3",
+    "stamp-act-1899:17",
+    "stamp-act-1899:29",
+    "stamp-act-1899:33",
+    "stamp-act-1899:35",
+    "stamp-act-1899:36",
+    "stamp-act-1899:38",
+    "stamp-act-1899:40",
+    "stamp-act-1899:42"
+   ]
+  },
+  {
+   "concept": "existence and nature of partnership",
+   "triggers": [
+    "partnership",
+    "partner",
+    "firm",
+    "sharing of profits",
+    "partnership at will"
+   ],
+   "provisions": [
+    "partnership-act-1932:4",
+    "partnership-act-1932:5",
+    "partnership-act-1932:6",
+    "partnership-act-1932:7",
+    "partnership-act-1932:14"
+   ]
+  },
+  {
+   "concept": "partners' rights, duties and liability",
+   "triggers": [
+    "duties of partners",
+    "partner's authority",
+    "implied authority",
+    "liability of a partner",
+    "liable for acts of the firm",
+    "holding out",
+    "accounts of the firm",
+    "rendition of accounts"
+   ],
+   "provisions": [
+    "partnership-act-1932:9",
+    "partnership-act-1932:11",
+    "partnership-act-1932:12",
+    "partnership-act-1932:13",
+    "partnership-act-1932:18",
+    "partnership-act-1932:19",
+    "partnership-act-1932:22",
+    "partnership-act-1932:25",
+    "partnership-act-1932:26",
+    "partnership-act-1932:28"
+   ]
+  },
+  {
+   "concept": "retirement, dissolution and winding up of firm",
+   "triggers": [
+    "dissolution",
+    "dissolved",
+    "retirement of partner",
+    "retiring partner",
+    "outgoing partner",
+    "death of a partner",
+    "death of partner",
+    "winding up of the firm",
+    "settlement of accounts"
+   ],
+   "provisions": [
+    "partnership-act-1932:32",
+    "partnership-act-1932:37",
+    "partnership-act-1932:39",
+    "partnership-act-1932:40",
+    "partnership-act-1932:42",
+    "partnership-act-1932:43",
+    "partnership-act-1932:44",
+    "partnership-act-1932:45",
+    "partnership-act-1932:46",
+    "partnership-act-1932:48"
+   ]
+  },
+  {
+   "concept": "unregistered firm cannot sue",
+   "triggers": [
+    "unregistered firm",
+    "non-registration of firm",
+    "firm not registered"
+   ],
+   "provisions": [
+    "partnership-act-1932:69"
+   ]
+  },
+  {
+   "concept": "arbitration agreement and reference",
+   "triggers": [
+    "arbitration clause",
+    "arbitration agreement",
+    "refer the parties to arbitration",
+    "reference to arbitration",
+    "referred to arbitration",
+    "arbitrab",
+    "existence of arbitration agreement",
+    "incorporation by reference"
+   ],
+   "provisions": [
+    "arbitration-act-1996:7",
+    "arbitration-act-1996:8",
+    "arbitration-act-1996:11",
+    "arbitration-act-1996:16",
+    "arbitration-act-1996:45"
+   ]
+  },
+  {
+   "concept": "appointment and challenge of arbitrator",
+   "triggers": [
+    "appointment of arbitrator",
+    "appoint an arbitrator",
+    "appoint arbitrator",
+    "sole arbitrator",
+    "ineligib",
+    "bias of arbitrator",
+    "independence and impartiality",
+    "mandate of the arbitrator",
+    "termination of mandate",
+    "substitute arbitrator"
+   ],
+   "provisions": [
+    "arbitration-act-1996:11",
+    "arbitration-act-1996:12",
+    "arbitration-act-1996:13",
+    "arbitration-act-1996:14",
+    "arbitration-act-1996:15"
+   ]
+  },
+  {
+   "concept": "interim measures in arbitration",
+   "triggers": [
+    "interim measure",
+    "interim relief",
+    "interim injunction pending arbitration",
+    "interim protection"
+   ],
+   "provisions": [
+    "arbitration-act-1996:9",
+    "arbitration-act-1996:17"
+   ]
+  },
+  {
+   "concept": "seat, venue and court jurisdiction in arbitration",
+   "triggers": [
+    "seat of arbitration",
+    "venue",
+    "juridical seat",
+    "place of arbitration",
+    "court having jurisdiction",
+    "territorial jurisdiction"
+   ],
+   "provisions": [
+    "arbitration-act-1996:2",
+    "arbitration-act-1996:20",
+    "arbitration-act-1996:42"
+   ]
+  },
+  {
+   "concept": "arbitral award: contents, interest, time limit",
+   "triggers": [
+    "arbitral award",
+    "award of interest",
+    "pendente lite interest",
+    "post-award interest",
+    "time limit for award",
+    "extension of mandate",
+    "costs of arbitration",
+    "reasoned award"
+   ],
+   "provisions": [
+    "arbitration-act-1996:28",
+    "arbitration-act-1996:29A",
+    "arbitration-act-1996:31",
+    "arbitration-act-1996:31A",
+    "arbitration-act-1996:33"
+   ]
+  },
+  {
+   "concept": "setting aside and enforcement of award",
+   "triggers": [
+    "setting aside",
+    "set aside the award",
+    "challenge to award",
+    "challenge to the award",
+    "patent illegality",
+    "public policy of india",
+    "objections to the award",
+    "objection to award",
+    "enforcement of award",
+    "execution of award",
+    "award as decree"
+   ],
+   "provisions": [
+    "arbitration-act-1996:34",
+    "arbitration-act-1996:35",
+    "arbitration-act-1996:36"
+   ]
+  },
+  {
+   "concept": "appeal in arbitration",
+   "triggers": [
+    "appeal against order",
+    "appealable order",
+    "appeal u/",
+    "appeal under section 37",
+    "maintainability of appeal"
+   ],
+   "provisions": [
+    "arbitration-act-1996:37",
+    "arbitration-act-1996:50",
+    "commercial-courts-act-2015:13"
+   ]
+  },
+  {
+   "concept": "foreign award",
+   "triggers": [
+    "foreign award",
+    "new york convention",
+    "international commercial arbitration",
+    "foreign seated"
+   ],
+   "provisions": [
+    "arbitration-act-1996:2",
+    "arbitration-act-1996:44",
+    "arbitration-act-1996:45",
+    "arbitration-act-1996:46",
+    "arbitration-act-1996:47",
+    "arbitration-act-1996:48",
+    "arbitration-act-1996:49"
+   ]
+  },
+  {
+   "concept": "limitation in arbitration",
+   "triggers": [
+    "limitation for arbitration",
+    "commencement of arbitral proceedings",
+    "notice invoking arbitration"
+   ],
+   "provisions": [
+    "arbitration-act-1996:21",
+    "arbitration-act-1996:43",
+    "limitation-act-1963:3"
+   ]
+  },
+  {
+   "concept": "civil court jurisdiction and place of suing",
+   "triggers": [
+    "jurisdiction of civil court",
+    "bar of jurisdiction",
+    "territorial jurisdiction",
+    "cause of action arose",
+    "place of suing",
+    "pecuniary jurisdiction",
+    "objection as to jurisdiction"
+   ],
+   "provisions": [
+    "cpc-1908:9",
+    "cpc-1908:15",
+    "cpc-1908:16",
+    "cpc-1908:17",
+    "cpc-1908:19",
+    "cpc-1908:20",
+    "cpc-1908:21"
+   ]
+  },
+  {
+   "concept": "res judicata and stay of suit",
+   "triggers": [
+    "res judicata",
+    "constructive res judicata",
+    "res sub judice",
+    "stay of suit",
+    "previous suit",
+    "earlier suit",
+    "same cause of action",
+    "finally decided"
+   ],
+   "provisions": [
+    "cpc-1908:10",
+    "cpc-1908:11",
+    "cpc-1908:12"
+   ]
+  },
+  {
+   "concept": "interest and costs awarded by court",
+   "triggers": [
+    "pendente lite",
+    "future interest",
+    "interest on decretal amount",
+    "rate of interest awarded",
+    "costs of the suit",
+    "compensatory costs",
+    "exemplary costs"
+   ],
+   "provisions": [
+    "cpc-1908:34",
+    "cpc-1908:35",
+    "cpc-1908:35A",
+    "interest-act-1978:3",
+    "interest-act-1978:4"
+   ]
+  },
+  {
+   "concept": "execution of decree",
+   "triggers": [
+    "execution of decree",
+    "executing court",
+    "decree holder",
+    "judgment debtor",
+    "execution petition",
+    "execution sale",
+    "attachment",
+    "executab",
+    "objections in execution"
+   ],
+   "provisions": [
+    "cpc-1908:36",
+    "cpc-1908:37",
+    "cpc-1908:38",
+    "cpc-1908:39",
+    "cpc-1908:47",
+    "cpc-1908:51",
+    "cpc-1908:60"
+   ]
+  },
+  {
+   "concept": "notice to government",
+   "triggers": [
+    "notice to government",
+    "suit against government",
+    "notice under section 80",
+    "section 80 notice",
+    "statutory notice before suit"
+   ],
+   "provisions": [
+    "cpc-1908:79",
+    "cpc-1908:80"
+   ]
+  },
+  {
+   "concept": "settlement outside court",
+   "triggers": [
+    "settlement outside court",
+    "referred to mediation",
+    "lok adalat",
+    "alternative dispute resolution"
+   ],
+   "provisions": [
+    "cpc-1908:89",
+    "mediation-act-2023:5",
+    "mediation-act-2023:7",
+    "mediation-act-2023:19",
+    "mediation-act-2023:27"
+   ]
+  },
+  {
+   "concept": "public trusts and representative suits",
+   "triggers": [
+    "public trust",
+    "public charit",
+    "scheme suit",
+    "representative suit"
+   ],
+   "provisions": [
+    "cpc-1908:91",
+    "cpc-1908:92"
+   ]
+  },
+  {
+   "concept": "first appeal, second appeal, review, revision",
+   "triggers": [
+    "second appeal",
+    "substantial question of law",
+    "first appeal",
+    "first appellate court",
+    "concurrent findings",
+    "review petition",
+    "review of judgment",
+    "revision petition",
+    "revisional jurisdiction",
+    "interference in revision"
+   ],
+   "provisions": [
+    "cpc-1908:96",
+    "cpc-1908:100",
+    "cpc-1908:101",
+    "cpc-1908:103",
+    "cpc-1908:104",
+    "cpc-1908:107",
+    "cpc-1908:114",
+    "cpc-1908:115"
+   ]
+  },
+  {
+   "concept": "restitution; enlargement of time; inherent powers; correction",
+   "triggers": [
+    "restitution",
+    "enlargement of time",
+    "extension of time granted by court",
+    "extend the time",
+    "inherent power",
+    "abuse of process",
+    "ends of justice",
+    "clerical error",
+    "arithmetical mistake",
+    "correction of decree",
+    "amendment of decree"
+   ],
+   "provisions": [
+    "cpc-1908:144",
+    "cpc-1908:148",
+    "cpc-1908:151",
+    "cpc-1908:152",
+    "cpc-1908:153"
+   ]
+  },
+  {
+   "concept": "temporary injunction, arrest and attachment before judgment",
+   "triggers": [
+    "attachment before judgment",
+    "supplemental proceedings",
+    "compensation for obtaining arrest"
+   ],
+   "provisions": [
+    "cpc-1908:94",
+    "cpc-1908:95"
+   ]
+  },
+  {
+   "concept": "transfer of suits",
+   "triggers": [
+    "transfer of suit",
+    "transfer petition",
+    "transfer the case"
+   ],
+   "provisions": [
+    "cpc-1908:22",
+    "cpc-1908:24",
+    "cpc-1908:25"
+   ]
+  },
+  {
+   "concept": "legal representatives; parties",
+   "triggers": [
+    "legal representative",
+    "legal heirs of the deceased",
+    "abatement"
+   ],
+   "provisions": [
+    "cpc-1908:2",
+    "cpc-1908:50",
+    "cpc-1908:52",
+    "cpc-1908:146"
+   ]
+  },
+  {
+   "concept": "interest on delayed payment",
+   "triggers": [
+    "interest on delayed payment",
+    "interest on the amount",
+    "interest on unpaid",
+    "pre-suit interest",
+    "interest for delay",
+    "interest claimed",
+    "overdue interest",
+    "late payment"
+   ],
+   "provisions": [
+    "interest-act-1978:2",
+    "interest-act-1978:3",
+    "interest-act-1978:4",
+    "contract-act-1872:73",
+    "sale-of-goods-act-1930:61"
+   ]
+  },
+  {
+   "concept": "delayed payment to micro and small enterprises",
+   "triggers": [
+    "msme",
+    "micro and small",
+    "small enterprise",
+    "small scale",
+    "facilitation council",
+    "supplier",
+    "delayed payment to",
+    "udyam"
+   ],
+   "provisions": [
+    "msmed-act-2006:2",
+    "msmed-act-2006:15",
+    "msmed-act-2006:16",
+    "msmed-act-2006:17",
+    "msmed-act-2006:18",
+    "msmed-act-2006:19",
+    "msmed-act-2006:24"
+   ]
+  },
+  {
+   "concept": "commercial dispute; pre-institution mediation",
+   "triggers": [
+    "commercial dispute",
+    "commercial court",
+    "commercial suit",
+    "specified value",
+    "pre-institution mediation",
+    "pre institution mediation",
+    "urgent interim relief"
+   ],
+   "provisions": [
+    "commercial-courts-act-2015:2",
+    "commercial-courts-act-2015:6",
+    "commercial-courts-act-2015:12",
+    "commercial-courts-act-2015:12A",
+    "commercial-courts-act-2015:13"
+   ]
+  },
+  {
+   "concept": "builder delay, refund and compensation to homebuyer",
+   "triggers": [
+    "builder",
+    "promoter",
+    "allottee",
+    "homebuyer",
+    "home buyer",
+    "flat buyer",
+    "delay in possession",
+    "delayed possession",
+    "possession of the flat",
+    "possession of flat",
+    "apartment",
+    "real estate project",
+    "occupancy certificate",
+    "completion certificate",
+    "structural defect"
+   ],
+   "provisions": [
+    "rera-2016:2",
+    "rera-2016:11",
+    "rera-2016:12",
+    "rera-2016:13",
+    "rera-2016:14",
+    "rera-2016:18",
+    "rera-2016:19",
+    "rera-2016:31",
+    "rera-2016:71",
+    "rera-2016:72",
+    "consumer-protection-act-2019:2",
+    "consumer-protection-act-2019:35"
+   ]
+  },
+  {
+   "concept": "real estate project registration",
+   "triggers": [
+    "registration of project",
+    "registered with rera",
+    "unregistered project",
+    "ongoing project"
+   ],
+   "provisions": [
+    "rera-2016:3",
+    "rera-2016:4",
+    "rera-2016:5",
+    "rera-2016:59"
+   ]
+  },
+  {
+   "concept": "residential tenancy in Tamil Nadu: deposit, rent, eviction",
+   "triggers": [
+    "security deposit",
+    "advance not returned",
+    "refund of deposit",
+    "rental deposit",
+    "rent advance",
+    "tenancy agreement",
+    "rent agreement",
+    "revision of rent",
+    "rent increase",
+    "enhancement of rent",
+    "rent receipt",
+    "eviction",
+    "vacate the premises",
+    "repossession",
+    "essential service",
+    "cut off electricity",
+    "cut off water",
+    "repair and maintenance",
+    "subletting"
+   ],
+   "provisions": [
+    "tn-tenancy-act-2017:4",
+    "tn-tenancy-act-2017:5",
+    "tn-tenancy-act-2017:7",
+    "tn-tenancy-act-2017:8",
+    "tn-tenancy-act-2017:9",
+    "tn-tenancy-act-2017:11",
+    "tn-tenancy-act-2017:13",
+    "tn-tenancy-act-2017:14",
+    "tn-tenancy-act-2017:15",
+    "tn-tenancy-act-2017:16",
+    "tn-tenancy-act-2017:20",
+    "tn-tenancy-act-2017:21",
+    "tn-tenancy-act-2017:22",
+    "tn-tenancy-act-2017:23",
+    "tn-tenancy-act-2017:24",
+    "tn-tenancy-act-2017:25",
+    "tn-tenancy-act-2017:33"
+   ]
+  },
+  {
+   "concept": "burden of proof",
+   "triggers": [
+    "burden of proof",
+    "onus of proof",
+    "onus on",
+    "burden lies",
+    "within the knowledge",
+    "especially within"
+   ],
+   "provisions": [
+    "bsa-2023:104",
+    "bsa-2023:105",
+    "bsa-2023:106",
+    "bsa-2023:109"
+   ]
+  },
+  {
+   "concept": "admissions",
+   "triggers": [
+    "admission",
+    "admitted in writing",
+    "admitted in the reply",
+    "without prejudice"
+   ],
+   "provisions": [
+    "bsa-2023:15",
+    "bsa-2023:16",
+    "bsa-2023:19",
+    "bsa-2023:21",
+    "bsa-2023:25",
+    "bsa-2023:53"
+   ]
+  },
+  {
+   "concept": "documentary evidence: primary, secondary, oral evidence excluded",
+   "triggers": [
+    "secondary evidence",
+    "photocopy",
+    "photo copy",
+    "original document",
+    "primary evidence",
+    "oral evidence to contradict",
+    "oral agreement contrary",
+    "terms reduced to writing",
+    "parol evidence",
+    "contents of document"
+   ],
+   "provisions": [
+    "bsa-2023:56",
+    "bsa-2023:57",
+    "bsa-2023:58",
+    "bsa-2023:59",
+    "bsa-2023:60",
+    "bsa-2023:94",
+    "bsa-2023:95"
+   ]
+  },
+  {
+   "concept": "electronic records as evidence",
+   "triggers": [
+    "electronic record",
+    "whatsapp",
+    "e-mail",
+    "email",
+    "screenshot",
+    "sms",
+    "chat message",
+    "certificate for electronic",
+    "digital signature",
+    "electronic signature",
+    "call record"
+   ],
+   "provisions": [
+    "bsa-2023:61",
+    "bsa-2023:62",
+    "bsa-2023:63",
+    "bsa-2023:90",
+    "it-act-2000:4",
+    "it-act-2000:5",
+    "it-act-2000:10A",
+    "it-act-2000:11",
+    "it-act-2000:12",
+    "it-act-2000:13"
+   ]
+  },
+  {
+   "concept": "estoppel",
+   "triggers": [
+    "estoppel",
+    "estopped",
+    "approbate and reprobate",
+    "acquiescence"
+   ],
+   "provisions": [
+    "bsa-2023:121",
+    "bsa-2023:122"
+   ]
+  },
+  {
+   "concept": "account books; attestation; signatures",
+   "triggers": [
+    "books of account",
+    "ledger",
+    "account books",
+    "entries in the books",
+    "attesting witness",
+    "attestation",
+    "disputed signature",
+    "handwriting expert",
+    "forged signature",
+    "comparison of signature"
+   ],
+   "provisions": [
+    "bsa-2023:28",
+    "bsa-2023:39",
+    "bsa-2023:41",
+    "bsa-2023:65",
+    "bsa-2023:67",
+    "bsa-2023:68",
+    "bsa-2023:72"
+   ]
+  },
+  {
+   "concept": "presumptions as to documents",
+   "triggers": [
+    "thirty years old",
+    "ancient document",
+    "presumption as to",
+    "certified copy of public document",
+    "public document"
+   ],
+   "provisions": [
+    "bsa-2023:74",
+    "bsa-2023:75",
+    "bsa-2023:76",
+    "bsa-2023:78",
+    "bsa-2023:92",
+    "bsa-2023:119"
+   ]
+  },
+  {
+   "concept": "electronic contracts",
+   "triggers": [
+    "online contract",
+    "electronic contract",
+    "click-wrap",
+    "e-contract",
+    "online order",
+    "placed online"
+   ],
+   "provisions": [
+    "it-act-2000:10A",
+    "it-act-2000:11",
+    "it-act-2000:12",
+    "it-act-2000:13"
+   ]
+  }
+ ],
+ "abbreviations": {
+  "u/s": "under section",
+  "u/ss": "under sections",
+  "r/w": "read with",
+  "s.": "section",
+  "ss.": "sections",
+  "sec.": "section",
+  "o.": "order",
+  "or.": "order",
+  "r.": "rule",
+  "w.e.f.": "with effect from",
+  "i.a.": "interlocutory application",
+  "o.s.": "original suit",
+  "c.s.": "civil suit",
+  "l.rs": "legal representatives",
+  "lrs": "legal representatives",
+  "d.h.": "decree holder",
+  "j.d.": "judgment debtor",
+  "e.p.": "execution petition",
+  "pw": "plaintiff witness",
+  "dw": "defendant witness"
+ }
+}
