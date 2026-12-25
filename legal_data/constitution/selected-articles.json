@@ -1,0 +1,162 @@
+{
+ "key": "constitution-of-india",
+ "title": "The Constitution of India",
+ "scope": "Selected Articles only",
+ "source": {
+  "publisher": "India Code (Government of India)",
+  "item": "The Constitution of India in English 2026",
+  "handle_url": "https://indiacode.gov.in/handle/123456789/618394",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content",
+  "pdf_sha256": "ed1820c0a1100c2c6aa8ece835a8c8a60f996ae7eba30cc1798233683c66cfba",
+  "pdf_pages": 402
+ },
+ "extraction": "pypdf text of the official PDF; Article located by number and heading; page headers and footnotes removed from the text and footnotes kept as amendment_notes; each extract read against the PDF before commit",
+ "retrieved_at": "2026-12-25T07:52:12+00:00",
+ "provisions": [
+  {
+   "number": "13",
+   "title": "Laws inconsistent with or in derogation of the fundamental rights",
+   "text": "13. Laws inconsistent with or in derogation of the fundamental\nrights.—(1) All laws in force in the territory of India immediately before the\ncommencement of this Constitution, in so far as they are inconsistent with the\nprovisions of this Part, shall, to the extent of such inconsistency, be void.\n(2) The State shall not make any law which takes away or abridges the\nrights conferred by this Part and any law made in contravention of this clause\nshall, to the extent of the contravention, be void.\n(3) In this article, unless the context otherwise requires,—\n(a) “law” includes any Ordinance, order, bye-law, rule, regulation,\nnotification, custom or usage having in the territory of India the force of\nlaw;\n(b) “laws in force” includes laws passed or made by a Legislature\nor other competent authority in the territory of India before the\ncommencement of this Constitution and not previously repealed,\nnotwithstanding that any such law or any part thereof may not be then in\noperation either at all or in particular areas.\n1[(4) Nothing in this article shall apply to any amendment of this\nConstitution made under article 368.]",
+   "page_footnotes": [
+    "1. Ins. by the Constitution (Twenty-fourth Amendment) Act, 1971, s. 2 (w.e.f. 5-11-1971). 6",
+    "1. Added by the Constitution (First Amendment) Act, 1951, s. 2 (w.e.f. 18-6-1951). 2. Ins. by the Constitution (Ninety-third Amendment) Act, 2005, s. 2 (w.e.f. 20-1-2006). 3. Ins. by the Constitution (One Hundred and Third Amendment) Act, 2019, s. 2 (w.e.f. 14-1-2019)."
+   ],
+   "pdf_page": 37,
+   "sha256": "1ac681825abcf87ae2ca576aac92b9535879ebf0d75016686f492624f3c29026"
+  },
+  {
+   "number": "14",
+   "title": "Equality before law",
+   "text": "14. Equality before law.—The State shall not deny to any person\nequality before the law or the equal protection of the laws within the territory of\nIndia.",
+   "page_footnotes": [
+    "1. Ins. by the Constitution (Twenty-fourth Amendment) Act, 1971, s. 2 (w.e.f. 5-11-1971). 6",
+    "1. Added by the Constitution (First Amendment) Act, 1951, s. 2 (w.e.f. 18-6-1951). 2. Ins. by the Constitution (Ninety-third Amendment) Act, 2005, s. 2 (w.e.f. 20-1-2006). 3. Ins. by the Constitution (One Hundred and Third Amendment) Act, 2019, s. 2 (w.e.f. 14-1-2019)."
+   ],
+   "pdf_page": 37,
+   "sha256": "8b2014cacc28ff0f2ebbff28ab6e0199d61ed0dfbdedc831a65a00dd24be4632"
+  },
+  {
+   "number": "19",
+   "title": "Protection of certain rights regarding freedom of speech, etc",
+   "text": "19. Protection of certain rights regarding freedom of speech, etc.—\n(1) All citizens shall have the right—\n(a) to freedom of speech and expression;\n(b) to assemble peaceably and without arms;\n(c) to form associations or unions 2[or co-operative societies];\n(d) to move freely throughout the territory of India;\n(e) to reside and settle in any part of the territory of India; 1[and]\n2[(f)* * * * *]\n(g) to practise any profession, or to carry on any occupation, trade or\nbusiness.\n3[(2) Nothing in sub-clause (a) of clause (1) shall affect the operation of\nany existing law, or prevent the State from making any law, in so far as such\nlaw imposes reasonable restrictions on the exercise of the right conferred by the\nsaid sub-clause in the interests of 4[the sovereignty and integrity of India], the\nsecurity of the State, friendly relations with foreign States, public order,\ndecency or morality, or in relation to contempt of court, defamation or\nincitement to an offence.]\n(3) Nothing in sub-clause (b) of the said clause shall affect the operation\nof any existing law in so far as it imposes, or prevent the State from making\nany law imposing, in the interests of 4[the sovereignty and integrity of India or]\npublic order, reasonable restrictions on the exercise of the right conferred by\nthe said sub-clause.\n(4) Nothing in sub-clause (c) of the said clause shall affect the operation\nof any existing law in so far as it imposes, or prevent the State from making\nany law imposing, in the interests of 4[the sovereignty and integrity of India or]\npublic order or morality, reasonable restrictions on the exercise of the right\nconferred by the said sub-clause.\n(5) Nothing in 5[sub-clauses (d) and (e)] of the said clause shall affect\nthe operation of any existing law in so far as it imposes, or prevent the State\nfrom making any law imposing, reasonable restrictions on the exercise of any\nof the rights conferred by the said sub-clauses either in the interests of the\ngeneral public or for the protection of the interests of any Scheduled Tribe.\n(6) Nothing in sub-clause (g) of the said clause shall affect the operation\nof any existing law in so far as it imposes, or prevent the State from making\nany law imposing, in the interests of the general public, reasonable restrictions\non the exercise of the right conferred by the said sub-clause, and, in particular,\n1[nothing in the said sub-clause shall affect the operation of any existing law in\nso far as it relates to, or prevent the State from making any law relating to,—\n(i) the professional or technical qualifications necessary for practising\nany profession or carrying on any occupation, trade or business; or\n(ii) the carrying on by the State, or by a corporation owned or\ncontrolled by the State, of any trade, business, industry or service,\nwhether to the exclusion, complete or partial, of citizens or otherwise.]",
+   "page_footnotes": [
+    "1. Ins. by the Constitution (One Hundred and Third Amendment) Act, 2019, s. 3 (w.e.f. 14-1-2019). 2. Ins. by the Constitution (Ninety-seventh Amendment) Act, 2011, s. 2 (w.e.f. 8-2-2012).",
+    "1. Ins. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 2 (w.e.f. 20-6-1979). 2. Sub-clause (f) omitted by s.2, ibid. (w.e.f. 20-6-1979). 3. Subs. by the Constitution (First Amendment) Act, 1951, s. 3, for cl. (2) (with retrospective effect). 4. Ins. by the Constitution (Sixteenth Amendment) Act, 1963, s. 2 (w.e.f. 5-10-1963). 5. Subs. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 2, for \"sub-clauses (d), (e) and (f)\" (w.e.f. 20-6-1979).",
+    "1. Subs. by the Constitution (First Amendment) Act, 1951, s. 3, for certain words (w.e.f. 18-6-1951). 2 Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 2 (w.e.f. 1-4-2010)."
+   ],
+   "pdf_page": 40,
+   "sha256": "9bce9c74d6f7680a69fea19d20ce279262f6b2754ec0267ad44f07653d61c2b5"
+  },
+  {
+   "number": "21",
+   "title": "Protection of life and personal liberty",
+   "text": "21. Protection of life and personal liberty.—No person shall be\ndeprived of his life or personal liberty except according to procedure\nestablished by law.",
+   "page_footnotes": [
+    "1. Subs. by the Constitution (First Amendment) Act, 1951, s. 3, for certain words (w.e.f. 18-6-1951). 2 Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 2 (w.e.f. 1-4-2010).",
+    "1. Ins. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 4 (w.e.f. 20-6-1979). 2. Sub-heading \"Right to Property\" omitted by s. 5, ibid. (w.e.f. 20-6-1979). 3. Ins. by the Constitution (Forty-second Amendment) Ac"
+   ],
+   "pdf_page": 42,
+   "sha256": "a84533917030bd2f00e06562d8998a1419c96592bdee492f75f6c7cf1ce272f7"
+  },
+  {
+   "number": "32",
+   "title": "Remedies for enforcement of rights conferred by this Part",
+   "text": "32. Remedies for enforcement of rights conferred by this Part.—(1)\nThe right to move the Supreme Court by appropriate proceedings for the\nenforcement of the rights conferred by this Part is guaranteed.\n(2) The Supreme Court shall have power to issue directions or orders or\nwrits, including writs in the nature of habeas corpus, mandamus, prohibition,\nquo warranto and certiorari, whichever may be appropriate, for the\nenforcement of any of the rights conferred by this Part.\n(3) Without prejudice to the powers conferred on the Supreme Court by\nclauses (1) and (2), Parliament may by law empower any other court to exercise\nwithin the local limits of its jurisdiction all or any of the powers exercisable by\nthe Supreme Court under clause (2).\n(4) The right guaranteed by this article shall not be suspended except as\notherwise provided for by this Constitution.",
+   "page_footnotes": [
+    "1. Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 6 (w.e.f. 1-2-1977). 2. Subs. by the Constitution (Fiftieth Amendment) Act, 1984, s. 2, for art. 33 (w.e.f. 11-9-1984).",
+    "1. Art. 38 renumbered as cl. (1) by the Constitution (Forty-fourth Amendment) Act, 1978, s. 9 (w.e.f. 20-6-1979). 2. Ins. by s. 9, ibid. (w.e.f. 20-6-1979). 21"
+   ],
+   "pdf_page": 50,
+   "sha256": "c1bd459b79f2f6727aae8304ce24bba61ea2818ad7fd8afbc46c8025e035d91c"
+  },
+  {
+   "number": "39A",
+   "title": "Equal justice and free legal aid",
+   "text": "2[39A. Equal justice and free legal aid.—The State shall secure that the\noperation of the legal system promotes justice, on a basis of equal opportunity,\nand shall, in particular, provide free legal aid, by suitable legislation or schemes\nor in any other way, to ensure that opportunities for securing justice are not\ndenied to any citizen by reason of economic or other disabilities.]",
+   "page_footnotes": [
+    "1. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s. 7, for cl. (f) (w.e.f. 3-1-1977). 2. Ins. by s. 8, ibid. (w.e.f. 3-1-1977). 3. Ins. by s. 9, ibid. (w.e.f. 3-1-1977).",
+    "1. Ins. by the Constitution (Ninety-seventh Amendment) Act, 2011, s. 3 (w.e.f. 15-2-2012). 2. Subs. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 3, for art. 45 (w.e.f. 1-4-2010). 3. Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 10 (w.e.f. 3-1-1977)."
+   ],
+   "pdf_page": 53,
+   "sha256": "73e23745c47f69b3bc47ca2870ba0383162530e402856f447c3b4ce8853a1e87"
+  },
+  {
+   "number": "136",
+   "title": "Special leave to appeal by the Supreme Court",
+   "text": "136. Special leave to appeal by the Supreme Court.—(1)\nNotwithstanding anything in this Chapter, the Supreme Court may, in its\ndiscretion, grant special leave to appeal from any judgment, decree,\ndetermination, sentence or order in any cause or matter passed or made by any\ncourt or tribunal in the territory of India.\n(2) Nothing in clause (1) shall apply to any judgment, determination,\nsentence or order passed or made by any court or tribunal constituted by or\nunder any law relating to the Armed Forces.",
+   "page_footnotes": [
+    "1. Ins. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 20 (w.e.f. 1-8-1979).",
+    "1. Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 24 (w.e.f. 1-2-1977). 2. Subs. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 21, for cl. (1) (w.e.f. 1-8-1979)."
+   ],
+   "pdf_page": 94,
+   "sha256": "af60d68564962e457172ba25ccbb6e8f7a2266e5613d5f44ed95a59312193a70"
+  },
+  {
+   "number": "137",
+   "title": "Review of judgments or orders by the Supreme Court",
+   "text": "137. Review of judgments or orders by the Supreme Court.—Subject\nto the provisions of any law made by Parliament or any rules made under\narticle 145, the Supreme Court shall have power to review any judgment\npronounced or order made by it.",
+   "page_footnotes": [
+    "1. Ins. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 20 (w.e.f. 1-8-1979).",
+    "1. Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 24 (w.e.f. 1-2-1977). 2. Subs. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 21, for cl. (1) (w.e.f. 1-8-1979)."
+   ],
+   "pdf_page": 94,
+   "sha256": "9c47ee5757ed229a7e0f05426f39e612549a573859674b3670c6a41d5cc09e13"
+  },
+  {
+   "number": "141",
+   "title": "Law declared by Supreme Court to be binding on all courts",
+   "text": "141. Law declared by Supreme Court to be binding on all courts.—\nThe law declared by the Supreme Court shall be binding on all courts within\nthe territory of India.",
+   "page_footnotes": [
+    "1. See the Supreme Court (Decrees and Orders) Enforcement Order, 1954 (C.O. 47). 2. The words, brackets and figure \"clause (i) of\" omitted by the Constitution (Seventh Amendment) Act, 1956, s. 29 and Sch. (w.e.f. 1-11-1956). 3. Subs. by s. 29 and Sch., ibid., for \"said clause\" (w.e.f. 1-11-1956). 4. Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 25 (w.e.f. 1-2-1977)."
+   ],
+   "pdf_page": 96,
+   "sha256": "e27b9c2d1a6c1793895f2b2a1c372e342831cbe3d0b4671e36625068da7f2b62"
+  },
+  {
+   "number": "142",
+   "title": "Enforcement of decrees and orders of the Supreme Court and orders as to discovery, etc",
+   "text": "142. Enforcement of decrees and orders of the Supreme Court and\norders as to discovery, etc.—(1) The Supreme Court in the exercise of its\njurisdiction may pass such decree or make such order as is necessary for doing\ncomplete justice in any cause or matter pending before it, and any decree so\npassed or order so made shall be enforceable throughout the territory of India in\nsuch manner as may be prescribed by or under any law made by Parliament\nand, until provision in that behalf is so made, in such manner as the President\nmay by order1 prescribe.\n(2) Subject to the provisions of any law made in this behalf by\nParliament, the Supreme Court shall, as respects the whole of the territory of\nIndia, have all and every power to make any order for the purpose of securing\nthe attendance of any person, the discovery or production of any documents, or\nthe investigation or punishment of any contempt of itself.",
+   "page_footnotes": [
+    "1. See the Supreme Court (Decrees and Orders) Enforcement Order, 1954 (C.O. 47). 2. The words, brackets and figure \"clause (i) of\" omitted by the Constitution (Seventh Amendment) Act, 1956, s. 29 and Sch. (w.e.f. 1-11-1956). 3. Subs. by s. 29 and Sch., ibid., for \"said clause\" (w.e.f. 1-11-1956). 4. Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 25 (w.e.f. 1-2-1977).",
+    "1. Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 26 (w.e.f. 1-2-1977). 2. Subs. by the Constitution (Forty-third Amendment) Act, 1977, s. 6, for \"articles 131A and 139A\" (w.e.f. 13-4-1978). 3. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s. 26, for \"provisions of clause (3)\" (w.e.f. 1-2-1977). 4. Certain words omitted by the Constitution (Forty-third Amendment) Act, 1977, s. 6 (w.e.f. 13-4-1978). 5. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s. 26, for \"The minimum number\" (w.e.f. 1-2-1977)."
+   ],
+   "pdf_page": 96,
+   "sha256": "252e540a6480a199c6f0eaa58bbdce0b4d3f207bb0ebafdb31d5ebb4f7fcb2f4"
+  },
+  {
+   "number": "226",
+   "title": "Power of High Courts to issue certain writs",
+   "text": "2[226. Power of High Courts to issue certain writs.—(1)\nNotwithstanding anything in article 32 3***, every High Court shall have\npower, throughout the territories in relation to which it exercises jurisdiction, to\nissue to any person or authority, including in appropriate cases, any\nGovernment, within those territories directions, orders or writs, including\n4[writs in the nature of habeas corpus, mandamus, prohibition, quo warranto\nand certiorari, or any of them, for the enforcement of any of the rights\nconferred by Part III and for any other purpose.]\n(2) The power conferred by clause (1) to issue directions, orders or writs\nto any Government, authority or person may also be exercised by any High\nCourt exercising jurisdiction in relation to the territories within which the cause\nof action, wholly or in part, arises for the exercise of such power,\nnotwithstanding that the seat of such Government or authority or the residence\nof such person is not within those territories.\n1[(3) Where any party against whom an interim order, whether by way of\ninjunction or stay or in any other manner, is made on, or in any proceedings\nrelating to, a petition under clause (1), without—\n(a) furnishing to such party copies of such petition and all documents\nin support of the plea for such interim order; and\n(b) giving such party an opportunity of being heard,\nmakes an application to the High Court for the vacation of such order and\nfurnishes a copy of such application to the party in whose favour such order has\nbeen made or the counsel of such party, the High Court shall dispose of the\napplication within a period of two weeks from the date on which it is received or\nfrom the date on which the copy of such application is so furnished, whichever is\nlater, or where the High Court is closed on the last day of that period, before the\nexpiry of the next day afterwards on which the High Court is open; and if the\napplication is not so disposed of, the interim order shall, on the expiry of that\nperiod, or, as the case may be, the expiry of the said next day, stand vacated.]\n2[(4) The power conferred on a High Court by this article shall not be in\nderogation of the power conferred on the Supreme Court by clause (2) of article 32.]",
+   "page_footnotes": [
+    "1. Omitted by the Constitution (Forty-second Amendment) Act, 1976, s. 37 (w.e.f. 1-2-1977) and subsequently ins. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 29 (w.e.f. 20-6-1979). 2. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s. 38 for art. 226 (w.e.f. 1-2-1977). 3. The words, figures and letters \"but subject to the provisions of article 131A and article 226A\" omitted by the Constitution (Forty-third Amendment) Act, 1977, s. 7 (w.e.f. 13-4-1978). 4. Subs. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 30, for the portion beginning with \"writs in the nature of habeas corpus, mandamus, prohibition, quo warranto and certiorari, or any of them\" and ending with \"such illegality has resulted in substantial failure of justice.\" (w.e.f. 1-8-1979).",
+    "1. Subs. by the Constitution (Forty-fourth Amendment) Act, 1978, s.30, for cls. (3), (4), (5) and (6) (w.e.f. 1-8-1979). 2. Cl. (7) renumbered as cl. (4) by the Constitution (Forty-fourth Amendment) Act, 1978, s. 30 (w.e.f. 1-8-1979). 3. Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 39 (w.e.f. 1-2-1977). 4. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s. 40, for cl. (1) (w.e.f. 1-2-1977) and further subs. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 31, for cl. (1) (w.e.f. 20-6-1979).",
+    "1. Cl. (5) was ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 40 (w.e.f. 1-2-1977) and omitted by the Constitution (Forty-fourth Amendment) Act, 1978, s. 31 (w.e.f. 20-6-1979). 2. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s. 41, for \"it shall withdraw the case and may—\" (w.e.f. 1-2-1977). 3. The words, figures and letter, \"subject to the provisions of article 131A,\" omitted by the Constitution (Forty-third Amendment) Act, 1977, s. 9 (w.e.f. 13-4-1978)."
+   ],
+   "pdf_page": 135,
+   "sha256": "2313a5a2afa9b2f4462b554de21feb2af60a8f2eeb28c967847b902b7a51813a"
+  },
+  {
+   "number": "227",
+   "title": "Power of superintendence over all courts by the High Court",
+   "text": "227. Power of superintendence over all courts by the High Court.—\n4[(1) Every High Court shall have superintendence over all courts and tribunals\nthroughout the territories in relation to which it exercises jurisdiction.]\n(2) Without prejudice to the generality of the foregoing provision, the\nHigh Court may—\n(a) call for returns from such courts;\n(b) make and issue general rules and prescribe forms for regulating\nthe practice and proceedings of such courts; and\n(c) prescribe forms in which books, entries and accounts shall be kept\nby the officers of any such courts.\n(3) The High Court may also settle tables of fees to be allowed to the\nsheriff and all clerks and officers of such courts and to attorneys, advocates and\npleaders practising therein:\nProvided that any rules made, forms prescribed or tables settled under\nclause (2) or clause (3) shall not be inconsistent with the provision of any law\nfor the time being in force, and shall require the previous approval of the\nGovernor.\n(4) Nothing in this article shall be deemed to confer on a High Court\npowers of superintendence over any court or tribunal constituted by or under\nany law relating to the Armed Forces.\n1(5)* * * *",
+   "page_footnotes": [
+    "1. Subs. by the Constitution (Forty-fourth Amendment) Act, 1978, s.30, for cls. (3), (4), (5) and (6) (w.e.f. 1-8-1979). 2. Cl. (7) renumbered as cl. (4) by the Constitution (Forty-fourth Amendment) Act, 1978, s. 30 (w.e.f. 1-8-1979). 3. Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 39 (w.e.f. 1-2-1977). 4. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s. 40, for cl. (1) (w.e.f. 1-2-1977) and further subs. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 31, for cl. (1) (w.e.f. 20-6-1979).",
+    "1. Cl. (5) was ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 40 (w.e.f. 1-2-1977) and omitted by the Constitution (Forty-fourth Amendment) Act, 1978, s. 31 (w.e.f. 20-6-1979). 2. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s. 41, for \"it shall withdraw the case and may—\" (w.e.f. 1-2-1977). 3. The words, figures and letter, \"subject to the provisions of article 131A,\" omitted by the Constitution (Forty-third Amendment) Act, 1977, s. 9 (w.e.f. 13-4-1978).",
+    "1. Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 42 (w.e.f. 1-2-1977). 2. The words \"in which the High Court has its principal seat\" omitted by the Constitution (Seventh Amendment) Act, 1956, s. 29 and Sch. (w.e.f. 1-11-1956). 3. Subs. by s. 16, ibid., for arts. 230, 231 and 232 (w.e.f. 1-11-1956)."
+   ],
+   "pdf_page": 136,
+   "sha256": "e14040b280e2defb195eb89f8f7bc8e6caca24405e95d32e4ff2130125081f75"
+  },
+  {
+   "number": "300A",
+   "title": "Persons not to be deprived of property save by authority of law",
+   "text": "300A. Persons not to be deprived of property save by authority of\nlaw.— No person shall be deprived of his property save by authority of law.]",
+   "page_footnotes": [
+    "1. The words \"or the Rajpramukh\" omitted by the Constitution (Seventh Amendment) Act, 1956, s. 29 and Sch. (w.e.f. 1-11-1956). 2. The words \"nor the Rajpramukh\" omitted by s. 29 and Sch., ibid. (w.e.f. 1-11-1956). 3. Ins. by the Constitution (Forty-fourth Amendment) Act, 1978, s. 34 (w.e.f. 20-6-1979).",
+    "1. Ins. by the Constitution (Seventh Amendment) Act, 1956, s. 29 and Sch. (w.e.f. 1-11-1956). 171"
+   ],
+   "pdf_page": 201,
+   "sha256": "a501dc6d370bf0674c1406baf94920b93e742f75902dfe5d6fcf8e7d475b1dd2"
+  }
+ ]
+}

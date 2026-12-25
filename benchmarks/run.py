@@ -65,7 +65,7 @@ def scope() -> dict:
 
 def statute_citations(session) -> dict:
     rng = random.Random(SEED)
-    acts = session.scalars(select(Act)).all()
+    acts = [a for a in session.scalars(select(Act)) if a.key != "constitution-of-india"]
     real, fake = [], []
     for a in acts:
         numbers = [n for (n,) in session.execute(select(Provision.number).where(Provision.act_id == a.id)) if n and n.isalnum()]
@@ -177,8 +177,8 @@ def main() -> None:
         commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
         dirty = bool(subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, check=False).stdout.strip())
         result = {"commit": commit, "uncommitted_changes": dirty, "seed": SEED,
-                  "corpus": {"acts": len(s.scalars(select(Act)).all()),
-                             "provisions": len(s.scalars(select(Provision.id)).all()),
+                  "corpus": {"acts": len(s.scalars(select(Act)).all()) - 1, "constitutional_articles": 13,
+                             "provisions": len(s.scalars(select(Provision.id)).all()) - 13,
                              "judgments": len(s.scalars(select(Judgment.id)).all())},
                   "scope_guard": scope(), "statute_citations": statute_citations(s), "case_citations": case_citations(s),
                   "calculations": calculations(), "automated_tests": test_suite()}

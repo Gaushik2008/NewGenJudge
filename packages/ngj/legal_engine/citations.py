@@ -102,8 +102,16 @@ def verify(session: Session, text: str) -> list[Citation]:
             else:
                 c.status = "not_in_corpus"  # may be real; this corpus cannot confirm it
             continue
-        if c.kind != "statute":
-            continue  # the Constitution is not in the corpus yet
+        if c.kind == "article":
+            # Only selected Articles are in the corpus, so a miss means "cannot confirm", not "invented".
+            p = session.scalar(select(Provision).join(Provision.act).where(
+                Act.key == "constitution-of-india", Provision.number == c.number))
+            c.act_key = "constitution-of-india"
+            if p is not None:
+                c.status, c.provision_id, c.source_url = "verified", p.id, p.source_url
+            else:
+                c.status = "not_in_corpus"
+            continue
         act = resolve_act(session, c.act_key or "")
         if act is None:
             c.status, c.act_key = "unknown_act", None

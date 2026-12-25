@@ -36,6 +36,15 @@ class Authority:
         return asdict(self)
 
 
+def article_141() -> str | None:
+    """The text of Article 141 from the corpus pack, or None if the pack is absent."""
+    path = LEGAL_DATA / "constitution/selected-articles.json"
+    if not path.exists():
+        return None
+    art = next((p for p in json.loads(path.read_text())["provisions"] if p["number"] == "141"), None)
+    return " ".join(art["text"].split("—", 1)[1].split()) if art else None
+
+
 def verified_treatments() -> dict[str, dict]:
     path = LEGAL_DATA / "manifests/treatments.json"
     return {t["key"]: t for t in json.loads(path.read_text())["treatments"]} if path.exists() else {}
@@ -57,6 +66,8 @@ def classify(j: Judgment, forum_state: str | None = None) -> Authority:
         status = "binding"
         basis = ("Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). "
                  "Only the ratio binds, not every observation.")
+        if (art := article_141()):
+            basis += f' Article 141 reads: "{art}"'
         if j.bench_strength is None:
             flags.append("Bench strength could not be read from the report; do not rank this against "
                          "another Supreme Court decision without checking.")

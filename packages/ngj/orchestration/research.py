@@ -26,7 +26,9 @@ def research(session: Session, query: str, category: str, state: str | None = No
              k_statutes: int = 6, k_judgments: int = 4) -> dict:
     statutes = [{"act_key": h["act_key"], "number": h["number"], "title": h["title"], "act_title": h["act_title"],
                  "text": h["text"], "source_url": h["source_url"], "score": h["score"]}
-                for h in search_provisions(session, query, ACTS_BY_CATEGORY.get(category), k_statutes) if h["number"]]
+                for h in search_provisions(session, query, ACTS_BY_CATEGORY.get(category), k_statutes + 2)
+                # Constitutional provisions are not applied mechanically to private disputes: never auto-retrieved.
+                if h["number"] and h["act_key"] != "constitution-of-india"][:k_statutes]
     judgments = search_judgments(session, query, decided_before=decided_before,
                                  exclude_keys=set(exclude_judgments), k=k_judgments)
     by_key = {j.key: j for j in session.scalars(select(Judgment).where(Judgment.key.in_([h["key"] for h in judgments])))}

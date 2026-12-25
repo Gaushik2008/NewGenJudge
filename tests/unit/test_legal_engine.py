@@ -13,7 +13,7 @@ from ngj.legal_engine.text import html_to_text
 
 def test_corpus_matches_lock_file(session):
     lock = json.loads((LEGAL_DATA / "manifests/statutes.lock.json").read_text())["packs"]
-    acts = {a.key: a for a in session.query(Act)}
+    acts = {a.key: a for a in session.query(Act) if a.key != "constitution-of-india"}
     assert set(acts) == set(lock)
     for key, meta in lock.items():
         assert len(acts[key].provisions) == meta["provisions"]
@@ -93,10 +93,39 @@ def test_evidence_law_before_commencement_needs_review(session):
 
 def test_legal_api(client):
     acts = client.get("/legal/acts").json()
-    assert len(acts) == 20
+    assert len(acts) == 21 and sum(a["key"] == "constitution-of-india" for a in acts) == 1
     p = client.get("/legal/acts/contract-act-1872/provisions/73").json()
     assert p["text"].startswith("When a contract has been broken")
     assert client.get("/legal/acts/contract-act-1872/provisions/9999").status_code == 404
     assert client.get("/legal/acts/made-up-act/provisions").status_code == 404
     r = client.post("/legal/citations/verify", json={"text": "Section 74 of the Indian Contract Act, 1872"}).json()
     assert r[0]["status"] == "verified"
+
+
+def test_selected_constitutional_articles_come_from_the_official_pdf(session, client):
+    from ngj.precedent_engine import authority
+    lock = json.loads((LEGAL_DATA / "manifests/constitution.lock.json").read_text())
+    assert lock["handle_url"].startswith("https://indiacode.gov.in/handle/") and len(lock["pdf_sha256"]) == 64
+    got = {p["number"]: p for p in client.get("/legal/acts/constitution-of-india/provisions").json()}
+    assert set(got) == {"13", "14", "19", "21", "32", "39A", "136", "137", "141", "142", "226", "227", "300A"}
+    a141 = client.get("/legal/acts/constitution-of-india/provisions/141").json()
+    assert a141["text"].split("—", 1)[1].split() == ["The", "law", "declared", "by", "the", "Supreme", "Court", "shall", "be", "binding", "on", "all", "courts", "within", "the", "territory", "of", "India."]
+    a14 = client.get("/legal/acts/constitution-of-india/provisions/14").json()["text"]
+    assert "equality before the law or the equal protection of the laws" in " ".join(a14.split())
+    assert "No person shall be deprived of his property save by authority of law" in " ".join(
+        client.get("/legal/acts/constitution-of-india/provisions/300A").json()["text"].split())
+    assert authority.article_141() == "The law declared by the Supreme Court shall be binding on all courts within the territory of India."
+
+
+def test_article_citations_verify_only_when_the_article_is_in_the_extract(session):
+    found = citations.verify(session, "Under Article 141 and Article 226, but see Article 368 and Article 999.")
+    assert [(c.number, c.status) for c in found] == [("141", "verified"), ("226", "verified"),
+                                                      ("368", "not_in_corpus"), ("999", "not_in_corpus")]
+
+
+def test_constitutional_articles_are_not_auto_retrieved_for_private_disputes(session):
+    from ngj.orchestration.research import research
+    hits = research(session, "equality before law personal liberty property deprived writ High Court", "contract")
+    assert all(s["act_key"] != "constitution-of-india" for s in hits["statutes"])
+    unfiltered = research(session, "equality before law personal liberty property deprived writ High Court", "unknown-category")
+    assert all(s["act_key"] != "constitution-of-india" for s in unfiltered["statutes"])

@@ -70,5 +70,40 @@ def load_packs(session: Session, root: Path = LEGAL_DATA) -> int:
             ) for p in pack["provisions"]],
         ))
         loaded += 1
+    loaded += _load_constitution(session, root)
     session.commit()
     return loaded
+
+
+CONSTITUTION_KEY = "constitution-of-india"
+
+
+def _load_constitution(session: Session, root: Path) -> int:
+    """Selected Articles extracted from the official PDF on India Code (see scripts/ingest_constitution.py)."""
+    lock_path = root / "manifests/constitution.lock.json"
+    if not lock_path.exists():
+        return 0
+    lock = json.loads(lock_path.read_text())
+    body = (root / "constitution/selected-articles.json").read_text()
+    digest = hashlib.sha256(body.encode()).hexdigest()
+    if digest != lock["sha256"]:
+        raise PackIntegrityError("constitution pack does not match its lock file")
+    existing = session.scalar(select(Act).where(Act.key == CONSTITUTION_KEY))
+    if existing and existing.pack_sha256 == digest:
+        return 0
+    if existing:
+        session.delete(existing)
+        session.flush()
+    pack = json.loads(body)
+    src = pack["source"]
+    session.add(Act(
+        key=CONSTITUTION_KEY, source_act_id=src["pdf_sha256"], title="The Constitution of India (selected Articles)",
+        act_number=None, act_year=None, enactment_date=None, commencement_date=None,
+        commencement_source_text="Not taken from source metadata; see Article 394 of the Constitution (not in this extract).",
+        repealed=False, territory="CENTRAL", legislative_history_html=None, source_url=src["handle_url"],
+        source_uuid=src["content_url"].split("/")[-2], retrieved_at=datetime.fromisoformat(pack["retrieved_at"]),
+        pack_sha256=digest,
+        provisions=[Provision(number=p["number"], order=float(i), title=p["title"], text=p["text"], source_html=p["text"],
+                              source_url=src["handle_url"], source_uuid=f"article-{p['number']}", sha256=p["sha256"])
+                    for i, p in enumerate(pack["provisions"])]))
+    return 1

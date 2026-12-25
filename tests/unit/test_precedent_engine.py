@@ -66,6 +66,7 @@ def test_search_respects_temporal_cutoff_and_exclusion(session):
 def test_supreme_court_decisions_bind_and_flags_are_raised(session):
     a = authority.classify(J(session, "kailash-nath-2015"))
     assert a.status == "binding" and "Article 141" in a.basis and "Only the ratio binds" in a.basis
+    assert "shall be binding on all courts within the territory of India" in a.basis   # quoted from the corpus, not from memory
     unknown = authority.classify(J(session, "fateh-chand-1963"))
     assert unknown.status == "binding" and any("Bench strength could not be read" in f for f in unknown.flags)
     old_statute = authority.classify(J(session, "lucknow-development-authority-1993"))
@@ -118,6 +119,6 @@ def test_judgment_api(client):
     assert {a["act_key"]: a["status"] for a in t["acts"]}["bsa-2023"] == "not_commenced"
     assert all(j["decision_date"] <= "2016-01-01" for j in t["judgments_decided_by_then"]) and t["judgments_decided_later"] > 0
     c = client.get("/legal/corpus").json()
-    assert c["acts"] == 20 and c["provisions"] == 1817 and c["judgments"] >= 16 and "Constitution of India" in c["not_in_corpus"]
+    assert c["acts"] == 20 and c["provisions"] == 1817 and c["constitutional_articles"] == 13 and c["judgments"] == 20
     r = client.post("/legal/citations/verify", json={"text": "See [2017] 3 SCR 153 and [2031] 1 SCR 5."}).json()
     assert [(x["status"], x["act_key"]) for x in r] == [("verified", "energy-watchdog-2017"), ("not_in_corpus", None)]

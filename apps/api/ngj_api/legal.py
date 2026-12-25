@@ -152,11 +152,19 @@ def corpus_status(session: Session = Depends(get_session)):
     import hashlib
     locks = {n: hashlib.sha256((LEGAL_DATA / "manifests" / n).read_bytes()).hexdigest()
              for n in ("statutes.lock.json", "judgments.lock.json") if (LEGAL_DATA / "manifests" / n).exists()}
-    acts = session.scalars(select(Act)).all()
-    return {"acts": len(acts), "provisions": session.scalar(select(func.count()).select_from(Provision)),
+    everything = session.scalars(select(Act)).all()
+    acts = [a for a in everything if a.key != "constitution-of-india"]
+    articles = session.scalar(select(func.count()).select_from(Provision).join(Provision.act).where(
+        Act.key == "constitution-of-india"))
+    locks |= {n: hashlib.sha256((LEGAL_DATA / "manifests" / n).read_bytes()).hexdigest()
+              for n in ("constitution.lock.json",) if (LEGAL_DATA / "manifests" / n).exists()}
+    return {"acts": len(acts),
+            "provisions": session.scalar(select(func.count()).select_from(Provision)) - articles,
+            "constitutional_articles": articles,
             "judgments": session.scalar(select(func.count()).select_from(Judgment)),
             "judgment_pages": session.scalar(select(func.count()).select_from(JudgmentPage)),
             "statutes_retrieved": {"earliest": min(a.retrieved_at for a in acts), "latest": max(a.retrieved_at for a in acts)} if acts else None,
             "lock_sha256": locks,
-            "not_in_corpus": ["Constitution of India", "Indian Evidence Act, 1872", "State tenancy Acts",
+            "not_in_corpus": ["The rest of the Constitution of India (only selected Articles are included)",
+                              "Indian Evidence Act, 1872", "State tenancy Acts",
                               "Schedules, Orders and Rules", "High Court, tribunal and consumer commission decisions"]}
