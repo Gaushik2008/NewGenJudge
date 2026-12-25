@@ -172,7 +172,7 @@ function Timeline() {
             <p className="muted mt-2">{t.limits}</p>
             <h2>Acts</h2>
             <Table head={['Act', 'Status on that date', 'Why']} empty="No Acts in the corpus."
-              rows={t.acts.map((a) => ({ key: a.act_key, cells: [<Link to={to({ tab: 'Acts', act: a.act_key })}>{a.title}</Link>, words(a.status), a.reason] }))} />
+              rows={t.acts.map((a) => ({ key: a.act_key, cells: [<Link to={to({ tab: 'Acts', act: a.act_key })}>{a.title}</Link>, words(a.status), <p>{a.reason}</p>] }))} />
             <h2>Judgments decided by then</h2>
             <p className="muted">{t.judgments_decided_later} in the corpus were decided later.</p>
             <Table head={['Title', 'Citation', 'Decided']} empty="No judgment in the corpus had been decided by this date."

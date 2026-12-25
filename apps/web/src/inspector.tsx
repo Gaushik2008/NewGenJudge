@@ -1,5 +1,7 @@
+import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { api } from './api'
 import type { CaseRef, Evidence, Refs, StatuteRef } from './types'
 import { Empty, Facts, Load, useGet, useParamLink, when } from './ui'
 
@@ -8,10 +10,24 @@ function Cite({ value, children }: { value: string; children: ReactNode }) {
   const to = useParamLink()
   return <Link to={to({ cite: value })} replace>{children}</Link>
 }
-export const StatuteCite = ({ s }: { s: StatuteRef }) => <Cite value={`s~${s.act_key}~${s.number}`}>{s.act_key} s.{s.number}</Cite>
-export const CaseCite = ({ j }: { j: CaseRef }) => (
-  <Cite value={`c~${j.key}~${j.scr_page ?? ''}`}>{j.key}{j.scr_page ? `, SCR p.${j.scr_page}` : ''}</Cite>
-)
+// Arguments carry only keys; the corpus lists give the human titles (cached, they do not change while open).
+function useTitles(path: '/legal/acts' | '/legal/judgments') {
+  return useQuery({
+    queryKey: [path], queryFn: () => api<{ key: string; title: string; citation?: string }[]>(path), staleTime: Infinity,
+  }).data
+}
+// The Constitution has Articles, not sections.
+const unit = (actKey: string) => (actKey === 'constitution-of-india' ? 'Art.' : 's.')
+export function StatuteCite({ s }: { s: StatuteRef }) {
+  const act = useTitles('/legal/acts')?.find((a) => a.key === s.act_key)
+  return <Cite value={`s~${s.act_key}~${s.number}`}>{act?.title ?? s.act_key}, {unit(s.act_key)} {s.number}</Cite>
+}
+export function CaseCite({ j }: { j: CaseRef }) {
+  const found = useTitles('/legal/judgments')?.find((x) => x.key === j.key)
+  return (
+    <Cite value={`c~${j.key}~${j.scr_page ?? ''}`}>{found ? `${found.title}, ${found.citation}` : j.key}{j.scr_page ? `, SCR p.${j.scr_page}` : ''}</Cite>
+  )
+}
 export const EvidenceCite = ({ caseId, id }: { caseId: string; id: number }) => <Cite value={`e~${caseId}~${id}`}>#{id}</Cite>
 
 export function Cites({ refs, caseId }: { refs: Refs; caseId: string }) {
@@ -35,7 +51,7 @@ export function ProvisionText({ act, number }: { act: string; number: string }) 
   return (
     <Load q={q}>{(p) => (
       <>
-        <h3>{p.act_title}, s. {p.number}: {p.title}</h3>
+        <h3>{p.act_title}, {unit(act)} {p.number}: {p.title}</h3>
         <Passage text={p.text} />
         <div className="mt-3">
           <Facts items={[['Source', <Source url={p.source_url} />], ['Verified on', p.verified_on], ['SHA-256', <code className="text-xs">{p.sha256}</code>]]} />
@@ -90,7 +106,7 @@ export function Inspector() {
   const [type, a, b = ''] = cite.split('~')
   return (
     <aside ref={ref} tabIndex={-1} aria-label="Citation inspector"
-      className={`fixed inset-y-0 right-0 z-10 flex flex-col border-l border-rule bg-paper shadow-inspector lg:static ${open ? 'w-full sm:w-96 lg:shrink-0' : 'w-auto'}`}>
+      className={`fixed inset-y-0 right-0 z-10 flex flex-col border-l border-rule bg-paper shadow-inspector min-[1500px]:static ${open ? 'w-full sm:w-96 min-[1500px]:shrink-0' : 'bottom-auto w-auto'}`}>
       <div className="flex items-center justify-between gap-2 border-b border-rule bg-panel px-3 py-1">
         {open && <span className="font-semibold">Source</span>}
         <span className="flex gap-1">

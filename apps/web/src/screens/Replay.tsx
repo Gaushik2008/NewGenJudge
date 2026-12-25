@@ -67,7 +67,7 @@ function Compare({ id }: { id: string }) {
           <Facts items={[['Citation', r.target.citation], ['Decided', r.target.decision_date], ['Court outcome', `${r.actual_outcome.disposition}. ${r.actual_outcome.summary}`], ['Our recommendation', r.our_recommendation]]} />
           <h2>Issue by issue</h2>
           <Table head={['Issue', 'Court held', 'Court favoured', 'Our state', 'Comparison']} empty="The packet records no issues."
-            rows={r.issues.map((i) => ({ key: i.id, cells: [`${i.id}: ${i.question}`, i.court_held, `Party ${i.court_favoured}`, STATE_TEXT[i.our_state] ?? words(i.our_state), i.comparison] }))} />
+            rows={r.issues.map((i) => ({ key: i.id, cells: [<p>{i.id}: {i.question}</p>, <p>{i.court_held}</p>, `Party ${i.court_favoured}`, STATE_TEXT[i.our_state] ?? words(i.our_state), i.comparison] }))} />
           <h2>Statutes the court applied</h2>
           <Table head={['Provision', 'Used by us']} empty="None recorded."
             rows={r.statutes.map((s) => ({ key: s.act_key + s.number, cells: [<StatuteCite s={s} />, yes(s.used_by_us)] }))} />

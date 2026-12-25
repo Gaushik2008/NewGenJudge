@@ -520,3 +520,30 @@ def test_reading_tasks_go_to_the_fast_model_and_argument_never_does(client, read
     real.complete(agent="x", system="s", user="u", schema=Issues, tier="fast")
     real.complete(agent="x", system="s", user="u", schema=Issues)
     assert sent == ["small", "big"]
+
+
+def test_unreachable_provider_fails_the_run_instead_of_stranding_it(client, ready_case, session, new_proceeding, monkeypatch):
+    from ngj.shared.config import get_settings
+    case_id, *_ = ready_case
+    s = get_settings()
+    monkeypatch.setattr(s, "llm_provider", "ollama")
+    monkeypatch.setattr(s, "llm_base_url", "http://127.0.0.1:9/v1")
+    monkeypatch.setattr(s, "llm_model", "none")
+    p = advance(session, new_proceeding(case_id))
+    assert p.status == "failed" and "cannot reach the model provider" in p.error and "report" not in (p.state or {})
+
+
+def test_a_budget_halt_resumes_only_with_a_larger_budget(client, ready_case, session, new_proceeding):
+    case_id, a, *_ = ready_case
+    pid = new_proceeding(case_id, token_budget=300)
+    assert advance(session, pid, MockProvider()).status == "halted_budget"
+    assert client.post(f"/proceedings/{pid}/resume", json={}, headers=a).status_code == 409
+    assert client.post(f"/proceedings/{pid}/resume", json={"token_budget": 500_000}, headers=a).status_code == 202
+    assert client.get(f"/proceedings/{pid}", headers=a).json()["status"] == "completed"
+
+
+def test_possessive_apostrophes_are_not_read_as_quotations():
+    from ngj.debate_engine import support
+    doc = {1: {"stance": "admitted", "text": "Invoice 17 for the website milestone, Rs. 30,000 payable on delivery."}}
+    r = support.assess("Advocate B's point about the website milestone ignores the party's own invoice.", "", doc)
+    assert "misquotation" not in r["kinds"]

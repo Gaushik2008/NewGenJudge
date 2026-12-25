@@ -14,17 +14,21 @@ export interface Evidence {
 }
 export interface StatuteRef { act_key: string; number: string }
 export interface CaseRef { key: string; scr_page?: number | null }
-export interface Refs { evidence_ids?: number[]; opposing_evidence_ids?: number[]; statutes?: StatuteRef[]; judgments?: CaseRef[] }
+export interface Support { level: 'lexical_support' | 'partial' | 'not_shown' | 'no_evidence_cited'; overlap: number; flags: string[]; kinds: string[] }
+export interface Refs { support?: Support; evidence_ids?: number[]; opposing_evidence_ids?: number[]; statutes?: StatuteRef[]; judgments?: CaseRef[] }
 export interface Argument {
-  ref: string; side: Side; round: number; kind: string; issue_id: string; claim: string; basis: string; refs: Refs
+  ref: string; side: Side; stage: string; round: number; kind: string; issue_id: string; claim: string; basis: string; refs: Refs
   responds_to: string | null; ground: string | null; outcome: string | null; reasoning: string; weaknesses: string[]
   uncertainty: string; verification: string
 }
-export interface Question { id: string; to_side: Side; question: string; why: string; answer: string | null }
+export interface Question { id: string; to_side: Side; question: string; why: string; answer: string | null; source?: string }
+export type Mode = 'express' | 'standard' | 'comprehensive'
+export interface Modes { modes: Record<Mode, { target: string; stages: string[]; model_calls: string; performs: string[]; omits: string[] }>; always_on: string[] }
+export interface ProceedingEvent { id: number; type: string; payload: { stage?: string; agent?: string; seconds?: number; tokens?: number; problems?: string[]; status?: string; waiting_for?: string }; at: string }
 export interface Summary {
   id: string; case_id: string; kind: string; parent_id: string | null; status: string; stage: string | null; stages: string[]
   error: string | null; provider: string | null; model: string | null; tokens_used: number; labels: string[]; round: number
-  questions: Question[]; created_at: string; updated_at: string; has_report: boolean
+  questions: Question[]; mode: Mode; created_at: string; updated_at: string; has_report: boolean
 }
 export interface Finding extends Refs {
   issue_id: string; state: string; reasoning: string; burden: string; unresolved: string[]; guards: string[]; argument_ids: string[]
@@ -34,6 +38,8 @@ export interface Opening { position: string; requested_resolution: string; known
 export interface Closing { summary: string; concessions: string[]; disputed_facts: string[]; requested_resolution: string; uncertainty: string }
 export interface Proceeding extends Summary {
   state: {
+    timeline: null | { ambiguous: unknown[]; contradictions: string[]; clarifications: string[] }
+    usage: null | Record<string, { calls: number; tokens: number; seconds: number; repairs?: number }>
     jurisdiction: null | {
       forums: { forum: string; why: string; check: string | null; provisions: Pointer[] }[]
       limitation: { rule: string; status: string; assumption: string; last_day?: string; provision?: Pointer }[]

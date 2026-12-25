@@ -33,7 +33,7 @@ export function Overview() {
       <ErrorText error={procs.error} />
       {procs.pending && !cases.error ? <Skeleton /> : (
         <Table head={['Case', 'Kind', 'Completed']} empty="Completed proceedings will appear here once you start one from a case."
-          rows={done.map(({ item: p, case: c }) => ({ key: p.id, cells: [<ProceedingLink p={p.id}>{c.title}</ProceedingLink>, words(p.kind), when(p.updated_at)] }))} />
+          rows={done.map(({ item: p, case: c }) => ({ key: p.id, cells: [<ProceedingLink p={p.id}>{c.title}</ProceedingLink>, `${words(p.kind)}, ${p.mode}`, when(p.updated_at)] }))} />
       )}
       <h2>Legal corpus</h2>
       <Load q={corpus}>{(c) => (

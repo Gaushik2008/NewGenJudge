@@ -9,13 +9,14 @@ export const sideOf = (role: string): Side | null => (role.endsWith('_a') ? 'A' 
 export const isParty = (role: string) => role.startsWith('party_')
 export const money = (v: number | string | null) => (v === null ? 'not stated' : `Rs ${Number(v).toLocaleString('en-IN')}`)
 /** API timestamps are UTC without a zone suffix. */
-export const when = (s: string) => new Date(/Z|[+-]\d\d:\d\d$/.test(s) ? s : `${s}Z`).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+export const instant = (s: string) => new Date(/Z|[+-]\d\d:\d\d$/.test(s) ? s : `${s}Z`)
+export const when = (s: string) => instant(s).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
 export const isLive = (status?: string) => status === 'queued' || status === 'running' || status === 'cancel_requested'
 export const STATE_TEXT: Record<string, string> = {
   a_better_supported: "Party A's position is better supported", b_better_supported: "Party B's position is better supported",
   both_partially_supported: 'Both positions are partly supported', insufficient_evidence: 'Insufficient evidence (no view taken)',
   legal_uncertainty: 'Material legal uncertainty (no view taken)', jurisdictional_uncertainty: 'Jurisdictional uncertainty (no view taken)',
-  settlement_may_be_appropriate: 'Voluntary settlement may be appropriate', legal_review_required: 'Qualified legal review required',
+  settlement_may_be_appropriate: 'Voluntary settlement may be appropriate', legal_review_required: 'Qualified legal review required (no view taken)',
   outside_scope: 'Outside supported scope',
 }
 

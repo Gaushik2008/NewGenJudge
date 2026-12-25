@@ -143,7 +143,10 @@ def get_provider():
         effort = s.llm_reasoning_effort or ("none" if s.llm_provider == "ollama" else "")
         provider = OpenAICompatible(s.llm_base_url, s.llm_model, s.llm_api_key, reasoning_effort=effort,
                                     fast_model=s.llm_model_fast)
-        available = provider.models()
+        try:
+            available = provider.models()
+        except (httpx.HTTPError, ValueError, KeyError) as exc:  # unreachable provider must fail the run, not strand it
+            raise LLMError(f"cannot reach the model provider at {s.llm_base_url}: {type(exc).__name__}") from exc
         if not available:
             raise LLMError("the configured provider lists no models")
         if not provider.model:

@@ -2,9 +2,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { api } from '../api'
-import { CaseCite, Cites, StatuteCite } from '../inspector'
-import type { Argument, Case, Evidence, Proceeding, Side, Summary } from '../types'
-import { Act, Check, Empty, ErrorText, Exports, Field, Form, Load, Notice, ProceedingLink, STATE_TEXT, Skeleton, Table, Tabs, isLive, isParty, sideOf, useGet, usePerCase, when, words } from '../ui'
+import { CaseCite, Cites, EvidenceCite, StatuteCite } from '../inspector'
+import type { Argument, Case, Evidence, Proceeding, ProceedingEvent, Side, Summary } from '../types'
+import { Act, Check, Empty, ErrorText, Exports, Field, Form, Load, Notice, ProceedingLink, STATE_TEXT, Skeleton, Table, Tabs, instant, isLive, isParty, sideOf, useGet, usePerCase, when, words } from '../ui'
 
 export function CourtroomList() {
   const cases = useGet<Case[]>('/cases')
@@ -14,10 +14,10 @@ export function CourtroomList() {
       <h1>Courtroom</h1>
       <ErrorText error={cases.error ?? all.error} />
       {cases.error ? null : all.pending ? <Skeleton /> : (
-        <Table head={['Case', 'Kind', 'Status', 'Stage', 'Started']}
+        <Table head={['Case', 'Kind', 'Mode', 'Status', 'Stage', 'Started']}
           empty="Your proceedings will appear here. Start one from a case's Proceedings tab, or run a Historical Replay."
           rows={[...all.rows].sort((a, b) => b.item.created_at.localeCompare(a.item.created_at)).map(({ item: p, case: c }) => ({
-            key: p.id, cells: [<ProceedingLink p={p.id}>{c.title}</ProceedingLink>, words(p.kind), words(p.status), words(p.stage) || 'not started', when(p.created_at)] }))} />
+            key: p.id, cells: [<ProceedingLink p={p.id}>{c.title}</ProceedingLink>, words(p.kind), p.mode, words(p.status), words(p.stage) || 'not started', when(p.created_at)] }))} />
       )}
     </div>
   )
@@ -51,11 +51,12 @@ function Room({ p, args, argsError }: { p: Proceeding; args: Argument[] | undefi
   return (
     <div className="flex flex-col lg:h-full">
       <h1 className="mb-1">{c.data?.title ?? 'Courtroom'}</h1>
-      <p className="muted mb-2">
-        {words(p.kind)}, {words(p.status)}, round {p.round}. {p.model && `Model ${p.model}, ${p.tokens_used.toLocaleString('en-IN')} tokens. `}
+      <p className="muted mb-2 max-w-none">
+        {words(p.kind)}, {p.mode} mode, {words(p.status)}, round {p.round}. {p.model && `Model ${p.model}, ${p.tokens_used.toLocaleString('en-IN')} tokens. `}
         <Link to={`/cases/${p.case_id}?tab=Proceedings`}>Back to case</Link>
         {p.parent_id && <> . <ProceedingLink p={p.parent_id}>Original proceeding</ProceedingLink></>}
       </p>
+      {isLive(p.status) ? <Live p={p} /> : <Stopped p={p} party={!!c.data && isParty(c.data.my_role)} />}
       <div className="lg:hidden"><Tabs tabs={COLUMNS} value={tab} onChange={setTab} /></div>
       <div className="grid min-h-0 flex-1 divide-rule border-t border-rule lg:grid-cols-3 lg:grid-rows-1 lg:divide-x">
         {column('Advocate A', advocate('A'))}
@@ -64,6 +65,74 @@ function Room({ p, args, argsError }: { p: Proceeding; args: Argument[] | undefi
       </div>
     </div>
   )
+}
+
+/** Shown while queued or running: the stage in words, elapsed time, tokens and the latest events. */
+function Live({ p }: { p: Proceeding }) {
+  const qc = useQueryClient()
+  const key = [`/proceedings/${p.id}/events`]
+  const events = useQuery({
+    queryKey: key, refetchInterval: 2000,
+    queryFn: async () => {
+      const seen = qc.getQueryData<ProceedingEvent[]>(key) ?? []
+      const more = await api<ProceedingEvent[]>(`${key[0]}?after=${seen.at(-1)?.id ?? 0}`)
+      return [...seen, ...more].slice(-4)
+    },
+  })
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [])
+  const s = Math.max(0, Math.floor((now - instant(p.created_at).getTime()) / 1000))
+  return (
+    <section aria-label="Live status" className="mb-2 border-t border-rule pt-1 text-sm">
+      <p>
+        <strong role="status">{p.status === 'running' ? `Now at the ${words(p.stage)} stage` : words(p.status)}</strong>.
+        {' '}Elapsed {Math.floor(s / 60)} min {s % 60} s. {p.tokens_used.toLocaleString('en-IN')} tokens used.
+      </p>
+      <ul className="muted">{events.data?.map((e) => <li key={e.id}>{eventText(e)}</li>)}</ul>
+      <ErrorText error={events.error} />
+    </section>
+  )
+}
+
+function eventText({ type, payload: x }: ProceedingEvent) {
+  if (type === 'agent.completed') return `${x.agent} finished in ${x.seconds} s, ${x.tokens?.toLocaleString('en-IN')} tokens`
+  if (type === 'reference.rejected') return `Reference refused: ${x.problems?.join('; ')}`
+  return `${words(type.replaceAll('.', ' '))}${x.stage ? `: ${words(x.stage)}` : ''}`
+}
+
+/** Why a run is not moving, and the action that helps. */
+function Stopped({ p, party }: { p: Proceeding; party: boolean }) {
+  const caseLink = <Link to={`/cases/${p.case_id}`}>case</Link>
+  const stage = words(p.stage)
+  const text: Record<string, React.ReactNode> = {
+    failed: <>Failed at the {stage} stage. Nothing was invented for the failed stage, and earlier stages are kept. Resume tries that stage again.</>,
+    halted: <>Halted at the {stage} stage. This is final. Put right what is described on the {caseLink}, then start a new proceeding.</>,
+    halted_budget: <>The token budget ran out at the {stage} stage. Earlier stages are kept. Start a new proceeding from the {caseLink}.</>,
+    waiting_consent: <>Waiting for consent. Every party must give it on the {caseLink}, then resume.</>,
+    waiting_submission: <>Waiting for Party A's submission. Add it on the {caseLink}, then resume.</>,
+    waiting_human: <>Paused for answers to cross-examination questions, under Cross-examination in the Bench column.</>,
+    cancelled: <>Cancelled. This is final. Start a new proceeding from the {caseLink}.</>,
+  }
+  if (!text[p.status]) return null
+  return (
+    <Notice>
+      <p><strong>{text[p.status]}</strong></p>
+      {p.error && <p role="alert">{p.error}</p>}
+      {party && ['failed', 'waiting_consent', 'waiting_submission'].includes(p.status) && (
+        <p className="mt-1"><Act run={() => api(`/proceedings/${p.id}/resume`, 'POST', {})}>Resume</Act></p>
+      )}
+    </Notice>
+  )
+}
+
+const basisLabel = (a: Argument) => {
+  const level = a.refs.support?.level ?? 'no_evidence_cited'
+  if (a.basis === 'allegation') return level === 'no_evidence_cited' ? 'Allegation: no evidence cited' : 'Allegation: cited documents do not appear to address it'
+  if (a.basis === 'evidence') return {
+    lexical_support: 'Evidence-based: cited documents address the claim', partial: 'Evidence cited, support only partly shown',
+    not_shown: 'Evidence cited, support not shown', no_evidence_cited: 'Stated as evidence, but no evidence cited',
+  }[level]
+  return a.basis === 'law' ? 'Point of law: authority cited' : 'Inference: not stated by any document or authority'
 }
 
 const Bullets = ({ title, items }: { title: string; items: string[] | undefined }) =>
@@ -84,19 +153,23 @@ function Advocate({ p, side, args, error }: { p: Proceeding; side: Side; args: A
           {!!o.adverse_authorities?.length && <><h3>Authority against this side</h3><ul className="ruled">{o.adverse_authorities.map((j, i) => <li key={i}><CaseCite j={j} /></li>)}</ul></>}
         </>
       )}
-      {[['Opening', 'opening'], ['Challenges', 'challenge'], ['Rebuttals', 'rebuttal']].map(([title, kind]) => {
-        const rows = args.filter((a) => a.kind === kind)
+      {[['Opening', 'opening'], ['Challenges', 'challenge'], ['Rebuttals', 'rebuttal'], ['ReverseTrial: this case as prepared by the other advocate', 'reverse']].map(([title, kind]) => {
+        // reversed openings are a test of the case, not this advocate's own words
+        const rows = args.filter((a) => (kind === 'reverse' ? a.stage === 'reverse' : a.stage !== 'reverse' && a.kind === kind))
         return rows.length ? (
           <div key={kind}>
             <h3>{title}</h3>
             <ul className="ruled">
               {rows.map((a) => (
                 <li key={a.ref} id={a.ref}>
-                  <p className="muted">{a.ref}, issue {a.issue_id}, basis {words(a.basis)}{a.responds_to && `, answers ${a.responds_to}`}{a.ground && ` (${words(a.ground)})`}</p>
+                  <p className="muted">{a.ref}, issue {a.issue_id}{a.responds_to && `, answers ${a.responds_to}`}{a.ground && ` (${words(a.ground)})`}</p>
+                  <p className={`font-semibold ${a.basis === 'evidence' || a.basis === 'law' ? '' : 'text-burgundy'}`}>{basisLabel(a)}</p>
+                  {a.verification === 'downgraded' && <p className="font-semibold text-burgundy">Downgraded by reference checks <span className="muted font-normal">(reasons: References the system refused, in Bench)</span></p>}
+                  {a.refs.support?.flags.map((x, i) => <p key={i} className="error">{x}</p>)}
                   <p>{a.claim}</p>
                   {a.reasoning && <p className="text-sm">{a.reasoning}</p>}
                   {a.weaknesses?.map((w, i) => <p key={i} className="text-sm">Weakness: {w}</p>)}
-                  <p className="muted">{a.outcome && `Outcome: ${words(a.outcome)}. `}References: {words(a.verification)}. Uncertainty: {a.uncertainty}.</p>
+                  <p className="muted">{a.outcome && `Outcome: ${words(a.outcome)}. `}Uncertainty: {a.uncertainty}.</p>
                   <Cites refs={a.refs} caseId={p.case_id} />
                 </li>
               ))}
@@ -126,21 +199,20 @@ function Bench({ p, c }: { p: Proceeding; c: Case | undefined }) {
   return (
     <>
       {p.labels.map((l) => <Notice key={l}><strong>{l}</strong></Notice>)}
-      {p.error && <Notice><span role="alert">{p.error}</span></Notice>}
-      {p.status.startsWith('waiting_') && p.status !== 'waiting_human' && (
-        <Notice>Waiting for {words(p.status.slice(8))}. Complete it on the <Link to={`/cases/${p.case_id}`}>case</Link>, then resume below.</Notice>
-      )}
       <h3>Stages</h3>
-      <ol className="list-decimal pl-6 text-sm">
+      <ol className="list-inside list-decimal gap-x-3 text-sm sm:columns-2">
         {p.stages.map((st, i) => {
-          const current = i === at && p.status !== 'completed'
-          return <li key={st} aria-current={current ? 'step' : undefined} className={current ? 'bg-navy-tint font-semibold text-navy' : i <= at ? '' : 'text-muted'}>{words(st)}{current && ` (${words(p.status)})`}</li>
+          const done = p.status === 'completed' || i < at
+          const current = !done && i === at
+          return <li key={st} aria-current={current ? 'step' : undefined} className={current ? 'bg-navy-tint font-semibold text-navy' : done ? '' : 'text-muted'}>{words(st)}: {done ? 'done' : current ? `current (${words(p.status)})` : 'pending'}</li>
         })}
       </ol>
-      <p className="sr-only" role="status">{words(p.status)} {words(p.stage)}</p>
       {s.debate_ended && <p className="muted">Debate ended: {s.debate_ended.reason}.</p>}
 
       {!!s.issues?.length && <><h3>Issues</h3><ul className="ruled">{s.issues.map((i) => <li key={i.id}><strong>{i.id}</strong> {i.question}</li>)}</ul></>}
+
+      {!!s.timeline?.contradictions.length && <><h3>Date contradictions</h3><ul className="ruled">{s.timeline.contradictions.map((x, i) => <li key={i} className="text-burgundy">{x}</li>)}</ul></>}
+      <Bullets title="Dates needing clarification" items={s.timeline?.clarifications} />
 
       {!!p.questions.length && (
         <>
@@ -148,7 +220,7 @@ function Bench({ p, c }: { p: Proceeding; c: Case | undefined }) {
           <ul className="ruled">
             {p.questions.map((q) => (
               <li key={q.id}>
-                <p className="muted">{q.id}, to Party {q.to_side}</p>
+                <p className="muted">{q.id}, to Party {q.to_side}{q.source === 'temporal_engine' && ', date clarification'}</p>
                 <p>{q.question}</p>
                 {q.why && <p className="muted">Why asked: {q.why}</p>}
                 {q.answer ? <p><strong>Answer:</strong> {q.answer}</p>
@@ -193,7 +265,7 @@ function Bench({ p, c }: { p: Proceeding; c: Case | undefined }) {
               <li key={k}>
                 <p>Party {k}'s case was re-prepared by {x.prepared_by}.</p>
                 {([['Used only in reversal', x.used_only_in_reversal], ['Used only originally', x.used_only_originally]] as const).map(([t, v]) => (
-                  <p key={t} className="text-sm">{t}: {Object.values(v).flat().map(String).join(', ') || 'nothing'}</p>
+                  <div key={t} className="text-sm">{t}: <Used v={v} caseId={p.case_id} /></div>
                 ))}
                 {x.weaknesses_named_in_reversal.map((w, i) => <p key={i} className="text-sm">Weakness named: {w}</p>)}
               </li>
@@ -211,6 +283,8 @@ function Bench({ p, c }: { p: Proceeding; c: Case | undefined }) {
             {s.assessment.findings.map((f) => (
               <li key={f.issue_id}>
                 <p><strong>{f.issue_id}: {STATE_TEXT[f.state] ?? words(f.state)}</strong></p>
+                {ABSTAIN.includes(f.state) && <p className="font-semibold text-burgundy">No view taken on this issue.</p>}
+                {f.support?.level === 'not_shown' && <p className="error">Evidence cited, support not shown</p>}
                 <p>{f.reasoning}</p>
                 {f.burden && <p className="text-sm">Burden: {f.burden}</p>}
                 {f.unresolved.map((u, i) => <p key={i} className="text-sm">Unresolved: {u}</p>)}
@@ -272,6 +346,14 @@ function Bench({ p, c }: { p: Proceeding; c: Case | undefined }) {
       )}
 
       <Actions p={p} c={c} party={party} final={final} />
+
+      {s.usage && (
+        <>
+          <h3>Model usage</h3>
+          <Table head={['Agent', 'Calls', 'Tokens', 'Seconds', 'Repairs']} num={[1, 2, 3, 4]} empty="No model was called."
+            rows={Object.entries(s.usage).map(([agent, u]) => ({ key: agent, cells: [agent, u.calls, u.tokens.toLocaleString('en-IN'), u.seconds, u.repairs ?? 0] }))} />
+        </>
+      )}
     </>
   )
 }
@@ -284,6 +366,17 @@ function Verify({ id }: { id: string }) {
       {r && <p role="status" className={r.intact ? 'muted' : 'error'}>{r.intact ? `Intact. SHA-256 ${r.recorded}` : 'The stored report does not match its recorded hash.'}</p>}
     </div>
   )
+}
+
+const ABSTAIN = ['insufficient_evidence', 'legal_uncertainty', 'jurisdictional_uncertainty', 'legal_review_required']
+
+function Used({ v, caseId }: { v: Record<string, unknown[]>; caseId: string }) {
+  const items = [
+    ...(v.evidence ?? []).map((id) => <EvidenceCite key={`e${id}`} caseId={caseId} id={id as number} />),
+    ...(v.statutes ?? []).map((x) => { const [act_key, number] = String(x).split(' s.'); return <StatuteCite key={`s${x}`} s={{ act_key, number }} /> }),
+    ...(v.judgments ?? []).map((key) => <CaseCite key={`c${key}`} j={{ key: String(key) }} />),
+  ]
+  return items.length ? <span className="inline-flex flex-wrap gap-x-3">{items}</span> : <>nothing</>
 }
 
 const GROUNDS = ['incorrect_facts', 'missing_evidence', 'misread_contract', 'wrong_statute', 'inapplicable_precedent', 'overlooked_authority',
@@ -304,7 +397,7 @@ function Actions({ p, c, party, final }: { p: Proceeding; c: Case | undefined; p
       <h3>Actions</h3>
       {p.has_report && <><p className="muted">Export report</p><Exports p={p.id} /><Verify id={p.id} /></>}
       {p.kind === 'replay' && p.status === 'completed' && <p><Link to={`/replay?p=${p.id}`}>Compare with the actual judgment</Link></p>}
-      {party && !final && p.status !== 'running' && p.status !== 'waiting_human' && <Act run={() => api(`${path}/resume`, 'POST', {})}>Resume</Act>}{' '}
+      {party && p.status === 'queued' && <Act run={() => api(`${path}/resume`, 'POST', {})}>Resume</Act>}{' '}
       {party && !final && <Act variant="btn-danger" confirm="Stop this proceeding?" run={() => api(`${path}/cancel`, 'POST')}>Cancel proceeding</Act>}
       {child && (
         <details className="my-2 border-t border-rule pt-2">

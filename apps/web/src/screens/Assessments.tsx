@@ -22,7 +22,7 @@ export function Assessments() {
       <ErrorText error={cases.error ?? all.error} />
       {cases.error ? null : all.pending ? <Skeleton /> : (
         <Table head={['Case', 'Kind', 'Completed', 'Findings', 'Export']} empty="Completed assessments will appear here once a proceeding you start has finished."
-          rows={done.map(({ item: p, case: c }, i) => ({ key: p.id, cells: [<ProceedingLink p={p.id}>{c.title}</ProceedingLink>, words(p.kind), when(p.updated_at), findings(i),
+          rows={done.map(({ item: p, case: c }, i) => ({ key: p.id, cells: [<ProceedingLink p={p.id}>{c.title}</ProceedingLink>, `${words(p.kind)}, ${p.mode}`, when(p.updated_at), findings(i),
             p.has_report ? <Exports p={p.id} /> : 'No report'] }))} />
       )}
     </div>

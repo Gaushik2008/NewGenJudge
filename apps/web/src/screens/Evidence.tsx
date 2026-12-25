@@ -19,7 +19,7 @@ export function EvidenceAll() {
         <Table head={['Title', 'Case', 'Kind', 'From', 'SHA-256', 'Other side']}
           empty="Documents from all your cases will appear here. Open a case and upload one under its Evidence tab."
           rows={all.rows.map(({ item: e, case: c }) => ({ key: e.id, cells: [
-            <Link to={`/cases/${c.id}?tab=Evidence&ev=${e.id}`}>#{e.id} {e.title}</Link>, c.title, words(e.kind), `Party ${e.side}`,
+            <Link to={`/cases/${c.id}?tab=Evidence&ev=${e.id}`}>#{e.id} {e.title}</Link>, <p>{c.title}</p>, words(e.kind), <span className="whitespace-nowrap">Party {e.side}</span>,
             <Copy value={e.sha256} />, e.other_side_stance ?? 'not stated'] }))} />
       )}
     </div>

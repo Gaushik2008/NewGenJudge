@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { api } from '../api'
 import { EvidenceCite } from '../inspector'
-import type { Case, Summary } from '../types'
+import type { Case, Mode, Modes, Summary } from '../types'
 import { Act, Check, Copy, Empty, Facts, Field, Form, Load, Notice, ProceedingLink, Table, Tabs, isLive, isParty, money, sideOf, useGet, useTab, when, words } from '../ui'
 import { EvidencePanel } from './Evidence'
 import { Calculations, Settlement } from './Resolution'
@@ -122,40 +122,82 @@ function Submissions({ c }: { c: Case }) {
   )
 }
 
+const dateNote = (r: { problem: string | null; alternative: string | null }) =>
+  r.alternative ? `unclear: could also be ${r.alternative}`
+    : r.problem === 'two_digit_year' ? 'two-digit year: cannot be fixed'
+      : r.problem === 'invalid_date' ? 'not a real calendar date'
+        : `unclear: ${words(r.problem)}`
+
 function Chronology({ c }: { c: Case }) {
-  const q = useGet<{ date: string; evidence_id: number; evidence_title: string; side: string; snippet: string }[]>(`/cases/${c.id}/chronology`)
+  const q = useGet<{ date: string | null; raw: string | null; role: string | null; problem: string | null; alternative: string | null; evidence_id: number; evidence_title: string; side: string; snippet: string }[]>(`/cases/${c.id}/chronology`)
   return (
     <Load q={q}>{(rows) => (
-      <Table head={['Date', 'Evidence', 'Side', 'Passage']} empty="Dates found in uploaded evidence will appear here. Upload a document under Evidence."
-        rows={rows.map((r, i) => ({ key: i, cells: [<span className="whitespace-nowrap">{r.date}</span>,
-          <><EvidenceCite caseId={c.id} id={r.evidence_id} /> {r.evidence_title}</>, `Party ${r.side}`, r.snippet] }))} />
+      <Table head={['Date', 'As written', 'Role', 'Evidence', 'Side', 'Passage']} empty="Dates found in uploaded evidence will appear here. Upload a document under Evidence."
+        rows={rows.map((r, i) => ({ key: i, cells: [
+          <>
+            <span className="whitespace-nowrap">{r.date ?? 'not fixed'}</span>
+            {r.problem && <p className="error">{dateNote(r)}</p>}
+          </>,
+          <span className="whitespace-nowrap">{r.raw ?? ''}</span>, r.role && r.role !== 'unspecified' ? r.role : 'not stated',
+          <><EvidenceCite caseId={c.id} id={r.evidence_id} /> {r.evidence_title}</>, <span className="whitespace-nowrap">Party {r.side}</span>,
+          <p className="min-w-56">{r.snippet}</p>] }))} />
     )}</Load>
   )
 }
 
 function Proceedings({ c }: { c: Case }) {
   const q = useGet<Summary[]>(`/cases/${c.id}/proceedings`)
-  const navigate = useNavigate()
   return (
     <>
       <Load q={q}>{(rows) => (
-        <Table head={['Started', 'Kind', 'Status', 'Stage', '']} empty="Proceedings will appear here once a party starts one below."
-          rows={[...rows].reverse().map((p) => ({ key: p.id, cells: [when(p.created_at), words(p.kind),
+        <Table head={['Started', 'Kind', 'Mode', 'Status', 'Stage', '']} empty="Proceedings will appear here once a party starts one below."
+          rows={[...rows].reverse().map((p) => ({ key: p.id, cells: [when(p.created_at), words(p.kind), p.mode,
             isLive(p.status) ? `${words(p.status)}…` : words(p.status), words(p.stage) || 'not started', <ProceedingLink p={p.id}>Open in Courtroom</ProceedingLink>] }))} />
       )}</Load>
       {isParty(c.my_role) && (
         <>
           <h2>Start a proceeding</h2>
-          <Form submit="Start proceeding" reset={false} onSubmit={async (d) => {
-            const p = await api<Summary>(`/cases/${c.id}/proceedings`, 'POST', { max_rounds: Number(d.get('max_rounds')), skip_human: d.has('skip_human') })
-            navigate(`/proceedings/${p.id}`)
-          }}>
-            <Field label="Maximum debate rounds"><select name="max_rounds" defaultValue="2">{[1, 2, 3, 4].map((n) => <option key={n}>{n}</option>)}</select></Field>
-            <Check name="skip_human" label="Do not wait for answers to cross-examination questions" />
-          </Form>
+          <StartForm caseId={c.id} />
         </>
       )}
     </>
+  )
+}
+
+function StartForm({ caseId }: { caseId: string }) {
+  const navigate = useNavigate()
+  const modes = useGet<Modes>('/modes')
+  const [mode, setMode] = useState<Mode>('comprehensive')
+  return (
+    <Load q={modes}>{({ modes: all, always_on }) => (
+      <Form submit="Start proceeding" reset={false} onSubmit={async (d) => {
+        const p = await api<Summary>(`/cases/${caseId}/proceedings`, 'POST', { mode, max_rounds: Number(d.get('max_rounds') ?? 2), skip_human: d.has('skip_human') })
+        navigate(`/proceedings/${p.id}`)
+      }}>
+        <fieldset>
+          <legend className="muted mb-1">Mode</legend>
+          <div className="flex flex-wrap gap-x-4">
+            {(Object.keys(all) as Mode[]).map((m) => (
+              <label key={m} className="flex items-start gap-2"><input type="radio" name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} />{m}</label>
+            ))}
+          </div>
+        </fieldset>
+        <section aria-label="What this mode does">
+          <Facts items={[
+            ['Target', all[mode].target], ['Model calls', all[mode].model_calls],
+            ['Performs', <ul>{all[mode].performs.map((x) => <li key={x}>{x}</li>)}</ul>],
+            ['Omits', all[mode].omits.length ? <ul>{all[mode].omits.map((x) => <li key={x}>{x}</li>)}</ul> : 'Nothing'],
+            ['Always on', <ul>{always_on.map((x) => <li key={x}>{x}</li>)}</ul>],
+          ]} />
+        </section>
+        {mode === 'comprehensive' && (
+          <>
+            <Field label="Maximum debate rounds"><select name="max_rounds" defaultValue="2">{[1, 2, 3, 4].map((n) => <option key={n}>{n}</option>)}</select></Field>
+            <Check name="skip_human" label="Do not wait for answers to cross-examination questions" />
+          </>
+        )}
+      </Form>
+    )}</Load>
   )
 }
 
@@ -165,8 +207,8 @@ function Audit({ c }: { c: Case }) {
   return (
     <Load q={q}>{(rows) => (
       <Table head={['When', 'Event', 'By', 'Detail', 'Hash']} empty="Every action on this case is recorded here."
-        rows={rows.map((e) => ({ key: e.id, cells: [when(e.at), words(e.type.replaceAll('.', ': ')), who(e.actor_id),
-          Object.entries(e.data ?? {}).map(([k, v]) => `${words(k)}: ${typeof v === 'object' ? JSON.stringify(v) : String(v)}`).join(', '),
+        rows={rows.map((e) => ({ key: e.id, cells: [<span className="whitespace-nowrap">{when(e.at)}</span>, words(e.type.replaceAll('.', ': ')), who(e.actor_id),
+          Object.entries(e.data ?? {}).map(([k, v]) => `${words(k)}: ${typeof v === 'object' ? JSON.stringify(v) : /^[0-9a-f]{64}$/.test(String(v)) ? `${String(v).slice(0, 12)}…` : words(String(v))}`).join(', '),
           <Copy value={e.hash} />] }))} />
     )}</Load>
   )

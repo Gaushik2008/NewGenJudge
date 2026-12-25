@@ -9,7 +9,7 @@ export default defineConfig({
   testDir: 'e2e', timeout: 60_000, workers: 1, reporter: 'line',
   use: { baseURL: 'http://localhost:5183' },
   webServer: [
-    { command: 'rm -rf var/e2e.db var/e2e-storage && uv run alembic upgrade head && uv run python scripts/load_legal_data.py && uv run uvicorn ngj_api.main:app --port 8765',
+    { command: 'rm -rf var/e2e.db var/e2e-storage && uv run alembic upgrade head && uv run python scripts/load_legal_data.py && uv run uvicorn e2e_api:app --app-dir apps/web/e2e --port 8765',
       cwd: '../..', env, url: `${API}/ready`, timeout: 120_000, reuseExistingServer: false },
     { command: 'pnpm exec vite --port 5183 --strictPort', env: { NGJ_API_URL: API }, url: 'http://localhost:5183', reuseExistingServer: false },
   ],

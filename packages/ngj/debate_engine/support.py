@@ -18,7 +18,8 @@ from decimal import Decimal, InvalidOperation
 
 from ngj.legal_engine.search import tokens
 
-_QUOTE = re.compile(r"[\"“']([^\"”']{12,300})[\"”']")
+# Double and curly quotes only: a straight apostrophe is far more often a possessive than a quotation mark.
+_QUOTE = re.compile(r"[\"“]([^\"“”]{12,300})[\"”]")
 _AMOUNT = re.compile(r"(?:Rs\.?|INR|₹)\s*([\d,]+(?:\.\d{1,2})?)", re.IGNORECASE)
 _QUALIFIERS = re.compile(r"^\W*(?:\w+\W+){0,4}?(not|unless|except|provided|only if|subject to|but|however|save)\b", re.IGNORECASE)
 _GENERIC = frozenset(["party", "parties", "contract", "agreement", "claim", "claims", "evidence", "document", "documents", "amount", "payment", "paid", "pay", "entitled", "case", "issue", "under", "law", "legal", "act", "section", "court"])

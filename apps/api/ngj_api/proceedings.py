@@ -168,6 +168,7 @@ def answer(proceeding_id: str, body: Answer, tasks: BackgroundTasks, user: User 
 
 class Resume(BaseModel):
     close_questions: bool = False
+    token_budget: int | None = Field(None, ge=1_000, le=5_000_000)
 
 
 @router.post("/proceedings/{proceeding_id}/resume", status_code=202)
@@ -176,6 +177,11 @@ def resume(proceeding_id: str, body: Resume, tasks: BackgroundTasks, user: User 
     p, _ = _load(session, proceeding_id, user, PARTIES)
     if p.status in FINAL or p.status == "running":
         raise HTTPException(409, f"Cannot resume a proceeding that is {p.status}")
+    if p.status == "halted_budget":
+        if body.token_budget is None or body.token_budget <= p.tokens_used:
+            raise HTTPException(409, f"This run stopped at its token budget ({p.tokens_used} used). "
+                                     "Resume with a larger token_budget to continue.")
+        p.options = {**p.options, "token_budget": body.token_budget}
     if body.close_questions:
         p.state = {**p.state, "questions_closed": True}
     p.status = "queued"
