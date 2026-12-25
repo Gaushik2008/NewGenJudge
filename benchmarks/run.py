@@ -145,13 +145,14 @@ def temporal() -> dict:
 def evidence_support() -> dict:
     sys.path.insert(0, "benchmarks/support")
     import evaluate
-    return {"held_out": evaluate.run("cases-test.jsonl"), "original": evaluate.run("cases.jsonl"),
-            "protocol": "The held-out set (cases-test.jsonl) was written before the negation, condition, date, payment, inference and "
-                        "ambiguity checks existed. It was scored once, general defects were fixed against the original set, and it was "
-                        "scored again; its failures have therefore been seen and it is no longer untouched. Both sets were written and "
-                        "labelled by the system's authors, not by an independent annotator.",
+    return {"held_out": evaluate.run("cases-test.jsonl"), "original": evaluate.run("cases.jsonl"), "fresh": evaluate.run("cases-v2.jsonl"),
+            "protocol": "Three sets. cases.jsonl and cases-test.jsonl are development sets: every mismatch in them was read and the rules "
+                        "were changed in response (cases-test.jsonl stood at 57 of 69 before). cases-v2.jsonl (52 claims on nine new "
+                        "documents, labelled with one of six support classes) was written before those rule changes, scored once "
+                        "afterwards, and not used to change anything: it is the only figure here that measures unseen claims. All three "
+                        "were written and labelled by the system's authors; no independent annotator has reviewed any label.",
             "caveat": "Short synthetic claims. The checks are lexical and rule-based: they catch claims that plainly misstate a "
-                      "document and cannot confirm that a citation is legally sufficient. Target of 98% exact match: not met."}
+                      "document and cannot confirm that a citation is legally sufficient. Targets of 95% and 98%: not met on unseen claims."}
 
 
 def pipeline_mock() -> dict:
@@ -207,6 +208,27 @@ def test_suite() -> dict:
     return {"summary_line": out.stdout.strip().splitlines()[-1], "exit_code": out.returncode}
 
 
+def retrieval_section() -> list[str]:
+    """Written from the files benchmarks/retrieval/evaluate.py leaves; that script is run separately (it needs the full corpus)."""
+    lines = ["## Legal retrieval", "",
+             ("Labels nobody on this project wrote: the provisions a Supreme Court reporter's headnote names, and the earlier corpus "
+             "judgments a report cites. Query: the headnote's account of the facts with Act names and section numbers removed (for "
+             "held-out judgment queries, the opening paragraphs of the judgment without sentences naming a case). \"bm25\" is the "
+             "retrieval before this work; \"pipeline\" is what the product now calls. The frozen set was never read or tuned against "
+             "and was scored once per corpus build. Recall against proxy labels is a lower bound. Semantic retrieval stays off: on the "
+             "first 50 queries it was worse than BM25 and nothing since has shown otherwise."), "",
+             "| Set | Task | Method | Queries | Recall@5 | Recall@10 | Precision@5 | MRR | nDCG@10 |", "|---|---|---|---:|---:|---:|---:|---:|---:|"]
+    for name in ("frozen", "dev"):
+        f = Path(f"benchmarks/results/retrieval-{name}.json")
+        if not f.exists():
+            continue
+        for task, methods in json.loads(f.read_text())["results"].items():
+            for method, m in methods.items():
+                lines.append(f"| {name} | {task} | {method} | {m['queries']} | {m['recall@5']} | {m['recall@10']} | {m['precision@5']} | {m['mrr']} | {m['ndcg@10']} |")
+    return [*lines, "", ("Targets of 85% (statutes) and 80% (judgments) recall@10: **not met**. The frozen sets are small (see the "
+                         "query counts), so each figure moves by several points with one query."), ""]
+
+
 def markdown(r: dict) -> str:
     sg, sc, cc, ca = r["scope_guard"], r["statute_citations"], r["case_citations"], r["calculations"]
     lines = [
@@ -249,8 +271,17 @@ def markdown(r: dict) -> str:
                   "| Problem kind | TP | FP | FN | Precision | Recall |", "|---|---:|---:|---:|---:|---:|"]
         lines += [f"| {k} | {v['tp']} | {v['fp']} | {v['fn']} | {v['precision']} | {v['recall']} |" for k, v in d["per_kind"].items()]
         lines += ["", "Failures:"] + [f"- {f['id']}: expected {f['expected']}, got {f['got']}: {f['claim']}" for f in d["failures"]] + [""]
-    lines += [f"Caveat: {es['caveat']}", "",
-              "## Pipeline mechanics (mock provider)", "",
+    fr = es["fresh"]
+    lines += [f"### Unseen claims ({fr['dataset']}, {fr['items']} items, six support classes)", "",
+              f"- Class agreed with the label: **{fr['class_correct']} of {fr['items']}** ({fr['class_accuracy']:.1%})",
+              f"- **False acceptance: {fr['false_acceptance']}**", f"- False rejection: {fr['false_rejection']}", "",
+              "Mismatches (expected -> got):"] + \
+             [f"- {f['id']} [{f['type']}]: {f['expected']} -> {f['got']}: {f['claim']}" for f in fr["class_failures"]] + ["",
+              "Accept/reject on the development sets: " +
+              "; ".join(f"{d['dataset']}: {d['false_acceptance']}, {d['false_rejection']}" for d in (es["held_out"], es["original"])) + ".", "",
+              f"Caveat: {es['caveat']}", ""]
+    lines += retrieval_section()
+    lines += ["## Pipeline mechanics (mock provider)", "",
               (f"Provider: {pm['provider']}. {pm['completed']} of {pm['runs']} runs completed (5 synthetic scenarios × 3 modes). "
               f"Model calls by mode: {pm['calls_by_mode']}."), "",
               f"- Every stored argument carries a support record: {pm['every_argument_has_a_support_record']}",

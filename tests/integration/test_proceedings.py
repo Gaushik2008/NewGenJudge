@@ -673,3 +673,17 @@ def test_figures_that_follow_by_arithmetic_from_cited_documents_are_not_flagged(
     assert "unsupported_figure" not in ok["kinds"]
     bad = support.assess("The loan note shows Rs 3,75,000 outstanding on the loan after the instalments.", "", docs)
     assert "unsupported_figure" in bad["kinds"]
+
+
+def test_the_record_is_laid_out_by_issue_before_anyone_argues(client, ready_case, session, new_proceeding):
+    case_id, _a, _b, inv, msg = ready_case
+    p = advance(session, new_proceeding(case_id, mode="express"), MockProvider(default_script))
+    matrix = p.state["matrix"]
+    assert [m["issue_id"] for m in matrix] == [i["id"] for i in p.state["issues"]]
+    for m in matrix:
+        assert {e["id"] for e in m["evidence"]} <= {inv, msg} and m["evidence"]
+        assert all(e["from"] in "AB" and e["other_side"] for e in m["evidence"])
+        assert set(m["authorities"]) == {"A", "B"} and "burden" in m
+    from ngj.orchestration.runner import _issues_block
+    block = _issues_block(type("C", (), {"state": p.state})())      # what every advocate is shown
+    assert f"#{inv} " in block and "from Party" in block

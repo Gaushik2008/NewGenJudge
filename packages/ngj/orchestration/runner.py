@@ -341,10 +341,50 @@ def s_research(c: Ctx):
     for side in "AB":
         own = " ".join(s["text"] for s in c.view(side).statements if s["side"] == side)
         c.state["research"][side] = c.law(f"{_issue_text(c)} {own[:1500]}")
+    c.state["matrix"] = _matrix(c)
+
+
+def _matrix(c: Ctx) -> list[dict]:
+    """The record laid out by issue before anyone argues: what has to be shown, the facts and
+    documents that bear on it and whose they are, each side's retrieved law, and what is missing.
+    Built by rule from what earlier stages stored; no model call, and nothing here is a finding."""
+    view, facts = c.view("neutral"), c.state.get("facts", {})
+    out = []
+    for i in c.state["issues"]:
+        words = support.distinctive(i["question"] + " " + " ".join(i["elements"]))
+
+        def about(text: str, words=words) -> bool:
+            return len(words & support.distinctive(text)) >= 2
+
+        docs = [e for e in view.evidence if about(f"{e['title']} {e['text']}")] or list(view.evidence)
+        out.append({
+            "issue_id": i["id"], "question": i["question"], "elements": i["elements"],
+            "burden": "on the party who needs each element to be true; assigned element by element in the assessment",
+            "facts": [{"statement": f["statement"], "status": f["status"], "evidence_ids": f["evidence_ids"]}
+                      for f in facts.get("facts", []) if about(f["statement"])][:6],
+            "evidence": [{"id": e["id"], "title": e["title"], "from": e["side"], "other_side": e["other_side_stance"]} for e in docs],
+            "authorities": {s: {"statutes": [f"{x['act_key']}:{x['number']}" for x in r["statutes"][:4]],
+                                "judgments": [j["key"] for j in r["judgments"][:3]]} for s, r in c.state.get("research", {}).items()},
+            "unresolved": [m for m in facts.get("missing_evidence", []) if about(m)][:4] +
+                          ([] if view.evidence else ["No document has been filed on this issue by either party."]),
+        })
+    return out
 
 
 def _issues_block(c: Ctx) -> str:
-    return "\nISSUES:\n" + "\n".join(f"- {i['id']}: {i['question']}" for i in c.state["issues"])
+    """Issues with their evidence matrix, so every point starts from the documents on that issue."""
+    lines = ["\nISSUES (argue issue by issue, from the documents listed for each):"]
+    for m in c.state.get("matrix") or [{"issue_id": i["id"], "question": i["question"], "elements": [], "evidence": [], "unresolved": []}
+                                       for i in c.state["issues"]]:
+        lines.append(f"- {m['issue_id']}: {m['question']}")
+        if m["elements"]:
+            lines.append("    to be shown: " + "; ".join(m["elements"])[:400])
+        if m["evidence"]:
+            lines.append("    documents: " + "; ".join(f"#{e['id']} {e['title'][:40]} (from Party {e['from']}; other side: {e['other_side']})"
+                                                       for e in m["evidence"][:8]))
+        if m["unresolved"]:
+            lines.append("    not on record: " + "; ".join(m["unresolved"])[:300])
+    return "\n".join(lines)
 
 
 def _supported(p: S.Point, citable: set[int]) -> bool:

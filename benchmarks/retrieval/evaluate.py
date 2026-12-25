@@ -17,6 +17,7 @@ Writes benchmarks/results/retrieval.json.
 import json
 import math
 import sys
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -26,7 +27,7 @@ from sqlalchemy import select
 from ngj import models  # noqa: F401
 from ngj.legal_engine import embeddings
 from ngj.legal_engine.models import Act, Provision
-from ngj.legal_engine.search import BM25, search_provisions, tokens
+from ngj.legal_engine.search import BM25, issue_provisions, search_provisions, tokens
 from ngj.precedent_engine.corpus import search_judgments
 from ngj.precedent_engine.models import Judgment, JudgmentHolding, JudgmentPage
 from ngj.shared.config import get_settings
@@ -76,7 +77,7 @@ def main() -> None:
         print(f"embedded {len(todo)} new passages with {model}", flush=True)
     out = {"statutes": {}, "judgments": {}}
     rows = {task: {"bm25": [], "pipeline": [], "semantic": [], "hybrid": []} for task in out}
-    session = SessionLocal()
+    session, misses = SessionLocal(), Counter()
     every_act = [k for k in {p.split(":")[0] for p, _ in provs}]
     for q in queries:
         qv = embeddings.embed([q["query"][:1800]])[0] if vec else None
@@ -84,8 +85,15 @@ def main() -> None:
             rel = set(q["relevant_provisions"])
             lex = [provs[i][0] for i, _ in p_index.search(q["query"], None, 50)]
             rows["statutes"]["bm25"].append(metrics(lex, rel))
-            rows["statutes"]["pipeline"].append(metrics([f"{h['act_key']}:{h['number']}" for h in search_provisions(
-                session, q["query"], every_act, K, exclude_judgments={q["id"]})], rel))
+            deep = [f"{h['act_key']}:{h['number']}" for h in search_provisions(session, q["query"], every_act, 50, exclude_judgments={q["id"]})]
+            rows["statutes"]["pipeline"].append(metrics(deep, rel))
+            named = set(issue_provisions(q["query"]))
+            for label in rel:   # where each labelled provision ended up, and why it was missed if it was
+                rank = deep.index(label) + 1 if label in deep else None
+                misses[("found in the top 10" if rank and rank <= K else
+                        "poor ranking: retrieved at 11-50" if rank else
+                        "poor ranking: issue recognised, provision still outside the top 50" if label in named else
+                        "terminology or query: the facts never name the issue and share no words with the provision")] += 1
             if vec:
                 sem = [provs[i][0] for i, _ in vec.rank(qv, {i: embeddings.passage_key(t[:1800]) for i, (_, t) in enumerate(provs)}, 50)]
                 rows["statutes"]["semantic"].append(metrics(sem, rel))
@@ -114,7 +122,7 @@ def main() -> None:
         out[task] = {cfg: mean(r) for cfg, r in rows[task].items() if r}
     result = {"dataset": dataset, "queries": len(queries), "k": K, "embedding_model": model or None,
               "corpus": {"provisions": len(provs), "judgments": len(judgments), "judgment_pages": len(pages), "headnotes": len(heads)},
-              "results": out,
+              "results": out, "statute_labels_by_outcome": dict(misses),
               "labels": "Provisions named in the reporter's headnote; earlier corpus judgments the report cites. Proxy labels: "
                         "recall against them is a lower bound, and uncited or unnamed items may also be relevant.",
               "semantic_note": "Semantic ranking of judgments uses one vector per judgment (its headnote), not per page."}

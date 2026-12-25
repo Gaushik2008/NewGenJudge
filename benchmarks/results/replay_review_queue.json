@@ -1,0 +1,3920 @@
+{
+ "note": "Candidates prepared by rule from reporter headnotes. Unreviewed candidates are exploratory demonstrations, not evaluation cases.",
+ "reviewer_must_confirm": [
+  "factual_completeness",
+  "no_outcome_leakage",
+  "party_positions_accurate",
+  "law_as_it_stood_then",
+  "target_judgment_excluded",
+  "later_judgments_excluded"
+ ],
+ "counts": {
+  "candidates": 229,
+  "engineering_validated": 56,
+  "independently_reviewed": 0,
+  "with_real_model_replay": 0,
+  "by_dispute_type": {
+   "consumer": 43,
+   "contract": 31,
+   "rental": 40,
+   "property": 53,
+   "other": 58,
+   "payment": 4
+  }
+ },
+ "queue": [
+  {
+   "key": "sc-2020-insc-705",
+   "decided": "2020-12-17",
+   "dispute_type": "consumer",
+   "characters": 4786,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 1,
+   "priority": 1
+  },
+  {
+   "key": "sc-2020-insc-498",
+   "decided": "2020-08-19",
+   "dispute_type": "contract",
+   "characters": 2692,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 1,
+   "priority": 2
+  },
+  {
+   "key": "sc-2020-insc-315",
+   "decided": "2020-03-19",
+   "dispute_type": "rental",
+   "characters": 2549,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 1,
+   "priority": 3
+  },
+  {
+   "key": "sc-2020-insc-450",
+   "decided": "2020-07-09",
+   "dispute_type": "property",
+   "characters": 1730,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 1,
+   "priority": 4
+  },
+  {
+   "key": "sc-2020-insc-232",
+   "decided": "2020-02-28",
+   "dispute_type": "consumer",
+   "characters": 2017,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 2,
+   "priority": 5
+  },
+  {
+   "key": "sc-2018-insc-1114",
+   "decided": "2018-11-28",
+   "dispute_type": "rental",
+   "characters": 1867,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 2,
+   "priority": 6
+  },
+  {
+   "key": "sc-2019-insc-921",
+   "decided": "2019-08-20",
+   "dispute_type": "contract",
+   "characters": 1678,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 2,
+   "priority": 7
+  },
+  {
+   "key": "sc-2020-insc-556",
+   "decided": "2020-09-18",
+   "dispute_type": "property",
+   "characters": 1614,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 2,
+   "priority": 8
+  },
+  {
+   "key": "sc-2020-insc-126",
+   "decided": "2020-02-03",
+   "dispute_type": "consumer",
+   "characters": 1879,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 3,
+   "priority": 9
+  },
+  {
+   "key": "sc-2019-insc-218",
+   "decided": "2019-02-18",
+   "dispute_type": "contract",
+   "characters": 1675,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 3,
+   "priority": 10
+  },
+  {
+   "key": "sc-2020-insc-627",
+   "decided": "2020-11-03",
+   "dispute_type": "property",
+   "characters": 1597,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 3,
+   "priority": 11
+  },
+  {
+   "key": "sc-2019-insc-1093",
+   "decided": "2019-09-27",
+   "dispute_type": "rental",
+   "characters": 1422,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 3,
+   "priority": 12
+  },
+  {
+   "key": "sc-2020-insc-98",
+   "decided": "2020-01-28",
+   "dispute_type": "consumer",
+   "characters": 1729,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 4,
+   "priority": 13
+  },
+  {
+   "key": "sc-2020-insc-490",
+   "decided": "2020-08-14",
+   "dispute_type": "property",
+   "characters": 1573,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 4,
+   "priority": 14
+  },
+  {
+   "key": "sc-2019-insc-1234",
+   "decided": "2019-11-13",
+   "dispute_type": "contract",
+   "characters": 1460,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 4,
+   "priority": 15
+  },
+  {
+   "key": "sc-2019-insc-1170",
+   "decided": "2019-10-21",
+   "dispute_type": "rental",
+   "characters": 1392,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 4,
+   "priority": 16
+  },
+  {
+   "key": "sc-2018-insc-108",
+   "decided": "2018-02-06",
+   "dispute_type": "consumer",
+   "characters": 1675,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 5,
+   "priority": 17
+  },
+  {
+   "key": "sc-2019-insc-1278",
+   "decided": "2019-11-25",
+   "dispute_type": "property",
+   "characters": 1562,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 5,
+   "priority": 18
+  },
+  {
+   "key": "sc-2020-insc-33",
+   "decided": "2020-01-13",
+   "dispute_type": "rental",
+   "characters": 1346,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 5,
+   "priority": 19
+  },
+  {
+   "key": "sc-2019-insc-1011",
+   "decided": "2019-09-06",
+   "dispute_type": "contract",
+   "characters": 1341,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 5,
+   "priority": 20
+  },
+  {
+   "key": "sc-2019-insc-799",
+   "decided": "2019-07-23",
+   "dispute_type": "consumer",
+   "characters": 1550,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 6,
+   "priority": 21
+  },
+  {
+   "key": "sc-2019-insc-526",
+   "decided": "2019-04-15",
+   "dispute_type": "property",
+   "characters": 1472,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 6,
+   "priority": 22
+  },
+  {
+   "key": "sc-2017-insc-324",
+   "decided": "2017-04-10",
+   "dispute_type": "contract",
+   "characters": 1300,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 6,
+   "priority": 23
+  },
+  {
+   "key": "sc-2019-insc-107",
+   "decided": "2019-01-29",
+   "dispute_type": "rental",
+   "characters": 1284,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 6,
+   "priority": 24
+  },
+  {
+   "key": "sc-2019-insc-358",
+   "decided": "2019-03-13",
+   "dispute_type": "consumer",
+   "characters": 1526,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 7,
+   "priority": 25
+  },
+  {
+   "key": "sc-2018-insc-1113",
+   "decided": "2018-11-28",
+   "dispute_type": "property",
+   "characters": 1410,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 7,
+   "priority": 26
+  },
+  {
+   "key": "sc-2019-insc-564",
+   "decided": "2019-04-24",
+   "dispute_type": "rental",
+   "characters": 1284,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 7,
+   "priority": 27
+  },
+  {
+   "key": "sc-2018-insc-806",
+   "decided": "2018-09-11",
+   "dispute_type": "contract",
+   "characters": 1275,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 7,
+   "priority": 28
+  },
+  {
+   "key": "sc-2020-insc-358",
+   "decided": "2020-04-24",
+   "dispute_type": "consumer",
+   "characters": 1462,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 8,
+   "priority": 29
+  },
+  {
+   "key": "sc-2020-insc-684",
+   "decided": "2020-12-08",
+   "dispute_type": "property",
+   "characters": 1375,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 8,
+   "priority": 30
+  },
+  {
+   "key": "sc-2019-insc-1240",
+   "decided": "2019-11-14",
+   "dispute_type": "rental",
+   "characters": 1257,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 8,
+   "priority": 31
+  },
+  {
+   "key": "sc-2019-insc-274",
+   "decided": "2019-02-26",
+   "dispute_type": "consumer",
+   "characters": 1427,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 9,
+   "priority": 32
+  },
+  {
+   "key": "sc-2019-insc-1016",
+   "decided": "2019-09-11",
+   "dispute_type": "property",
+   "characters": 1283,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 9,
+   "priority": 33
+  },
+  {
+   "key": "sc-2020-insc-286",
+   "decided": "2020-03-06",
+   "dispute_type": "rental",
+   "characters": 1230,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 9,
+   "priority": 34
+  },
+  {
+   "key": "imperia-structures-2020",
+   "decided": "2020-11-02",
+   "dispute_type": "consumer",
+   "characters": 1414,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 10,
+   "priority": 35
+  },
+  {
+   "key": "sc-2019-insc-1080",
+   "decided": "2019-09-25",
+   "dispute_type": "property",
+   "characters": 1257,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 10,
+   "priority": 36
+  },
+  {
+   "key": "sc-2019-insc-397",
+   "decided": "2019-03-25",
+   "dispute_type": "consumer",
+   "characters": 1369,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 11,
+   "priority": 37
+  },
+  {
+   "key": "sc-2019-insc-962",
+   "decided": "2019-08-27",
+   "dispute_type": "property",
+   "characters": 1252,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 11,
+   "priority": 38
+  },
+  {
+   "key": "sc-2019-insc-334",
+   "decided": "2019-03-07",
+   "dispute_type": "consumer",
+   "characters": 1362,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 12,
+   "priority": 39
+  },
+  {
+   "key": "sc-2019-insc-1023",
+   "decided": "2019-09-12",
+   "dispute_type": "property",
+   "characters": 1215,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 12,
+   "priority": 40
+  },
+  {
+   "key": "sc-2019-insc-266",
+   "decided": "2019-02-25",
+   "dispute_type": "consumer",
+   "characters": 1360,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 13,
+   "priority": 41
+  },
+  {
+   "key": "sc-2020-insc-143",
+   "decided": "2020-02-07",
+   "dispute_type": "property",
+   "characters": 1207,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 13,
+   "priority": 42
+  },
+  {
+   "key": "sc-2018-insc-973",
+   "decided": "2018-10-23",
+   "dispute_type": "consumer",
+   "characters": 1311,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 14,
+   "priority": 43
+  },
+  {
+   "key": "sc-2020-insc-214",
+   "decided": "2020-02-19",
+   "dispute_type": "other",
+   "characters": 2041,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 1,
+   "priority": 44
+  },
+  {
+   "key": "sc-2020-insc-285",
+   "decided": "2020-03-06",
+   "dispute_type": "other",
+   "characters": 1904,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 2,
+   "priority": 45
+  },
+  {
+   "key": "sc-2020-insc-297",
+   "decided": "2020-03-17",
+   "dispute_type": "other",
+   "characters": 1695,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 3,
+   "priority": 46
+  },
+  {
+   "key": "sc-2019-insc-647",
+   "decided": "2019-05-08",
+   "dispute_type": "other",
+   "characters": 1692,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 4,
+   "priority": 47
+  },
+  {
+   "key": "sc-2019-insc-548",
+   "decided": "2019-04-22",
+   "dispute_type": "other",
+   "characters": 1627,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 5,
+   "priority": 48
+  },
+  {
+   "key": "sc-2020-insc-178",
+   "decided": "2020-02-13",
+   "dispute_type": "other",
+   "characters": 1572,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 6,
+   "priority": 49
+  },
+  {
+   "key": "sc-2020-insc-103",
+   "decided": "2020-01-29",
+   "dispute_type": "other",
+   "characters": 1379,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 7,
+   "priority": 50
+  },
+  {
+   "key": "sc-2018-insc-937",
+   "decided": "2018-10-08",
+   "dispute_type": "other",
+   "characters": 1363,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 8,
+   "priority": 51
+  },
+  {
+   "key": "sc-2019-insc-123",
+   "decided": "2019-02-01",
+   "dispute_type": "other",
+   "characters": 1357,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 9,
+   "priority": 52
+  },
+  {
+   "key": "sc-2019-insc-1364",
+   "decided": "2019-12-13",
+   "dispute_type": "other",
+   "characters": 1305,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 10,
+   "priority": 53
+  },
+  {
+   "key": "sc-2020-insc-185",
+   "decided": "2020-02-14",
+   "dispute_type": "other",
+   "characters": 1265,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 11,
+   "priority": 54
+  },
+  {
+   "key": "sc-2020-insc-72",
+   "decided": "2020-01-21",
+   "dispute_type": "other",
+   "characters": 1235,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 12,
+   "priority": 55
+  },
+  {
+   "key": "sc-2019-insc-755",
+   "decided": "2019-07-12",
+   "dispute_type": "other",
+   "characters": 1202,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": true,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": true,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 13,
+   "priority": 56
+  },
+  {
+   "key": "sc-2018-insc-33",
+   "decided": "2018-01-18",
+   "dispute_type": "payment",
+   "characters": 1142,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 1,
+   "priority": 57
+  },
+  {
+   "key": "dawoodi-bohra-2023",
+   "decided": "2023-02-10",
+   "dispute_type": "payment",
+   "characters": 1087,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 2,
+   "priority": 58
+  },
+  {
+   "key": "sc-2019-insc-241",
+   "decided": "2019-02-20",
+   "dispute_type": "payment",
+   "characters": 976,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 3,
+   "priority": 59
+  },
+  {
+   "key": "sc-2020-insc-175",
+   "decided": "2020-02-12",
+   "dispute_type": "payment",
+   "characters": 889,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 4,
+   "priority": 60
+  },
+  {
+   "key": "sc-2019-insc-255",
+   "decided": "2019-02-22",
+   "dispute_type": "contract",
+   "characters": 1160,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 8,
+   "priority": 61
+  },
+  {
+   "key": "kailash-nath-2015",
+   "decided": "2015-01-09",
+   "dispute_type": "contract",
+   "characters": 1148,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 9,
+   "priority": 62
+  },
+  {
+   "key": "sc-2019-insc-245",
+   "decided": "2019-02-21",
+   "dispute_type": "rental",
+   "characters": 1128,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 10,
+   "priority": 63
+  },
+  {
+   "key": "sc-2019-insc-187",
+   "decided": "2019-02-12",
+   "dispute_type": "contract",
+   "characters": 1123,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 10,
+   "priority": 64
+  },
+  {
+   "key": "sc-2020-insc-284",
+   "decided": "2020-03-05",
+   "dispute_type": "contract",
+   "characters": 1120,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 11,
+   "priority": 65
+  },
+  {
+   "key": "sc-2018-insc-308",
+   "decided": "2018-04-05",
+   "dispute_type": "rental",
+   "characters": 1007,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 11,
+   "priority": 66
+  },
+  {
+   "key": "sc-2019-insc-958",
+   "decided": "2019-08-27",
+   "dispute_type": "contract",
+   "characters": 1119,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 12,
+   "priority": 67
+  },
+  {
+   "key": "sc-2019-insc-860",
+   "decided": "2019-08-05",
+   "dispute_type": "rental",
+   "characters": 993,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 12,
+   "priority": 68
+  },
+  {
+   "key": "sc-2020-insc-16",
+   "decided": "2020-01-08",
+   "dispute_type": "contract",
+   "characters": 1049,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 13,
+   "priority": 69
+  },
+  {
+   "key": "sc-2020-insc-114",
+   "decided": "2020-01-30",
+   "dispute_type": "rental",
+   "characters": 976,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 13,
+   "priority": 70
+  },
+  {
+   "key": "sc-2019-insc-569",
+   "decided": "2019-04-24",
+   "dispute_type": "property",
+   "characters": 1171,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 14,
+   "priority": 71
+  },
+  {
+   "key": "sc-2020-insc-392",
+   "decided": "2020-05-11",
+   "dispute_type": "contract",
+   "characters": 1037,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 14,
+   "priority": 72
+  },
+  {
+   "key": "sc-2020-insc-12",
+   "decided": "2020-01-07",
+   "dispute_type": "rental",
+   "characters": 962,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 14,
+   "priority": 73
+  },
+  {
+   "key": "sc-2020-insc-81",
+   "decided": "2020-01-23",
+   "dispute_type": "consumer",
+   "characters": 1174,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 15,
+   "priority": 74
+  },
+  {
+   "key": "sc-2018-insc-506",
+   "decided": "2018-05-11",
+   "dispute_type": "property",
+   "characters": 1131,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 15,
+   "priority": 75
+  },
+  {
+   "key": "sc-2019-insc-286",
+   "decided": "2019-02-27",
+   "dispute_type": "contract",
+   "characters": 1000,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 15,
+   "priority": 76
+  },
+  {
+   "key": "sc-2019-insc-1017",
+   "decided": "2019-09-11",
+   "dispute_type": "rental",
+   "characters": 948,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 15,
+   "priority": 77
+  },
+  {
+   "key": "sc-2019-insc-71",
+   "decided": "2019-01-22",
+   "dispute_type": "property",
+   "characters": 1127,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 16,
+   "priority": 78
+  },
+  {
+   "key": "sc-2018-insc-119",
+   "decided": "2018-02-08",
+   "dispute_type": "consumer",
+   "characters": 1119,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 16,
+   "priority": 79
+  },
+  {
+   "key": "sc-2019-insc-756",
+   "decided": "2019-07-15",
+   "dispute_type": "rental",
+   "characters": 937,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 16,
+   "priority": 80
+  },
+  {
+   "key": "sc-2020-insc-345",
+   "decided": "2020-04-22",
+   "dispute_type": "contract",
+   "characters": 884,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 16,
+   "priority": 81
+  },
+  {
+   "key": "sc-2018-insc-16",
+   "decided": "2018-01-10",
+   "dispute_type": "property",
+   "characters": 1123,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 17,
+   "priority": 82
+  },
+  {
+   "key": "sc-2018-insc-1108",
+   "decided": "2018-11-27",
+   "dispute_type": "consumer",
+   "characters": 1077,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 17,
+   "priority": 83
+  },
+  {
+   "key": "sc-2018-insc-384",
+   "decided": "2018-04-20",
+   "dispute_type": "rental",
+   "characters": 916,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 17,
+   "priority": 84
+  },
+  {
+   "key": "sc-2019-insc-1395",
+   "decided": "2019-12-18",
+   "dispute_type": "contract",
+   "characters": 883,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 17,
+   "priority": 85
+  },
+  {
+   "key": "sc-2020-insc-362",
+   "decided": "2020-04-24",
+   "dispute_type": "property",
+   "characters": 1121,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 18,
+   "priority": 86
+  },
+  {
+   "key": "pioneer-urban-2019",
+   "decided": "2019-04-02",
+   "dispute_type": "consumer",
+   "characters": 1075,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 18,
+   "priority": 87
+  },
+  {
+   "key": "sc-2019-insc-866",
+   "decided": "2019-08-06",
+   "dispute_type": "rental",
+   "characters": 908,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 18,
+   "priority": 88
+  },
+  {
+   "key": "sc-2020-insc-551",
+   "decided": "2020-09-17",
+   "dispute_type": "contract",
+   "characters": 881,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 18,
+   "priority": 89
+  },
+  {
+   "key": "sc-2019-insc-318",
+   "decided": "2019-03-06",
+   "dispute_type": "property",
+   "characters": 1107,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 19,
+   "priority": 90
+  },
+  {
+   "key": "sc-2020-insc-71",
+   "decided": "2020-01-21",
+   "dispute_type": "consumer",
+   "characters": 1042,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 19,
+   "priority": 91
+  },
+  {
+   "key": "sc-2020-insc-445",
+   "decided": "2020-06-26",
+   "dispute_type": "rental",
+   "characters": 898,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 19,
+   "priority": 92
+  },
+  {
+   "key": "sc-2018-insc-88",
+   "decided": "2018-02-01",
+   "dispute_type": "contract",
+   "characters": 865,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 19,
+   "priority": 93
+  },
+  {
+   "key": "sc-2019-insc-892",
+   "decided": "2019-08-13",
+   "dispute_type": "property",
+   "characters": 1100,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 20,
+   "priority": 94
+  },
+  {
+   "key": "sc-2020-insc-462",
+   "decided": "2020-07-23",
+   "dispute_type": "consumer",
+   "characters": 1000,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 20,
+   "priority": 95
+  },
+  {
+   "key": "sc-2019-insc-1252",
+   "decided": "2019-11-15",
+   "dispute_type": "rental",
+   "characters": 861,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 20,
+   "priority": 96
+  },
+  {
+   "key": "sc-2018-insc-1053",
+   "decided": "2018-11-14",
+   "dispute_type": "contract",
+   "characters": 859,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 20,
+   "priority": 97
+  },
+  {
+   "key": "sc-2020-insc-133",
+   "decided": "2020-02-05",
+   "dispute_type": "property",
+   "characters": 1010,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 21,
+   "priority": 98
+  },
+  {
+   "key": "sc-2019-insc-444",
+   "decided": "2019-04-01",
+   "dispute_type": "consumer",
+   "characters": 978,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 21,
+   "priority": 99
+  },
+  {
+   "key": "emaar-mgf-2018",
+   "decided": "2018-12-10",
+   "dispute_type": "contract",
+   "characters": 849,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 21,
+   "priority": 100
+  },
+  {
+   "key": "sc-2020-insc-309",
+   "decided": "2020-03-18",
+   "dispute_type": "rental",
+   "characters": 817,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 21,
+   "priority": 101
+  },
+  {
+   "key": "sc-2019-insc-459",
+   "decided": "2019-04-03",
+   "dispute_type": "property",
+   "characters": 999,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 22,
+   "priority": 102
+  },
+  {
+   "key": "sc-2019-insc-114",
+   "decided": "2019-01-30",
+   "dispute_type": "consumer",
+   "characters": 972,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 22,
+   "priority": 103
+  },
+  {
+   "key": "sc-2019-insc-817",
+   "decided": "2019-07-25",
+   "dispute_type": "contract",
+   "characters": 832,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 22,
+   "priority": 104
+  },
+  {
+   "key": "sc-2020-insc-75",
+   "decided": "2020-01-22",
+   "dispute_type": "rental",
+   "characters": 815,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 22,
+   "priority": 105
+  },
+  {
+   "key": "sc-2019-insc-1388",
+   "decided": "2019-12-17",
+   "dispute_type": "property",
+   "characters": 989,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 23,
+   "priority": 106
+  },
+  {
+   "key": "sc-2019-insc-471",
+   "decided": "2019-04-08",
+   "dispute_type": "consumer",
+   "characters": 964,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 23,
+   "priority": 107
+  },
+  {
+   "key": "sc-2018-insc-1149",
+   "decided": "2018-12-04",
+   "dispute_type": "contract",
+   "characters": 816,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 23,
+   "priority": 108
+  },
+  {
+   "key": "sc-2019-insc-359",
+   "decided": "2019-03-13",
+   "dispute_type": "rental",
+   "characters": 806,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 23,
+   "priority": 109
+  },
+  {
+   "key": "sc-2018-insc-970",
+   "decided": "2018-10-12",
+   "dispute_type": "property",
+   "characters": 948,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 24,
+   "priority": 110
+  },
+  {
+   "key": "sc-2019-insc-682",
+   "decided": "2019-05-10",
+   "dispute_type": "consumer",
+   "characters": 850,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 24,
+   "priority": 111
+  },
+  {
+   "key": "sc-2018-insc-865",
+   "decided": "2018-05-01",
+   "dispute_type": "contract",
+   "characters": 804,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 24,
+   "priority": 112
+  },
+  {
+   "key": "sc-2019-insc-650",
+   "decided": "2019-05-08",
+   "dispute_type": "rental",
+   "characters": 797,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 24,
+   "priority": 113
+  },
+  {
+   "key": "sc-2020-insc-338",
+   "decided": "2020-04-17",
+   "dispute_type": "property",
+   "characters": 918,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 25,
+   "priority": 114
+  },
+  {
+   "key": "sc-2019-insc-540",
+   "decided": "2019-04-16",
+   "dispute_type": "consumer",
+   "characters": 797,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 25,
+   "priority": 115
+  },
+  {
+   "key": "sc-2019-insc-349",
+   "decided": "2019-03-12",
+   "dispute_type": "rental",
+   "characters": 790,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 25,
+   "priority": 116
+  },
+  {
+   "key": "sc-2018-insc-4",
+   "decided": "2018-01-05",
+   "dispute_type": "contract",
+   "characters": 759,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 25,
+   "priority": 117
+  },
+  {
+   "key": "sc-2019-insc-797",
+   "decided": "2019-07-23",
+   "dispute_type": "property",
+   "characters": 915,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 26,
+   "priority": 118
+  },
+  {
+   "key": "sc-2019-insc-395",
+   "decided": "2019-03-25",
+   "dispute_type": "consumer",
+   "characters": 780,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 26,
+   "priority": 119
+  },
+  {
+   "key": "sc-2018-insc-1208",
+   "decided": "2018-12-14",
+   "dispute_type": "rental",
+   "characters": 775,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 26,
+   "priority": 120
+  },
+  {
+   "key": "sc-2018-insc-922",
+   "decided": "2018-10-03",
+   "dispute_type": "contract",
+   "characters": 716,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 26,
+   "priority": 121
+  },
+  {
+   "key": "sc-2019-insc-1291",
+   "decided": "2019-11-27",
+   "dispute_type": "property",
+   "characters": 893,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 27,
+   "priority": 122
+  },
+  {
+   "key": "sc-2019-insc-556",
+   "decided": "2019-04-23",
+   "dispute_type": "rental",
+   "characters": 773,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 27,
+   "priority": 123
+  },
+  {
+   "key": "sc-2019-insc-1243",
+   "decided": "2019-11-14",
+   "dispute_type": "consumer",
+   "characters": 767,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 27,
+   "priority": 124
+  },
+  {
+   "key": "sc-2018-insc-1008",
+   "decided": "2018-10-29",
+   "dispute_type": "contract",
+   "characters": 712,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 27,
+   "priority": 125
+  },
+  {
+   "key": "sc-2019-insc-760",
+   "decided": "2019-07-16",
+   "dispute_type": "property",
+   "characters": 888,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 28,
+   "priority": 126
+  },
+  {
+   "key": "sc-2019-insc-673",
+   "decided": "2019-05-10",
+   "dispute_type": "consumer",
+   "characters": 753,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 28,
+   "priority": 127
+  },
+  {
+   "key": "sc-2020-insc-427",
+   "decided": "2020-06-15",
+   "dispute_type": "rental",
+   "characters": 751,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 28,
+   "priority": 128
+  },
+  {
+   "key": "sc-2020-insc-497",
+   "decided": "2020-08-19",
+   "dispute_type": "contract",
+   "characters": 668,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 28,
+   "priority": 129
+  },
+  {
+   "key": "sc-2019-insc-1068",
+   "decided": "2019-09-23",
+   "dispute_type": "property",
+   "characters": 881,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 29,
+   "priority": 130
+  },
+  {
+   "key": "sc-2018-insc-1195",
+   "decided": "2018-12-12",
+   "dispute_type": "rental",
+   "characters": 749,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 29,
+   "priority": 131
+  },
+  {
+   "key": "sc-2019-insc-328",
+   "decided": "2019-03-07",
+   "dispute_type": "consumer",
+   "characters": 747,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 29,
+   "priority": 132
+  },
+  {
+   "key": "sc-2019-insc-1309",
+   "decided": "2019-12-03",
+   "dispute_type": "contract",
+   "characters": 645,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 29,
+   "priority": 133
+  },
+  {
+   "key": "sc-2018-insc-342",
+   "decided": "2018-04-16",
+   "dispute_type": "property",
+   "characters": 871,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 30,
+   "priority": 134
+  },
+  {
+   "key": "sc-2019-insc-445",
+   "decided": "2019-04-01",
+   "dispute_type": "consumer",
+   "characters": 733,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 30,
+   "priority": 135
+  },
+  {
+   "key": "sc-2019-insc-667",
+   "decided": "2019-05-10",
+   "dispute_type": "rental",
+   "characters": 722,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 30,
+   "priority": 136
+  },
+  {
+   "key": "sc-2019-insc-330",
+   "decided": "2019-03-07",
+   "dispute_type": "contract",
+   "characters": 644,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 30,
+   "priority": 137
+  },
+  {
+   "key": "sc-2019-insc-1344",
+   "decided": "2019-12-10",
+   "dispute_type": "property",
+   "characters": 859,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 31,
+   "priority": 138
+  },
+  {
+   "key": "sc-2020-insc-434",
+   "decided": "2020-06-18",
+   "dispute_type": "consumer",
+   "characters": 724,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 31,
+   "priority": 139
+  },
+  {
+   "key": "sc-2018-insc-709",
+   "decided": "2018-08-14",
+   "dispute_type": "rental",
+   "characters": 714,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 31,
+   "priority": 140
+  },
+  {
+   "key": "sc-2018-insc-732",
+   "decided": "2018-08-21",
+   "dispute_type": "contract",
+   "characters": 629,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 31,
+   "priority": 141
+  },
+  {
+   "key": "sc-2019-insc-259",
+   "decided": "2019-02-25",
+   "dispute_type": "property",
+   "characters": 857,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 32,
+   "priority": 142
+  },
+  {
+   "key": "sc-2020-insc-574",
+   "decided": "2020-10-01",
+   "dispute_type": "consumer",
+   "characters": 724,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 32,
+   "priority": 143
+  },
+  {
+   "key": "sc-2019-insc-493",
+   "decided": "2019-04-09",
+   "dispute_type": "rental",
+   "characters": 688,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 32,
+   "priority": 144
+  },
+  {
+   "key": "sc-2019-insc-1058",
+   "decided": "2019-09-19",
+   "dispute_type": "property",
+   "characters": 850,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 33,
+   "priority": 145
+  },
+  {
+   "key": "sc-2018-insc-915",
+   "decided": "2018-10-01",
+   "dispute_type": "consumer",
+   "characters": 707,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 33,
+   "priority": 146
+  },
+  {
+   "key": "sc-2019-insc-65",
+   "decided": "2019-01-22",
+   "dispute_type": "rental",
+   "characters": 647,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 33,
+   "priority": 147
+  },
+  {
+   "key": "sc-2018-insc-323",
+   "decided": "2018-04-10",
+   "dispute_type": "property",
+   "characters": 833,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 34,
+   "priority": 148
+  },
+  {
+   "key": "sc-2019-insc-614",
+   "decided": "2019-05-01",
+   "dispute_type": "consumer",
+   "characters": 704,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 34,
+   "priority": 149
+  },
+  {
+   "key": "sc-2019-insc-183",
+   "decided": "2019-02-12",
+   "dispute_type": "rental",
+   "characters": 645,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 34,
+   "priority": 150
+  },
+  {
+   "key": "sc-2018-insc-458",
+   "decided": "2018-05-08",
+   "dispute_type": "property",
+   "characters": 818,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 35,
+   "priority": 151
+  },
+  {
+   "key": "sc-2020-insc-140",
+   "decided": "2020-02-06",
+   "dispute_type": "consumer",
+   "characters": 696,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 35,
+   "priority": 152
+  },
+  {
+   "key": "sc-2020-insc-92",
+   "decided": "2020-01-28",
+   "dispute_type": "rental",
+   "characters": 644,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 35,
+   "priority": 153
+  },
+  {
+   "key": "sc-2018-insc-161",
+   "decided": "2018-02-16",
+   "dispute_type": "property",
+   "characters": 815,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 36,
+   "priority": 154
+  },
+  {
+   "key": "sc-2020-insc-701",
+   "decided": "2020-12-15",
+   "dispute_type": "rental",
+   "characters": 642,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 36,
+   "priority": 155
+  },
+  {
+   "key": "sc-2019-insc-750",
+   "decided": "2019-07-11",
+   "dispute_type": "consumer",
+   "characters": 640,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 36,
+   "priority": 156
+  },
+  {
+   "key": "sc-2017-insc-1136",
+   "decided": "2017-11-23",
+   "dispute_type": "property",
+   "characters": 809,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 37,
+   "priority": 157
+  },
+  {
+   "key": "sc-2018-insc-548",
+   "decided": "2018-05-18",
+   "dispute_type": "consumer",
+   "characters": 639,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 37,
+   "priority": 158
+  },
+  {
+   "key": "sc-2020-insc-431",
+   "decided": "2020-06-17",
+   "dispute_type": "rental",
+   "characters": 638,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 37,
+   "priority": 159
+  },
+  {
+   "key": "sc-2018-insc-260",
+   "decided": "2018-03-23",
+   "dispute_type": "property",
+   "characters": 796,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 38,
+   "priority": 160
+  },
+  {
+   "key": "sc-2017-insc-1191",
+   "decided": "2017-12-06",
+   "dispute_type": "rental",
+   "characters": 632,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 38,
+   "priority": 161
+  },
+  {
+   "key": "sc-2019-insc-1339",
+   "decided": "2019-12-09",
+   "dispute_type": "consumer",
+   "characters": 622,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 38,
+   "priority": 162
+  },
+  {
+   "key": "sc-2019-insc-96",
+   "decided": "2019-01-28",
+   "dispute_type": "property",
+   "characters": 787,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 39,
+   "priority": 163
+  },
+  {
+   "key": "sc-2019-insc-1052",
+   "decided": "2019-09-18",
+   "dispute_type": "rental",
+   "characters": 632,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 39,
+   "priority": 164
+  },
+  {
+   "key": "sc-2018-insc-1166",
+   "decided": "2018-12-07",
+   "dispute_type": "consumer",
+   "characters": 617,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 39,
+   "priority": 165
+  },
+  {
+   "key": "sc-2020-insc-162",
+   "decided": "2020-02-10",
+   "dispute_type": "property",
+   "characters": 751,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 40,
+   "priority": 166
+  },
+  {
+   "key": "sc-2019-insc-1378",
+   "decided": "2019-12-16",
+   "dispute_type": "consumer",
+   "characters": 615,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 40,
+   "priority": 167
+  },
+  {
+   "key": "sc-2019-insc-153",
+   "decided": "2019-02-06",
+   "dispute_type": "rental",
+   "characters": 604,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 40,
+   "priority": 168
+  },
+  {
+   "key": "sc-2019-insc-1104",
+   "decided": "2019-10-01",
+   "dispute_type": "property",
+   "characters": 747,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 41,
+   "priority": 169
+  },
+  {
+   "key": "sc-2020-insc-247",
+   "decided": "2020-03-02",
+   "dispute_type": "consumer",
+   "characters": 614,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 41,
+   "priority": 170
+  },
+  {
+   "key": "sc-2020-insc-141",
+   "decided": "2020-02-06",
+   "dispute_type": "property",
+   "characters": 741,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 42,
+   "priority": 171
+  },
+  {
+   "key": "sc-2019-insc-403",
+   "decided": "2019-03-26",
+   "dispute_type": "consumer",
+   "characters": 611,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 42,
+   "priority": 172
+  },
+  {
+   "key": "sc-2018-insc-6",
+   "decided": "2018-01-08",
+   "dispute_type": "property",
+   "characters": 730,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 43,
+   "priority": 173
+  },
+  {
+   "key": "sc-2019-insc-565",
+   "decided": "2019-04-24",
+   "dispute_type": "consumer",
+   "characters": 600,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 43,
+   "priority": 174
+  },
+  {
+   "key": "sc-2019-insc-357",
+   "decided": "2019-03-13",
+   "dispute_type": "property",
+   "characters": 715,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 44,
+   "priority": 175
+  },
+  {
+   "key": "sc-2018-insc-1212",
+   "decided": "2018-12-14",
+   "dispute_type": "property",
+   "characters": 710,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 45,
+   "priority": 176
+  },
+  {
+   "key": "sc-2020-insc-586",
+   "decided": "2020-10-12",
+   "dispute_type": "property",
+   "characters": 710,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 46,
+   "priority": 177
+  },
+  {
+   "key": "sc-2017-insc-853",
+   "decided": "2017-09-05",
+   "dispute_type": "property",
+   "characters": 703,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 47,
+   "priority": 178
+  },
+  {
+   "key": "sc-2019-insc-656",
+   "decided": "2019-05-09",
+   "dispute_type": "property",
+   "characters": 699,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 48,
+   "priority": 179
+  },
+  {
+   "key": "sc-2020-insc-59",
+   "decided": "2020-01-20",
+   "dispute_type": "property",
+   "characters": 697,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 49,
+   "priority": 180
+  },
+  {
+   "key": "sc-2018-insc-896",
+   "decided": "2018-09-26",
+   "dispute_type": "property",
+   "characters": 694,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 50,
+   "priority": 181
+  },
+  {
+   "key": "sc-2018-insc-289",
+   "decided": "2018-03-28",
+   "dispute_type": "property",
+   "characters": 692,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 51,
+   "priority": 182
+  },
+  {
+   "key": "sc-2019-insc-1124",
+   "decided": "2019-10-04",
+   "dispute_type": "property",
+   "characters": 628,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 52,
+   "priority": 183
+  },
+  {
+   "key": "sc-2018-insc-1206",
+   "decided": "2018-12-14",
+   "dispute_type": "property",
+   "characters": 615,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 53,
+   "priority": 184
+  },
+  {
+   "key": "sc-2019-insc-6",
+   "decided": "2019-01-03",
+   "dispute_type": "other",
+   "characters": 1191,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 14,
+   "priority": 185
+  },
+  {
+   "key": "sc-2018-insc-974",
+   "decided": "2018-10-23",
+   "dispute_type": "other",
+   "characters": 1169,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 15,
+   "priority": 186
+  },
+  {
+   "key": "sc-2019-insc-406",
+   "decided": "2019-03-27",
+   "dispute_type": "other",
+   "characters": 1151,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 16,
+   "priority": 187
+  },
+  {
+   "key": "sc-2020-insc-518",
+   "decided": "2020-08-28",
+   "dispute_type": "other",
+   "characters": 1126,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 17,
+   "priority": 188
+  },
+  {
+   "key": "sc-2019-insc-1187",
+   "decided": "2019-10-24",
+   "dispute_type": "other",
+   "characters": 1114,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 18,
+   "priority": 189
+  },
+  {
+   "key": "sc-2017-insc-314",
+   "decided": "2018-05-09",
+   "dispute_type": "other",
+   "characters": 1113,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 19,
+   "priority": 190
+  },
+  {
+   "key": "sc-2020-insc-408",
+   "decided": "2020-05-28",
+   "dispute_type": "other",
+   "characters": 1113,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 20,
+   "priority": 191
+  },
+  {
+   "key": "sc-2020-insc-97",
+   "decided": "2020-01-28",
+   "dispute_type": "other",
+   "characters": 1082,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 21,
+   "priority": 192
+  },
+  {
+   "key": "sc-2018-insc-1013",
+   "decided": "2018-10-29",
+   "dispute_type": "other",
+   "characters": 1070,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 22,
+   "priority": 193
+  },
+  {
+   "key": "sc-2019-insc-460",
+   "decided": "2019-04-03",
+   "dispute_type": "other",
+   "characters": 991,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 23,
+   "priority": 194
+  },
+  {
+   "key": "sc-2020-insc-455",
+   "decided": "2020-07-17",
+   "dispute_type": "other",
+   "characters": 969,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 24,
+   "priority": 195
+  },
+  {
+   "key": "sc-2019-insc-757",
+   "decided": "2019-07-15",
+   "dispute_type": "other",
+   "characters": 966,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 25,
+   "priority": 196
+  },
+  {
+   "key": "sc-2019-insc-900",
+   "decided": "2019-08-14",
+   "dispute_type": "other",
+   "characters": 961,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 26,
+   "priority": 197
+  },
+  {
+   "key": "sc-2019-insc-1112",
+   "decided": "2019-10-03",
+   "dispute_type": "other",
+   "characters": 959,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 27,
+   "priority": 198
+  },
+  {
+   "key": "sc-2020-insc-691",
+   "decided": "2020-12-09",
+   "dispute_type": "other",
+   "characters": 952,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 28,
+   "priority": 199
+  },
+  {
+   "key": "sc-2018-insc-224",
+   "decided": "2018-03-09",
+   "dispute_type": "other",
+   "characters": 920,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 29,
+   "priority": 200
+  },
+  {
+   "key": "sc-2019-insc-592",
+   "decided": "2019-04-30",
+   "dispute_type": "other",
+   "characters": 911,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 30,
+   "priority": 201
+  },
+  {
+   "key": "sc-2020-insc-14",
+   "decided": "2020-01-08",
+   "dispute_type": "other",
+   "characters": 907,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 31,
+   "priority": 202
+  },
+  {
+   "key": "sc-2019-insc-886",
+   "decided": "2019-08-09",
+   "dispute_type": "other",
+   "characters": 895,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 32,
+   "priority": 203
+  },
+  {
+   "key": "sc-2019-insc-514",
+   "decided": "2019-04-11",
+   "dispute_type": "other",
+   "characters": 854,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 33,
+   "priority": 204
+  },
+  {
+   "key": "sc-2018-insc-1007",
+   "decided": "2018-10-26",
+   "dispute_type": "other",
+   "characters": 843,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 34,
+   "priority": 205
+  },
+  {
+   "key": "sc-2019-insc-1299",
+   "decided": "2019-11-28",
+   "dispute_type": "other",
+   "characters": 841,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 35,
+   "priority": 206
+  },
+  {
+   "key": "sc-2019-insc-1122",
+   "decided": "2019-10-04",
+   "dispute_type": "other",
+   "characters": 776,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 36,
+   "priority": 207
+  },
+  {
+   "key": "sc-2019-insc-633",
+   "decided": "2019-05-07",
+   "dispute_type": "other",
+   "characters": 766,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 37,
+   "priority": 208
+  },
+  {
+   "key": "sc-2019-insc-144",
+   "decided": "2019-02-05",
+   "dispute_type": "other",
+   "characters": 762,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 38,
+   "priority": 209
+  },
+  {
+   "key": "sc-2019-insc-1163",
+   "decided": "2019-10-18",
+   "dispute_type": "other",
+   "characters": 759,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 39,
+   "priority": 210
+  },
+  {
+   "key": "sc-2019-insc-1370",
+   "decided": "2019-12-13",
+   "dispute_type": "other",
+   "characters": 747,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 40,
+   "priority": 211
+  },
+  {
+   "key": "sc-2019-insc-61",
+   "decided": "2019-01-21",
+   "dispute_type": "other",
+   "characters": 745,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 41,
+   "priority": 212
+  },
+  {
+   "key": "sc-2019-insc-623",
+   "decided": "2019-05-03",
+   "dispute_type": "other",
+   "characters": 740,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 42,
+   "priority": 213
+  },
+  {
+   "key": "sc-2020-insc-396",
+   "decided": "2020-05-13",
+   "dispute_type": "other",
+   "characters": 734,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 43,
+   "priority": 214
+  },
+  {
+   "key": "arjun-panditrao-2020",
+   "decided": "2020-07-14",
+   "dispute_type": "other",
+   "characters": 728,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 44,
+   "priority": 215
+  },
+  {
+   "key": "sc-2019-insc-1270",
+   "decided": "2019-11-21",
+   "dispute_type": "other",
+   "characters": 727,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 45,
+   "priority": 216
+  },
+  {
+   "key": "sc-2020-insc-316",
+   "decided": "2020-03-19",
+   "dispute_type": "other",
+   "characters": 700,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 46,
+   "priority": 217
+  },
+  {
+   "key": "sc-2017-insc-1115",
+   "decided": "2017-11-15",
+   "dispute_type": "other",
+   "characters": 693,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 47,
+   "priority": 218
+  },
+  {
+   "key": "sc-2020-insc-413",
+   "decided": "2020-06-05",
+   "dispute_type": "other",
+   "characters": 693,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 48,
+   "priority": 219
+  },
+  {
+   "key": "sc-2019-insc-588",
+   "decided": "2019-04-30",
+   "dispute_type": "other",
+   "characters": 671,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 49,
+   "priority": 220
+  },
+  {
+   "key": "sc-2019-insc-823",
+   "decided": "2019-07-29",
+   "dispute_type": "other",
+   "characters": 655,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 50,
+   "priority": 221
+  },
+  {
+   "key": "sc-2019-insc-1117",
+   "decided": "2019-10-03",
+   "dispute_type": "other",
+   "characters": 650,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 51,
+   "priority": 222
+  },
+  {
+   "key": "sc-2018-insc-414",
+   "decided": "2018-04-25",
+   "dispute_type": "other",
+   "characters": 635,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 52,
+   "priority": 223
+  },
+  {
+   "key": "sc-2019-insc-767",
+   "decided": "2019-07-16",
+   "dispute_type": "other",
+   "characters": 616,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 53,
+   "priority": 224
+  },
+  {
+   "key": "sc-2019-insc-606",
+   "decided": "2019-05-01",
+   "dispute_type": "other",
+   "characters": 615,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 54,
+   "priority": 225
+  },
+  {
+   "key": "sc-2018-insc-256",
+   "decided": "2018-03-23",
+   "dispute_type": "other",
+   "characters": 613,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 55,
+   "priority": 226
+  },
+  {
+   "key": "sc-2018-insc-23",
+   "decided": "2018-01-11",
+   "dispute_type": "other",
+   "characters": 600,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 56,
+   "priority": 227
+  },
+  {
+   "key": "sc-2018-insc-904",
+   "decided": "2018-09-27",
+   "dispute_type": "other",
+   "characters": 600,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 57,
+   "priority": 228
+  },
+  {
+   "key": "sc-2019-insc-1144",
+   "decided": "2019-10-15",
+   "dispute_type": "other",
+   "characters": 600,
+   "automatic_checks": {
+    "no_identifying_or_outcome_words": true,
+    "facts_at_least_1200_characters": false,
+    "reporter_holdings_available_for_comparison": true
+   },
+   "engineering_validated": false,
+   "review_status": "unreviewed_candidate",
+   "independently_reviewed": false,
+   "real_model_replays": 0,
+   "type_rank": 58,
+   "priority": 229
+  }
+ ]
+}

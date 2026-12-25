@@ -59,6 +59,17 @@ def measure(session, p: Proceeding, wall: float) -> dict:
         "arguments_stored": len(args), "arguments_downgraded": sum(a.verification == "downgraded" for a in args),
         "arguments_with_evidence": sum(bool(a.refs["evidence_ids"]) for a in args),
         "concessions": sum(a.outcome == "conceded" for a in args),
+        # issue-level advocacy: what was asserted with support, what was not, and what the exchange produced
+        "assertions_supported": sum((a.refs.get("support") or {}).get("classification") == "directly_supported" for a in args),
+        "assertions_unsupported": sum((a.refs.get("support") or {}).get("classification") in ("insufficient_evidence", "contradicted") for a in args),
+        "rebuttals_with_material": sum(a.kind == "rebuttal" and a.outcome in ("refuted", "partially_refuted") and
+                                       bool(a.refs["evidence_ids"] or a.refs.get("statutes") or a.refs.get("judgments")) for a in args),
+        "contradictions_found": len((st.get("facts") or {}).get("contradictions", [])) +
+                                sum((a.refs.get("support") or {}).get("classification") == "contradicted" for a in args),
+        "adverse_authorities_disclosed": sum(len(o.get("adverse_authorities", [])) for o in (st.get("openings") or {}).values()),
+        "unanswered_challenges": len(st.get("unanswered_challenges", [])), "repetitions_dropped": st.get("repetitions_dropped", 0),
+        "issues_unresolved": sum(f["state"] not in TAKES_A_SIDE for f in findings),
+        "retrieval_issues": {s: r.get("issues", []) for s, r in (st.get("research") or {}).items()},
         "source_coverage": (st.get("report") or {}).get("source_coverage", {}).get("share"),
         "material_assertions": (st.get("report") or {}).get("source_coverage", {}).get("material_assertions"),
         "repairs": st.get("repairs"), "recovered_evidence_mentions": st.get("recovered_evidence_mentions", 0),

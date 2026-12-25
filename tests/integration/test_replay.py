@@ -121,7 +121,12 @@ def test_replay_candidates_are_prepared_by_rule_and_gated_by_review(client, sign
     assert client.post("/replay/kailash-nath-2015", headers=r).status_code == 409
     # approval by a declared reviewer makes it runnable, and the run is labelled as a candidate packet
     client.put("/review/declaration", json={"declaration": "Self-declared reviewer for a test"}, headers=r)
-    ok = client.post("/review", json={"target_type": "replay_packet", "target_id": "kailash-nath-2015", "verdict": "approved"}, headers=r)
+    bare = client.post("/review", json={"target_type": "replay_packet", "target_id": "kailash-nath-2015", "verdict": "approved"}, headers=r)
+    assert bare.status_code == 422 and "later_judgments_excluded" in bare.json()["detail"]      # approval needs every check confirmed
+    from ngj_api.review import REPLAY_CHECKS
+    ok = client.post("/review", json={"target_type": "replay_packet", "target_id": "kailash-nath-2015", "verdict": "approved",
+                                      "checks": list(REPLAY_CHECKS)}, headers=r)
+    assert "Checks confirmed by the reviewer: factual_completeness" in ok.json()["note"]
     assert ok.status_code == 201
     p = client.post("/replay/kailash-nath-2015", headers=r).json()
     c = client.get(f"/proceedings/{p['id']}/replay", headers=r).json()

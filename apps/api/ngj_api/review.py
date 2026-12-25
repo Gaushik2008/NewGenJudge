@@ -70,6 +70,12 @@ class NewReview(BaseModel):
     verdict: str
     note: str = Field("", max_length=4000)
     correction: str = Field("", max_length=8000)
+    checks: list[str] = []   # replay packets only: the checks the reviewer confirms having made
+
+
+# What a reviewer has to have checked before a replay packet may be used for evaluation.
+REPLAY_CHECKS = ("factual_completeness", "no_outcome_leakage", "party_positions_accurate", "law_as_it_stood_then",
+                 "target_judgment_excluded", "later_judgments_excluded")
 
 
 @router.post("", status_code=201)
@@ -94,6 +100,11 @@ def submit(body: NewReview, user: User = Depends(current_user), session: Session
             raise HTTPException(404, "No replay candidate for that judgment")
         if body.verdict == "approved" and not cand["leakage_report"]["clean"]:
             raise HTTPException(409, "This candidate still contains identifying or outcome words; it cannot be approved as it stands")
+        missing = [c for c in REPLAY_CHECKS if c not in body.checks]
+        if body.verdict in ("approved", "corrected") and missing:
+            raise HTTPException(422, "A replay packet is approved only when the reviewer confirms every check. Not confirmed: " + ", ".join(missing))
+        if body.checks:
+            body.note = ("Checks confirmed by the reviewer: " + ", ".join(c for c in REPLAY_CHECKS if c in body.checks) + ". " + body.note)[:4000]
     previous = session.scalar(select(Review).where(Review.target_type == body.target_type, Review.target_id == body.target_id,
                                                    Review.reviewer_id == user.id).order_by(Review.id.desc()))
     r = Review(target_type=body.target_type, target_id=body.target_id, reviewer_id=user.id,

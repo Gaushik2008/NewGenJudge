@@ -76,7 +76,9 @@ def test_bad_paragraph_quote_and_case_references_are_refused(session, ref, probl
 def test_a_good_paragraph_reference_is_kept_and_pinned_to_its_page(session):
     pt = point(key="pioneer-urban-2019", paragraph="3.7")
     keep, problems = check(Corpus(session), pt, set())
-    assert keep and not [p for p in problems if "paragraph" in p]
+    # the paragraph exists and is pinned; that it reports a party's submission is flagged separately
+    flagged = [p for p in problems if "paragraph" in p]
+    assert keep and len(flagged) == 1 and "reports what a party argued" in flagged[0]
     assert (pt.judgments[0].paragraph, pt.judgments[0].scr_page) == ("3.7", 1174)
 
 

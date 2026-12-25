@@ -86,9 +86,14 @@ def resolve_act(session: Session, name: str) -> Act | None:
     return act
 
 
+def statutes_in(text: str) -> list[Citation]:
+    """Statute citations only: a fraction of the cost of extract(), for scanning the whole corpus."""
+    return [Citation("statute", m.group(0).strip(), m.start(), number=m.group("num"), act_key=m.group("act").strip())
+            for m in _STATUTE.finditer(text)]
+
+
 def extract(text: str) -> list[Citation]:
-    found = [Citation("statute", m.group(0).strip(), m.start(), number=m.group("num"), act_key=m.group("act").strip())
-             for m in _STATUTE.finditer(text)]
+    found = statutes_in(text)
     found += [Citation("article", m.group(0), m.start(), number=m.group("num")) for m in _ARTICLE.finditer(text)]
     for _, pattern in _CASE:
         found += [Citation("case", m.group(0), m.start()) for m in pattern.finditer(text)]

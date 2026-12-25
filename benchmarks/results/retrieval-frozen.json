@@ -1,51 +1,56 @@
 {
  "dataset": "benchmarks/retrieval/queries-frozen.jsonl",
- "queries": 38,
+ "queries": 47,
  "k": 10,
  "embedding_model": null,
  "corpus": {
   "provisions": 1869,
-  "judgments": 620,
-  "judgment_pages": 12076,
-  "headnotes": 480
+  "judgments": 619,
+  "judgment_pages": 12071,
+  "headnotes": 497
  },
  "results": {
   "statutes": {
    "bm25": {
-    "recall@5": 0.114,
-    "recall@10": 0.25,
-    "precision@5": 0.027,
-    "mrr": 0.08,
-    "ndcg@10": 0.115,
-    "queries": 22
+    "recall@5": 0.1,
+    "recall@10": 0.22,
+    "precision@5": 0.024,
+    "mrr": 0.071,
+    "ndcg@10": 0.101,
+    "queries": 25
    },
    "pipeline": {
-    "recall@5": 0.364,
-    "recall@10": 0.591,
-    "precision@5": 0.082,
-    "mrr": 0.269,
-    "ndcg@10": 0.325,
-    "queries": 22
+    "recall@5": 0.36,
+    "recall@10": 0.48,
+    "precision@5": 0.08,
+    "mrr": 0.235,
+    "ndcg@10": 0.277,
+    "queries": 25
    }
   },
   "judgments": {
    "bm25": {
-    "recall@5": 0.203,
-    "recall@10": 0.359,
-    "precision@5": 0.087,
-    "mrr": 0.265,
-    "ndcg@10": 0.246,
-    "queries": 16
+    "recall@5": 0.242,
+    "recall@10": 0.396,
+    "precision@5": 0.088,
+    "mrr": 0.276,
+    "ndcg@10": 0.267,
+    "queries": 25
    },
    "pipeline": {
-    "recall@5": 0.266,
-    "recall@10": 0.443,
-    "precision@5": 0.125,
-    "mrr": 0.322,
-    "ndcg@10": 0.3,
-    "queries": 16
+    "recall@5": 0.296,
+    "recall@10": 0.449,
+    "precision@5": 0.12,
+    "mrr": 0.313,
+    "ndcg@10": 0.305,
+    "queries": 25
    }
   }
+ },
+ "statute_labels_by_outcome": {
+  "terminology or query: the facts never name the issue and share no words with the provision": 8,
+  "found in the top 10": 13,
+  "poor ranking: retrieved at 11-50": 7
  },
  "labels": "Provisions named in the reporter's headnote; earlier corpus judgments the report cites. Proxy labels: recall against them is a lower bound, and uncited or unnamed items may also be relevant.",
  "semantic_note": "Semantic ranking of judgments uses one vector per judgment (its headnote), not per page."

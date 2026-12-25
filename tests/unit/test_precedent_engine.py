@@ -122,3 +122,19 @@ def test_judgment_api(client):
     assert c["acts"] == 22 and c["provisions"] == 1882 and c["constitutional_articles"] == 13 and c["judgments"] >= 20
     r = client.post("/legal/citations/verify", json={"text": "See [2017] 3 SCR 153 and [2031] 1 SCR 5."}).json()
     assert [(x["status"], x["act_key"]) for x in r] == [("verified", "energy-watchdog-2017"), ("not_in_corpus", None)]
+
+
+def test_a_paragraph_reporting_counsel_is_not_treated_as_what_the_court_found(session):
+    from ngj.debate_engine.schemas import JudgmentRef
+    from ngj.debate_engine.validate import Corpus, check_passage
+    from ngj.precedent_engine.models import Judgment, JudgmentParagraph
+    from ngj.precedent_engine.structure import passage_role
+    assert passage_role("Learned counsel for the appellant submitted that the clause was a penalty.") == "party_submission"
+    assert passage_role("We are of the view that the forfeiture was not justified.") == "judicial_finding"
+    assert passage_role("It was contended that time was of the essence, but we are unable to accept this.") == "unclassified"   # both cues: not guessed
+    assert passage_role("I respectfully disagree with the view taken by my learned brother.") == "separate_or_dissenting_opinion"
+    assert passage_role("The agreement was executed on 12 March 1990.") == "unclassified"
+    para, key = next((p, k) for p, k in session.execute(select(JudgmentParagraph, Judgment.key).join(Judgment, Judgment.id == JudgmentParagraph.judgment_id))
+                     if passage_role(p.text) == "party_submission")
+    problems = check_passage(Corpus(session), JudgmentRef(key=key, paragraph=para.number))
+    assert any("what a party argued" in x for x in problems)

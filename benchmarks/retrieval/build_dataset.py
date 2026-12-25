@@ -26,6 +26,7 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, "packages")
@@ -43,7 +44,7 @@ _STRIP = re.compile(r"(?:[A-Z][A-Za-z()&]+\s+){1,7}?(?:Act|Code|Adhiniyam)(?:,\s
 
 
 def main() -> None:
-    out, openings = [], []
+    out, openings, coverage = [], [], Counter()
     with SessionLocal() as s:
         provisions = {(k, n) for k, n in s.execute(select(Act.key, Provision.number).join(Provision.act))}
         for j in s.scalars(select(Judgment).where(Judgment.court.like("%Supreme Court%")).order_by(Judgment.key)):
@@ -70,12 +71,18 @@ def main() -> None:
             named += [(c.act_key, [c.number]) for c in extract(summary.text + " " + holdings) if c.kind == "statute"]
             for name, numbers in named:
                 act = resolve_act(s, name)
+                coverage["named in a headnote"] += len(numbers)
                 if act is None or act.key == "constitution-of-india":
+                    coverage["Act not in the corpus (or the Constitution, never auto-retrieved)"] += len(numbers)
                     continue
+                coverage["Act in the corpus, section not"] += sum((act.key, n) not in provisions for n in numbers)
                 statutes |= {f"{act.key}:{n}" for n in numbers if (act.key, n) in provisions}
             if statutes or cited:
                 out.append({"id": j.key, "decided": j.decision_date.isoformat(), "query": query,
                             "relevant_provisions": sorted(statutes), "relevant_judgments": cited})
+    # Corpus coverage is a separate question from ranking: these labels could never be retrieved and are not in the query sets.
+    Path("benchmarks/results/retrieval-coverage.json").write_text(json.dumps(dict(coverage), indent=1))
+    print("coverage of headnote-named provisions:", dict(coverage))
     v1 = {json.loads(line)["id"] for line in Path("benchmarks/retrieval/queries.jsonl").read_text().splitlines()}
     frozen = [r for r in out if r["id"] not in v1 and hashlib.sha256(r["id"].encode()).digest()[0] % 2 == 0]
     dev = [r for r in out if r not in frozen]

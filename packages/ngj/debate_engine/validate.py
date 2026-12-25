@@ -53,6 +53,13 @@ def check_passage(corpus: Corpus, j) -> list[str]:
         else:
             j.scr_page = found["page"] or j.scr_page
             j.paragraph = j.paragraph or found["paragraph"]
+    relied = next((p for p in paras if p.number == j.paragraph), None) if getattr(j, "paragraph", None) else None
+    role = structure.passage_role(relied.text) if relied else "unclassified"
+    if role == "party_submission":
+        problems.append(f"{j.key}: paragraph {relied.number} reports what a party argued, not what the Court found; "
+                        "it is not authority for the proposition")
+    elif role == "separate_or_dissenting_opinion":
+        problems.append(f"{j.key}: paragraph {relied.number} may be from a separate or dissenting opinion; needs review before it is relied on")
     return problems
 
 

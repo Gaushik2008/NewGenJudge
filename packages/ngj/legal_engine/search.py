@@ -109,10 +109,10 @@ def _context_index(session: Session) -> tuple[BM25, list]:
     """Passages of corpus judgments that cite a provision by number, each kept with the provision
     and the judgment it came from (so a replay can leave out the target and anything later).
 
-    shortcut: found by regex on every page and held in memory, about ten seconds at first use;
+    shortcut: found by regex on every page and held in memory, a few seconds at first use;
     store them in a table at load time when the judgment corpus passes a few thousand."""
     global _contexts
-    from ngj.legal_engine.citations import extract, resolve_act
+    from ngj.legal_engine.citations import resolve_act, statutes_in
     from ngj.precedent_engine.models import Judgment, JudgmentPage
     stamp = (*session.execute(select(func.count(JudgmentPage.id), func.max(JudgmentPage.id))).one(), session.scalar(select(func.count(Provision.id))))
     if _contexts is None or _contexts[0] != stamp:
@@ -121,9 +121,7 @@ def _context_index(session: Session) -> tuple[BM25, list]:
         rows, docs = [], {}
         for key, decided, text in session.execute(select(Judgment.key, Judgment.decision_date, JudgmentPage.text).join(JudgmentPage.judgment)):
             flat = re.sub(r"\s+", " ", text)
-            for c in extract(flat):
-                if c.kind != "statute":
-                    continue
+            for c in statutes_in(flat):
                 if c.act_key not in acts:
                     act = resolve_act(session, c.act_key)
                     acts[c.act_key] = act.key if act else None

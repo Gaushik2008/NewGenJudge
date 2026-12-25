@@ -82,6 +82,24 @@ def paragraphs(pages: list[tuple[int, str]]) -> list[Para]:
     return out
 
 
+_SUBMISSION = re.compile(r"\b(learned (senior |additional )?(counsel|advocate|solicitor)|it (was|is|has been) (submitted|contended|urged|argued)|"
+                         r"(submitted|contended|urged|argued|submits|contends) that|on behalf of the (appellant|respondent|petitioner|plaintiff|defendant)s?|"
+                         r"according to the (appellant|respondent|petitioner|plaintiff|defendant)s?)\b", re.IGNORECASE)
+_FINDING = re.compile(r"\b(we (hold|are of the (view|opinion)|find|conclude|have no hesitation|are unable to (accept|agree))|in our (view|opinion|considered)|"
+                      r"we,? therefore|it is (hereby )?held|we see no (merit|reason|force)|the appeals? (is|are|stands?) (allowed|dismissed))\b", re.IGNORECASE)
+_SEPARATE = re.compile(r"\b(dissenting|I (respectfully )?(disagree|differ|dissent)|I am unable to agree|minority (view|opinion|judgment))\b")
+
+
+def passage_role(text: str) -> str:
+    """What a paragraph is doing, by cue phrases only: reporting what a party argued, stating
+    what the Court found, or speaking in the first person singular against the others. Most
+    paragraphs carry no cue and stay "unclassified"; nothing here says what the ratio is."""
+    if _SEPARATE.search(text):
+        return "separate_or_dissenting_opinion"
+    submission, finding = bool(_SUBMISSION.search(text)), bool(_FINDING.search(text))
+    return "party_submission" if submission and not finding else "judicial_finding" if finding and not submission else "unclassified"
+
+
 def norm(text: str) -> str:
     text = text.lower().replace("­", "")
     text = re.sub(r"(?<=[a-z])[-·•]\s+(?=[a-z])", "", text)  # words split across lines by the printer or the scan
