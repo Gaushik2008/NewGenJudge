@@ -28,7 +28,7 @@ def test_packet_is_tied_to_the_real_report(session):
 
 def test_replay_freezes_the_law_and_hides_the_target(client, signup, session):
     a = signup("historian")
-    assert [r["key"] for r in client.get("/replay", headers=a).json()] == ["maula-bux-1969"]
+    assert [r["key"] for r in client.get("/replay", headers=a).json()] == ["maula-bux-1969", "murlidhar-chiranjilal-1961"]
     assert client.post("/replay/not-a-case", headers=a).status_code == 404
     p = client.post("/replay/maula-bux-1969", headers=a).json()
     got = client.get(f"/proceedings/{p['id']}", headers=a).json()
@@ -74,3 +74,30 @@ def test_an_agent_cannot_cite_the_target_or_later_cases(client, signup, session)
     assert "maula-bux" not in stored and "kailash-nath" not in stored and "928" not in stored
     problems = " ".join(pr for r in p.state["rejected"] for pr in r["problems"])
     assert "maula-bux-1969" in problems and "kailash-nath-2015" in problems and "1 SCR 928" in problems
+
+
+def test_every_packet_passes_the_leakage_check_and_cites_real_pages(session):
+    from ngj.replay.engine import leakage
+    for key, pk in packets().items():
+        j = session.scalar(select(Judgment).where(Judgment.key == key))
+        assert j is not None, key
+        assert leakage(pk, j) == [], key
+        pages = {p.scr_page for p in j.pages}
+        assert {pg for d in pk["documents"] for pg in d["scr_pages"]} | {pg for i in pk["issues"] for pg in i["scr_pages"]} <= pages
+        assert pk["outcome"]["disposition"].lower() in (j.disposal_nature or "").lower().replace("appeal(s)", "appeal")
+    # a packet that names the case is refused
+    j = session.scalar(select(Judgment).where(Judgment.key == "maula-bux-1969"))
+    bad = json.loads(json.dumps(packets()["maula-bux-1969"]))
+    bad["summary"] += " This is the well-known Maula Bux matter where the appeal was set aside."
+    assert {"maula", "set aside"} <= set(leakage(bad, j))
+
+
+def test_second_packet_replays_with_nothing_available_before_1961(client, signup):
+    a = signup("h2")
+    p = client.post("/replay/murlidhar-chiranjilal-1961", headers=a).json()
+    c = client.get(f"/proceedings/{p['id']}/replay", headers=a).json()
+    assert c["target"]["citation"] == "1962 1 SCR 653" and c["actual_outcome"]["disposition"] == "Appeal allowed"
+    assert c["contamination_controls"]["judgments_available_at_the_time"] == 1          # only the 1960 report predates it
+    assert c["contamination_controls"]["later_or_target_judgments_cited"] == []
+    assert [i["court_favoured"] for i in c["issues"]] == ["B", "B", "not_decided"]
+    assert c["issues"][2]["comparison"] == "the court did not decide this issue"

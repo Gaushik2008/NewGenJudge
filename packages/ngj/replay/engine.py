@@ -7,6 +7,7 @@ are replaced. What cannot be enforced: a language model may have read the judgme
 training. A match with the historical outcome is therefore not evidence of legal correctness.
 """
 import json
+import re
 from datetime import date
 from decimal import Decimal
 
@@ -30,6 +31,17 @@ LIMITS = [
 ]
 
 
+def leakage(packet: dict, target) -> list[str]:
+    """Words in the agent-visible part of a packet that could give the case or its result away."""
+    visible = json.dumps([packet["title"], packet["summary"], packet["statements"],
+                          [[d["title"], d["text"]] for d in packet["documents"]], [i["question"] for i in packet["issues"]]]).lower()
+    names = [w for part in (target.petitioner or "", target.respondent or "") for w in re.findall(r"[A-Za-z]{5,}", part)]
+    giveaways = {*map(str.lower, names), "supreme court", "high court", "appeal allowed", "appeal dismissed", "set aside",
+                 "s.c.r", " scr ", "insc", "decree", "restored", "we hold", "held that"}
+    giveaways -= {"union", "india", "state", "others", "another", "limited", "company", "authority", "development"}
+    return sorted(g for g in giveaways if g in visible)
+
+
 def packets() -> dict[str, dict]:
     return {p.stem: json.loads(p.read_text()) for p in sorted((LEGAL_DATA / "replay").glob("*.json"))}
 
@@ -39,10 +51,13 @@ def start(session: Session, user: User, key: str) -> Proceeding:
     target = session.scalar(select(Judgment).where(Judgment.key == key))
     if target is None:
         raise LookupError("the target judgment is not in the corpus")
+    if (leaks := leakage(packet, target)):
+        raise ValueError(f"replay packet {key} could reveal the case or its outcome: {leaks}")
     case = Case(title=f"[Historical replay] {packet['title']}", summary=packet["summary"], category=packet["category"],
                 scope_status="supported_civil", scope_reasons=["Historical replay of a reported civil judgment (simulation)."],
                 state=None, dispute_date=date.fromisoformat(packet["dispute_date"]),
-                amount_claimed=Decimal(packet["amount_claimed"]), created_by=user.id, status="replay")
+                amount_claimed=Decimal(packet["amount_claimed"]) if packet["amount_claimed"] else None,
+                created_by=user.id, status="replay")
     case.members.append(CaseMember(user_id=user.id, role="party_a", consent_at=now()))
     session.add(case)
     session.flush()
@@ -87,7 +102,8 @@ def compare(session: Session, p: Proceeding) -> dict:
         issues.append({
             "id": i["id"], "question": i["question"], "court_held": i["court_held"], "court_favoured": i["favoured"],
             "court_scr_pages": i["scr_pages"], "our_state": f["state"] if f else None,
-            "comparison": ("same direction" if ours == i["favoured"] else "opposite direction" if ours
+            "comparison": ("the court did not decide this issue" if i["favoured"] not in ("A", "B")
+                           else "same direction" if ours == i["favoured"] else "opposite direction" if ours
                            else "we took no side (abstained or found both partly supported)")})
     available = session.scalars(select(Judgment).where(Judgment.decision_date < target.decision_date)).all()
     return {
@@ -102,6 +118,7 @@ def compare(session: Session, p: Proceeding) -> dict:
         "contamination_controls": {
             "target_excluded_from_retrieval": True, "law_frozen_before": target.decision_date.isoformat(),
             "judgments_available_at_the_time": len(available),
+            "outcome_leakage_check": {"words_found_in_agent_visible_packet": leakage(packet, target)},
             "later_or_target_judgments_cited": leaked,  # must be empty; reference checks enforce it
             "names_replaced": True},
         "our_recommendation": p.state["assessment"]["recommendation"],

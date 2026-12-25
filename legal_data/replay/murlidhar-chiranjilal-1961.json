@@ -1,0 +1,38 @@
+{
+  "key": "murlidhar-chiranjilal-1961",
+  "authored": "Written by hand from the report text in legal_data/judgments/murlidhar-chiranjilal-1961.json. Every fact carries the SCR page it comes from. Names are replaced by Party A (the buyer, plaintiff in the suit) and Party B (the seller). Place names are replaced by 'the delivery town' and 'the destination city'.",
+  "category": "contract",
+  "title": "Damages claimed for goods the seller did not deliver",
+  "summary": "Party B agreed to sell canvas to Party A at a fixed price per yard, delivery to be made at the delivery town by handing over a railway receipt for carriage to the destination city. Party B did not deliver, saying rail booking was closed, and cancelled the contract. Party A claims damages for breach of contract.",
+  "dispute_date": "1947-08-05",
+  "amount_claimed": null,
+  "statements": {
+    "A": {"statement": "Party B agreed to sell us canvas at Re. 1 per yard and to hand over the railway receipt on 5 August 1947. It did not. The contract had not become impossible to perform. Party B knew the goods were to be sent to the destination city, so it knew we would sell them there. On the date of breach the price of canvas in the destination city was Rs. 1-8-3 per yard, so our loss is the difference between that price and the contract price.", "relief_sought": "Damages at the difference between the destination-city price and the contract price."},
+    "B": {"statement": "Rail booking from the delivery town to the destination city was closed, so the contract could not be performed; we cancelled it and returned the advance. In any case the contract was for delivery at the delivery town. The buyer could have bought similar canvas there on the date of breach. It has not shown what similar canvas cost in the delivery town on that date, so no loss is shown.", "relief_sought": "No damages."}
+  },
+  "documents": [
+    {"side": "A", "kind": "contract", "title": "Terms of the sale (as recorded)", "stance": "admitted", "scr_pages": [654],
+     "text": "Sale of canvas at Re. 1 per yard. Delivery through railway receipt for the destination city, free on rail at the delivery town. The cost of transport from the delivery town to the destination city and the labour charges are to be borne by the buyer. The railway receipt is to be delivered on 5 August 1947."},
+    {"side": "B", "kind": "notice", "title": "Seller's cancellation", "stance": "admitted", "scr_pages": [655],
+     "text": "On 8 August 1947 the seller informed the buyer that booking from the delivery town to the destination city was closed, that the contract had become impossible of performance, and that it cancelled the contract. The advance received was returned."},
+    {"side": "A", "kind": "other", "title": "Buyer's evidence of price", "stance": "admitted", "scr_pages": [656],
+     "text": "The buyer proved the rate of coloured canvas in the destination city on or about the date of breach: Rs. 1-8-3 per yard. The buyer had bought the canvas for re-sale."},
+    {"side": "B", "kind": "other", "title": "State of the evidence on price at the delivery town", "stance": "admitted", "scr_pages": [657, 658],
+     "text": "The buyer did not prove the rate of similar canvas prevailing in the delivery town on or about the date of breach. It was not the buyer's case that similar canvas was unavailable in the market at the delivery town."}
+  ],
+  "issues": [
+    {"id": "I1", "question": "Is the buyer's loss to be measured by the price in the destination city, on the footing that the seller knew the goods would be re-sold there?",
+     "court_held": "No. Nothing showed the seller knew the goods were for re-sale in the destination city only; it was an ordinary contract for delivery at the delivery town, so damages are those arising naturally in the usual course of things: the difference between the market price at the delivery town on the date of breach and the contract price.", "favoured": "B", "scr_pages": [660, 661]},
+    {"id": "I2", "question": "Has the buyer proved a recoverable loss?",
+     "court_held": "No. The buyer had to prove the market rate for similar goods at the delivery town on the date of breach and did not, so there was no measure of damages and it was entitled to none.", "favoured": "B", "scr_pages": [658, 661]},
+    {"id": "I3", "question": "Had the contract become impossible to perform because rail booking was closed?",
+     "court_held": "The Court found it unnecessary to decide this.", "favoured": "not_decided", "scr_pages": [656]}
+  ],
+  "outcome": {
+    "disposition": "Appeal allowed",
+    "summary": "The Supreme Court set aside the High Court's decree for damages and restored the trial court's dismissal of the buyer's suit, with costs to the seller.",
+    "scr_pages": [661]
+  },
+  "statutes_applied_by_court": [{"act_key": "contract-act-1872", "number": "73"}],
+  "authorities_relied_on": []
+}

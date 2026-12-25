@@ -1,0 +1,96 @@
+"""Controlled ablation: the same scenario through a single model with retrieval (baseline) and
+through the adversarial pipeline at increasing depth, with the configured provider.
+
+    NGJ_LLM_PROVIDER=ollama NGJ_LLM_MODEL=<model> uv run python benchmarks/ablation.py 01-freelance-payment baseline express
+    uv run python benchmarks/ablation.py 01-freelance-payment baseline express standard comprehensive   # mock
+
+Appends one row per run to benchmarks/results/ablation.jsonl. What is compared is countable:
+references refused, findings with cited evidence and cited authority, abstentions, safeguards
+applied, tokens and wall time. Whether the *reasoning* is better needs a lawyer to grade and is
+not measured here.
+"""
+import json
+import os
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+os.environ.setdefault("NGJ_DATABASE_URL", f"sqlite:///{tempfile.mkdtemp(prefix='ngj-abl-')}/abl.db")
+os.environ.setdefault("NGJ_MALWARE_SCAN", "false")
+for p in ("packages", "apps/api", "apps/worker", "scripts"):
+    sys.path.insert(0, p)
+
+import demo
+from alembic import command
+from alembic.config import Config
+from fastapi.testclient import TestClient
+from sqlalchemy import select
+
+from ngj.debate_engine.models import Argument, Proceeding, ProceedingEvent
+from ngj.legal_engine.loader import load_packs
+from ngj.orchestration.runner import advance
+from ngj.precedent_engine.corpus import load_judgments
+from ngj.shared.db import SessionLocal
+from ngj_api.main import app
+
+TAKES_A_SIDE = ("a_better_supported", "b_better_supported", "both_partially_supported")
+
+
+def measure(session, p: Proceeding, wall: float) -> dict:
+    st = p.state
+    findings = (st.get("assessment") or {}).get("findings", [])
+    args = list(session.scalars(select(Argument).where(Argument.proceeding_id == p.id)))
+    calls = [e.payload for e in session.scalars(select(ProceedingEvent).where(
+        ProceedingEvent.proceeding_id == p.id, ProceedingEvent.type == "agent.completed"))]
+    rejected = st.get("rejected", [])
+    kinds = lambda words: sum(1 for r in rejected for pr in r["problems"] if any(w in pr for w in words))
+    return {
+        "status": p.status, "error": p.error, "provider": p.provider, "model": p.model, "mode": st.get("mode"),
+        "wall_seconds": round(wall, 1), "model_seconds": round(sum(c.get("seconds", 0) for c in calls), 1),
+        "model_calls": len(calls), "tokens": p.tokens_used, "schema_repairs": sum(c.get("repairs", 0) for c in calls),
+        "issues": len(st.get("issues", [])), "findings": len(findings),
+        "findings_taking_a_side": sum(f["state"] in TAKES_A_SIDE for f in findings),
+        "findings_abstaining": sum(f["state"] not in TAKES_A_SIDE for f in findings),
+        "findings_citing_evidence": sum(bool(f["evidence_ids"]) for f in findings),
+        "findings_citing_authority": sum(bool(f["statutes"] or f["judgments"]) for f in findings),
+        "findings_changed_by_a_safeguard": sum(any(g.startswith(("changed", "withdrawn")) for g in f.get("guards", [])) for f in findings),
+        "distinct_evidence_in_findings": len({i for f in findings for i in f["evidence_ids"]}),
+        "arguments_stored": len(args), "arguments_downgraded": sum(a.verification == "downgraded" for a in args),
+        "arguments_with_evidence": sum(bool(a.refs["evidence_ids"]) for a in args),
+        "concessions": sum(a.outcome == "conceded" for a in args),
+        "problems_logged": sum(len(r["problems"]) for r in rejected),
+        "invented_dates_struck": kinds(["does not appear in the record"]),
+        "references_refused": kinds(["not in the verified corpus", "does not exist or may not be cited"]),
+        "support_flags": kinds(["support check", "does not appear to address"]),
+        "states": {f["issue_id"]: f["state"] for f in findings},
+    }
+
+
+def main() -> None:
+    scenario, modes = sys.argv[1], sys.argv[2:]
+    command.upgrade(Config("alembic.ini"), "head")
+    with SessionLocal() as s:
+        load_packs(s)
+        load_judgments(s)
+    client = TestClient(app)
+    out = Path("benchmarks/results/ablation.jsonl")
+    for mode in modes:
+        cid, _ = demo.build(client, json.loads(Path(f"benchmarks/demos/{scenario}.json").read_text()))
+        with SessionLocal() as s:
+            p = Proceeding(case_id=cid, kind="trial", options={"skip_human": True, "mode": mode})
+            s.add(p)
+            s.commit()
+            started = time.time()
+            p = advance(s, p.id)
+            row = {"scenario": scenario, "arm": mode, "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                   **measure(s, p, time.time() - started)}
+        with out.open("a") as f:
+            f.write(json.dumps(row) + "\n")
+        print(json.dumps({k: row[k] for k in ("arm", "status", "model", "wall_seconds", "model_calls", "tokens",
+                                              "findings_taking_a_side", "findings_citing_evidence", "arguments_stored",
+                                              "problems_logged", "states")}))
+
+
+if __name__ == "__main__":
+    main()

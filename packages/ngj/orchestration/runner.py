@@ -227,7 +227,9 @@ def s_intake(c: Ctx):
     if c.p.kind == "what_if":
         labels.append("HYPOTHETICAL: a what-if scenario. The original case record is unchanged.")
     if c.mode != "comprehensive":
-        labels.append(f"{c.mode.upper()} MODE: a shorter proceeding. Omitted: " + "; ".join(MODES[c.mode]["omits"]) + ".")
+        omits = BASELINE["omits"] if c.mode == "baseline" else MODES[c.mode]["omits"]
+        labels.append(("SINGLE-MODEL BASELINE (ablation control, not an adversarial proceeding). " if c.mode == "baseline"
+                       else f"{c.mode.upper()} MODE: a shorter proceeding. ") + "Omitted: " + "; ".join(omits) + ".")
     c.state.update(one_sided="B" not in sides, labels=labels, mode=c.mode)
 
 
@@ -705,6 +707,9 @@ MODES = {
         "omits": [],
     },
 }
+# Not a product mode: the control arm for ablation studies (one model, retrieval, no advocates).
+BASELINE = {"stages": ["intake", "jurisdiction", "facts", "issues", "judge", "report"],
+            "omits": ["Both advocates and everything that depends on them: this is a single model with retrieval"]}
 PIPELINES = {
     "trial": MODES["comprehensive"]["stages"],
     "what_if": ["intake", "judge", "stress", "report"],
@@ -720,7 +725,8 @@ FINAL = ("completed", "cancelled", "halted")
 
 def stages_for(p: Proceeding) -> list[str]:
     if p.kind in ("trial", "replay"):
-        return MODES[(p.options or {}).get("mode", "comprehensive")]["stages"]
+        mode = (p.options or {}).get("mode", "comprehensive")
+        return BASELINE["stages"] if mode == "baseline" else MODES[mode]["stages"]
     return PIPELINES[p.kind]
 
 
