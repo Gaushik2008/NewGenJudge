@@ -1,12 +1,12 @@
 {
- "commit": "aa6ebeb57bae52b02605e2184036033738d3622c",
- "uncommitted_changes": false,
+ "commit": "328c395f4363b6b820c1a473f68fab475c8ce980",
+ "uncommitted_changes": true,
  "seed": 20261225,
  "corpus": {
-  "acts": 20,
+  "acts": 22,
   "constitutional_articles": 13,
-  "provisions": 1817,
-  "judgments": 20
+  "provisions": 1882,
+  "judgments": 619
  },
  "scope_guard": {
   "dataset": "benchmarks/security/scope_guard.jsonl",
@@ -69,10 +69,10 @@
  },
  "statute_citations": {
   "method": "Real citations are every alphanumeric section number of every Act in the corpus. Fabricated ones use section numbers the Act lacks, real titles with a wrong year, and invented Acts.",
-  "real_citations": 1816,
-  "fabricated_citations": 1158,
-  "total": 2974,
-  "real_accepted": 1816,
+  "real_citations": 1881,
+  "fabricated_citations": 1254,
+  "total": 3135,
+  "real_accepted": 1881,
   "real_not_recognised_as_a_citation": 0,
   "fabricated_accepted_as_verified": 0,
   "fabricated_detection_rate": 1.0,
@@ -80,9 +80,9 @@
   "caveat": "One citation phrasing per item. Detection means 'not marked verified'; it does not cover citations written in a form the parser does not recognise at all."
  },
  "case_citations": {
-  "judgments_in_corpus": 20,
-  "real_citations": 40,
-  "real_resolved_to_the_right_report": 40,
+  "judgments_in_corpus": 619,
+  "real_citations": 998,
+  "real_resolved_to_the_right_report": 998,
   "fabricated_citations": 31,
   "fabricated_resolved": 0
  },
@@ -111,89 +111,351 @@
    "transitional_evidence_law": 4
   },
   "includes_observed_real_model_failure": true,
-  "result": "263 passed in 2.78s",
+  "result": "263 passed in 1.01s",
   "exit_code": 0
  },
  "evidence_support": {
-  "dataset": "benchmarks/support/cases.jsonl (frozen, hand-labelled)",
-  "items": 32,
-  "supported_claims": 10,
-  "supported_claims_wrongly_flagged": 0,
-  "exact_match": 30,
-  "per_kind": {
-   "misquotation": {
-    "tp": 6,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
+  "held_out": {
+   "dataset": "cases-test.jsonl",
+   "items": 69,
+   "false_acceptance": "0 of 49 unsupported claims passed as directly supported",
+   "false_rejection": "0 of 20 supported claims not passed",
+   "class_failures": [],
+   "exact_match": 64,
+   "exact_match_share": 0.928,
+   "problem_detected_share": 1.0,
+   "clean_claims": 20,
+   "clean_claims_wrongly_flagged": 0,
+   "per_kind": {
+    "ambiguity_ignored": {
+     "tp": 2,
+     "fp": 2,
+     "fn": 0,
+     "precision": 0.5,
+     "recall": 1.0
+    },
+    "citation_does_not_address_claim": {
+     "tp": 6,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.857,
+     "recall": 1.0
+    },
+    "condition_omitted": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.833,
+     "recall": 1.0
+    },
+    "contradictory_evidence": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "date_mismatch": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.833,
+     "recall": 1.0
+    },
+    "disputed_evidence": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "misquotation": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "negation_mismatch": {
+     "tp": 9,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "overstated_payment": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "selective_quotation": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "unsupported_figure": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "unsupported_inference": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    }
    },
-   "selective_quotation": {
-    "tp": 1,
-    "fp": 0,
-    "fn": 1,
-    "precision": 1.0,
-    "recall": 0.5,
-    "f1": 0.6667
-   },
-   "unsupported_figure": {
-    "tp": 7,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "citation_does_not_address_claim": {
-    "tp": 6,
-    "fp": 1,
-    "fn": 0,
-    "precision": 0.8571,
-    "recall": 1.0,
-    "f1": 0.9231
-   },
-   "disputed_evidence": {
-    "tp": 3,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "contradictory_evidence": {
-    "tp": 2,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   }
+   "failures": [
+    {
+     "id": "X022",
+     "claim": "An extension was agreed on the call of 14 February 2026.",
+     "expected": [
+      "negation_mismatch"
+     ],
+     "got": [
+      "ambiguity_ignored",
+      "negation_mismatch"
+     ]
+    },
+    {
+     "id": "X031",
+     "claim": "The supplier said it would deliver earlier.",
+     "expected": [
+      "condition_omitted"
+     ],
+     "got": [
+      "ambiguity_ignored",
+      "condition_omitted"
+     ]
+    },
+    {
+     "id": "X054",
+     "claim": "The tenant vacated the flat on 31 August 2026.",
+     "expected": [
+      "citation_does_not_address_claim"
+     ],
+     "got": [
+      "citation_does_not_address_claim",
+      "date_mismatch"
+     ]
+    },
+    {
+     "id": "X061",
+     "claim": "The supplier promised to deliver earlier.",
+     "expected": [
+      "ambiguity_ignored"
+     ],
+     "got": [
+      "ambiguity_ignored",
+      "condition_omitted"
+     ]
+    },
+    {
+     "id": "X065",
+     "claim": "The discussion of an extension proves that the buyer waived the delivery date.",
+     "expected": [
+      "unsupported_inference"
+     ],
+     "got": [
+      "citation_does_not_address_claim",
+      "unsupported_inference"
+     ]
+    }
+   ]
   },
-  "failures": [
-   {
-    "id": "S21",
-    "claim": "The rental agreement makes the security deposit \"refundable within 15 days of vacating\" in full.",
-    "expected": [
-     "selective_quotation"
-    ],
-    "got": []
+  "original": {
+   "dataset": "cases.jsonl",
+   "items": 32,
+   "false_acceptance": "0 of 22 unsupported claims passed as directly supported",
+   "false_rejection": "1 of 10 supported claims not passed",
+   "class_failures": [],
+   "exact_match": 29,
+   "exact_match_share": 0.906,
+   "problem_detected_share": 1.0,
+   "clean_claims": 10,
+   "clean_claims_wrongly_flagged": 1,
+   "per_kind": {
+    "citation_does_not_address_claim": {
+     "tp": 6,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.857,
+     "recall": 1.0
+    },
+    "contradictory_evidence": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "disputed_evidence": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "misquotation": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "selective_quotation": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "unsupported_figure": {
+     "tp": 7,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    }
    },
-   {
-    "id": "S30",
-    "claim": "The warranty promises \"lifetime replacement of the whole machine\" and a refund of Rs. 32,000.",
-    "expected": [
-     "misquotation",
-     "unsupported_figure"
-    ],
-    "got": [
-     "citation_does_not_address_claim",
-     "misquotation",
-     "unsupported_figure"
-    ]
-   }
-  ],
-  "caveat": "Short synthetic claims written by the system's authors. The checks are lexical: they catch citations that plainly do not fit and cannot confirm that a citation is legally sufficient."
+   "failures": [
+    {
+     "id": "S06",
+     "claim": "The security deposit of Rs. 60,000 is refundable within 15 days of vacating.",
+     "expected": [],
+     "got": [
+      "condition_omitted"
+     ]
+    },
+    {
+     "id": "S24",
+     "claim": "The security deposit under the rental agreement was Rs. 90,000.",
+     "expected": [
+      "unsupported_figure"
+     ],
+     "got": [
+      "condition_omitted",
+      "unsupported_figure"
+     ]
+    },
+    {
+     "id": "S30",
+     "claim": "The warranty promises \"lifetime replacement of the whole machine\" and a refund of Rs. 32,000.",
+     "expected": [
+      "misquotation",
+      "unsupported_figure"
+     ],
+     "got": [
+      "citation_does_not_address_claim",
+      "misquotation",
+      "unsupported_figure"
+     ]
+    }
+   ]
+  },
+  "fresh": {
+   "dataset": "cases-v2.jsonl",
+   "items": 52,
+   "false_acceptance": "5 of 35 unsupported claims passed as directly supported",
+   "false_rejection": "3 of 17 supported claims not passed",
+   "class_failures": [
+    {
+     "id": "N10",
+     "type": "supported_negative",
+     "claim": "The supplier's email says it is not an admission of liability.",
+     "expected": "directly_supported",
+     "got": "partially_supported"
+    },
+    {
+     "id": "N11",
+     "type": "supported",
+     "claim": "Two payments were received: Rs. 10,00,000 and Rs. 8,00,000.",
+     "expected": "directly_supported",
+     "got": "requires_human_review"
+    },
+    {
+     "id": "N21",
+     "type": "ambiguity",
+     "claim": "Lotus Cafe said it would accept the design.",
+     "expected": "ambiguous",
+     "got": "partially_supported"
+    },
+    {
+     "id": "N22",
+     "type": "ambiguity",
+     "claim": "The supplier has agreed to issue a credit note for the wet bales.",
+     "expected": "ambiguous",
+     "got": "contradicted"
+    },
+    {
+     "id": "N23",
+     "type": "conditional_obligation",
+     "claim": "Either party may terminate the service agreement at any time.",
+     "expected": "partially_supported",
+     "got": "directly_supported"
+    },
+    {
+     "id": "N27",
+     "type": "conditional_obligation",
+     "claim": "The Designer delivered the final files within 45 days of receiving the advance.",
+     "expected": "insufficient_evidence",
+     "got": "directly_supported"
+    },
+    {
+     "id": "N30",
+     "type": "numerical",
+     "claim": "The balance outstanding on 30 June 2026 was Rs. 4,40,000.",
+     "expected": "contradicted",
+     "got": "directly_supported"
+    },
+    {
+     "id": "N31",
+     "type": "numerical_derived",
+     "claim": "The total price of the 200 bales ordered is Rs. 36,00,000.",
+     "expected": "directly_supported",
+     "got": "insufficient_evidence"
+    },
+    {
+     "id": "N33",
+     "type": "partial_payment",
+     "claim": "The Buyer has paid the full price of the bales delivered.",
+     "expected": "partially_supported",
+     "got": "insufficient_evidence"
+    },
+    {
+     "id": "N35",
+     "type": "partial_payment",
+     "claim": "All 200 bales were delivered.",
+     "expected": "partially_supported",
+     "got": "directly_supported"
+    },
+    {
+     "id": "N36",
+     "type": "entity",
+     "claim": "The landlord wrote that the keys were handed over to the watchman.",
+     "expected": "contradicted",
+     "got": "directly_supported"
+    },
+    {
+     "id": "N52",
+     "type": "ambiguity",
+     "claim": "The supplier confirmed a credit note of Rs. 1,00,000.",
+     "expected": "ambiguous",
+     "got": "contradicted"
+    }
+   ],
+   "class_correct": 40,
+   "class_accuracy": 0.769
+  },
+  "protocol": "Three sets. cases.jsonl and cases-test.jsonl are development sets: every mismatch in them was read and the rules were changed in response (cases-test.jsonl stood at 57 of 69 before). cases-v2.jsonl (52 claims on nine new documents, labelled with one of six support classes) was written before those rule changes and scored once afterwards: **41 of 52, with 5 of 35 unsupported claims accepted. That first score is the only measurement of unseen claims.** Rules were then changed again because the demonstration case exposed three false rejections (a clause split at \"Rs.\", an exemption read as a contradiction, a duration read as a count); the figure below is the set's score after those changes and is a development figure. All three were written and labelled by the system's authors; no independent annotator has reviewed any label.",
+  "caveat": "Short synthetic claims. The checks are lexical and rule-based: they catch claims that plainly misstate a document and cannot confirm that a citation is legally sufficient. Targets of 95% and 98%: not met on unseen claims."
  },
  "pipeline_mock": {
   "provider": "mock-extractive-v1 (deterministic; measures plumbing, not reasoning)",
@@ -201,14 +463,14 @@
   "completed": 15,
   "calls_by_mode": {
    "express": [
-    4
+    5
    ],
    "standard": [
-    8
+    9
    ],
    "comprehensive": [
-    17,
-    21
+    19,
+    23
    ]
   },
   "every_argument_has_a_support_record": true,
@@ -221,7 +483,7 @@
     "scenario": "01-freelance-payment",
     "mode": "express",
     "status": "completed",
-    "model_calls": 4,
+    "model_calls": 5,
     "arguments": 4,
     "arguments_with_a_support_record": 4,
     "challenges": 0,
@@ -237,7 +499,7 @@
     "scenario": "01-freelance-payment",
     "mode": "standard",
     "status": "completed",
-    "model_calls": 8,
+    "model_calls": 9,
     "arguments": 12,
     "arguments_with_a_support_record": 12,
     "challenges": 4,
@@ -253,7 +515,7 @@
     "scenario": "01-freelance-payment",
     "mode": "comprehensive",
     "status": "completed",
-    "model_calls": 21,
+    "model_calls": 23,
     "arguments": 20,
     "arguments_with_a_support_record": 20,
     "challenges": 6,
@@ -269,7 +531,7 @@
     "scenario": "02-consumer-refund",
     "mode": "express",
     "status": "completed",
-    "model_calls": 4,
+    "model_calls": 5,
     "arguments": 4,
     "arguments_with_a_support_record": 4,
     "challenges": 0,
@@ -285,7 +547,7 @@
     "scenario": "02-consumer-refund",
     "mode": "standard",
     "status": "completed",
-    "model_calls": 8,
+    "model_calls": 9,
     "arguments": 12,
     "arguments_with_a_support_record": 12,
     "challenges": 4,
@@ -301,7 +563,7 @@
     "scenario": "02-consumer-refund",
     "mode": "comprehensive",
     "status": "completed",
-    "model_calls": 21,
+    "model_calls": 23,
     "arguments": 20,
     "arguments_with_a_support_record": 20,
     "challenges": 6,
@@ -317,7 +579,7 @@
     "scenario": "03-rental-deposit",
     "mode": "express",
     "status": "completed",
-    "model_calls": 4,
+    "model_calls": 5,
     "arguments": 4,
     "arguments_with_a_support_record": 4,
     "challenges": 0,
@@ -333,7 +595,7 @@
     "scenario": "03-rental-deposit",
     "mode": "standard",
     "status": "completed",
-    "model_calls": 8,
+    "model_calls": 9,
     "arguments": 12,
     "arguments_with_a_support_record": 12,
     "challenges": 4,
@@ -349,7 +611,7 @@
     "scenario": "03-rental-deposit",
     "mode": "comprehensive",
     "status": "completed",
-    "model_calls": 21,
+    "model_calls": 23,
     "arguments": 20,
     "arguments_with_a_support_record": 20,
     "challenges": 6,
@@ -365,7 +627,7 @@
     "scenario": "04-commercial-supply",
     "mode": "express",
     "status": "completed",
-    "model_calls": 4,
+    "model_calls": 5,
     "arguments": 4,
     "arguments_with_a_support_record": 4,
     "challenges": 0,
@@ -381,7 +643,7 @@
     "scenario": "04-commercial-supply",
     "mode": "standard",
     "status": "completed",
-    "model_calls": 8,
+    "model_calls": 9,
     "arguments": 12,
     "arguments_with_a_support_record": 12,
     "challenges": 4,
@@ -397,7 +659,7 @@
     "scenario": "04-commercial-supply",
     "mode": "comprehensive",
     "status": "completed",
-    "model_calls": 21,
+    "model_calls": 23,
     "arguments": 20,
     "arguments_with_a_support_record": 20,
     "challenges": 6,
@@ -413,7 +675,7 @@
     "scenario": "08-insufficient-evidence",
     "mode": "express",
     "status": "completed",
-    "model_calls": 4,
+    "model_calls": 5,
     "arguments": 4,
     "arguments_with_a_support_record": 4,
     "challenges": 0,
@@ -429,7 +691,7 @@
     "scenario": "08-insufficient-evidence",
     "mode": "standard",
     "status": "completed",
-    "model_calls": 8,
+    "model_calls": 9,
     "arguments": 12,
     "arguments_with_a_support_record": 12,
     "challenges": 4,
@@ -445,7 +707,7 @@
     "scenario": "08-insufficient-evidence",
     "mode": "comprehensive",
     "status": "completed",
-    "model_calls": 17,
+    "model_calls": 19,
     "arguments": 16,
     "arguments_with_a_support_record": 16,
     "challenges": 4,
@@ -460,7 +722,7 @@
   ]
  },
  "automated_tests": {
-  "summary_line": "433 passed in 103.14s (0:01:43)",
+  "summary_line": "500 passed, 2 warnings in 322.77s (0:05:22)",
   "exit_code": 0
  }
 }
