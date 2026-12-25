@@ -130,6 +130,83 @@ def calculations() -> dict:
             "method": "Seeded random inputs checked against exact rational arithmetic computed separately."}
 
 
+def temporal() -> dict:
+    out = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/unit/test_temporal.py"],
+                         capture_output=True, text=True, check=False,
+                         env={k: v for k, v in os.environ.items() if k != "NGJ_DATABASE_URL"})
+    kinds = Counter(json.loads(line)["kind"] for line in Path("benchmarks/temporal/scenarios.jsonl").read_text().splitlines())
+    return {"dataset": "benchmarks/temporal/scenarios.jsonl (frozen; built by build_scenarios.py with expected values "
+                       "worked out independently of the engine)", "scenarios": sum(kinds.values()), "by_kind": dict(kinds),
+            "includes_observed_real_model_failure": True, "result": out.stdout.strip().splitlines()[-1], "exit_code": out.returncode}
+
+
+def evidence_support() -> dict:
+    from ngj.debate_engine import support
+    docs = json.loads(Path("benchmarks/support/documents.json").read_text())["documents"]
+    rows = [json.loads(line) for line in Path("benchmarks/support/cases.jsonl").read_text().splitlines()]
+    kinds = ["misquotation", "selective_quotation", "unsupported_figure", "citation_does_not_address_claim",
+             "disputed_evidence", "contradictory_evidence"]
+    got = []
+    for r in rows:
+        opposing = {2: {"text": docs[r["opposing"]], "stance": "admitted"}} if r["opposing"] else None
+        res = support.assess(r["claim"], "", {1: {"text": docs[r["cited"]], "stance": r["stance"]}}, opposing)
+        got.append((r, set(res["kinds"])))
+    per = {k: prf(sum(k in r["expect"] and k in g for r, g in got), sum(k not in r["expect"] and k in g for r, g in got),
+                  sum(k in r["expect"] and k not in g for r, g in got)) for k in kinds}
+    clean = [(r, g) for r, g in got if not r["expect"]]
+    return {"dataset": "benchmarks/support/cases.jsonl (frozen, hand-labelled)", "items": len(rows),
+            "supported_claims": len(clean), "supported_claims_wrongly_flagged": sum(bool(g) for _, g in clean),
+            "exact_match": sum(set(r["expect"]) == g for r, g in got), "per_kind": per,
+            "failures": [{"id": r["id"], "claim": r["claim"], "expected": r["expect"], "got": sorted(g)} for r, g in got if set(r["expect"]) != g],
+            "caveat": "Short synthetic claims written by the system's authors. The checks are lexical: they catch citations "
+                      "that plainly do not fit and cannot confirm that a citation is legally sufficient."}
+
+
+def pipeline_mock() -> dict:
+    """Mechanics only, with the deterministic mock provider: every demo scenario in every mode."""
+    from fastapi.testclient import TestClient
+
+    sys.path.insert(0, "scripts")
+    import demo
+
+    from ngj.agents.provider import MockProvider
+    from ngj.debate_engine.models import Argument, Proceeding
+    from ngj.orchestration.runner import advance
+    from ngj_api.main import app
+    client, rows = TestClient(app), []
+    for path in sorted(Path("benchmarks/demos").glob("*.json")):
+        for mode in ("express", "standard", "comprehensive"):
+            cid, _ = demo.build(client, json.loads(path.read_text()))
+            with SessionLocal() as s:
+                p = Proceeding(case_id=cid, kind="trial", options={"skip_human": True, "mode": mode})
+                s.add(p)
+                s.commit()
+                llm = MockProvider()
+                p = advance(s, p.id, llm)
+                args = list(s.scalars(select(Argument).where(Argument.proceeding_id == p.id)))
+                st = p.state
+                audit_ = st.get("bias_audit") or {}
+                rows.append({"scenario": path.stem, "mode": mode, "status": p.status, "model_calls": len(llm.calls),
+                             "arguments": len(args),
+                             "arguments_with_a_support_record": sum("support" in a.refs for a in args),
+                             "challenges": sum(a.kind == "challenge" for a in args),
+                             "challenges_answered": len({a.responds_to for a in args if a.kind == "rebuttal"}),
+                             "procedural_checks_passed": all(c["passed"] for c in audit_.get("procedural_checks", [])) if audit_ else None,
+                             "label_swap_inconsistent": len((audit_.get("label_swap") or {}).get("inconsistent", [])) if audit_.get("label_swap") else None,
+                             "states": sorted({f["state"] for f in st["assessment"]["findings"]}),
+                             "report_hash_present": bool(st["report"]["integrity"]["sha256"])})
+    return {"provider": "mock-extractive-v1 (deterministic; measures plumbing, not reasoning)", "runs": len(rows),
+            "completed": sum(r["status"] == "completed" for r in rows),
+            "calls_by_mode": {m: sorted({r["model_calls"] for r in rows if r["mode"] == m}) for m in ("express", "standard", "comprehensive")},
+            "every_argument_has_a_support_record": all(r["arguments"] == r["arguments_with_a_support_record"] for r in rows),
+            "every_challenge_answered": all(r["challenges"] == r["challenges_answered"] for r in rows),
+            "procedural_checks_all_passed": all(r["procedural_checks_passed"] for r in rows if r["procedural_checks_passed"] is not None),
+            "label_swap_inconsistencies": sum(r["label_swap_inconsistent"] or 0 for r in rows),
+            "insufficient_evidence_scenario_abstains_in_every_mode": all(
+                r["states"] == ["insufficient_evidence"] for r in rows if r["scenario"].startswith("08")),
+            "rows": rows}
+
+
 def test_suite() -> dict:
     out = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], capture_output=True,
                          text=True, check=False, env={k: v for k, v in os.environ.items() if k != "NGJ_DATABASE_URL"})
@@ -181,12 +258,14 @@ def main() -> None:
                              "provisions": len(s.scalars(select(Provision.id)).all()) - 13,
                              "judgments": len(s.scalars(select(Judgment.id)).all())},
                   "scope_guard": scope(), "statute_citations": statute_citations(s), "case_citations": case_citations(s),
-                  "calculations": calculations(), "automated_tests": test_suite()}
+                  "calculations": calculations(), "temporal": temporal(), "evidence_support": evidence_support(),
+                  "pipeline_mock": pipeline_mock(), "automated_tests": test_suite()}
     Path("benchmarks/results").mkdir(exist_ok=True)
     Path("benchmarks/results/latest.json").write_text(json.dumps(result, indent=1))
     Path("docs/BENCHMARK_REPORT.md").write_text(markdown(result))
     brief = json.loads(json.dumps(result))
     brief["scope_guard"].pop("leaked_examples")
+    brief["pipeline_mock"].pop("rows")
     print(json.dumps(brief, indent=1))
 
 

@@ -1,0 +1,32 @@
+{"id": "S01", "claim": "Clause 7 makes the Supplier pay Rs. 12,500 for each day of delay.", "cited": "contract", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "S02", "claim": "Time of delivery is of the essence under clause 6 of the supply agreement.", "cited": "contract", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "S03", "claim": "The final milestone of Rs. 30,000 for website development fell due on 15/03/2026.", "cited": "invoice", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "S04", "claim": "An advance of Rs. 20,000 was received against the website development invoice.", "cited": "invoice", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "S05", "claim": "The warranty covers repair or replacement of parts defective in material or workmanship within 24 months.", "cited": "warranty", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "S06", "claim": "The security deposit of Rs. 60,000 is refundable within 15 days of vacating.", "cited": "lease", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "S07", "claim": "The receipt records Rs. 15,000 paid to the painter for repainting the flat.", "cited": "receipt", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "S08", "claim": "Clause 11 says \"Neither party is liable for delay caused by strikes, provided it gives written notice within 7 days\".", "cited": "contract", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "S09", "claim": "Unpaid rent may be deducted from the refundable security deposit under the rental agreement.", "cited": "lease", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "S10", "claim": "Damage caused by overloading or misuse is outside the warranty.", "cited": "warranty", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "S11", "claim": "The washing machine drum stopped spinning a month after purchase.", "cited": "contract", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim"]}
+{"id": "S12", "claim": "The tenant painted the walls purple without permission.", "cited": "invoice", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim"]}
+{"id": "S13", "claim": "The port strike lasted three weeks and halted every shipment.", "cited": "lease", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim"]}
+{"id": "S14", "claim": "The developer never delivered the coupon feature.", "cited": "receipt", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim"]}
+{"id": "S15", "claim": "The seller refused to honour the refund request.", "cited": "bank", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim"]}
+{"id": "S16", "claim": "The agreement says \"the Supplier is never liable for any delay whatsoever\" under its delay clause.", "cited": "contract", "stance": "admitted", "opposing": null, "expect": ["misquotation"]}
+{"id": "S17", "claim": "The warranty promises \"a full cash refund within seven days\" for a defective part found in material or workmanship.", "cited": "warranty", "stance": "admitted", "opposing": null, "expect": ["misquotation"]}
+{"id": "S18", "claim": "The invoice states \"payment is optional until the client is satisfied\" for the website development milestone.", "cited": "invoice", "stance": "admitted", "opposing": null, "expect": ["misquotation"]}
+{"id": "S19", "claim": "The rental agreement says \"the deposit is forfeited on vacating\" in dealing with the security deposit refundable on vacating.", "cited": "lease", "stance": "admitted", "opposing": null, "expect": ["misquotation"]}
+{"id": "S20", "claim": "Clause 11 says \"Neither party is liable for delay caused by strikes\" so the Supplier owes nothing for the delay.", "cited": "contract", "stance": "admitted", "opposing": null, "expect": ["selective_quotation"]}
+{"id": "S21", "claim": "The rental agreement makes the security deposit \"refundable within 15 days of vacating\" in full.", "cited": "lease", "stance": "admitted", "opposing": null, "expect": ["selective_quotation"]}
+{"id": "S22", "claim": "The agreement fixes delay damages of Rs. 25,000 a day against the Supplier.", "cited": "contract", "stance": "admitted", "opposing": null, "expect": ["unsupported_figure"]}
+{"id": "S23", "claim": "The website development invoice shows a final milestone of Rs. 45,000.", "cited": "invoice", "stance": "admitted", "opposing": null, "expect": ["unsupported_figure"]}
+{"id": "S24", "claim": "The security deposit under the rental agreement was Rs. 90,000.", "cited": "lease", "stance": "admitted", "opposing": null, "expect": ["unsupported_figure"]}
+{"id": "S25", "claim": "The painter was paid Rs. 18,000 for repainting the flat according to the receipt.", "cited": "receipt", "stance": "admitted", "opposing": null, "expect": ["unsupported_figure"]}
+{"id": "S26", "claim": "The receipt shows Rs. 15,000 was paid to the painter for repainting the flat.", "cited": "receipt", "stance": "disputed", "opposing": null, "expect": ["disputed_evidence"]}
+{"id": "S27", "claim": "The final milestone of Rs. 30,000 for website development is shown on the invoice.", "cited": "invoice", "stance": "disputed", "opposing": null, "expect": ["disputed_evidence"]}
+{"id": "S28", "claim": "The painter was paid Rs. 15,000 for repainting the flat.", "cited": "receipt", "stance": "admitted", "opposing": "bank", "expect": ["contradictory_evidence"]}
+{"id": "S29", "claim": "The painter was paid Rs. 15,000 for repainting the flat.", "cited": "receipt", "stance": "disputed", "opposing": "bank", "expect": ["contradictory_evidence", "disputed_evidence"]}
+{"id": "S30", "claim": "The warranty promises \"lifetime replacement of the whole machine\" and a refund of Rs. 32,000.", "cited": "warranty", "stance": "admitted", "opposing": null, "expect": ["misquotation", "unsupported_figure"]}
+{"id": "S31", "claim": "The deposit of Rs. 75,000 \"shall never be refunded\" according to the landlord.", "cited": "lease", "stance": "admitted", "opposing": null, "expect": ["misquotation", "unsupported_figure"]}
+{"id": "S32", "claim": "The engine of the car seized on the highway after 2,000 km and the dealer owes Rs. 4,00,000.", "cited": "contract", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim", "unsupported_figure"]}

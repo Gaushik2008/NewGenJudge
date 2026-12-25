@@ -1,0 +1,11 @@
+{
+ "documents": {
+  "contract": "Supply agreement. Clause 6: Time of delivery is of the essence. Clause 7: For each day of delay the Supplier shall pay the Buyer Rs. 12,500 as agreed damages. Clause 11: Neither party is liable for delay caused by strikes, provided it gives written notice within 7 days.",
+  "invoice": "Invoice No. 17 dated 01/03/2026. Final milestone for website development: Rs. 30,000. Due date 15/03/2026. Advance of Rs. 20,000 received.",
+  "warranty": "Warranty: the company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase. Damage caused by overloading or misuse is not covered.",
+  "lease": "Rental agreement. Monthly rent Rs. 20,000. Security deposit Rs. 60,000, refundable within 15 days of vacating, less unpaid rent and the cost of repairing damage beyond normal wear and tear.",
+  "receipt": "Receipt: repainting of two-bedroom flat, Rs. 15,000 paid to the painter.",
+  "bank": "Bank statement: transfer of Rs. 9,000 to the painter for repainting the flat."
+ },
+ "note": "Hand-labelled. `expect` is the set of support problems a careful reader would raise for the claim against the cited document."
+}
