@@ -53,3 +53,7 @@ This is a self-assessment by the authors with automated tests. It is not an inde
 - No encryption at rest beyond what the host provides; no expiring signed download links (a live session is required instead); no backup or restore procedure.
 - The reviewer workspace records a reviewer's self-declared qualification. Nothing verifies it; anyone with an account can declare one. Reviews are therefore evidence of what a named account recorded, not of professional sign-off.
 - Session tokens are kept in the browser's `sessionStorage`, so a cross-site scripting bug in the front end would expose them; the CSP is the mitigation.
+
+## Third pass (25 December 2026, retrieval and review changes)
+
+`secscan` was run again after the changes to search, the support checks and the review endpoint (new `checks` field on replay-packet reviews, validated against a fixed list server-side). Result unchanged from the second pass: gitleaks clean, trivy clean, the same Pillow advisory from osv-scanner (assessed above), and the same classes of semgrep and ruff-security notes on scripts and the two reviewed `subprocess` calls. No new finding. The lexicon file is read from the repository, never from user input; query text reaches only regular expressions compiled from that file.
