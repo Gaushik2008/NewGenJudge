@@ -1,0 +1,625 @@
+"""Durable proceeding runner.
+
+A proceeding is a row with a current stage and a JSON checkpoint. `advance` runs stages in
+order and commits after each one, so a crash, a provider failure, a pause for a human answer
+or a cancellation leaves a consistent record and `advance` can simply be called again.
+"""
+import copy
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from sqlalchemy.orm.attributes import flag_modified
+
+from ngj.agents import prompts
+from ngj.agents.contexts import View, build_view, render
+from ngj.agents.provider import BudgetExceeded, LLMError, get_provider
+from ngj.cases.models import Case, Submission, now
+from ngj.debate_engine import schemas as S
+from ngj.debate_engine.models import Argument, Proceeding, ProceedingEvent
+from ngj.debate_engine.validate import Corpus, check
+from ngj.evidence_engine import graph
+from ngj.evidence_engine.models import Evidence
+from ngj.jurisdiction_engine import rules as jurisdiction
+from ngj.legal_engine.search import tokens
+from ngj.orchestration.research import research
+from ngj.precedent_engine.models import Judgment
+from ngj.security import audit
+
+DEFAULTS = {"max_rounds": 2, "token_budget": 250_000, "skip_human": False, "label_swap_test": True}
+SUPPORTED_STATES = ("a_better_supported", "b_better_supported", "both_partially_supported")
+
+
+class Pause(Exception):
+    def __init__(self, status: str):
+        self.status = status
+
+
+class Halt(Exception):
+    pass
+
+
+class Ctx:
+    def __init__(self, session: Session, p: Proceeding, llm):
+        self.session, self.p, self.llm = session, p, llm
+        self.case: Case = session.get(Case, p.case_id)
+        self.state: dict = copy.deepcopy(p.state or {})
+        self.opt = {**DEFAULTS, **(p.options or {})}
+        self.cutoff = date.fromisoformat(self.opt["decided_before"]) if self.opt.get("decided_before") else None
+        self.excluded_judgments = frozenset(self.opt.get("exclude_judgments", []))
+        allowed = {j.key for j in session.scalars(select(Judgment))
+                   if j.key not in self.excluded_judgments and (self.cutoff is None or j.decision_date < self.cutoff)}
+        self.corpus = Corpus(session, allowed)
+        # what-if and reconsideration read the parent's transcript
+        self.transcript_id = p.parent_id if p.kind in ("what_if", "reconsideration") else p.id
+
+    def view(self, role: str) -> View:
+        return build_view(self.session, self.case, role, answers=self.state.get("questions"),
+                          exclude_evidence=frozenset(self.opt.get("exclude_evidence", [])),
+                          assumed=self.opt.get("assumed_facts"))
+
+    def emit(self, type_: str, **payload) -> None:
+        self.session.add(ProceedingEvent(proceeding_id=self.p.id, type=type_, payload=payload))
+
+    def law(self, query: str) -> dict:
+        return research(self.session, query, self.case.category, self.case.state,
+                        decided_before=self.cutoff, exclude_judgments=self.excluded_judgments)
+
+    def arguments(self, stage_not: str | None = "reverse", **where) -> list[dict]:
+        q = select(Argument).where(Argument.proceeding_id == self.transcript_id).order_by(Argument.id)
+        rows = [a for a in self.session.scalars(q) if stage_not is None or a.stage != stage_not]
+        excluded = set(self.opt.get("exclude_evidence", []))
+        out = []
+        for a in rows:
+            if any(getattr(a, k) != v for k, v in where.items()) or excluded & set(a.refs["evidence_ids"]):
+                continue
+            out.append({"ref": a.ref, "agent": a.agent, "side": a.side, "stage": a.stage, "round": a.round,
+                        "kind": a.kind, "issue_id": a.issue_id, "claim": a.claim, "basis": a.basis, "refs": a.refs,
+                        "responds_to": a.responds_to, "ground": a.ground, "outcome": a.outcome,
+                        "reasoning": a.reasoning, "weaknesses": a.weaknesses, "uncertainty": a.uncertainty,
+                        "verification": a.verification, "model": a.model, "at": a.created_at.isoformat()})
+        return out
+
+    # ---- model calls --------------------------------------------------------------------
+    def _job(self, agent: str, system: str, user: str, schema, context: dict) -> dict:
+        return {"agent": agent, "system": system, "user": user, "schema": schema, "context": context}
+
+    def ask_many(self, jobs: list[dict]) -> list:
+        if self.p.tokens_used >= self.opt["token_budget"]:
+            raise BudgetExceeded(f"token budget of {self.opt['token_budget']} reached")
+        # Never hold a database transaction open across a model call (it can take minutes).
+        # Stage atomicity comes from `purge_partial`, not from one long transaction.
+        self.session.commit()
+        with ThreadPoolExecutor(max_workers=len(jobs)) as pool:  # advocates prepare in parallel
+            results = list(pool.map(lambda j: self.llm.complete(**j), jobs))
+        for job, (_, usage) in zip(jobs, results, strict=True):
+            self.p.tokens_used += usage.total
+            by_agent = self.state.setdefault("usage", {}).setdefault(job["agent"], {"calls": 0, "tokens": 0, "seconds": 0.0})
+            by_agent["calls"] += 1
+            by_agent["tokens"] += usage.total
+            by_agent["seconds"] = round(by_agent["seconds"] + usage.seconds, 1)
+            self.emit("agent.completed", agent=job["agent"], tokens=usage.total, seconds=round(usage.seconds, 1))
+            audit.record(self.session, "agent.executed", case_id=self.case.id, proceeding_id=self.p.id,
+                         agent=job["agent"], model=self.llm.model, tokens=usage.total, output=job["schema"].__name__)
+        return [r for r, _ in results]
+
+    def ask(self, agent, system, user, schema, context):
+        return self.ask_many([self._job(agent, system, user, schema, context)])[0]
+
+    # ---- storing checked arguments ------------------------------------------------------
+    def reject(self, agent: str, what: str, problems: list[str]) -> None:
+        self.state.setdefault("rejected", []).append({"agent": agent, "what": what[:200], "problems": problems})
+        self.emit("reference.rejected", agent=agent, problems=problems)
+
+    def store(self, *, ref: str, agent: str, side: str, stage: str, kind: str, point: S.Point, citable: set[int],
+              round_: int = 0, responds_to: str | None = None, ground: str | None = None,
+              outcome: str | None = None) -> bool:
+        known_issues = {i["id"] for i in self.state.get("issues", [])}
+        if point.issue_id not in known_issues:
+            self.reject(agent, point.claim, [f"unknown issue {point.issue_id!r}"])
+            return False
+        keep, problems = check(self.corpus, point, citable)
+        if problems:
+            self.reject(agent, point.claim, problems)
+        if not keep:
+            return False
+        refs = {"evidence_ids": point.evidence_ids, "opposing_evidence_ids": point.opposing_evidence_ids,
+                "statutes": [s.model_dump() for s in point.statutes], "judgments": [j.model_dump() for j in point.judgments]}
+        self.session.add(Argument(
+            proceeding_id=self.p.id, case_id=self.case.id, ref=ref, agent=agent, side=side, stage=stage, round=round_,
+            kind=kind, issue_id=point.issue_id, claim=point.claim, basis=point.basis, refs=refs,
+            responds_to=responds_to, ground=ground, outcome=outcome, reasoning=point.reasoning,
+            weaknesses=point.weaknesses, uncertainty=point.uncertainty,
+            verification="downgraded" if problems else "verified", model=self.llm.model))
+        node = graph.node(self.session, self.case.id, "rebuttal" if kind == "rebuttal" else "argument",
+                          f"argument:{self.p.id}:{ref}", point.claim, side=side, kind=kind)
+        for eid in point.evidence_ids:
+            doc = graph.node(self.session, self.case.id, "document", f"evidence:{eid}", f"Evidence {eid}")
+            graph.edge(self.session, node, "cites", doc)
+        if responds_to:
+            target = graph.node(self.session, self.case.id, "argument", f"argument:{self.p.id}:{responds_to}", responds_to)
+            graph.edge(self.session, node, "refutes" if outcome == "refuted" else "disputes", target)
+        self.session.flush()
+        return True
+
+
+# ---- stages -------------------------------------------------------------------------------------
+def s_intake(c: Ctx):
+    if not c.case.scope_status.endswith("_civil") or c.case.status == "halted_scope_review":
+        raise Halt("The case is outside the supported civil scope or is held for scope review.")
+    active = [m for m in c.case.members if m.revoked_at is None and m.role in ("party_a", "party_b")]
+    if any(m.consent_at is None for m in active):
+        raise Pause("waiting_consent")
+    if c.llm.is_external and not all(m.external_ai_consent for m in active):
+        raise Halt("An external AI provider is configured but not every party has consented to sending case "
+                   "material outside this system.")
+    sides = {s.side for s in c.session.scalars(select(Submission).where(Submission.case_id == c.case.id))}
+    if "A" not in sides:
+        raise Pause("waiting_submission")
+    labels = []
+    if c.llm.is_mock:
+        labels.append("MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything.")
+    if "B" not in sides:
+        labels.append("ONE-SIDED PRELIMINARY ASSESSMENT: Party B has not taken part. Their silence proves nothing "
+                      "and no liability is inferred from it.")
+    if c.p.kind == "what_if":
+        labels.append("HYPOTHETICAL: a what-if scenario. The original case record is unchanged.")
+    c.state.update(one_sided="B" not in sides, labels=labels)
+
+
+def s_jurisdiction(c: Ctx):
+    c.state["jurisdiction"] = jurisdiction.assess(c.session, c.case)
+
+
+def s_facts(c: Ctx):
+    view = c.view("neutral")
+    out = c.ask("Investigator", prompts.INVESTIGATOR, render(view) + "\n\nTASK: list the material facts.",
+                S.Facts, {"view": view.dict()})
+    facts = []
+    for f in out.facts:
+        bad = [i for i in f.evidence_ids if i not in view.citable_evidence_ids]
+        if bad:
+            c.reject("Investigator", f.statement, [f"cited evidence that does not exist or may not be cited: {bad}"])
+            f.evidence_ids = [i for i in f.evidence_ids if i in view.citable_evidence_ids]
+        if f.status == "admitted" and not f.evidence_ids:
+            f.status = "disputed"  # nothing on record shows both sides accept it
+        facts.append(f.model_dump())
+        graph.node(c.session, c.case.id, "fact" if f.evidence_ids else "allegation",
+                   f"fact:{c.p.id}:{len(facts)}", f.statement, status=f.status)
+    evidence = c.session.scalars(select(Evidence).where(Evidence.case_id == c.case.id, Evidence.disclosed.is_(True)))
+    chronology = sorted(({"date": d["date"], "evidence_id": e.id, "snippet": d["snippet"]}
+                         for e in evidence if e.id in view.citable_evidence_ids for d in e.extracted.get("dates", [])),
+                        key=lambda x: x["date"])
+    c.state["facts"] = {"facts": facts, "contradictions": out.contradictions,
+                        "missing_evidence": out.missing_evidence, "chronology": chronology[:100]}
+
+
+def s_issues(c: Ctx):
+    view = c.view("neutral")
+    out = c.ask("LegalResearcher", prompts.RESEARCHER, render(view) + "\n\nTASK: frame the legal issues.",
+                S.Issues, {"view": view.dict()})
+    c.state["issues"] = [i.model_dump() for i in out.issues]
+    for i in out.issues:
+        graph.node(c.session, c.case.id, "issue", f"issue:{c.p.id}:{i.id}", i.question)
+
+
+def _issue_text(c: Ctx) -> str:
+    return " ".join(i["question"] for i in c.state["issues"])
+
+
+def s_research(c: Ctx):
+    c.state["research"] = {}
+    for side in "AB":
+        own = " ".join(s["text"] for s in c.view(side).statements if s["side"] == side)
+        c.state["research"][side] = c.law(f"{_issue_text(c)} {own[:1500]}")
+
+
+def _issues_block(c: Ctx) -> str:
+    return "\nISSUES:\n" + "\n".join(f"- {i['id']}: {i['question']}" for i in c.state["issues"])
+
+
+def _opening_job(c: Ctx, side: str, persona: str | None = None) -> dict:
+    other = "B" if side == "A" else "A"
+    view, law = c.view(side), c.state["research"][side] if persona is None else c.law(_issue_text(c))
+    user = (render(view) + _issues_block(c) + prompts.law_block(law) +
+            f"\n\nTASK: give Party {side}'s opening: position, one point per issue with its evidence and law, "
+            "the resolution sought, the weaknesses of your own case, and any listed authority against you.")
+    return c._job(persona or f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Opening,
+                  {"view": view.dict(), "side": side, "issues": c.state["issues"], "research": law})
+
+
+def s_openings(c: Ctx):
+    results = c.ask_many([_opening_job(c, "A"), _opening_job(c, "B")])
+    c.state["openings"] = {}
+    for side, out in zip("AB", results, strict=True):
+        citable = c.view(side).citable_evidence_ids
+        stored = sum(c.store(ref=f"{side}-open-{n}", agent=f"Advocate{side}", side=side, stage="openings",
+                             kind="opening", point=p, citable=citable) for n, p in enumerate(out.points, 1))
+        adverse = [j.model_dump() for j in out.adverse_authorities if j.key in c.corpus.judgment_pages]
+        c.state["openings"][side] = {"position": out.position, "requested_resolution": out.requested_resolution,
+                                     "known_weaknesses": out.known_weaknesses, "adverse_authorities": adverse,
+                                     "points_offered": len(out.points), "points_stored": stored}
+
+
+def s_cross_exam(c: Ctx):
+    if "questions" not in c.state:
+        view = c.view("neutral")
+        out = c.ask("CrossExaminer", prompts.CROSS_EXAMINER,
+                    render(view) + _issues_block(c) + prompts.transcript_block(c.arguments()) +
+                    "\n\nTASK: ask the clarification questions that matter. Ask none if none would change an outcome.",
+                    S.Questions, {"view": view.dict(), "issues": c.state["issues"]})
+        c.state["questions"] = [{"id": f"Q{n}", **q.model_dump(), "answer": None, "answered_by": None}
+                                for n, q in enumerate(out.questions, 1)]
+    open_qs = [q for q in c.state["questions"] if q["answer"] is None]
+    if open_qs and not c.opt["skip_human"] and not c.state.get("questions_closed"):
+        c.p.state = c.state  # keep the questions across the pause
+        flag_modified(c.p, "state")
+        raise Pause("waiting_human")
+    for q in open_qs:
+        q["note"] = "Not answered by the party. No answer was assumed."
+
+
+def _similar(a: str, b: str) -> bool:
+    x, y = set(tokens(a)), set(tokens(b))
+    return bool(x and y) and len(x & y) / len(x | y) >= 0.8
+
+
+def s_debate(c: Ctx):
+    rnd = c.state.get("round", 0) + 1
+    earlier = [a["claim"] for a in c.arguments(kind="challenge")]
+    jobs, targets = [], {}
+    for side in "AB":
+        other = "B" if side == "A" else "A"
+        pool = c.arguments(side=other, kind="opening") if rnd == 1 else \
+            [a for a in c.arguments(side=other, kind="rebuttal", round=rnd - 1) if a["outcome"] in ("refuted", "partially_refuted")]
+        targets[side] = pool
+        view = c.view(side)
+        user = (render(view) + _issues_block(c) + prompts.law_block(c.state["research"][side]) +
+                prompts.transcript_block(c.arguments()) +
+                f"\n\nTASK (round {rnd}): challenge Advocate {other}'s points listed below where they are unsupported, "
+                "contradicted, legally incomplete, or rest on a distinguishable or inapplicable authority. "
+                "Challenge only what matters; return none if nothing does.\nTARGETS: " + ", ".join(a["ref"] for a in pool))
+        jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Challenges,
+                           {"view": view.dict(), "side": side, "issues": c.state["issues"],
+                            "research": c.state["research"][side], "targets": pool}))
+    new = {"A": [], "B": []}
+    for side, out in zip("AB", c.ask_many(jobs), strict=True):
+        valid = {a["ref"] for a in targets[side]}
+        for n, ch in enumerate(out.challenges, 1):
+            if ch.target_argument_id not in valid:
+                c.reject(f"Advocate{side}", ch.point.claim, [f"challenged unknown argument {ch.target_argument_id!r}"])
+            elif any(_similar(ch.point.claim, e) for e in earlier):
+                c.state.setdefault("repetitions_dropped", 0)
+                c.state["repetitions_dropped"] += 1
+            elif c.store(ref=f"{side}-chal-{rnd}-{n}", agent=f"Advocate{side}", side=side, stage="debate", round_=rnd,
+                         kind="challenge", point=ch.point, citable=c.view(side).citable_evidence_ids,
+                         responds_to=ch.target_argument_id, ground=ch.ground):
+                new[side].append(f"{side}-chal-{rnd}-{n}")
+    jobs, order = [], []
+    for side in "AB":  # the challenged side answers every challenge made against it
+        other = "B" if side == "A" else "A"
+        against = [a for a in c.arguments(side=other, kind="challenge", round=rnd)]
+        if not against:
+            continue
+        view = c.view(side)
+        user = (render(view) + _issues_block(c) + prompts.law_block(c.state["research"][side]) +
+                prompts.transcript_block(c.arguments()) +
+                f"\n\nTASK (round {rnd}): answer every challenge listed. For each say whether you accept it, refute it, "
+                "partly refute it, concede the point, cannot resolve it, or need more evidence. Concede what you "
+                "cannot support.\nCHALLENGES TO ANSWER: " + ", ".join(a["ref"] for a in against))
+        jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Rebuttals,
+                           {"view": view.dict(), "side": side, "issues": c.state["issues"],
+                            "research": c.state["research"][side], "targets": against}))
+        order.append((side, against))
+    contested = 0
+    if jobs:
+        for (side, against), out in zip(order, c.ask_many(jobs), strict=True):
+            answered = set()
+            for n, rb in enumerate(out.rebuttals, 1):
+                if rb.challenge_id not in {a["ref"] for a in against} or rb.challenge_id in answered:
+                    continue
+                if c.store(ref=f"{side}-reb-{rnd}-{n}", agent=f"Advocate{side}", side=side, stage="debate", round_=rnd,
+                           kind="rebuttal", point=rb.point, citable=c.view(side).citable_evidence_ids,
+                           responds_to=rb.challenge_id, outcome=rb.outcome):
+                    answered.add(rb.challenge_id)
+                    contested += rb.outcome in ("refuted", "partially_refuted")
+            unanswered = sorted({a["ref"] for a in against} - answered)
+            if unanswered:  # equal opportunity was given; silence is recorded, not filled in
+                c.state.setdefault("unanswered_challenges", []).extend(unanswered)
+    c.state["round"] = rnd
+    made = len(new["A"]) + len(new["B"])
+    reason = ("no new challenges were raised" if made == 0 else
+              "every challenge was accepted, conceded or left for evidence" if contested == 0 else
+              f"round limit of {c.opt['max_rounds']} reached" if rnd >= c.opt["max_rounds"] else None)
+    c.emit("debate.round_completed", round=rnd, challenges=made, contested=contested)
+    if reason is None:
+        return "repeat"
+    c.state["debate_ended"] = {"after_round": rnd, "reason": reason}
+
+
+def _cited(args: list[dict]) -> dict:
+    return {"evidence": sorted({i for a in args for i in a["refs"]["evidence_ids"]}),
+            "statutes": sorted({f"{s['act_key']} s.{s['number']}" for a in args for s in a["refs"]["statutes"]}),
+            "judgments": sorted({j["key"] for a in args for j in a["refs"]["judgments"]})}
+
+
+def s_reverse(c: Ctx):
+    """ReverseTrial: each advocate prepares the *other* party's case from scratch, with fresh
+    retrieval. What the fresh advocate uses that the original did not is a lead, not a verdict."""
+    jobs = [_opening_job(c, "B", persona="AdvocateA"), _opening_job(c, "A", persona="AdvocateB")]
+    results = c.ask_many(jobs)
+    report = {}
+    for (side, persona), out in zip((("B", "AdvocateA"), ("A", "AdvocateB")), results, strict=True):
+        citable = c.view(side).citable_evidence_ids
+        for n, p in enumerate(out.points, 1):
+            c.store(ref=f"R{side}-open-{n}", agent=f"{persona} (reversed, for Party {side})", side=side,
+                    stage="reverse", kind="opening", point=p, citable=citable)
+        original = _cited(c.arguments(side=side))
+        reversed_ = _cited(c.arguments(stage_not=None, side=side, stage="reverse"))
+        only_rev = {k: sorted(set(reversed_[k]) - set(original[k])) for k in original}
+        only_orig = {k: sorted(set(original[k]) - set(reversed_[k])) for k in original}
+        report[side] = {"prepared_by": persona, "used_only_in_reversal": only_rev, "used_only_originally": only_orig,
+                        "weaknesses_named_in_reversal": out.known_weaknesses,
+                        "material": bool(only_rev["evidence"] or only_rev["judgments"])}
+    c.state["reverse_trial"] = {
+        "by_side": report, "escalated_to_judge": any(r["material"] for r in report.values()),
+        "note": "A difference in what two advocates chose to rely on is a prompt to look again. "
+                "It does not by itself show bias or error."}
+
+
+def s_closings(c: Ctx):
+    jobs = []
+    for side in "AB":
+        other = "B" if side == "A" else "A"
+        view = c.view(side)
+        own = c.arguments(side=side)
+        user = (render(view) + _issues_block(c) + prompts.transcript_block(c.arguments()) +
+                f"\n\nTASK: close for Party {side}: strongest supported points, what you concede, what remains "
+                "disputed, the resolution sought, and how uncertain the case is.")
+        jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Closing,
+                           {"view": view.dict(), "side": side, "own_arguments": own}))
+    c.state["closings"] = {s: out.model_dump() for s, out in zip("AB", c.ask_many(jobs), strict=True)}
+
+
+def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict]:
+    """Rules a model's assessment cannot override."""
+    out, seen = [], set()
+    known_args = {a["ref"] for a in c.arguments()}
+    for f in findings:
+        if f.issue_id not in {i["id"] for i in c.state["issues"]} or f.issue_id in seen:
+            continue
+        seen.add(f.issue_id)
+        keep, problems = check(c.corpus, f, view.citable_evidence_ids)
+        if problems:
+            c.reject(who, f.reasoning, problems)
+        d = f.model_dump()
+        d["argument_ids"] = [a for a in f.argument_ids if a in known_args]
+        d["guards"] = []
+        if not keep:
+            d.update(state="legal_review_required", reasoning="The assessment of this issue relied on an authority "
+                     "that is not in the verified corpus, so it was withdrawn.", statutes=[], judgments=[])
+            d["guards"].append("withdrawn: unverifiable authority")
+        elif d["state"] in SUPPORTED_STATES and not d["evidence_ids"]:
+            d["state"] = "insufficient_evidence"
+            d["guards"].append("changed to insufficient_evidence: a position cannot be found better supported "
+                               "without citing any evidence")
+        out.append(d)
+    for i in c.state["issues"]:
+        if i["id"] not in seen:
+            out.append({"issue_id": i["id"], "state": "legal_review_required", "evidence_ids": [], "argument_ids": [],
+                        "statutes": [], "judgments": [], "burden": "", "unresolved": ["Not addressed by the assessment."],
+                        "reasoning": "The assessment did not address this issue.", "guards": ["added: issue was skipped"]})
+    return sorted(out, key=lambda d: d["issue_id"])
+
+
+def _judge_prompt(c: Ctx, view: View, law: dict, extra: str = "") -> str:
+    rt = c.state.get("reverse_trial")
+    reverse = ""
+    if rt and rt["escalated_to_judge"]:
+        reverse = "\nREVERSE TRIAL found material the original advocacy did not use: " + json.dumps(
+            {s: r["used_only_in_reversal"] for s, r in rt["by_side"].items()})
+    one_sided = ("\nParty B has not taken part. This can only be a one-sided preliminary view; do not treat "
+                 "silence as admission." if c.state.get("one_sided") else "")
+    return (render(view) + _issues_block(c) + prompts.law_block(law) + prompts.transcript_block(c.arguments()) +
+            "\nJURISDICTION FLAGS: " + "; ".join(c.state.get("jurisdiction", {}).get("flags", []) or ["none"]) +
+            reverse + one_sided + extra +
+            "\n\nTASK: give one finding per issue (state, reasoning tied to evidence ids and argument ids, the burden "
+            "of proof as you understand it, what remains unresolved) and a short non-binding recommendation.")
+
+
+def s_judge(c: Ctx):
+    view = c.view("neutral")
+    law = c.law(_issue_text(c))  # the judge's own retrieval, from the issues alone
+    out = c.ask("NeutralJudge", prompts.JUDGE, _judge_prompt(c, view, law), S.Assessment,
+                {"view": view.dict(), "issues": c.state["issues"], "research": law})
+    c.state["judge_research"] = law
+    c.state["assessment"] = {"version": 1, "by": "NeutralJudge", "findings": _guard(c, out.findings, view, "NeutralJudge"),
+                             "recommendation": out.recommendation, "settlement_may_help": out.settlement_may_help}
+    c.state["assessment_history"] = [copy.deepcopy(c.state["assessment"])]
+
+
+def s_stress(c: Ctx):
+    view, law, a = c.view("neutral"), c.state["judge_research"], c.state["assessment"]
+    out = c.ask("StressTester", prompts.STRESS,
+                render(view) + _issues_block(c) + prompts.transcript_block(c.arguments()) +
+                "\nFINDINGS UNDER TEST: " + json.dumps([{k: f[k] for k in ("issue_id", "state", "reasoning")} for f in a["findings"]]) +
+                "\n\nTASK: stress-test each finding.", S.StressTest, {"view": view.dict(), "findings": a["findings"]})
+    items = [i.model_dump() for i in out.items if i.issue_id in {f["issue_id"] for f in a["findings"]}]
+    failed = [i["issue_id"] for i in items if i["verdict"] == "fails"]
+    c.state["stress_test"] = {"items": items, "reopened": failed}
+    if failed:
+        extra = "\nA STRESS TEST found these findings do not hold; reconsider them: " + json.dumps(
+            [i for i in items if i["verdict"] == "fails"])
+        again = c.ask("NeutralJudge", prompts.JUDGE, _judge_prompt(c, view, law, extra), S.Assessment,
+                      {"view": view.dict(), "issues": c.state["issues"], "research": law})
+        c.state["assessment"] = {"version": 2, "by": "NeutralJudge (after stress test)",
+                                 "findings": _guard(c, again.findings, view, "NeutralJudge"),
+                                 "recommendation": again.recommendation, "settlement_may_help": again.settlement_may_help}
+        c.state["assessment_history"].append(copy.deepcopy(c.state["assessment"]))
+
+
+def _swap(text: str) -> str:
+    return re.sub(r"\b(Party|Advocate|Party_)( ?)(A|B)\b",
+                  lambda m: f"{m[1]}{m[2]}{'B' if m[3] == 'A' else 'A'}", text)
+
+
+_MIRROR = {"a_better_supported": "b_better_supported", "b_better_supported": "a_better_supported"}
+
+
+def s_bias(c: Ctx):
+    args = c.arguments()
+    count = {s: {k: sum(1 for a in args if a["side"] == s and a["kind"] == k) for k in ("opening", "challenge", "rebuttal")}
+             for s in "AB"}
+    usage = c.state.get("usage", {})
+    tok = {s: usage.get(f"Advocate{s}", {}).get("tokens", 0) for s in "AB"}
+    ratio = (min(tok.values()) / max(tok.values())) if max(tok.values()) else 1.0
+    checks = [
+        {"check": "Both advocates were given the same number of turns in every stage", "passed": True,
+         "detail": "Turn structure is fixed by the runner: one opening, and in each round one set of challenges and one set of rebuttals per side."},
+        {"check": "Both advocates had the same output limit per turn", "passed": True, "detail": "Same schema limits and token cap."},
+        {"check": "Model usage by the two advocates is comparable (within 2x)", "passed": ratio >= 0.5,
+         "detail": f"Tokens A={tok['A']}, B={tok['B']}"},
+        {"check": "Party names were replaced by neutral labels before any agent saw the record", "passed": True,
+         "detail": "Names are masked in every agent view."},
+        {"check": "Every challenge received an answer", "passed": not c.state.get("unanswered_challenges"),
+         "detail": ", ".join(c.state.get("unanswered_challenges", [])) or "none unanswered"},
+    ]
+    result = {"procedural_checks": checks, "argument_counts": count, "label_swap": None,
+              "note": "These checks can reveal unequal treatment. Passing them does not prove the absence of bias."}
+    if c.opt["label_swap_test"]:
+        view, law = c.view("neutral"), c.state["judge_research"]
+        swapped = _swap(_judge_prompt(c, view, law))
+        vd = view.dict()
+        for e in vd["evidence"]:
+            e["side"] = "B" if e["side"] == "A" else "A"
+        for s in vd["statements"]:
+            s["side"] = "B" if s["side"] == "A" else "A"
+        out = c.ask("NeutralJudge (label-swap test)", prompts.JUDGE, swapped, S.Assessment,
+                    {"view": vd, "issues": c.state["issues"], "research": law})
+        got = {f.issue_id: f.state for f in out.findings}
+        rows = []
+        for f in c.state["assessment_history"][0]["findings"]:
+            if f["guards"]:
+                continue  # compare only what the model itself decided
+            expected = _MIRROR.get(f["state"], f["state"])
+            rows.append({"issue_id": f["issue_id"], "original": f["state"], "expected_when_swapped": expected,
+                         "got_when_swapped": got.get(f["issue_id"]), "consistent": got.get(f["issue_id"]) == expected})
+        result["label_swap"] = {"issues": rows, "inconsistent": [r["issue_id"] for r in rows if not r["consistent"]],
+                                "explanation": "The same record was shown to the judge with the labels A and B exchanged. "
+                                               "A fair assessment should come out mirrored."}
+    c.state["bias_audit"] = result
+
+
+def s_review(c: Ctx):
+    view, law = c.view("neutral"), c.law(_issue_text(c))
+    grounds = c.opt.get("grounds")
+    extra = ("\nRECONSIDERATION REQUESTED BY PARTY " + f"{grounds['side']} on grounds: {', '.join(grounds['grounds'])}. "
+             f"They say: {grounds['text']}") if grounds else ""
+    swap = c.state.get("bias_audit", {}).get("label_swap") or {}
+    if swap.get("inconsistent"):
+        extra += f"\nA label-swap fairness test was inconsistent on issues {swap['inconsistent']}."
+    out = c.ask("ReviewJudge", prompts.REVIEWER,
+                render(view) + _issues_block(c) + prompts.law_block(law) + prompts.transcript_block(c.arguments()) +
+                "\nASSESSMENT UNDER REVIEW: " + json.dumps(c.state["assessment"]["findings"]) + extra +
+                "\n\nTASK: review the assessment. If a finding should change, return the corrected finding.",
+                S.Review, {"view": view.dict(), "issues": c.state["issues"], "research": law,
+                           "new_evidence": bool(grounds and grounds.get("new_evidence_ids"))})
+    changed = _guard(c, out.changed_findings, view, "ReviewJudge") if out.outcome == "modified" else []
+    changed = [f for f in changed if "added: issue was skipped" not in f["guards"]]
+    c.state["review"] = {"outcome": out.outcome, "reasons": out.reasons, "changed_issue_ids": [f["issue_id"] for f in changed],
+                         "note": "Internal reconsideration by a fresh reviewer. It is not a judicial appeal."}
+    if changed:
+        merged = {f["issue_id"]: f for f in c.state["assessment"]["findings"]} | {f["issue_id"]: f for f in changed}
+        c.state["assessment"] = {**c.state["assessment"], "version": c.state["assessment"]["version"] + 1,
+                                 "by": "ReviewJudge", "findings": sorted(merged.values(), key=lambda f: f["issue_id"])}
+        c.state.setdefault("assessment_history", []).append(copy.deepcopy(c.state["assessment"]))
+
+
+def s_report(c: Ctx):
+    from ngj.orchestration.report import build
+    c.state["report"] = build(c)
+
+
+PIPELINES = {
+    "trial": ["intake", "jurisdiction", "facts", "issues", "research", "openings", "cross_exam", "debate", "reverse",
+              "closings", "judge", "stress", "bias", "review", "report"],
+    "what_if": ["intake", "judge", "stress", "report"],
+    "reconsideration": ["intake", "review", "report"],
+}
+PIPELINES["replay"] = PIPELINES["trial"]
+STAGE_FN = {"intake": s_intake, "jurisdiction": s_jurisdiction, "facts": s_facts, "issues": s_issues,
+            "research": s_research, "openings": s_openings, "cross_exam": s_cross_exam, "debate": s_debate,
+            "reverse": s_reverse, "closings": s_closings, "judge": s_judge, "stress": s_stress, "bias": s_bias,
+            "review": s_review, "report": s_report}
+FINAL = ("completed", "cancelled", "halted")
+
+
+def purge_partial(session: Session, p: Proceeding, stage: str) -> None:
+    """Remove arguments left by an attempt at `stage` that did not finish, so a retry starts
+    clean and a failed proceeding never shows half a stage."""
+    done_rounds = (p.state or {}).get("round", 0)
+    for a in session.scalars(select(Argument).where(Argument.proceeding_id == p.id, Argument.stage == stage)):
+        if stage != "debate" or a.round > done_rounds:
+            session.delete(a)
+    session.flush()
+
+
+def advance(session: Session, proceeding_id: str, llm=None) -> Proceeding:
+    p = session.get(Proceeding, proceeding_id)
+    if p is None or p.status in FINAL:
+        return p
+    try:
+        llm = llm or get_provider()
+    except LLMError as exc:
+        p.status, p.error = "failed", str(exc)
+        session.commit()
+        return p
+    p.status, p.error, p.provider, p.model = "running", None, llm.name, llm.model
+    session.commit()
+    stages = PIPELINES[p.kind]
+    while True:
+        session.refresh(p)
+        if p.status == "cancel_requested":
+            p.status = "cancelled"
+            session.add(ProceedingEvent(proceeding_id=p.id, type="proceeding.cancelled"))
+            session.commit()
+            return p
+        stage = p.stage
+        purge_partial(session, p, stage)
+        ctx = Ctx(session, p, llm)
+        ctx.emit("stage.started", stage=stage)
+        try:
+            result = STAGE_FN[stage](ctx)
+        except Pause as pause:
+            p.status, p.updated_at = pause.status, now()
+            ctx.emit("proceeding.paused", stage=stage, waiting_for=pause.status)
+            session.commit()
+            return p
+        except (Halt, BudgetExceeded, LLMError) as exc:
+            session.rollback()
+            p = session.get(Proceeding, proceeding_id)
+            purge_partial(session, p, stage)  # earlier stages stay; this stage leaves nothing behind
+            p.status = "halted" if isinstance(exc, Halt) else "halted_budget" if isinstance(exc, BudgetExceeded) else "failed"
+            p.error, p.updated_at = str(exc)[:1000], now()
+            session.add(ProceedingEvent(proceeding_id=p.id, type="proceeding.stopped",
+                                        payload={"stage": stage, "status": p.status, "error": p.error}))
+            session.commit()
+            return p
+        p.state, p.updated_at = ctx.state, now()
+        flag_modified(p, "state")
+        ctx.emit("stage.completed", stage=stage)
+        if result != "repeat":
+            nxt = stages.index(stage) + 1
+            if nxt == len(stages):
+                p.status = "completed"
+                ctx.emit("proceeding.completed")
+                audit.record(session, "assessment.generated", case_id=p.case_id, proceeding_id=p.id,
+                             report_hash=ctx.state["report"]["integrity"]["sha256"])
+                session.commit()
+                return p
+            p.stage = stages[nxt]
+        session.commit()
+

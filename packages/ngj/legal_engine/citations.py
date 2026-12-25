@@ -32,10 +32,14 @@ _STATUTE = re.compile(
     r"(?:of|,)\s+(?:the\s+)?(?P<act>[A-Z][A-Za-z,()&\s]*?(?:Act|Adhiniyam|Code|Procedure)(?:,?\s*\d{4})?|CPC|BSA|RERA)",
 )
 _ARTICLE = re.compile(r"\bArticle\s+(?P<num>\d+[A-Z]?)\b")
+# Reports write SCR citations many ways: [1964] 1 S.C.R. 515, (1964) 1 SCR 515, 1964 SCR (1) 515,
+# 1970 (1) SCR 928, [1993] Supp. 3 SCR 615, [1970]1 SCR928. Volume may sit before or after "SCR".
+SCR_PATTERN = re.compile(r"(?<!\d)(\d{4})\s*[\])]?\s*((?:supp\.?|\(?\s*\d{1,2}\s*\)?|\s)*)S\.?\s?C\.?\s?R\.?\s*"
+                  r"((?:supp\.?|\(\s*\d{1,2}\s*\)|\s)*)(\d{1,4})(?!\d)", re.IGNORECASE)
 _CASE = [
     ("SCC", re.compile(r"\(\d{4}\)\s*\d+\s+SCC\s+\d+")),
     ("AIR", re.compile(r"\bAIR\s+\d{4}\s+[A-Z][A-Za-z]*\s+\d+")),
-    ("SCR", re.compile(r"\[\d{4}\]\s*(?:\d+\s+)?SCR\s+\d+")),
+    ("SCR", SCR_PATTERN),
     ("INSC", re.compile(r"\b\d{4}\s*(?::|\s)\s*INSC\s*(?::|\s)\s*\d+")),
     ("SCC OnLine", re.compile(r"\b\d{4}\s+SCC\s+OnLine\s+[A-Za-z]+\s+\d+")),
 ]
@@ -90,8 +94,16 @@ def extract(text: str) -> list[Citation]:
 def verify(session: Session, text: str) -> list[Citation]:
     citations = extract(text)
     for c in citations:
+        if c.kind == "case":
+            from ngj.precedent_engine.corpus import find_by_citation  # local: avoids an import cycle
+            j = find_by_citation(session, c.raw)
+            if j is not None:
+                c.status, c.act_key, c.source_url = "verified", j.key, j.source.get("origin")
+            else:
+                c.status = "not_in_corpus"  # may be real; this corpus cannot confirm it
+            continue
         if c.kind != "statute":
-            continue  # articles and case law are verified by their own engines once ingested
+            continue  # the Constitution is not in the corpus yet
         act = resolve_act(session, c.act_key or "")
         if act is None:
             c.status, c.act_key = "unknown_act", None

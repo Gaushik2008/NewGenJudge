@@ -64,9 +64,9 @@ def test_fabricated_statute_citations_are_caught(session, text, status):
 
 
 def test_case_citations_are_extracted_but_not_called_verified(session):
-    found = citations.verify(session, "See (2015) 4 SCC 136 and AIR 1963 SC 1405 and 2020 INSC 123.")
+    found = citations.verify(session, "See (2015) 4 SCC 136 and AIR 1963 SC 1405 and 2031 INSC 99999.")
     assert [c.kind for c in found] == ["case"] * 3
-    assert {c.status for c in found} == {"unverified"}
+    assert {c.status for c in found} == {"not_in_corpus"}
 
 
 def test_search_finds_the_damages_section(session):

@@ -12,7 +12,7 @@ class Base(DeclarativeBase):
 
 def make_engine(url: str | None = None):
     url = url or get_settings().database_url
-    args = {"check_same_thread": False} if url.startswith("sqlite") else {}
+    args = {"check_same_thread": False, "timeout": 30} if url.startswith("sqlite") else {}
     engine = create_engine(url, connect_args=args, pool_pre_ping=True)
     if url.startswith("sqlite"):
         # SQLite ignores foreign keys unless asked; Postgres enforces them always.

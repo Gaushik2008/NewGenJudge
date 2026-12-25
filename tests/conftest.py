@@ -19,10 +19,12 @@ def _schema():
 
     command.upgrade(Config("alembic.ini"), "head")
     from ngj.legal_engine.loader import load_packs
+    from ngj.precedent_engine.corpus import load_judgments
     from ngj.shared.db import SessionLocal
 
     with SessionLocal() as s:
         load_packs(s)
+        load_judgments(s)
 
 
 @pytest.fixture
@@ -80,3 +82,38 @@ def two_party_case(client, signup):
     for h in (a, b):
         client.post(f"/cases/{case['id']}/consent", json={"process_case": True}, headers=h)
     return case["id"], a, b
+
+
+@pytest.fixture
+def ready_case(client, two_party_case):
+    """Both parties have made statements; A has an invoice B admits; B has a message A disputes."""
+    import io
+    case_id, a, b = two_party_case
+    client.post(f"/cases/{case_id}/submissions", headers=a, json={
+        "statement": "I delivered the website under our contract and the final invoice of Rs 30,000 is unpaid.",
+        "relief_sought": "Payment of Rs 30,000 with interest."})
+    client.post(f"/cases/{case_id}/submissions", headers=b, json={
+        "statement": "The checkout feature was never delivered, so the final milestone is not payable.",
+        "relief_sought": "No payment until the feature is completed."})
+
+    def up(h, title, text, kind):
+        return client.post(f"/cases/{case_id}/evidence", headers=h, data={"title": title, "kind": kind},
+                           files={"file": ("f.txt", io.BytesIO(text.encode()), "text/plain")}).json()["id"]
+
+    inv = up(a, "Final invoice", "INVOICE 17 dated 01/03/2026. Final milestone Rs. 30,000 payable on delivery.", "invoice")
+    msg = up(b, "Message about checkout", "On 20 February 2026: the checkout page is still missing.", "message")
+    client.post(f"/cases/{case_id}/evidence/{inv}/stance", json={"stance": "admitted"}, headers=b)
+    client.post(f"/cases/{case_id}/evidence/{msg}/stance", json={"stance": "disputed"}, headers=a)
+    return case_id, a, b, inv, msg
+
+
+@pytest.fixture
+def new_proceeding(session):
+    """Create a proceeding row without running it, so a test can drive `advance` with its own model."""
+    def make(case_id: str, **options) -> str:
+        from ngj.debate_engine.models import Proceeding
+        p = Proceeding(case_id=case_id, kind="trial", options={"skip_human": True, **options})
+        session.add(p)
+        session.commit()
+        return p.id
+    return make

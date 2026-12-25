@@ -1,0 +1,144 @@
+"""Structured argument protocol. Everything an agent says arrives as one of these shapes and is
+then checked against the case record and the legal corpus before it is stored."""
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+Side = Literal["A", "B"]
+Basis = Literal["evidence", "law", "allegation", "inference"]
+Uncertainty = Literal["low", "medium", "high"]
+Ground = Literal["unsupported_fact", "contradictory_evidence", "missing_legal_element", "wrong_statutory_reading",
+                 "inapplicable_precedent", "distinguishable_precedent", "alternative_explanation",
+                 "procedural_objection"]
+Outcome = Literal["accepted", "refuted", "partially_refuted", "conceded", "unresolved", "more_evidence_needed"]
+FindingState = Literal["a_better_supported", "b_better_supported", "both_partially_supported",
+                       "insufficient_evidence", "legal_uncertainty", "jurisdictional_uncertainty",
+                       "settlement_may_be_appropriate", "legal_review_required", "outside_scope"]
+
+
+class StatuteRef(BaseModel):
+    act_key: str
+    number: str
+
+
+class JudgmentRef(BaseModel):
+    key: str
+    scr_page: int | None = None
+
+
+class Point(BaseModel):
+    issue_id: str
+    claim: str = Field(max_length=700)
+    basis: Basis
+    evidence_ids: list[int] = []
+    opposing_evidence_ids: list[int] = []
+    statutes: list[StatuteRef] = []
+    judgments: list[JudgmentRef] = []
+    reasoning: str = Field(max_length=1500, description="Short explanation tied to the cited material")
+    weaknesses: list[str] = []
+    uncertainty: Uncertainty = "medium"
+
+
+class Issue(BaseModel):
+    id: str = Field(pattern=r"^I\d+$")
+    question: str = Field(max_length=300)
+    elements: list[str] = []
+
+
+class Issues(BaseModel):
+    issues: list[Issue] = Field(min_length=1, max_length=6)
+
+
+class Fact(BaseModel):
+    statement: str = Field(max_length=400)
+    evidence_ids: list[int] = []
+    status: Literal["admitted", "disputed", "alleged_by_a", "alleged_by_b"]
+
+
+class Facts(BaseModel):
+    facts: list[Fact] = Field(max_length=25)
+    contradictions: list[str] = []
+    missing_evidence: list[str] = []
+
+
+class Opening(BaseModel):
+    position: str = Field(max_length=900)
+    requested_resolution: str = Field(max_length=500)
+    points: list[Point] = Field(min_length=1, max_length=6)
+    known_weaknesses: list[str] = []
+    adverse_authorities: list[JudgmentRef] = []
+
+
+class Challenge(BaseModel):
+    target_argument_id: str
+    ground: Ground
+    point: Point
+
+
+class Challenges(BaseModel):
+    challenges: list[Challenge] = Field(max_length=6)
+
+
+class Rebuttal(BaseModel):
+    challenge_id: str
+    outcome: Outcome
+    point: Point
+
+
+class Rebuttals(BaseModel):
+    rebuttals: list[Rebuttal] = Field(max_length=8)
+
+
+class Question(BaseModel):
+    to_side: Side
+    issue_id: str
+    question: str = Field(max_length=400)
+    why: str = Field(max_length=300)
+
+
+class Questions(BaseModel):
+    questions: list[Question] = Field(max_length=6)
+
+
+class Closing(BaseModel):
+    summary: str = Field(max_length=1200)
+    concessions: list[str] = []
+    disputed_facts: list[str] = []
+    requested_resolution: str = Field(max_length=500)
+    uncertainty: Uncertainty = "medium"
+
+
+class Finding(BaseModel):
+    issue_id: str
+    state: FindingState
+    reasoning: str = Field(max_length=1800)
+    evidence_ids: list[int] = []
+    argument_ids: list[str] = []
+    statutes: list[StatuteRef] = []
+    judgments: list[JudgmentRef] = []
+    burden: str = Field("", max_length=400)
+    unresolved: list[str] = []
+
+
+class Assessment(BaseModel):
+    findings: list[Finding] = Field(min_length=1, max_length=6)
+    recommendation: str = Field(max_length=1500)
+    settlement_may_help: bool = False
+
+
+class StressItem(BaseModel):
+    issue_id: str
+    strongest_counter: str = Field(max_length=700)
+    hidden_assumptions: list[str] = []
+    verdict: Literal["holds", "weakened", "fails"]
+
+
+class StressTest(BaseModel):
+    items: list[StressItem] = Field(max_length=6)
+
+
+class Review(BaseModel):
+    outcome: Literal["maintained", "modified", "more_evidence_required", "full_reassessment_required",
+                     "legal_review_required"]
+    reasons: list[str] = []
+    changed_findings: list[Finding] = []

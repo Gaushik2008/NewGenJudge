@@ -71,6 +71,59 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Expiring document URLs | Not implemented (downloads require a live session instead) |
 | Encryption at rest | Not implemented (relies on disk/database encryption of the host) |
 
-## Phases 3, 6–12
+## Phase 3 — Historical precedent intelligence
 
-Phase 3 (judgments) in progress. Others not started.
+| Item | Status |
+|---|---|
+| Supreme Court judgments from official e-SCR records (via the public AWS Open Data mirror) | Implemented; seed set ingested (count in `legal_data/manifests/judgments.lock.json`) |
+| Each pack pinned by e-SCR path **and** neutral citation; PDF SHA-256 recorded; tampered pack refused | Implemented, verified by tests |
+| Page-level text with SCR page pinpoints | Implemented, verified by tests |
+| Bench read from the reporter's coram line (unknown when not recognised) | Implemented, verified by tests; unknown for 4 older reports |
+| Citation graph between reports (several SCR citation formats) | Implemented, verified by tests |
+| BM25 judgment search with decided-before cutoff and exclusions | Implemented, verified by tests |
+| PrecedentAuthorityEngine: binding/persuasive, bench-strength rule, replaced-statute flags | Implemented, verified by tests |
+| Overruled / superseded status | Only from a lawyer-reviewed treatments file, which is **empty**; text mentions are surfaced as leads |
+| Ratio decidendi / obiter / issues extraction | **Not implemented** (not machine-extracted; pages are shown instead) |
+| High Courts, tribunals, consumer commissions | **Not ingested** |
+| Corpus size | Seed judgments only. The 100 / 500 / 1,000 targets are **not met** |
+| Semantic embeddings, reranking | Not implemented (BM25 only) |
+
+## Phases 6–8 — Advocates, DebateEngine, NeutralJudge
+
+| Item | Status |
+|---|---|
+| Provider adapters: OpenAI-compatible (Ollama, NIM, Nebius, …) with retries, schema repair, circuit breaker; labelled mock | Implemented, verified by tests (adapter against a fake HTTP server) |
+| External provider blocked unless every party consents | Implemented, verified by tests |
+| Advocate A and Advocate B: separate prompts, separate retrieval, same turn structure and limits | Implemented, verified by tests |
+| No agent ever sees confidential submissions, undisclosed evidence or settlement ranges | Implemented, verified by canary tests over every prompt |
+| Party names masked in every prompt | Implemented, verified by tests |
+| Structured argument protocol (Pydantic) with stored provenance | Implemented, verified by tests |
+| Reference checking: unknown evidence, provisions, judgments and prose citations refused and logged | Implemented, verified by tests (incl. prompt injection through evidence) |
+| Openings, challenges, rebuttals with outcome classes, closings | Implemented, verified by tests |
+| Cross-examination questions answered only by the real party; pause and resume | Implemented, verified by tests |
+| Dynamic termination (no new challenges / nothing contested / round limit / repetition) | Implemented, verified by tests |
+| NeutralJudge with independent retrieval, nine assessment states, abstention guards | Implemented, verified by tests |
+| Argument Stress Test with re-opening of failed findings | Implemented; the re-open branch is not exercised by a test |
+| Durable runner: checkpoint per stage, crash recovery, cancellation, token budget | Implemented, verified by tests |
+| Live events (JSON and Server-Sent Events) | Implemented, verified by tests |
+| Run with a real model | **Not yet verified** (only the mock has been run end to end) |
+| LangGraph | Not used: a small database-checkpointed runner does the same job with no extra dependency |
+
+## Phases 9–10 — Advanced modules and resolution
+
+| Item | Status |
+|---|---|
+| ReverseTrial (each advocate re-prepares the other side; differences escalated to the judge) | Implemented, verified by tests |
+| WhatIfJudge (exclude evidence / assume facts; separate hypothetical run; original untouched) | Implemented, verified by tests |
+| BiasGuard (procedural checks, name masking, label-swap consistency test) | Implemented, verified by tests |
+| AppealCourt (internal reconsideration by a fresh reviewer; versions kept) | Implemented, verified by tests |
+| Precedent Battle (bench-strength comparison of two decisions) | Implemented as an API, verified by tests; not yet part of the debate itself |
+| Legal Knowledge Timeline (corpus as of a date) | Implemented as an API, verified by tests |
+| Settlement proposals, two-party approval, obligation tracking, private overlap check | Implemented, verified by tests |
+| Reports: JSON, Markdown, HTML, PDF with integrity hash | Implemented, verified by tests |
+| Jurisdiction pointers from the corpus; consumer limitation computed; other limitation not guessed | Implemented, verified by tests |
+| Historical Case Replay | **Not implemented yet** |
+
+## Phases 11–12
+
+Front end, deployment files, benchmarks and remaining documentation: not started.

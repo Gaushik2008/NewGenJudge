@@ -1,0 +1,184 @@
+{
+ "packs": {
+  "anathula-sudhakar-2008": {
+   "chars": 55173,
+   "citation": "[2008] 5 S.C.R. 331",
+   "neutral_citation": "2008 INSC 395",
+   "pages": 26,
+   "pdf_sha256": "009ecc052795394a3fd0f97bef3f5714bfea92100bae1e0c9e95ba519ee1f1b2",
+   "retrieved_at": "2026-12-25T06:21:27+00:00",
+   "sha256": "9fb142fabcd56f6d8e7677d36c255dbc52085dcf2773e5ab8dc5ba88abfe6fa8",
+   "title": "ANATHULA SUDHAKAR v. P. BUCHI REDDY (DEAD) BY LRS. & ORS."
+  },
+  "arjun-panditrao-2020": {
+   "chars": 240739,
+   "citation": "[2020] 7 S.C.R. 180",
+   "neutral_citation": "2020 INSC 453",
+   "pages": 103,
+   "pdf_sha256": "15ed3e36fbf50159c5d04b1edc6a02676e969d0fd7b382566dc57f9b4c317e77",
+   "retrieved_at": "2026-12-25T06:22:02+00:00",
+   "sha256": "062970801536ec10cb197ef041e790e8af1e81d32257d89cfd759f358f61ba95",
+   "title": "ARJUN PANDITRAO KHOTKAR v. KAILASH KUSHANRAO GORANTYAL AND ORS."
+  },
+  "dawoodi-bohra-2004": {
+   "chars": 24761,
+   "citation": "[2004] SUPP. 6 S.C.R. 1054",
+   "neutral_citation": "2004 INSC 720",
+   "pages": 11,
+   "pdf_sha256": "98aa1ef4da89789bb8062cf54a5b1a05bfb884716fe5d98b016e91b3d6525f30",
+   "retrieved_at": "2026-12-25T06:24:13+00:00",
+   "sha256": "7690e5762eaef982df2e6233a4be9d301c428b439dca0ef91c9e1db7054458b1",
+   "title": "CENTRAL BOARD OF DAWOODI BOHRA COMMUNITY AND ANR. v. STATE OF MAHARASHTRA AND ANR."
+  },
+  "emaar-mgf-2018": {
+   "chars": 85246,
+   "citation": "[2018] 14 S.C.R. 791",
+   "neutral_citation": "2018 INSC 1184",
+   "pages": 37,
+   "pdf_sha256": "e743f84680d283bcfad6523d3a28da1ea31fba98bbb330815021be38e60b10ef",
+   "retrieved_at": "2026-12-25T06:11:14+00:00",
+   "sha256": "532313fcf86213149a3064037cde89d5e067e96f5cc93a4da018ab25416cc8cd",
+   "title": "M/S. EMAAR MGF LAND LIMITED v. AFTAB SINGH"
+  },
+  "energy-watchdog-2017": {
+   "chars": 141587,
+   "citation": "[2017] 3 S.C.R. 153",
+   "neutral_citation": "2017 INSC 338",
+   "pages": 61,
+   "pdf_sha256": "1a571ef0a9c43f76ee455c9f0768dae6fe8a7093c470ed2c29ba760f5d4264fe",
+   "retrieved_at": "2026-12-25T06:07:11+00:00",
+   "sha256": "52f961330643860e00a56e008174954fc49462f3574bd5762c85ee55f43818c4",
+   "title": "ENERGY WATCHDOG v. CENTRAL ELECTRICITY REGULATORY COMMISSION AND ORS. ETC."
+  },
+  "fateh-chand-1963": {
+   "chars": 40579,
+   "citation": "[1964] 1 S.C.R. 515",
+   "neutral_citation": "1963 INSC 1",
+   "pages": 20,
+   "pdf_sha256": "6877da8d028c822ee1a0ae981f6713eedd0dce32b2bd82457af4b3d3f1f405ec",
+   "retrieved_at": "2026-12-25T06:03:12+00:00",
+   "sha256": "b1d1cf4ca3b24bf62fcc14f87bd38a20926eb2ca1f61a0ba7e6f126526f8c85c",
+   "title": "FATEH CHAND v. BALKLSHAN DAS"
+  },
+  "imperia-structures-2020": {
+   "chars": 78633,
+   "citation": "[2020] 12 S.C.R. 373",
+   "neutral_citation": "2020 INSC 625",
+   "pages": 38,
+   "pdf_sha256": "e443e2e8ef4d5ca4b6c3e835b8dd2a59ad160e67f86f46ae564b2271d82d6785",
+   "retrieved_at": "2026-12-25T06:14:14+00:00",
+   "sha256": "bb3ed45c76321b3614f80316bc8a3afe08d794a20fe6862853a51348207a4ef6",
+   "title": "M/S. IMPERIA STRUCTURES LTD. v. ANIL PATNI AND ANOTHER"
+  },
+  "indian-medical-association-1995": {
+   "chars": 103302,
+   "citation": "[1995] SUPP. 5 S.C.R. 110",
+   "neutral_citation": "1995 INSC 720",
+   "pages": 42,
+   "pdf_sha256": "9fe33505a0530f81061288a0b94d20314628aed44d8cab9756ab76fb8643349b",
+   "retrieved_at": "2026-12-25T06:09:44+00:00",
+   "sha256": "e9e719945db1b587dfcac963d9e9847b47ab568f01b6521a0739334aa65daeea",
+   "title": "INDIAN MEDICAL ASSOCIATION v. V.P. SHANTHA AND ORS."
+  },
+  "kailash-nath-2015": {
+   "chars": 73774,
+   "citation": "[2015] 1 S.C.R. 627",
+   "neutral_citation": "2015 INSC 22",
+   "pages": 40,
+   "pdf_sha256": "812e25aaa64bc6c3dee8052e98422d872acc79fa0277ac91231c667ae54d01c0",
+   "retrieved_at": "2026-12-25T06:05:44+00:00",
+   "sha256": "c62aedd85416b41e104f29a9dc7cc211b4fcb80ca0e9857040b3311d79e3054e",
+   "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR."
+  },
+  "lucknow-development-authority-1993": {
+   "chars": 60366,
+   "citation": "[1993] SUPP. 3 S.C.R. 615",
+   "neutral_citation": "1993 INSC 365",
+   "pages": 23,
+   "pdf_sha256": "273fb47fa1cf0051e46f785dedcc08e21b5c3bbd629e79cff4586a5b1e588a9f",
+   "retrieved_at": "2026-12-25T06:08:00+00:00",
+   "sha256": "ff0dc9a3f081765129d2590aaa46726e630d7639ecb675dbaeec1b3973180047",
+   "title": "LUCKNOW DEVELOPMENT AUTHORITY v. M.K. GUPTA"
+  },
+  "maula-bux-1969": {
+   "chars": 21134,
+   "citation": "[1970] 1 S.C.R. 928",
+   "neutral_citation": "1969 INSC 189",
+   "pages": 8,
+   "pdf_sha256": "b5384a90190a83e8ef056f5e5f62ffd493ab526804ba6be66c0cabf6a8e0f180",
+   "retrieved_at": "2026-12-25T06:04:17+00:00",
+   "sha256": "56ad44b10c5844e24bbb055a514dce297d4ba598f7271309b8ca3d1489e1e789",
+   "title": "MAULA BUX v. UNION OF INDIA"
+  },
+  "murlidhar-chiranjilal-1961": {
+   "chars": 20562,
+   "citation": "[1962] 1 S.C.R. 653",
+   "neutral_citation": "1961 INSC 125",
+   "pages": 9,
+   "pdf_sha256": "cd0d45e8fdb891a53415f2779efe9908dff4ec666384498a92153192743212d6",
+   "retrieved_at": "2026-12-25T06:02:02+00:00",
+   "sha256": "edaf17f1ac053625b0045af997fcb6fc18b8cbb7fb199739fa58513ce81d1df5",
+   "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER"
+  },
+  "pioneer-urban-2019": {
+   "chars": 32806,
+   "citation": "[2019] 5 S.C.R. 1169",
+   "neutral_citation": "2019 INSC 458",
+   "pages": 16,
+   "pdf_sha256": "87ea22fbe49313759020251b870adf125bc77963b5c57638309c397eeb5a8216",
+   "retrieved_at": "2026-12-25T06:13:09+00:00",
+   "sha256": "eae4d374f668919bf30e89f1cbaafb265e41f203f6a03738336630be6bd5dfae",
+   "title": "PIONEER URBAN LAND & INFRASTRUCTURE LTD. v. GOVINDAN RAGHAVAN"
+  },
+  "satyadhyan-ghosal-1960": {
+   "chars": 33200,
+   "citation": "[1960] 3 S.C.R. 590",
+   "neutral_citation": "1960 INSC 84",
+   "pages": 14,
+   "pdf_sha256": "9209c7577ebf858bc85df5d8879edf43bdacf5f64a93a7ff0b1d1d4a8328de63",
+   "retrieved_at": "2026-12-25T06:22:51+00:00",
+   "sha256": "b97dbf7a5cb4e85936d539e5e87ed883465709c5ea9200c6b05f9cecc6769e9a",
+   "title": "SATYADHYAN GHOSAL AND OTHERS v. SM. DEORAJIN DEBI AND ANOTHER."
+  },
+  "suraj-lamp-2009": {
+   "chars": 19366,
+   "citation": "[2009] 9 S.C.R. 1048",
+   "neutral_citation": "2009 INSC 818",
+   "pages": 10,
+   "pdf_sha256": "63dc25a6b9740db97153c37fd324c2a7df8ff5bd786e29baa56a6b4d470ab761",
+   "retrieved_at": "2026-12-25T06:16:44+00:00",
+   "sha256": "2040673254966c00c0a6381dc80a7513ced4e332db1ca8501286551bf7e99324",
+   "title": "SURAJ LAMP & INDUSTRIES (P) LTD. THRU. DIR v. STATE OF HARYANA & ANR."
+  },
+  "suraj-lamp-2011": {
+   "chars": 40606,
+   "citation": "[2011] 11 S.C.R. 848",
+   "neutral_citation": "2011 INSC 739",
+   "pages": 22,
+   "pdf_sha256": "b21978aae815dac26acd2766dcf91988e39c413d8f013796aede3b9df9c62e59",
+   "retrieved_at": "2026-12-25T06:18:24+00:00",
+   "sha256": "a23e3803429cfa199d6809bf65c1a4e705fe928cc45fa1bca42f02d471cf5fa1",
+   "title": "SURAJ LAMP & INDUSTRIES PVT. LTD. v. STATE OF HARYANA & ANR."
+  },
+  "vidya-drolia-2019": {
+   "chars": 45234,
+   "citation": "[2019] 3 S.C.R. 465",
+   "neutral_citation": "2019 INSC 290",
+   "pages": 20,
+   "pdf_sha256": "72bc7ff121488c1f932abe56fbb7558e854e57f5dc38ca15e09cc5a8da4c771a",
+   "retrieved_at": "2026-12-25T06:21:29+00:00",
+   "sha256": "1d51e3bdc0bbd8ee7ce307c3fad20ac68ae653e364f5f0257b49edf5de8dc05b",
+   "title": "VIDYA DROLIA & ORS. v. DURGA TRADING CORPORATION"
+  },
+  "vidya-drolia-2020": {
+   "chars": 409567,
+   "citation": "[2020] 11 S.C.R. 1001",
+   "neutral_citation": "2020 INSC 697",
+   "pages": 180,
+   "pdf_sha256": "e43a1cf8dabdb4e13caad1836a5cb42bef50b79351cc72edc8ae1aa74773a063",
+   "retrieved_at": "2026-12-25T06:21:59+00:00",
+   "sha256": "365484126fe9afdb90f6c27de9f44295fbada7aa0445715eee4795abeb491b9d",
+   "title": "VIDYA DROLIA AND OTHERS v. DURGA TRADING CORPORATION"
+  }
+ }
+}

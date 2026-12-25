@@ -3,9 +3,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from ngj import models  # noqa: F401  every table registered before first query
 from ngj.shared.config import get_settings
 from ngj.shared.db import get_session
-from ngj_api import auth, cases, evidence, legal
+from ngj_api import auth, cases, evidence, legal, proceedings, resolution
 
 DISCLAIMER = (
     "NewGenJudge produces AI-assisted, non-binding assessments of Indian civil disputes. "
@@ -24,6 +25,8 @@ app.include_router(legal.router)
 app.include_router(auth.router)
 app.include_router(cases.router)
 app.include_router(evidence.router)
+app.include_router(proceedings.router)
+app.include_router(resolution.router)
 
 
 @app.get("/health")

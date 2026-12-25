@@ -1,0 +1,26 @@
+{
+  "source": "Supreme Court of India e-SCR reported judgments, read from the AWS Open Data mirror (s3://indian-supreme-court-judgments). The mirror republishes the Court's own PDFs and metadata.",
+  "note": "path is the e-SCR file id (SCR year_volume_firstpage_lastpage). case_id is the neutral citation the metadata must show, so a wrong path cannot be ingested under the wrong name.",
+  "judgments": [
+    {"key": "murlidhar-chiranjilal-1961", "path": "1962_1_653_661", "case_id": "1961 INSC 125", "seed_topic": "Contractual damages"},
+    {"key": "fateh-chand-1963", "path": "1964_1_515_534", "case_id": "1963 INSC 1", "seed_topic": "Contractual compensation"},
+    {"key": "maula-bux-1969", "path": "1970_1_928_935", "case_id": "1969 INSC 189", "seed_topic": "Forfeiture and compensation"},
+    {"key": "kailash-nath-2015", "path": "2015_1_627_666", "case_id": "2015 INSC 22", "seed_topic": "Contractual penalties"},
+    {"key": "energy-watchdog-2017", "path": "2017_3_153_213", "case_id": "2017 INSC 338", "seed_topic": "Force majeure and frustration"},
+    {"key": "lucknow-development-authority-1993", "path": "S_1993_3_615_637", "case_id": "1993 INSC 365", "seed_topic": "Consumer protection"},
+    {"key": "indian-medical-association-1995", "path": "S_1995_5_110_151", "case_id": "1995 INSC 720", "seed_topic": "Professional services"},
+    {"key": "emaar-mgf-2018", "path": "2018_14_791_827", "case_id": "2018 INSC 1184", "seed_topic": "Consumer remedies and arbitration"},
+    {"key": "pioneer-urban-2019", "path": "2019_5_1169_1184", "case_id": "2019 INSC 458", "seed_topic": "Unfair contractual terms"},
+    {"key": "imperia-structures-2020", "path": "2020_12_373_410", "case_id": "2020 INSC 625", "seed_topic": "Consumer and real estate remedies"},
+    {"key": "suraj-lamp-2009", "path": "2009_9_1048_1057", "case_id": "2009 INSC 818", "seed_topic": "Property transfers"},
+    {"key": "suraj-lamp-2011", "path": "2011_11_848_869", "case_id": "2011 INSC 739", "seed_topic": "Property transfers"},
+    {"key": "anathula-sudhakar-2008", "path": "2008_5_331_356", "case_id": "2008 INSC 395", "seed_topic": "Property disputes"},
+    {"key": "vidya-drolia-2019", "path": "2019_3_465_484", "case_id": "2019 INSC 290", "seed_topic": "Arbitrability (reference order)"},
+    {"key": "vidya-drolia-2020", "path": "2020_11_1001_1180", "case_id": "2020 INSC 697", "seed_topic": "Arbitrability"},
+    {"key": "arjun-panditrao-2020", "path": "2020_7_180_282", "case_id": "2020 INSC 453", "seed_topic": "Historical electronic evidence law"},
+    {"key": "satyadhyan-ghosal-1960", "path": "1960_3_590_603", "case_id": "1960 INSC 84", "seed_topic": "Res judicata"},
+    {"key": "dawoodi-bohra-2004", "path": "S_2004_6_1054_1064", "case_id": "2004 INSC 720", "seed_topic": "Judicial precedent hierarchy"},
+    {"key": "dawoodi-bohra-2023", "path": "2023_1_293_316", "case_id": "2023 INSC 115", "seed_topic": "Judicial precedent hierarchy (later decision)"},
+    {"key": "rutu-mihir-panchal-2025", "path": "2025_4_1983_2005", "case_id": "2025 INSC 593", "seed_topic": "Consumer jurisdiction"}
+  ]
+}
