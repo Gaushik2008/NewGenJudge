@@ -21,17 +21,32 @@ ACTS_BY_CATEGORY = {
 }
 
 
+# State packs: Acts that apply only in one State, added to retrieval when the dispute is connected with it.
+# Adding a State is a new entry here plus its packs; nothing else changes.
+STATE_ACTS = {
+    "tamil nadu": {"rental": ["tn-tenancy-act-2017"], "property": ["madras-city-civil-court-act-1892"],
+                   "*": ["madras-city-civil-court-act-1892"]},
+}
+
+
+def acts_for(category: str, state: str | None) -> list[str] | None:
+    base = ACTS_BY_CATEGORY.get(category)
+    pack = STATE_ACTS.get((state or "").strip().lower(), {})
+    extra = pack.get(category, [])
+    return (base or []) + extra if base or extra else None
+
+
 def research(session: Session, query: str, category: str, state: str | None = None, *,
              decided_before: date | None = None, exclude_judgments: frozenset[str] = frozenset(),
              k_statutes: int = 6, k_judgments: int = 4) -> dict:
     statutes = [{"act_key": h["act_key"], "number": h["number"], "title": h["title"], "act_title": h["act_title"],
                  "text": h["text"], "source_url": h["source_url"], "score": h["score"]}
-                for h in search_provisions(session, query, ACTS_BY_CATEGORY.get(category), k_statutes + 2)
+                for h in search_provisions(session, query, acts_for(category, state), k_statutes + 2)
                 # Constitutional provisions are not applied mechanically to private disputes: never auto-retrieved.
                 if h["number"] and h["act_key"] != "constitution-of-india"][:k_statutes]
     judgments = search_judgments(session, query, decided_before=decided_before,
                                  exclude_keys=set(exclude_judgments), k=k_judgments)
     by_key = {j.key: j for j in session.scalars(select(Judgment).where(Judgment.key.in_([h["key"] for h in judgments])))}
     for h in judgments:
-        h["authority"] = authority.classify(by_key[h["key"]], state).dict()
+        h["authority"] = authority.classify(by_key[h["key"]], state, session).dict()
     return {"query": query[:500], "statutes": statutes, "judgments": judgments}

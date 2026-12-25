@@ -31,6 +31,8 @@ class Judgment(Base):
 
     pages: Mapped[list["JudgmentPage"]] = relationship(back_populates="judgment", cascade="all, delete-orphan",
                                                       order_by="JudgmentPage.scr_page")
+    paragraphs: Mapped[list["JudgmentParagraph"]] = relationship(cascade="all, delete-orphan", order_by="JudgmentParagraph.ordinal")
+    holdings: Mapped[list["JudgmentHolding"]] = relationship(cascade="all, delete-orphan", order_by="JudgmentHolding.ordinal")
 
 
 class JudgmentPage(Base):
@@ -51,3 +53,42 @@ class JudgmentLink(Base):
     cited_citation: Mapped[str] = mapped_column(index=True)
     cited_id: Mapped[int | None] = mapped_column(ForeignKey("judgments.id", ondelete="SET NULL"))
     scr_page: Mapped[int]
+
+
+class JudgmentParagraph(Base):
+    """A numbered paragraph exactly as printed. Judgments without numbering have no rows here
+    and are cited by page and text span instead."""
+    __tablename__ = "judgment_paragraphs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    judgment_id: Mapped[int] = mapped_column(ForeignKey("judgments.id", ondelete="CASCADE"), index=True)
+    number: Mapped[str] = mapped_column(index=True)
+    ordinal: Mapped[int]
+    page: Mapped[int]
+    start: Mapped[int]
+    text: Mapped[str] = mapped_column(Text)
+
+
+class JudgmentHolding(Base):
+    """What the official reporter's headnote records the court as having held. This is the
+    reporter's summary, not a lawyer-confirmed ratio decidendi: `kind` and `review_status` say so."""
+    __tablename__ = "judgment_holdings"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    judgment_id: Mapped[int] = mapped_column(ForeignKey("judgments.id", ondelete="CASCADE"), index=True)
+    ordinal: Mapped[int]
+    kind: Mapped[str]  # reporter_headnote_holding | reporter_headnote_summary | model_extracted
+    text: Mapped[str] = mapped_column(Text)
+    report_pages: Mapped[list] = mapped_column(JSON, default=list)
+    review_status: Mapped[str] = mapped_column(default="unreviewed")
+
+
+class Treatment(Base):
+    """How a later judgment dealt with an earlier one, with the passage that says so."""
+    __tablename__ = "judgment_treatments"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    citing_id: Mapped[int] = mapped_column(ForeignKey("judgments.id", ondelete="CASCADE"), index=True)
+    cited_id: Mapped[int | None] = mapped_column(ForeignKey("judgments.id", ondelete="SET NULL"), index=True)
+    cited_text: Mapped[str] = mapped_column(Text)
+    treatment: Mapped[str]
+    passage: Mapped[str] = mapped_column(Text)
+    source: Mapped[str]  # reporter_headnote | judgment_text
+    review_status: Mapped[str] = mapped_column(default="unreviewed")

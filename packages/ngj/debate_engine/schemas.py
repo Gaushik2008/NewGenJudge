@@ -24,6 +24,9 @@ class StatuteRef(BaseModel):
 class JudgmentRef(BaseModel):
     key: str
     scr_page: int | None = None
+    paragraph: str | None = Field(None, max_length=12, description="Paragraph number exactly as printed, e.g. 12 or 3.6")
+    quote: str | None = Field(None, max_length=600, description="Exact words from the judgment relied on")
+    proposition: str | None = Field(None, max_length=400, description="The legal proposition this authority is cited for")
 
 
 class Point(BaseModel):

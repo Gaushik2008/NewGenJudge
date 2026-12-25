@@ -461,7 +461,8 @@ def test_citing_a_real_document_that_does_not_back_the_claim_is_downgraded(clien
     assert first.refs["evidence_ids"] == [inv]                               # the reference exists...
     assert first.refs["support"]["level"] == "not_shown"                     # ...but support is not shown
     assert {"misquotation", "citation_does_not_address_claim"} <= set(first.refs["support"]["kinds"])
-    assert first.refs["judgments"] == [{"key": "fateh-chand-1963", "scr_page": None}]   # irrelevant page pin dropped
+    j0 = first.refs["judgments"][0]
+    assert (j0["key"], j0["scr_page"]) == ("fateh-chand-1963", None)                   # irrelevant page pin dropped
     assert second.basis == "inference"
     problems = " ".join(pr for r in p.state["rejected"] for pr in r["problems"])
     assert "legal conclusion without citing any authority" in problems and "SCR page 515 does not appear to address" in problems

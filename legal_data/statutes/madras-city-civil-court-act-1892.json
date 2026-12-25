@@ -1,0 +1,366 @@
+{
+ "act_id": "AC_CEN_3_3_00029_189207_1523337170643",
+ "act_number": "7",
+ "act_year": "1892",
+ "commencement_source_text": "1892-08-12",
+ "enactment_date": "1892-08-12",
+ "key": "madras-city-civil-court-act-1892",
+ "legislative_history_html": "<p>Legislative History:</p><p>The Madras City Civil Court Act, 1892 </p><p>●\tAct Title - The Madras City Civil Court Act, 1892</p><p>●\tAct Number / Year - 7 of 1892</p><p>●\tAct ID (India Code) - 189207</p><p>●\tPresidential Assent Date - August 12, 1892</p><p>●\tEnforcement Date - August 12, 1892</p><p>●\tNodal Ministry - Ministry of Law and Justice</p><p>Precedent &amp; Historical Rationale</p><p>●\tLitigational Burden on the Madras High Court&#39;s Ordinary Original Jurisdiction - Prior to 1892, civil disputes arising within the territorial limits of the City of Madras were split between the Madras Court of Small Causes (for small, summary money claims) and the High Court of Judicature at Madras exercising its Ordinary Original Civil Jurisdiction. As commercial activity expanded, the High Court became heavily congested with regular, middle-tier civil suits that were beyond the pecuniary reach of the Small Cause Court but did not warrant adjudication by a superior constitutional court.</p><p>●\tCreation of an Intermediate Subordinate Civil Court for Madras City - Formulated to establish an additional civil court for the City of Madras to relieve the High Court of original suits of moderate valuation. The Act constituted the Madras City Civil Court with jurisdiction to receive, try, and dispose of civil suits arising within the local limits of the Presidency Town (except matrimonial, admiralty, insolvency, and Small Cause matters), established the offices of the Principal Judge and subordinate Judges, and regulated appeals from its decrees directly to the Madras High Court.</p><p>Parliamentary Trajectory &amp; Enactment</p><p>●\tFormulation - Introduced by the colonial administration upon recommendations from the High Court of Madras and the Government of Madras to create a dedicated subordinate civil court for the Presidency town.</p><p>●\tParliamentary Passage - Considered, debated, and passed by the Council of the Governor General of India for making Laws and Regulations in mid-1892.</p><p>●\tPresidential Assent - Received the assent of the Governor General of India on August 12, 1892.</p><p>●\tEnforcement - Enforced on August 12, 1892.</p><p>Sources - Official Records of the Governor General in Council, India Code, and Ministry of Law and Justice.</p>",
+ "ministry": "Ministry of Law and Justice",
+ "provisions": [
+  {
+   "number": "1",
+   "order": 1.0,
+   "repealed_flag": "false",
+   "sha256": "2ac2124a8ade75da287c1c5b37a98b03eac64c08903f46232eb3dde82811545c",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. The word \"and\" omitted by Act 17 of 1914, s. 3 and the Second Schedule (w.e.f. 16-9-1914).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>2</sup>. Sub-section <i>(2)</i> omitted by s. 3 and the Second Schedule, <i>ibid</i>. (w.e.f. 16-9-1914).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "42415"
+    ],
+    "dc.identifier.section_number": [
+     "1"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) This Act may be called the Madras City Civil Court Act, 1892; <sup>1</sup> ***<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <sup>2</sup> * * * * *<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533908",
+   "source_uuid": "1b0a17aa-dd74-4450-9616-4017705f651a",
+   "text": "(1) This Act may be called the Madras City Civil Court Act, 1892; 1 ***\n2 * * * * *",
+   "title": "Title and commencement."
+  },
+  {
+   "number": "2",
+   "order": 2.0,
+   "repealed_flag": "false",
+   "sha256": "19895a19a8c6fdcfe7cfd1a56169a86b3617daa4af0bf9b1f53e515e87a4f31d",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42416"
+    ],
+    "dc.identifier.section_number": [
+     "2"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>In this Act, unless there is something repugnant in the subject or context,—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (1) \"City Court\" means the Court established under the next following section;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) \"City of Madras\" means the area within the local limits for the time being of the ordinary original civil jurisdiction of the High Court;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) \"High Court\" means the High Court of Judicature at Madras; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (4) \"Small Cause Court\" means the Court of Small Causes of Madras. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533909",
+   "source_uuid": "c47a506a-b65b-49c6-a6e0-8f63086d0e9d",
+   "text": "In this Act, unless there is something repugnant in the subject or context,—\n(1) \"City Court\" means the Court established under the next following section;\n(2) \"City of Madras\" means the area within the local limits for the time being of the ordinary original civil jurisdiction of the High Court;\n(3) \"High Court\" means the High Court of Judicature at Madras; and\n(4) \"Small Cause Court\" means the Court of Small Causes of Madras.",
+   "title": "Definitions."
+  },
+  {
+   "number": "3",
+   "order": 3.0,
+   "repealed_flag": "false",
+   "sha256": "7967b4ecff75e8ff0ad4ee56418e59104975717765a4e9c304794613c5c30f8a",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42417"
+    ],
+    "dc.identifier.section_number": [
+     "3"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Local Government may, by notification in the official Gazette, establish a Court, to be called the Madras City Civil Court, with jurisdiction to receive, try and dispose of all suits and other proceedings of a civil nature not exceeding two thousand five hundred rupees in value and arising within the City of Madras, except suits or proceedings which are cognizable—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) by the High Court as a Court of Admiralty or Vice-Admiralty or as a Colonial Court of Admiralty, or as a Court having testamentary, intestate or matrimonial jurisdiction, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) by the Court for the relief of inso0lvent debtors, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) by the Small Cause Court. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533910",
+   "source_uuid": "fed44e65-9dc4-445a-94c8-bcf5f926f9ef",
+   "text": "The Local Government may, by notification in the official Gazette, establish a Court, to be called the Madras City Civil Court, with jurisdiction to receive, try and dispose of all suits and other proceedings of a civil nature not exceeding two thousand five hundred rupees in value and arising within the City of Madras, except suits or proceedings which are cognizable—\n(a) by the High Court as a Court of Admiralty or Vice-Admiralty or as a Colonial Court of Admiralty, or as a Court having testamentary, intestate or matrimonial jurisdiction, or\n(b) by the Court for the relief of inso0lvent debtors, or\n(c) by the Small Cause Court.",
+   "title": "Constitution of the City Court."
+  },
+  {
+   "number": "4",
+   "order": 4.0,
+   "repealed_flag": "false",
+   "sha256": "ebd71aeda66c4b5c456453e886b46c51cba03c3a9c401c50839dde1be79f1621",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42418"
+    ],
+    "dc.identifier.section_number": [
+     "4"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Local Government may, by notification in the official Gazette, appoint so many persons as it may think fit to be Judges of the City Court; and may, for any misconduct by a like notification, suspend or remove any Judge so appointed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533911",
+   "source_uuid": "327a5464-1b60-421c-9b7f-e558fd4d063d",
+   "text": "The Local Government may, by notification in the official Gazette, appoint so many persons as it may think fit to be Judges of the City Court; and may, for any misconduct by a like notification, suspend or remove any Judge so appointed.",
+   "title": "Appointment, suspension and removal of Judges."
+  },
+  {
+   "number": "5",
+   "order": 5.0,
+   "repealed_flag": "false",
+   "sha256": "ee76d77cfff2bba84ab4ca739853fb47c29cb4a30ef3ce5d6f8b2ed469ef13dd",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42419"
+    ],
+    "dc.identifier.section_number": [
+     "5"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Every person appointed a Judge of the City Court shall be, by virtue of his office, a Judge of the Small Cause Court with respect to cases cognizable by that Court.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Every such Judge shall be liable to perform any duties of a Judge of the Small Cause Court which the Chief Justice of the High Court may require him to perform.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533912",
+   "source_uuid": "d0ec2dda-05e3-419b-ab8f-69bbe48762fd",
+   "text": "(1) Every person appointed a Judge of the City Court shall be, by virtue of his office, a Judge of the Small Cause Court with respect to cases cognizable by that Court.\n(2) Every such Judge shall be liable to perform any duties of a Judge of the Small Cause Court which the Chief Justice of the High Court may require him to perform.",
+   "title": "Judge of City Court to be Judge of Small Clause Court."
+  },
+  {
+   "number": "6",
+   "order": 6.0,
+   "repealed_flag": "false",
+   "sha256": "5765d1a8db135f345b16ece2dbe287d8caf781563c6f974e68a499e7a5c9401d",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42420"
+    ],
+    "dc.identifier.section_number": [
+     "6"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>When the City Court consists of more than one Judge,—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) each of the Judges may exercise all or any of the powers conferred on the Court by this Act or any other law for the time being in force;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) the Local Government may appoint any one of the Judges to be the principal Judge; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) the principal Judge may, from time to time, make such arrangements as he may think fit for the distribution of the business of the Court among the various Judges thereof. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533914",
+   "source_uuid": "ffe87774-6e95-4e6e-bcf0-2f15b441cd2c",
+   "text": "When the City Court consists of more than one Judge,—\n(a) each of the Judges may exercise all or any of the powers conferred on the Court by this Act or any other law for the time being in force;\n(b) the Local Government may appoint any one of the Judges to be the principal Judge; and\n(c) the principal Judge may, from time to time, make such arrangements as he may think fit for the distribution of the business of the Court among the various Judges thereof.",
+   "title": "Powers of Judges when City Court consists of more than one Judge."
+  },
+  {
+   "number": "7",
+   "order": 7.0,
+   "repealed_flag": "false",
+   "sha256": "e408d85d36b7de5471022e662c0d9e2dcb592261be6e35af9f4fd14561001c43",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42421"
+    ],
+    "dc.identifier.section_number": [
+     "7"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The Judge of the City Court, or, when the Court consists of more than on Judge, the principal Judge, may from time to time, with the sanction of the Local Government, appoint as many clerks, bailiffs and other ministerial officers as may be necessary for the administration of justice by the Court and for the exercise and performance of the powers and duties conferred and imposed on it by this Act or any other law for the time being in force.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The officers so appointed shall exercise such powers and discharge such duties of a ministerial nature as the said Judge or principal Judge may from time to time direct.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The said Judge or principal Judge may, subject to the control of the High Court,—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) suspend or remove any officer so appointed, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) fine any such officer who is guilty of misconduct or neglect in the performance of the duties of his office.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) Any fine imposed on an officer under sub-section <i>(3)</i> may be deducted from his salary.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533915",
+   "source_uuid": "ca5173f5-02c2-4688-9612-f0fd747f2b2e",
+   "text": "(1) The Judge of the City Court, or, when the Court consists of more than on Judge, the principal Judge, may from time to time, with the sanction of the Local Government, appoint as many clerks, bailiffs and other ministerial officers as may be necessary for the administration of justice by the Court and for the exercise and performance of the powers and duties conferred and imposed on it by this Act or any other law for the time being in force.\n(2) The officers so appointed shall exercise such powers and discharge such duties of a ministerial nature as the said Judge or principal Judge may from time to time direct.\n(3) The said Judge or principal Judge may, subject to the control of the High Court,—\n(a) suspend or remove any officer so appointed, or\n(b) fine any such officer who is guilty of misconduct or neglect in the performance of the duties of his office.\n(4) Any fine imposed on an officer under sub-section (3) may be deducted from his salary.",
+   "title": "Appointment, powers, duties and punishment of ministerial officers."
+  },
+  {
+   "number": "8",
+   "order": 8.0,
+   "repealed_flag": "false",
+   "sha256": "a474f980b4f16f694380a0bfc92190e8396af934240a79fb63c202ed51aa60ea",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42433"
+    ],
+    "dc.identifier.section_number": [
+     "8"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>All questions which arise in suits or other proceedings under this Act in the City Court shall be dealt with and determined according to the law for the time being administered by the High Court in the exercise of its ordinary original civil jurisdiction.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533927",
+   "source_uuid": "86118d54-4ef8-42d7-8044-4c0b2e0e2ba2",
+   "text": "All questions which arise in suits or other proceedings under this Act in the City Court shall be dealt with and determined according to the law for the time being administered by the High Court in the exercise of its ordinary original civil jurisdiction.",
+   "title": "Questions arising in suits, etc., under Act to be dealt with according to law administered by High Court."
+  },
+  {
+   "number": "9",
+   "order": 9.0,
+   "repealed_flag": "false",
+   "sha256": "ba763a8e1fe3ca9aa6a98385122e08612ff1f13facb7030ad20454c37dee0a69",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42423"
+    ],
+    "dc.identifier.section_number": [
+     "9"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>When the subject-matter of any suit or other proceeding is land or a house or a garden, its value for the purposes of the jurisdiction conferred on the City Court by this Act shall, subject to the other provisions of this Act, be fixed in manner provided by the Court-fees Act, 1870 (7 of 1870), section 7, clause v. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533916",
+   "source_uuid": "8c6008ac-35f0-42f8-b689-748dd4f91dfa",
+   "text": "When the subject-matter of any suit or other proceeding is land or a house or a garden, its value for the purposes of the jurisdiction conferred on the City Court by this Act shall, subject to the other provisions of this Act, be fixed in manner provided by the Court-fees Act, 1870 (7 of 1870), section 7, clause v.",
+   "title": "Valuation of immoveable property for jurisdictional purposes."
+  },
+  {
+   "number": "10",
+   "order": 10.0,
+   "repealed_flag": "false",
+   "sha256": "e8c3e68ef61d071d74c0cfc49fc35ed6722d6701907e32663aec2080ef86e5ef",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. The words \"and the sanction of the Governor General in Council\" omitted by Act 4 of 1914, s. 2 and the Schedule, Part I, (w.e.f. 24-2-1914)."
+    ],
+    "dc.identifier.section_id": [
+     "42424"
+    ],
+    "dc.identifier.section_number": [
+     "10"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Fees chargeable for serving or executing processes issued by the City Court, or served or executed under its direction or control, shall be such as the High Court may prescribe with the approval of the Governor of Fort St. George in Council <sup>1</sup> ***.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533917",
+   "source_uuid": "807d4159-72c4-49b9-8166-9c84262ac82b",
+   "text": "Fees chargeable for serving or executing processes issued by the City Court, or served or executed under its direction or control, shall be such as the High Court may prescribe with the approval of the Governor of Fort St. George in Council 1 ***.",
+   "title": "Process-fees."
+  },
+  {
+   "number": "11",
+   "order": 11.0,
+   "repealed_flag": "false",
+   "sha256": "c8dc9a3ea5ed2fb60f64a4826b5d3153b8796fde5e4e21e71a01e04c101272db",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42425"
+    ],
+    "dc.identifier.section_number": [
+     "11"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The powers conferred by Chapter XXXVI of the Code of Civil Procedure (14 of 1882), on High Courts and District Courts as to the appointment of Receivers may be exercised by the City Court or any Judge thereof.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533918",
+   "source_uuid": "d14ba321-c1e3-49e5-a9b6-5bdbc9b7252c",
+   "text": "The powers conferred by Chapter XXXVI of the Code of Civil Procedure (14 of 1882), on High Courts and District Courts as to the appointment of Receivers may be exercised by the City Court or any Judge thereof.",
+   "title": "Appointment of Receivers."
+  },
+  {
+   "number": "12",
+   "order": 12.0,
+   "repealed_flag": "false",
+   "sha256": "4d8d89ceb1702fc7fdeb95aea69a3de2eba12b5180706231583c06ddf03cde06",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42426"
+    ],
+    "dc.identifier.section_number": [
+     "12"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>[<i>Amendment of Act 15 of 1882, section 31</i>].—<i>Rep. by the Repealing Act, 1938 (1 of 1938), s. 2 and the Schedule (w.e.f. 26-2-1938).</i><sup><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533919",
+   "source_uuid": "8de04b31-34d8-41e0-bb30-7fcfd44541aa",
+   "text": "[Amendment of Act 15 of 1882, section 31].—Rep. by the Repealing Act, 1938 (1 of 1938), s. 2 and the Schedule (w.e.f. 26-2-1938).",
+   "title": "[Repealed.]."
+  },
+  {
+   "number": "13",
+   "order": 13.0,
+   "repealed_flag": "false",
+   "sha256": "6c7f563e4d1182c58df9acbc1b10bdb119d2b40b464d76876bdf00e32c643a2f",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42427"
+    ],
+    "dc.identifier.section_number": [
+     "13"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Whenever any suit or proceeding in the City Court is settled by agreement of the parties before issues have been settled or any evidence recorded, half the amount of the institution fees paid by the plaintiff shall be repaid to him by the Court.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533920",
+   "source_uuid": "1e3d84cf-6e9d-448b-bd02-f8cdd5cac662",
+   "text": "Whenever any suit or proceeding in the City Court is settled by agreement of the parties before issues have been settled or any evidence recorded, half the amount of the institution fees paid by the plaintiff shall be repaid to him by the Court.",
+   "title": "Repayment of half fees on settlement before hearing."
+  },
+  {
+   "number": "14",
+   "order": 14.0,
+   "repealed_flag": "false",
+   "sha256": "4ac964519fe178e7fa43bb77dc23709646429506f6d57db87adf01ae32a194da",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42428"
+    ],
+    "dc.identifier.section_number": [
+     "14"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>When, under section 13 of the letters Patent for the High Court, dated the twenty-eight day of December, 1865, or under section 25 of the Code of Civil Procedure (14 of 1882), the High Court has removed for trial by itself any suit from the City Court, fees on the scale for the time being in force in the High Court as a Court of ordinary original civil jurisdiction shall be payable in that Court in respect of the suit and proceedings therein:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that, in the levy of any such fees which, according to the practice of the Court, are credited to the Government, credit shall be given to the plaintiff in the suit for any fee which in the City Court he has already paid under the Court-fees Act, 1870, on the plaint. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533921",
+   "source_uuid": "b89dedce-ad20-447c-b1a8-6d229136d209",
+   "text": "When, under section 13 of the letters Patent for the High Court, dated the twenty-eight day of December, 1865, or under section 25 of the Code of Civil Procedure (14 of 1882), the High Court has removed for trial by itself any suit from the City Court, fees on the scale for the time being in force in the High Court as a Court of ordinary original civil jurisdiction shall be payable in that Court in respect of the suit and proceedings therein:\nProvided that, in the levy of any such fees which, according to the practice of the Court, are credited to the Government, credit shall be given to the plaintiff in the suit for any fee which in the City Court he has already paid under the Court-fees Act, 1870, on the plaint.",
+   "title": "Allowance for fees paid in City Court in cases removed to High Court."
+  },
+  {
+   "number": "15",
+   "order": 15.0,
+   "repealed_flag": "false",
+   "sha256": "6ad47bdfb9e427383873a8aca04081797c3c51f1fdf90736d426eed6f68e60bc",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42429"
+    ],
+    "dc.identifier.section_number": [
+     "15"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The Court authorized to hear appeals from the City Court shall be the High Court.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The period of limitation for an appeal from a decree or order of the City Court shall be the same as that provided by law for an appeal from a decree or order of the High Court in the exercise of its original jurisdiction.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533922",
+   "source_uuid": "4d2bad71-d614-4241-9b67-64fd58be4bab",
+   "text": "(1) The Court authorized to hear appeals from the City Court shall be the High Court.\n(2) The period of limitation for an appeal from a decree or order of the City Court shall be the same as that provided by law for an appeal from a decree or order of the High Court in the exercise of its original jurisdiction.",
+   "title": "Appeals."
+  },
+  {
+   "number": "16",
+   "order": 16.0,
+   "repealed_flag": "false",
+   "sha256": "731566226a00ba075f504d6d1df306c2e6611ac6acf4efaa1e407d4404ea1b2d",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42430"
+    ],
+    "dc.identifier.section_number": [
+     "16"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Nothing in this Act contained shall affect the original civil jurisdiction of the High Court:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (1) if any suit or other proceeding is instituted in the High Court which, in the opinion of the Judge who tries the same (whose opinion shall be final), ought to have been instituted in the City Court, no costs shall be allowed to a successful plaintiff, and a successful defendant shall be allowed his costs as between attorney and client;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) in any suit or other proceeding pending at any time in the High Court, and Judge of such Court may at any stage thereof make an order transferring the same to the City Court if in his opinion such suit or proceeding is within the jurisdiction of that Court and should be tried therein;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) in any suit or other proceeding so transferred, the Court-fees Act, 1870 (7 of 1870), shall apply, credit being given for any fees levied in the High Court. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533924",
+   "source_uuid": "1baff5c7-fa85-4fbb-8d2c-74dc82a48fa5",
+   "text": "Nothing in this Act contained shall affect the original civil jurisdiction of the High Court:\nProvided that—\n(1) if any suit or other proceeding is instituted in the High Court which, in the opinion of the Judge who tries the same (whose opinion shall be final), ought to have been instituted in the City Court, no costs shall be allowed to a successful plaintiff, and a successful defendant shall be allowed his costs as between attorney and client;\n(2) in any suit or other proceeding pending at any time in the High Court, and Judge of such Court may at any stage thereof make an order transferring the same to the City Court if in his opinion such suit or proceeding is within the jurisdiction of that Court and should be tried therein;\n(3) in any suit or other proceeding so transferred, the Court-fees Act, 1870 (7 of 1870), shall apply, credit being given for any fees levied in the High Court.",
+   "title": "Saving of original civil jurisdiction of High Court."
+  },
+  {
+   "number": "17",
+   "order": 17.0,
+   "repealed_flag": "false",
+   "sha256": "a6c8579c698f560986a417448061e23cb4c031aed8fcf8a24c8dca1211918335",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42431"
+    ],
+    "dc.identifier.section_number": [
+     "17"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The City Court shall use a seal of such form and dimensions as may be for the time being prescribed by the local Government.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533925",
+   "source_uuid": "1d68700f-2237-44c9-91bb-1cc057ea9e6d",
+   "text": "The City Court shall use a seal of such form and dimensions as may be for the time being prescribed by the local Government.",
+   "title": "Seal to be used."
+  },
+  {
+   "number": "18",
+   "order": 18.0,
+   "repealed_flag": "false",
+   "sha256": "05673ff362429f5cdb39d66ab9fbfc8a21fda4a9cec9c21c33c6f109c1bfed04",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "42432"
+    ],
+    "dc.identifier.section_number": [
+     "18"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The Judge of the City Court, or, when the Court consists of more than one Judge, the principal Judge, shall, at the commencement of each year, draw up a list of holidays and vacations to be observed in the Court, and shall submit the same for the approval of the Local Government.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Such list, when it has received such approval, shall be published in the official Gazette, and the said holidays and vacations shall be observed accordingly. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/533926",
+   "source_uuid": "3b20cf13-590b-4c7e-a904-eb391ab978ef",
+   "text": "(1) The Judge of the City Court, or, when the Court consists of more than one Judge, the principal Judge, shall, at the commencement of each year, draw up a list of holidays and vacations to be observed in the Court, and shall submit the same for the approval of the Local Government.\n(2) Such list, when it has received such approval, shall be published in the official Gazette, and the said holidays and vacations shall be observed accordingly.",
+   "title": "Holidays and vacations."
+  }
+ ],
+ "repealed_flag": "false",
+ "retrieved_at": "2026-12-25T10:16:15+00:00",
+ "source_url": "https://indiacode.gov.in/handle/123456789/496488",
+ "source_uuid": "a3b1a5bd-c7f3-4d90-8986-6c4e9acb238f",
+ "territory": "CENTRAL",
+ "title": "The Madras City Civil Court Act, 1892"
+}

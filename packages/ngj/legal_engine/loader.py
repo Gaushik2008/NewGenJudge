@@ -18,6 +18,10 @@ class PackIntegrityError(Exception):
     pass
 
 
+def _footnotes(p: dict) -> list[str]:
+    return p.get("source_fields", {}).get("dc.identifier.section_footnote", [])
+
+
 def parse_plain_date(text: str | None) -> date | None:
     """A date only when the whole string is one unambiguous date; anything else is None."""
     if not text:
@@ -36,6 +40,8 @@ def parse_plain_date(text: str | None) -> date | None:
 
 
 def load_packs(session: Session, root: Path = LEGAL_DATA) -> int:
+    from ngj.legal_engine.amendments import parse_footnotes  # local: amendments imports this module
+    from ngj.legal_engine.text import html_to_text
     lock = json.loads((root / "manifests/statutes.lock.json").read_text())["packs"]
     loaded = 0
     for key, meta in lock.items():
@@ -67,6 +73,8 @@ def load_packs(session: Session, root: Path = LEGAL_DATA) -> int:
                 number=p["number"], order=p["order"], title=p["title"], text=p["text"],
                 source_html=p["source_html"], source_url=p["source_url"],
                 source_uuid=p["source_uuid"], sha256=p["sha256"],
+                footnotes="\n".join(html_to_text(f) for f in _footnotes(p)),
+                amendments=parse_footnotes(_footnotes(p)),
             ) for p in pack["provisions"]],
         ))
         loaded += 1

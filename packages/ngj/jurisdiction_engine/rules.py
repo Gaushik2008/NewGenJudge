@@ -75,8 +75,26 @@ def assess(session: Session, case: Case, today: date | None = None) -> dict:
             "assumption": "The Schedule to the Limitation Act is not in the verified corpus, so no period is computed."})
         flags.append("Limitation has not been computed for this claim; have it checked before relying on the assessment.")
     if case.category == "rental":
-        flags.append("State tenancy law applies to rental disputes. The Tamil Nadu tenancy Act is not in the "
-                     "verified corpus, so tenancy-specific forums and rules are not covered.")
+        tn = (case.state or "").strip().lower() == "tamil nadu"
+        act = session.scalar(select(Act).where(Act.key == "tn-tenancy-act-2017")) if tn else None
+        if act:
+            def by_title(words: str) -> list[tuple[str, str]]:
+                rows = session.execute(select(Provision.number).where(Provision.act_id == act.id, Provision.title.ilike(f"%{words}%")))
+                return [("tn-tenancy-act-2017", n) for (n,) in rows][:2]
+            add("Rent Authority / Rent Court (Tamil Nadu)",
+                "Tamil Nadu has a tenancy statute with its own Rent Authority and Rent Court for premises it covers.",
+                by_title("Rent Authority") + by_title("Rent Court") + by_title("not to apply") + by_title("Tenancy Agreement")
+                + by_title("Security deposit"),
+                "Whether this Act governs the tenancy is not decided here: it extends to urban areas, excludes certain premises "
+                "(see the section on premises the Act does not apply to), came into force by notification on dates that are "
+                "not in the corpus, and turns on a written, registered tenancy agreement. Tenancies outside it fall under "
+                "the general law of leases and the civil courts. The text used is the copy hosted on India Code, prepared by "
+                "PRS Legislative Research and not independently verified.")
+            flags.append("Do not assume the Tamil Nadu tenancy Act applies: its commencement dates, exclusions and the "
+                         "registration of the tenancy agreement must be checked first.")
+        else:
+            flags.append("State tenancy law applies to rental disputes. No tenancy pack is loaded for this State, so "
+                         "tenancy-specific forums and rules are not covered.")
     if not case.state:
         flags.append("No State was given, so territorial jurisdiction was not considered.")
     if case.dispute_date is None:

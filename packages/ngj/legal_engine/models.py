@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from sqlalchemy import ForeignKey, Text, UniqueConstraint
+from sqlalchemy import JSON, ForeignKey, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ngj.shared.db import Base
@@ -44,5 +44,7 @@ class Provision(Base):
     source_url: Mapped[str]
     source_uuid: Mapped[str]
     sha256: Mapped[str]
+    footnotes: Mapped[str] = mapped_column(Text, default="")       # as printed under the section at source
+    amendments: Mapped[list] = mapped_column(JSON, default=list)   # parsed events; see legal_engine/amendments.py
 
     act: Mapped[Act] = relationship(back_populates="provisions")

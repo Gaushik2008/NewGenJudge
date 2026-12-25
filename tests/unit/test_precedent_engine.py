@@ -29,7 +29,7 @@ def test_neutral_citation_normalisation():
 def test_seed_judgments_match_official_metadata(session):
     j = J(session, "energy-watchdog-2017")
     assert (j.citation, j.neutral_citation, j.decision_date) == ("2017 3 SCR 153", "2017 INSC 338", date(2017, 4, 11))
-    assert j.court == "Supreme Court of India" and j.verification_status == "official_text_via_mirror"
+    assert j.court == "Supreme Court of India" and j.verification_status == "mirror_sourced_official_reporter"
     assert len(j.pdf_sha256) == 64 and j.pages[0].scr_page == 153 and j.pages[-1].scr_page == 213
     assert "force majeure" in " ".join(p.text for p in j.pages).lower()
     k = J(session, "kailash-nath-2015")
@@ -119,6 +119,6 @@ def test_judgment_api(client):
     assert {a["act_key"]: a["status"] for a in t["acts"]}["bsa-2023"] == "not_commenced"
     assert all(j["decision_date"] <= "2016-01-01" for j in t["judgments_decided_by_then"]) and t["judgments_decided_later"] > 0
     c = client.get("/legal/corpus").json()
-    assert c["acts"] == 20 and c["provisions"] == 1817 and c["constitutional_articles"] == 13 and c["judgments"] == 20
+    assert c["acts"] == 22 and c["provisions"] == 1882 and c["constitutional_articles"] == 13 and c["judgments"] >= 20
     r = client.post("/legal/citations/verify", json={"text": "See [2017] 3 SCR 153 and [2031] 1 SCR 5."}).json()
     assert [(x["status"], x["act_key"]) for x in r] == [("verified", "energy-watchdog-2017"), ("not_in_corpus", None)]

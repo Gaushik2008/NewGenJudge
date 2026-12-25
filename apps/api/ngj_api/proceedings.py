@@ -90,7 +90,7 @@ def get(proceeding_id: str, user: User = Depends(current_user), session: Session
     p, _ = _load(session, proceeding_id, user)
     st = p.state or {}
     return {**summary(p), "state": {k: st.get(k) for k in (
-        "jurisdiction", "facts", "timeline", "usage", "issues", "openings", "closings", "debate_ended", "reverse_trial", "assessment",
+        "jurisdiction", "constitutional", "facts", "timeline", "usage", "issues", "openings", "closings", "debate_ended", "reverse_trial", "assessment",
         "assessment_history", "stress_test", "bias_audit", "review", "rejected", "one_sided")}}
 
 

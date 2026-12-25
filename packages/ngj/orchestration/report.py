@@ -59,7 +59,7 @@ def build(c) -> dict:
                        "hypothetical": {"excluded_evidence": sorted(excluded), "assumed_facts": c.opt.get("assumed_facts", [])}
                        if c.p.kind == "what_if" else None},
         "scope": {"status": case.scope_status, "reasons": case.scope_reasons},
-        "jurisdiction": st.get("jurisdiction"),
+        "jurisdiction": st.get("jurisdiction"), "constitutional": st.get("constitutional"),
         "submissions": [{"side": s["side"], "statement": s["text"], "relief_sought": s["relief_sought"]} for s in view.statements],
         "mode": st.get("mode", "comprehensive"), "timeline": st.get("timeline"),
         "facts": st.get("facts"), "evidence": evidence, "issues": st.get("issues", []),

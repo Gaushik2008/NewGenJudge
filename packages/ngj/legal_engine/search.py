@@ -22,29 +22,30 @@ def tokens(text: str) -> list[str]:
 
 
 class BM25:
+    """Inverted index: a query touches only the documents that contain one of its terms."""
+
     def __init__(self, docs: dict[int, list[str]], k1: float = 1.5, b: float = 0.75):
         self.k1, self.b = k1, b
-        self.tf = {i: Counter(t) for i, t in docs.items()}
         self.length = {i: len(t) for i, t in docs.items()}
         self.avg = (sum(self.length.values()) / len(docs)) if docs else 0.0
-        df = Counter(term for tf in self.tf.values() for term in tf)
+        self.postings: dict[str, dict[int, int]] = {}
+        for i, toks in docs.items():
+            for term, f in Counter(toks).items():
+                self.postings.setdefault(term, {})[i] = f
         n = len(docs)
-        self.idf = {t: math.log(1 + (n - d + 0.5) / (d + 0.5)) for t, d in df.items()}
+        self.idf = {t: math.log(1 + (n - len(p) + 0.5) / (len(p) + 0.5)) for t, p in self.postings.items()}
 
     def search(self, query: str, allowed: set[int] | None = None, k: int = 10) -> list[tuple[int, float]]:
-        terms = tokens(query)
         scores: dict[int, float] = {}
-        for doc, tf in self.tf.items():
-            if allowed is not None and doc not in allowed:
+        for term in set(tokens(query)):
+            idf = self.idf.get(term)
+            if idf is None:
                 continue
-            score = 0.0
-            for term in terms:
-                f = tf.get(term)
-                if f:
-                    norm = f + self.k1 * (1 - self.b + self.b * self.length[doc] / self.avg)
-                    score += self.idf[term] * f * (self.k1 + 1) / norm
-            if score:
-                scores[doc] = score
+            for doc, f in self.postings[term].items():
+                if allowed is not None and doc not in allowed:
+                    continue
+                norm = f + self.k1 * (1 - self.b + self.b * self.length[doc] / self.avg)
+                scores[doc] = scores.get(doc, 0.0) + idf * f * (self.k1 + 1) / norm
         return sorted(scores.items(), key=lambda x: -x[1])[:k]
 
 

@@ -24,6 +24,8 @@ class User(Base):
     password_hash: Mapped[str]
     is_admin: Mapped[bool] = mapped_column(default=False)
     created_at: Mapped[datetime] = mapped_column(default=now)
+    # Self-declared (e.g. 'Advocate, enrolled Tamil Nadu 2012'). Never verified by the system.
+    reviewer_declaration: Mapped[str | None] = mapped_column(Text)
     deleted_at: Mapped[datetime | None]
 
 

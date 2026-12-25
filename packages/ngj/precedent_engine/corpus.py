@@ -1,4 +1,5 @@
 """Load judgment packs, build the citation graph, search, and verify case citations."""
+import gzip
 import hashlib
 import json
 import re
@@ -12,9 +13,21 @@ from ngj.legal_engine import embeddings
 from ngj.legal_engine.citations import SCR_PATTERN as _SCR
 from ngj.legal_engine.loader import LEGAL_DATA, PackIntegrityError
 from ngj.legal_engine.search import BM25, tokens
-from ngj.precedent_engine.models import Judgment, JudgmentLink, JudgmentPage
+from ngj.precedent_engine import structure
+from ngj.precedent_engine.models import (
+    Judgment,
+    JudgmentHolding,
+    JudgmentLink,
+    JudgmentPage,
+    JudgmentParagraph,
+    Treatment,
+)
 from ngj.shared.config import get_settings
 
+# Mirror-sourced text is not "officially verified": that label is reserved for a document a reviewer
+# has compared with the court's own copy (recorded as a review).
+STATUS_ALIASES = {"official_text_via_mirror": "mirror_sourced_official_reporter"}
+RELIABLE = ("mirror_sourced_official_reporter", "mirror_sourced_court_copy", "officially_verified")
 _INSC = re.compile(r"\b(\d{4})\s*[: ]?\s*INSC\s*[: ]?\s*(\d+)\b", re.IGNORECASE)
 _TREATMENT = re.compile(r"\b(overrul\w+|per incuriam|no longer good law|impliedly overruled|stands? overruled|"
                         r"not (?:a )?good law|disapproved)\b", re.IGNORECASE)
@@ -38,12 +51,17 @@ def normalize_insc(text: str) -> str | None:
 
 
 def load_judgments(session: Session, root: Path = LEGAL_DATA) -> int:
-    lock_path = root / "manifests/judgments.lock.json"
-    if not lock_path.exists():
-        return 0
+    # One lock file per source (Supreme Court reports, High Court copies, manual imports).
+    packs: dict[str, dict] = {}
+    for lock_path in sorted((root / "manifests").glob("judgments*.lock.json")):
+        packs |= json.loads(lock_path.read_text())["packs"]
     loaded = 0
-    for key, meta in json.loads(lock_path.read_text())["packs"].items():
-        body = (root / "judgments" / f"{key}.json").read_text()
+    pending_treatments: dict[str, list[dict]] = {}
+    for key, meta in packs.items():
+        if meta.get("gz"):
+            body = gzip.decompress((root / "judgments" / f"{key}.json.gz").read_bytes()).decode()
+        else:
+            body = (root / "judgments" / f"{key}.json").read_text()
         digest = hashlib.sha256(body.encode()).hexdigest()
         if digest != meta["sha256"]:
             raise PackIntegrityError(f"{key}: judgment pack does not match lock file")
@@ -59,6 +77,9 @@ def load_judgments(session: Session, root: Path = LEGAL_DATA) -> int:
             for m in _TREATMENT.finditer(page["text"]):
                 snippet = re.sub(r"\s+", " ", page["text"][max(0, m.start() - 160): m.end() + 160])
                 mentions.append({"scr_page": page["scr_page"], "term": m.group(1).lower(), "snippet": snippet})
+        page_list = [(pg["scr_page"], pg["text"]) for pg in p["pages"]]
+        head = structure.headnote(page_list) if "Supreme Court" in p["court"] else {"summary": "", "holdings": [], "treatments": []}
+        pending_treatments[key] = head["treatments"]
         session.add(Judgment(
             key=key, title=p["title"], petitioner=p["petitioner"], respondent=p["respondent"],
             citation=normalize_scr(p["citation"] or "") or p["citation"],
@@ -66,7 +87,13 @@ def load_judgments(session: Session, root: Path = LEGAL_DATA) -> int:
             cnr=p["cnr"], court=p["court"], decision_date=date.fromisoformat(p["decision_date"]),
             disposal_nature=p["disposal_nature"], bench=p["bench"], bench_strength=p["bench_strength"],
             seed_topic=p.get("seed_topic"), source=p["source"], pdf_sha256=p["pdf_sha256"],
-            verification_status=p["verification_status"], treatment_mentions=mentions[:60],
+            verification_status=STATUS_ALIASES.get(p["verification_status"], p["verification_status"]),
+            treatment_mentions=mentions[:60],
+            paragraphs=[JudgmentParagraph(number=x.number, ordinal=x.ordinal, page=x.page, start=x.start, text=x.text)
+                        for x in structure.paragraphs(page_list)],
+            holdings=([JudgmentHolding(ordinal=0, kind="reporter_headnote_summary", text=head["summary"])] if head["summary"] else [])
+            + [JudgmentHolding(ordinal=i, kind="reporter_headnote_holding", text=h["text"], report_pages=h["report_pages"])
+               for i, h in enumerate(head["holdings"], 1)],
             retrieved_at=datetime.fromisoformat(p["retrieved_at"]), pack_sha256=digest,
             pages=[JudgmentPage(scr_page=pg["scr_page"], text=pg["text"]) for pg in p["pages"]],
         ))
@@ -74,8 +101,27 @@ def load_judgments(session: Session, root: Path = LEGAL_DATA) -> int:
     session.flush()
     if loaded:
         _rebuild_links(session)
+        _rebuild_treatments(session, pending_treatments)
     session.commit()
     return loaded
+
+
+def _rebuild_treatments(session: Session, from_headnotes: dict[str, list[dict]]) -> None:
+    """Treatment notes printed in the reporter's headnote ("..., relied on."), linked to a corpus
+    judgment only when the citation itself resolves. Unreviewed until a reviewer confirms."""
+    by_key = {j.key: j for j in session.scalars(select(Judgment))}
+    by_citation = {j.citation: j.id for j in by_key.values() if j.citation}
+    for key, notes in from_headnotes.items():
+        citing = by_key[key]
+        session.query(Treatment).filter(Treatment.citing_id == citing.id).delete()
+        for n in notes:
+            # scanned reports often print the volume "1" as "l" or "I"
+            readable = re.sub(r"([\])])\s*[lI]\s+(?=S\.?\s?C\.?\s?R)", r"\1 1 ", n["cited_text"])
+            cited = by_citation.get(normalize_scr(readable) or "")
+            if cited == citing.id:
+                continue
+            session.add(Treatment(citing_id=citing.id, cited_id=cited, cited_text=n["cited_text"], treatment=n["treatment"],
+                                  passage=n["passage"], source="reporter_headnote"))
 
 
 def _rebuild_links(session: Session) -> None:

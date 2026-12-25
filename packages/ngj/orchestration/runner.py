@@ -27,7 +27,7 @@ from ngj.evidence_engine.models import Evidence
 from ngj.jurisdiction_engine import rules as jurisdiction
 from ngj.legal_engine.search import tokens
 from ngj.orchestration.research import research
-from ngj.precedent_engine.models import Judgment, JudgmentPage
+from ngj.precedent_engine.models import Judgment, JudgmentPage, JudgmentParagraph
 from ngj.security import audit
 from ngj.temporal_engine import engine as temporal
 
@@ -173,10 +173,17 @@ class Ctx:
             point.basis = "inference"
             problems.append("stated a legal conclusion without citing any authority; reclassified as an inference")
         for j in point.judgments:
-            if j.scr_page is not None:
+            said = f"{point.claim} {point.reasoning} {j.proposition or ''}"
+            if j.paragraph is not None:
+                para = self.session.scalar(select(JudgmentParagraph).join(Judgment, Judgment.id == JudgmentParagraph.judgment_id).where(
+                    Judgment.key == j.key, JudgmentParagraph.number == j.paragraph))
+                if para is not None and not j.quote and not support.page_addresses_point(said, para.text):
+                    problems.append(f"{j.key}: paragraph {j.paragraph} does not appear to address the point; paragraph reference dropped")
+                    j.paragraph = None
+            elif j.scr_page is not None and not j.quote:
                 page = self.session.scalar(select(JudgmentPage).join(JudgmentPage.judgment).where(
                     Judgment.key == j.key, JudgmentPage.scr_page == j.scr_page))
-                if page is not None and not support.page_addresses_point(f"{point.claim} {point.reasoning}", page.text):
+                if page is not None and not support.page_addresses_point(said, page.text):
                     problems.append(f"{j.key}: SCR page {j.scr_page} does not appear to address the point; page reference dropped")
                     j.scr_page = None
         if problems:
@@ -234,7 +241,10 @@ def s_intake(c: Ctx):
 
 
 def s_jurisdiction(c: Ctx):
+    from ngj.constitutional import applicability
     c.state["jurisdiction"] = jurisdiction.assess(c.session, c.case)
+    statements = " ".join(s["text"] for s in c.view("neutral").statements)
+    c.state["constitutional"] = applicability.assess(f"{c.case.summary} {statements}", c.case.category)
 
 
 def _facts_by_rule(view: View) -> S.Facts:

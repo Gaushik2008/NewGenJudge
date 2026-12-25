@@ -41,3 +41,26 @@ def evidence_law_for(session: Session, proceeding_started: date) -> dict:
             "reason": f"Proceeding began before the Adhiniyam commenced ({bsa.commencement_date.isoformat()}). "
                       "The Indian Evidence Act, 1872 is not in the verified corpus; read the savings clause "
                       "and obtain qualified review."}
+
+
+def provision_on(session: Session, act_key: str, number: str, dispute_date: date, proceeding_date: date | None = None) -> dict:
+    """Which version of a section could apply to a dispute, and why. Substantive law is looked at
+    as of the dispute date and procedure as of the proceeding date; both answers are given and
+    neither is chosen for the reader."""
+    from ngj.legal_engine import amendments
+    row = session.execute(select(Provision, Act).join(Provision.act).where(Act.key == act_key, Provision.number == number)).first()
+    if row is None:
+        return {"status": "not_in_corpus", "requires_review": True}
+    p, act = row
+    out = {"act_key": act_key, "number": number, "title": p.title, "territory": act.territory, "source_url": p.source_url,
+           "amendments": p.amendments, "footnotes": p.footnotes,
+           "act_on_dispute_date": status_on(act, dispute_date),
+           "text_on_dispute_date": amendments.as_of(p.amendments, dispute_date),
+           "historical_text_available": False,
+           "note": "The corpus holds the current consolidated text only. Where the text was amended after the date asked "
+                   "about, the earlier wording must be obtained from the Gazette or a dated compilation."}
+    if proceeding_date:
+        out["act_on_proceeding_date"] = status_on(act, proceeding_date)
+        out["text_on_proceeding_date"] = amendments.as_of(p.amendments, proceeding_date)
+    out["requires_review"] = any(v.get("requires_review") for k, v in out.items() if isinstance(v, dict))
+    return out

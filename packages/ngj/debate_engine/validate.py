@@ -22,6 +22,40 @@ class Corpus:
                 self.judgment_pages.setdefault(key, set()).add(page)
 
 
+def check_passage(corpus: Corpus, j) -> list[str]:
+    """Paragraph must exist as printed; quoted words must be in the judgment (and in that paragraph
+    when one is given). A reference that fails keeps the case but loses the paragraph or quote."""
+    from ngj.precedent_engine import structure
+    from ngj.precedent_engine.models import JudgmentParagraph
+    problems = []
+    judgment = corpus.session.scalar(select(Judgment).where(Judgment.key == j.key))
+    paras = corpus.session.scalars(select(JudgmentParagraph).where(JudgmentParagraph.judgment_id == judgment.id)).all()
+    para = None
+    if getattr(j, "paragraph", None):
+        label = j.paragraph.strip().rstrip(".").lstrip("¶ ").removeprefix("para").strip()
+        para = next((p for p in paras if p.number == label), None)
+        if para is None:
+            problems.append(f"{j.key}: paragraph {j.paragraph!r} does not exist in that judgment"
+                            + ("" if paras else " (it has no numbered paragraphs; cite by page)") + "; paragraph reference dropped")
+            j.paragraph = None
+        else:
+            j.paragraph, j.scr_page = para.number, para.page
+    if getattr(j, "quote", None):
+        pages = [(p.scr_page, p.text) for p in corpus.session.scalars(
+            select(JudgmentPage).where(JudgmentPage.judgment_id == judgment.id).order_by(JudgmentPage.scr_page))]
+        found = structure.find_quote(j.quote, pages, [structure.Para(p.number, p.ordinal, p.page, p.start, p.text) for p in paras])
+        if found is None:
+            problems.append(f"{j.key}: the quoted words are not in that judgment; quotation dropped")
+            j.quote = None
+        elif para is not None and found["paragraph"] not in (None, para.number):
+            problems.append(f"{j.key}: the quoted words are in paragraph {found['paragraph']}, not {para.number}; reference corrected")
+            j.paragraph, j.scr_page = found["paragraph"], found["page"]
+        else:
+            j.scr_page = found["page"] or j.scr_page
+            j.paragraph = j.paragraph or found["paragraph"]
+    return problems
+
+
 def check(corpus: Corpus, item: Point | Finding, citable_evidence: set[int]) -> tuple[bool, list[str]]:
     """Cleans `item` in place. Returns (keep?, problems)."""
     problems = []
@@ -46,6 +80,7 @@ def check(corpus: Corpus, item: Point | Finding, citable_evidence: set[int]) -> 
         if j.scr_page is not None and j.scr_page not in pages:
             problems.append(f"{j.key}: page {j.scr_page} is not in that report; page reference dropped")
             j.scr_page = None
+        problems += check_passage(corpus, j)
         kept.append(j)
     item.judgments = kept
     prose = f"{getattr(item, 'claim', '')} {item.reasoning}"

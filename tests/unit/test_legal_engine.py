@@ -93,7 +93,8 @@ def test_evidence_law_before_commencement_needs_review(session):
 
 def test_legal_api(client):
     acts = client.get("/legal/acts").json()
-    assert len(acts) == 21 and sum(a["key"] == "constitution-of-india" for a in acts) == 1
+    assert len(acts) == 23 and sum(a["key"] == "constitution-of-india" for a in acts) == 1
+    assert {a["territory"] for a in acts} >= {"CENTRAL", "Tamil Nadu"}
     p = client.get("/legal/acts/contract-act-1872/provisions/73").json()
     assert p["text"].startswith("When a contract has been broken")
     assert client.get("/legal/acts/contract-act-1872/provisions/9999").status_code == 404

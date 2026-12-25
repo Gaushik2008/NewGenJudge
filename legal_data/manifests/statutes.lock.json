@@ -77,6 +77,13 @@
    "source_url": "https://indiacode.gov.in/handle/123456789/496389",
    "title": "The Limitation Act, 1963"
   },
+  "madras-city-civil-court-act-1892": {
+   "provisions": 18,
+   "retrieved_at": "2026-12-25T10:16:15+00:00",
+   "sha256": "aef0eacb9b29e1f83e46b301802048f1ca1c1c2acd1b8c4b8123bb9c878e60be",
+   "source_url": "https://indiacode.gov.in/handle/123456789/496488",
+   "title": "The Madras City Civil Court Act, 1892"
+  },
   "mediation-act-2023": {
    "provisions": 65,
    "retrieved_at": "2026-12-25T05:53:08+00:00",
@@ -132,6 +139,15 @@
    "sha256": "a1b4dd50ff74644d067221764398edf66ce3d099fa311af67143b75e03e64ad9",
    "source_url": "https://indiacode.gov.in/handle/123456789/496294",
    "title": "The Indian Stamp Act, 1899"
+  },
+  "tn-tenancy-act-2017": {
+   "provisions": 47,
+   "retrieved_at": "2026-12-25T10:15:48+00:00",
+   "sha256": "7919ef58013e9e0136adfc4318ec5c61b4eccbbc270f70424fd3855dcc6b2f89",
+   "source_url": "https://indiacode.gov.in/handle/123456789/596799",
+   "territory": "Tamil Nadu",
+   "title": "The Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017",
+   "verification_note": "English text as hosted on India Code: a copy prepared by PRS Legislative Research, which states that its contents have not been independently verified. Not compared with the Tamil Nadu Government Gazette."
   },
   "transfer-of-property-act-1882": {
    "provisions": 148,
