@@ -61,6 +61,7 @@ def build(c) -> dict:
         "scope": {"status": case.scope_status, "reasons": case.scope_reasons},
         "jurisdiction": st.get("jurisdiction"),
         "submissions": [{"side": s["side"], "statement": s["text"], "relief_sought": s["relief_sought"]} for s in view.statements],
+        "mode": st.get("mode", "comprehensive"), "timeline": st.get("timeline"),
         "facts": st.get("facts"), "evidence": evidence, "issues": st.get("issues", []),
         "law": {"statutes": sorted(statutes.values(), key=lambda s: (s["act_key"], s["number"])),
                 "judgments": sorted(judgments.values(), key=lambda j: j["decision_date"]),
@@ -123,6 +124,9 @@ def to_markdown(r: dict) -> str:
     out += ["", "## 3. Party submissions"] + [f"- **Party {s['side']}** (allegation): {s['statement']}" + (f" Relief sought: {s['relief_sought']}" if s["relief_sought"] else "") for s in r["submissions"]]
     facts = r["facts"] or {"facts": [], "chronology": [], "contradictions": [], "missing_evidence": []}
     out += ["", "## 4. Chronology"] + ([f"- {x['date']}: {x['snippet']} (evidence #{x['evidence_id']})" for x in facts["chronology"]] or ["- No dated material."])
+    tl = r.get("timeline") or {}
+    out += [f"- Unclear date: evidence #{x['evidence_id']} writes {x['raw']!r} ({x['problem'].replace('_', ' ')})" for x in tl.get("ambiguous", [])]
+    out += [f"- Date contradiction: {x}" for x in tl.get("contradictions", [])]
     out += ["", "## 5. Admitted facts"] + ([f"- {f['statement']}{_cites(f)}" for f in facts["facts"] if f["status"] == "admitted"] or ["- None recorded as admitted."])
     out += ["", "## 6. Disputed and alleged facts"] + ([f"- ({f['status']}) {f['statement']}{_cites(f)}" for f in facts["facts"] if f["status"] != "admitted"] or ["- None."])
     out += [f"- Contradiction: {x}" for x in facts["contradictions"]] + [f"- Missing: {x}" for x in facts["missing_evidence"]]

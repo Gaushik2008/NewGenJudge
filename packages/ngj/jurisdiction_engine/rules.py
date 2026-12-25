@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from ngj.cases.models import Case
 from ngj.evidence_engine.models import Evidence
 from ngj.legal_engine.models import Act, Provision
+from ngj.temporal_engine import engine as temporal
 
 RULES_VERSION = "2026-12-25.1"
 
@@ -21,13 +22,6 @@ def _ref(session: Session, act_key: str, number: str) -> dict | None:
         return None
     p, a = row
     return {"act_key": act_key, "number": number, "title": p.title, "act_title": a.title, "source_url": p.source_url}
-
-
-def _years_after(d: date, years: int) -> date:
-    try:
-        return d.replace(year=d.year + years)
-    except ValueError:  # 29 February
-        return d.replace(year=d.year + years, day=28)
 
 
 def assess(session: Session, case: Case, today: date | None = None) -> dict:
@@ -54,12 +48,12 @@ def assess(session: Session, case: Case, today: date | None = None) -> dict:
         s69 = session.scalar(select(Provision).join(Provision.act).where(
             Act.key == "consumer-protection-act-2019", Provision.number == "69"))
         if s69 and "two years" in s69.text and case.dispute_date:
-            last = _years_after(case.dispute_date, 2)
+            window = temporal.limitation(case.dispute_date, years=2, today=today)
             limitation.append({
                 "rule": "Consumer complaint: two years from the date the cause of action arose",
                 "provision": _ref(session, "consumer-protection-act-2019", "69"),
-                "cause_of_action_date_used": case.dispute_date.isoformat(), "last_day": last.isoformat(),
-                "status": "within_time" if today <= last else "out_of_time_unless_delay_condoned",
+                "cause_of_action_date_used": case.dispute_date.isoformat(), "last_day": window["last_day"],
+                "status": window["status"],
                 "assumption": "The dispute date given by the party is taken as the date the cause of action arose."})
     add("Civil court", "Civil courts try all suits of a civil nature unless barred.",
         [("cpc-1908", "9"), ("cpc-1908", "15"), ("cpc-1908", "20")],

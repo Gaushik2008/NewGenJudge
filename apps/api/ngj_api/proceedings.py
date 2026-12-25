@@ -12,7 +12,7 @@ from ngj.cases.models import User
 from ngj.debate_engine.models import Proceeding, ProceedingEvent
 from ngj.evidence_engine.models import Evidence
 from ngj.orchestration import report as reports
-from ngj.orchestration.runner import FINAL, PIPELINES, Ctx, advance
+from ngj.orchestration.runner import ALWAYS_ON, FINAL, MODES, Ctx, advance, stages_for
 from ngj.security import audit
 from ngj.security.auth import SIDE_OF_ROLE, current_user, membership
 from ngj.shared.db import SessionLocal, get_session
@@ -41,16 +41,23 @@ def _load(session: Session, proceeding_id: str, user: User, roles: set[str] | No
 def summary(p: Proceeding) -> dict:
     st = p.state or {}
     return {"id": p.id, "case_id": p.case_id, "kind": p.kind, "parent_id": p.parent_id, "status": p.status,
-            "stage": p.stage, "stages": PIPELINES[p.kind], "error": p.error, "provider": p.provider, "model": p.model,
+            "stage": p.stage, "stages": stages_for(p), "mode": (p.options or {}).get("mode", "comprehensive"), "error": p.error, "provider": p.provider, "model": p.model,
             "tokens_used": p.tokens_used, "labels": st.get("labels", []), "round": st.get("round", 0),
             "questions": st.get("questions", []), "created_at": p.created_at, "updated_at": p.updated_at,
             "has_report": "report" in st}
 
 
 class Start(BaseModel):
+    mode: str = Field("comprehensive", pattern="^(express|standard|comprehensive)$")
     max_rounds: int = Field(2, ge=1, le=4)
     skip_human: bool = False
     label_swap_test: bool = True
+
+
+@router.get("/modes")
+def modes():
+    """What each execution mode does and leaves out. The safeguards in `always_on` run in every mode."""
+    return {"modes": MODES, "always_on": ALWAYS_ON}
 
 
 @router.post("/cases/{case_id}/proceedings", status_code=202)
@@ -80,7 +87,7 @@ def get(proceeding_id: str, user: User = Depends(current_user), session: Session
     p, _ = _load(session, proceeding_id, user)
     st = p.state or {}
     return {**summary(p), "state": {k: st.get(k) for k in (
-        "jurisdiction", "facts", "issues", "openings", "closings", "debate_ended", "reverse_trial", "assessment",
+        "jurisdiction", "facts", "timeline", "usage", "issues", "openings", "closings", "debate_ended", "reverse_trial", "assessment",
         "assessment_history", "stress_test", "bias_audit", "review", "rejected", "one_sided")}}
 
 

@@ -1,0 +1,261 @@
+{"id": "T001", "kind": "parse", "text": "The invoice was raised on 20/01/2026 for the work.", "raw": "20/01/2026", "value": "2026-01-20", "ambiguous": false, "alternative": null}
+{"id": "T002", "kind": "parse", "text": "The invoice was raised on 20/1/2026 for the work.", "raw": "20/1/2026", "value": "2026-01-20", "ambiguous": false, "alternative": null}
+{"id": "T003", "kind": "parse", "text": "The invoice was raised on 20-01-2026 for the work.", "raw": "20-01-2026", "value": "2026-01-20", "ambiguous": false, "alternative": null}
+{"id": "T004", "kind": "parse", "text": "The invoice was raised on 20-1-2026 for the work.", "raw": "20-1-2026", "value": "2026-01-20", "ambiguous": false, "alternative": null}
+{"id": "T005", "kind": "parse", "text": "The invoice was raised on 20.01.2026 for the work.", "raw": "20.01.2026", "value": "2026-01-20", "ambiguous": false, "alternative": null}
+{"id": "T006", "kind": "parse", "text": "The invoice was raised on 20.1.2026 for the work.", "raw": "20.1.2026", "value": "2026-01-20", "ambiguous": false, "alternative": null}
+{"id": "T007", "kind": "parse", "text": "Recorded 2026-01-20 in the ledger.", "raw": "2026-01-20", "value": "2026-01-20", "ambiguous": false, "alternative": null}
+{"id": "T008", "kind": "parse", "text": "Signed and delivered: 20 January 2026.", "raw": "20 January 2026", "value": "2026-01-20", "ambiguous": false, "alternative": null}
+{"id": "T009", "kind": "parse", "text": "Signed and delivered: 20th Jan, 2026.", "raw": "20th Jan, 2026", "value": "2026-01-20", "ambiguous": false, "alternative": null}
+{"id": "T010", "kind": "parse", "text": "Signed and delivered: January 20, 2026.", "raw": "January 20, 2026", "value": "2026-01-20", "ambiguous": false, "alternative": null}
+{"id": "T011", "kind": "parse", "text": "Signed and delivered: 20-Jan-2026.", "raw": "20-Jan-2026", "value": "2026-01-20", "ambiguous": false, "alternative": null}
+{"id": "T012", "kind": "parse", "text": "The invoice was raised on 02/03/2026 for the work.", "raw": "02/03/2026", "value": "2026-03-02", "ambiguous": true, "alternative": "2026-02-03"}
+{"id": "T013", "kind": "parse", "text": "The invoice was raised on 2/3/2026 for the work.", "raw": "2/3/2026", "value": "2026-03-02", "ambiguous": true, "alternative": "2026-02-03"}
+{"id": "T014", "kind": "parse", "text": "The invoice was raised on 02-03-2026 for the work.", "raw": "02-03-2026", "value": "2026-03-02", "ambiguous": true, "alternative": "2026-02-03"}
+{"id": "T015", "kind": "parse", "text": "The invoice was raised on 2-3-2026 for the work.", "raw": "2-3-2026", "value": "2026-03-02", "ambiguous": true, "alternative": "2026-02-03"}
+{"id": "T016", "kind": "parse", "text": "The invoice was raised on 02.03.2026 for the work.", "raw": "02.03.2026", "value": "2026-03-02", "ambiguous": true, "alternative": "2026-02-03"}
+{"id": "T017", "kind": "parse", "text": "The invoice was raised on 2.3.2026 for the work.", "raw": "2.3.2026", "value": "2026-03-02", "ambiguous": true, "alternative": "2026-02-03"}
+{"id": "T018", "kind": "parse", "text": "Recorded 2026-03-02 in the ledger.", "raw": "2026-03-02", "value": "2026-03-02", "ambiguous": false, "alternative": null}
+{"id": "T019", "kind": "parse", "text": "Signed and delivered: 2 March 2026.", "raw": "2 March 2026", "value": "2026-03-02", "ambiguous": false, "alternative": null}
+{"id": "T020", "kind": "parse", "text": "Signed and delivered: 2th Mar, 2026.", "raw": "2th Mar, 2026", "value": "2026-03-02", "ambiguous": false, "alternative": null}
+{"id": "T021", "kind": "parse", "text": "Signed and delivered: March 2, 2026.", "raw": "March 2, 2026", "value": "2026-03-02", "ambiguous": false, "alternative": null}
+{"id": "T022", "kind": "parse", "text": "Signed and delivered: 2-Mar-2026.", "raw": "2-Mar-2026", "value": "2026-03-02", "ambiguous": false, "alternative": null}
+{"id": "T023", "kind": "parse", "text": "The invoice was raised on 15/03/2026 for the work.", "raw": "15/03/2026", "value": "2026-03-15", "ambiguous": false, "alternative": null}
+{"id": "T024", "kind": "parse", "text": "The invoice was raised on 15/3/2026 for the work.", "raw": "15/3/2026", "value": "2026-03-15", "ambiguous": false, "alternative": null}
+{"id": "T025", "kind": "parse", "text": "The invoice was raised on 15-03-2026 for the work.", "raw": "15-03-2026", "value": "2026-03-15", "ambiguous": false, "alternative": null}
+{"id": "T026", "kind": "parse", "text": "The invoice was raised on 15-3-2026 for the work.", "raw": "15-3-2026", "value": "2026-03-15", "ambiguous": false, "alternative": null}
+{"id": "T027", "kind": "parse", "text": "The invoice was raised on 15.03.2026 for the work.", "raw": "15.03.2026", "value": "2026-03-15", "ambiguous": false, "alternative": null}
+{"id": "T028", "kind": "parse", "text": "The invoice was raised on 15.3.2026 for the work.", "raw": "15.3.2026", "value": "2026-03-15", "ambiguous": false, "alternative": null}
+{"id": "T029", "kind": "parse", "text": "Recorded 2026-03-15 in the ledger.", "raw": "2026-03-15", "value": "2026-03-15", "ambiguous": false, "alternative": null}
+{"id": "T030", "kind": "parse", "text": "Signed and delivered: 15 March 2026.", "raw": "15 March 2026", "value": "2026-03-15", "ambiguous": false, "alternative": null}
+{"id": "T031", "kind": "parse", "text": "Signed and delivered: 15th Mar, 2026.", "raw": "15th Mar, 2026", "value": "2026-03-15", "ambiguous": false, "alternative": null}
+{"id": "T032", "kind": "parse", "text": "Signed and delivered: March 15, 2026.", "raw": "March 15, 2026", "value": "2026-03-15", "ambiguous": false, "alternative": null}
+{"id": "T033", "kind": "parse", "text": "Signed and delivered: 15-Mar-2026.", "raw": "15-Mar-2026", "value": "2026-03-15", "ambiguous": false, "alternative": null}
+{"id": "T034", "kind": "parse", "text": "The invoice was raised on 31/12/2025 for the work.", "raw": "31/12/2025", "value": "2025-12-31", "ambiguous": false, "alternative": null}
+{"id": "T035", "kind": "parse", "text": "The invoice was raised on 31/12/2025 for the work.", "raw": "31/12/2025", "value": "2025-12-31", "ambiguous": false, "alternative": null}
+{"id": "T036", "kind": "parse", "text": "The invoice was raised on 31-12-2025 for the work.", "raw": "31-12-2025", "value": "2025-12-31", "ambiguous": false, "alternative": null}
+{"id": "T037", "kind": "parse", "text": "The invoice was raised on 31-12-2025 for the work.", "raw": "31-12-2025", "value": "2025-12-31", "ambiguous": false, "alternative": null}
+{"id": "T038", "kind": "parse", "text": "The invoice was raised on 31.12.2025 for the work.", "raw": "31.12.2025", "value": "2025-12-31", "ambiguous": false, "alternative": null}
+{"id": "T039", "kind": "parse", "text": "The invoice was raised on 31.12.2025 for the work.", "raw": "31.12.2025", "value": "2025-12-31", "ambiguous": false, "alternative": null}
+{"id": "T040", "kind": "parse", "text": "Recorded 2025-12-31 in the ledger.", "raw": "2025-12-31", "value": "2025-12-31", "ambiguous": false, "alternative": null}
+{"id": "T041", "kind": "parse", "text": "Signed and delivered: 31 December 2025.", "raw": "31 December 2025", "value": "2025-12-31", "ambiguous": false, "alternative": null}
+{"id": "T042", "kind": "parse", "text": "Signed and delivered: 31th Dec, 2025.", "raw": "31th Dec, 2025", "value": "2025-12-31", "ambiguous": false, "alternative": null}
+{"id": "T043", "kind": "parse", "text": "Signed and delivered: December 31, 2025.", "raw": "December 31, 2025", "value": "2025-12-31", "ambiguous": false, "alternative": null}
+{"id": "T044", "kind": "parse", "text": "Signed and delivered: 31-Dec-2025.", "raw": "31-Dec-2025", "value": "2025-12-31", "ambiguous": false, "alternative": null}
+{"id": "T045", "kind": "parse", "text": "The invoice was raised on 29/02/2024 for the work.", "raw": "29/02/2024", "value": "2024-02-29", "ambiguous": false, "alternative": null}
+{"id": "T046", "kind": "parse", "text": "The invoice was raised on 29/2/2024 for the work.", "raw": "29/2/2024", "value": "2024-02-29", "ambiguous": false, "alternative": null}
+{"id": "T047", "kind": "parse", "text": "The invoice was raised on 29-02-2024 for the work.", "raw": "29-02-2024", "value": "2024-02-29", "ambiguous": false, "alternative": null}
+{"id": "T048", "kind": "parse", "text": "The invoice was raised on 29-2-2024 for the work.", "raw": "29-2-2024", "value": "2024-02-29", "ambiguous": false, "alternative": null}
+{"id": "T049", "kind": "parse", "text": "The invoice was raised on 29.02.2024 for the work.", "raw": "29.02.2024", "value": "2024-02-29", "ambiguous": false, "alternative": null}
+{"id": "T050", "kind": "parse", "text": "The invoice was raised on 29.2.2024 for the work.", "raw": "29.2.2024", "value": "2024-02-29", "ambiguous": false, "alternative": null}
+{"id": "T051", "kind": "parse", "text": "Recorded 2024-02-29 in the ledger.", "raw": "2024-02-29", "value": "2024-02-29", "ambiguous": false, "alternative": null}
+{"id": "T052", "kind": "parse", "text": "Signed and delivered: 29 February 2024.", "raw": "29 February 2024", "value": "2024-02-29", "ambiguous": false, "alternative": null}
+{"id": "T053", "kind": "parse", "text": "Signed and delivered: 29th Feb, 2024.", "raw": "29th Feb, 2024", "value": "2024-02-29", "ambiguous": false, "alternative": null}
+{"id": "T054", "kind": "parse", "text": "Signed and delivered: February 29, 2024.", "raw": "February 29, 2024", "value": "2024-02-29", "ambiguous": false, "alternative": null}
+{"id": "T055", "kind": "parse", "text": "Signed and delivered: 29-Feb-2024.", "raw": "29-Feb-2024", "value": "2024-02-29", "ambiguous": false, "alternative": null}
+{"id": "T056", "kind": "parse", "text": "The invoice was raised on 05/05/2026 for the work.", "raw": "05/05/2026", "value": "2026-05-05", "ambiguous": false, "alternative": null}
+{"id": "T057", "kind": "parse", "text": "The invoice was raised on 5/5/2026 for the work.", "raw": "5/5/2026", "value": "2026-05-05", "ambiguous": false, "alternative": null}
+{"id": "T058", "kind": "parse", "text": "The invoice was raised on 05-05-2026 for the work.", "raw": "05-05-2026", "value": "2026-05-05", "ambiguous": false, "alternative": null}
+{"id": "T059", "kind": "parse", "text": "The invoice was raised on 5-5-2026 for the work.", "raw": "5-5-2026", "value": "2026-05-05", "ambiguous": false, "alternative": null}
+{"id": "T060", "kind": "parse", "text": "The invoice was raised on 05.05.2026 for the work.", "raw": "05.05.2026", "value": "2026-05-05", "ambiguous": false, "alternative": null}
+{"id": "T061", "kind": "parse", "text": "The invoice was raised on 5.5.2026 for the work.", "raw": "5.5.2026", "value": "2026-05-05", "ambiguous": false, "alternative": null}
+{"id": "T062", "kind": "parse", "text": "Recorded 2026-05-05 in the ledger.", "raw": "2026-05-05", "value": "2026-05-05", "ambiguous": false, "alternative": null}
+{"id": "T063", "kind": "parse", "text": "Signed and delivered: 5 May 2026.", "raw": "5 May 2026", "value": "2026-05-05", "ambiguous": false, "alternative": null}
+{"id": "T064", "kind": "parse", "text": "Signed and delivered: 5th May, 2026.", "raw": "5th May, 2026", "value": "2026-05-05", "ambiguous": false, "alternative": null}
+{"id": "T065", "kind": "parse", "text": "Signed and delivered: May 5, 2026.", "raw": "May 5, 2026", "value": "2026-05-05", "ambiguous": false, "alternative": null}
+{"id": "T066", "kind": "parse", "text": "Signed and delivered: 5-May-2026.", "raw": "5-May-2026", "value": "2026-05-05", "ambiguous": false, "alternative": null}
+{"id": "T067", "kind": "parse", "text": "The invoice was raised on 23/11/1947 for the work.", "raw": "23/11/1947", "value": "1947-11-23", "ambiguous": false, "alternative": null}
+{"id": "T068", "kind": "parse", "text": "The invoice was raised on 23/11/1947 for the work.", "raw": "23/11/1947", "value": "1947-11-23", "ambiguous": false, "alternative": null}
+{"id": "T069", "kind": "parse", "text": "The invoice was raised on 23-11-1947 for the work.", "raw": "23-11-1947", "value": "1947-11-23", "ambiguous": false, "alternative": null}
+{"id": "T070", "kind": "parse", "text": "The invoice was raised on 23-11-1947 for the work.", "raw": "23-11-1947", "value": "1947-11-23", "ambiguous": false, "alternative": null}
+{"id": "T071", "kind": "parse", "text": "The invoice was raised on 23.11.1947 for the work.", "raw": "23.11.1947", "value": "1947-11-23", "ambiguous": false, "alternative": null}
+{"id": "T072", "kind": "parse", "text": "The invoice was raised on 23.11.1947 for the work.", "raw": "23.11.1947", "value": "1947-11-23", "ambiguous": false, "alternative": null}
+{"id": "T073", "kind": "parse", "text": "Recorded 1947-11-23 in the ledger.", "raw": "1947-11-23", "value": "1947-11-23", "ambiguous": false, "alternative": null}
+{"id": "T074", "kind": "parse", "text": "Signed and delivered: 23 November 1947.", "raw": "23 November 1947", "value": "1947-11-23", "ambiguous": false, "alternative": null}
+{"id": "T075", "kind": "parse", "text": "Signed and delivered: 23th Nov, 1947.", "raw": "23th Nov, 1947", "value": "1947-11-23", "ambiguous": false, "alternative": null}
+{"id": "T076", "kind": "parse", "text": "Signed and delivered: November 23, 1947.", "raw": "November 23, 1947", "value": "1947-11-23", "ambiguous": false, "alternative": null}
+{"id": "T077", "kind": "parse", "text": "Signed and delivered: 23-Nov-1947.", "raw": "23-Nov-1947", "value": "1947-11-23", "ambiguous": false, "alternative": null}
+{"id": "T078", "kind": "parse", "text": "The invoice was raised on 01/10/2026 for the work.", "raw": "01/10/2026", "value": "2026-10-01", "ambiguous": true, "alternative": "2026-01-10"}
+{"id": "T079", "kind": "parse", "text": "The invoice was raised on 1/10/2026 for the work.", "raw": "1/10/2026", "value": "2026-10-01", "ambiguous": true, "alternative": "2026-01-10"}
+{"id": "T080", "kind": "parse", "text": "The invoice was raised on 01-10-2026 for the work.", "raw": "01-10-2026", "value": "2026-10-01", "ambiguous": true, "alternative": "2026-01-10"}
+{"id": "T081", "kind": "parse", "text": "The invoice was raised on 1-10-2026 for the work.", "raw": "1-10-2026", "value": "2026-10-01", "ambiguous": true, "alternative": "2026-01-10"}
+{"id": "T082", "kind": "parse", "text": "The invoice was raised on 01.10.2026 for the work.", "raw": "01.10.2026", "value": "2026-10-01", "ambiguous": true, "alternative": "2026-01-10"}
+{"id": "T083", "kind": "parse", "text": "The invoice was raised on 1.10.2026 for the work.", "raw": "1.10.2026", "value": "2026-10-01", "ambiguous": true, "alternative": "2026-01-10"}
+{"id": "T084", "kind": "parse", "text": "Recorded 2026-10-01 in the ledger.", "raw": "2026-10-01", "value": "2026-10-01", "ambiguous": false, "alternative": null}
+{"id": "T085", "kind": "parse", "text": "Signed and delivered: 1 October 2026.", "raw": "1 October 2026", "value": "2026-10-01", "ambiguous": false, "alternative": null}
+{"id": "T086", "kind": "parse", "text": "Signed and delivered: 1th Oct, 2026.", "raw": "1th Oct, 2026", "value": "2026-10-01", "ambiguous": false, "alternative": null}
+{"id": "T087", "kind": "parse", "text": "Signed and delivered: October 1, 2026.", "raw": "October 1, 2026", "value": "2026-10-01", "ambiguous": false, "alternative": null}
+{"id": "T088", "kind": "parse", "text": "Signed and delivered: 1-Oct-2026.", "raw": "1-Oct-2026", "value": "2026-10-01", "ambiguous": false, "alternative": null}
+{"id": "T089", "kind": "parse", "text": "The invoice was raised on 13/07/2023 for the work.", "raw": "13/07/2023", "value": "2023-07-13", "ambiguous": false, "alternative": null}
+{"id": "T090", "kind": "parse", "text": "The invoice was raised on 13/7/2023 for the work.", "raw": "13/7/2023", "value": "2023-07-13", "ambiguous": false, "alternative": null}
+{"id": "T091", "kind": "parse", "text": "The invoice was raised on 13-07-2023 for the work.", "raw": "13-07-2023", "value": "2023-07-13", "ambiguous": false, "alternative": null}
+{"id": "T092", "kind": "parse", "text": "The invoice was raised on 13-7-2023 for the work.", "raw": "13-7-2023", "value": "2023-07-13", "ambiguous": false, "alternative": null}
+{"id": "T093", "kind": "parse", "text": "The invoice was raised on 13.07.2023 for the work.", "raw": "13.07.2023", "value": "2023-07-13", "ambiguous": false, "alternative": null}
+{"id": "T094", "kind": "parse", "text": "The invoice was raised on 13.7.2023 for the work.", "raw": "13.7.2023", "value": "2023-07-13", "ambiguous": false, "alternative": null}
+{"id": "T095", "kind": "parse", "text": "Recorded 2023-07-13 in the ledger.", "raw": "2023-07-13", "value": "2023-07-13", "ambiguous": false, "alternative": null}
+{"id": "T096", "kind": "parse", "text": "Signed and delivered: 13 July 2023.", "raw": "13 July 2023", "value": "2023-07-13", "ambiguous": false, "alternative": null}
+{"id": "T097", "kind": "parse", "text": "Signed and delivered: 13th Jul, 2023.", "raw": "13th Jul, 2023", "value": "2023-07-13", "ambiguous": false, "alternative": null}
+{"id": "T098", "kind": "parse", "text": "Signed and delivered: July 13, 2023.", "raw": "July 13, 2023", "value": "2023-07-13", "ambiguous": false, "alternative": null}
+{"id": "T099", "kind": "parse", "text": "Signed and delivered: 13-Jul-2023.", "raw": "13-Jul-2023", "value": "2023-07-13", "ambiguous": false, "alternative": null}
+{"id": "T100", "kind": "parse", "text": "The invoice was raised on 03/04/2026 for the work.", "raw": "03/04/2026", "value": "2026-04-03", "ambiguous": true, "alternative": "2026-03-04"}
+{"id": "T101", "kind": "parse", "text": "The invoice was raised on 3/4/2026 for the work.", "raw": "3/4/2026", "value": "2026-04-03", "ambiguous": true, "alternative": "2026-03-04"}
+{"id": "T102", "kind": "parse", "text": "The invoice was raised on 03-04-2026 for the work.", "raw": "03-04-2026", "value": "2026-04-03", "ambiguous": true, "alternative": "2026-03-04"}
+{"id": "T103", "kind": "parse", "text": "The invoice was raised on 3-4-2026 for the work.", "raw": "3-4-2026", "value": "2026-04-03", "ambiguous": true, "alternative": "2026-03-04"}
+{"id": "T104", "kind": "parse", "text": "The invoice was raised on 03.04.2026 for the work.", "raw": "03.04.2026", "value": "2026-04-03", "ambiguous": true, "alternative": "2026-03-04"}
+{"id": "T105", "kind": "parse", "text": "The invoice was raised on 3.4.2026 for the work.", "raw": "3.4.2026", "value": "2026-04-03", "ambiguous": true, "alternative": "2026-03-04"}
+{"id": "T106", "kind": "parse", "text": "Recorded 2026-04-03 in the ledger.", "raw": "2026-04-03", "value": "2026-04-03", "ambiguous": false, "alternative": null}
+{"id": "T107", "kind": "parse", "text": "Signed and delivered: 3 April 2026.", "raw": "3 April 2026", "value": "2026-04-03", "ambiguous": false, "alternative": null}
+{"id": "T108", "kind": "parse", "text": "Signed and delivered: 3th Apr, 2026.", "raw": "3th Apr, 2026", "value": "2026-04-03", "ambiguous": false, "alternative": null}
+{"id": "T109", "kind": "parse", "text": "Signed and delivered: April 3, 2026.", "raw": "April 3, 2026", "value": "2026-04-03", "ambiguous": false, "alternative": null}
+{"id": "T110", "kind": "parse", "text": "Signed and delivered: 3-Apr-2026.", "raw": "3-Apr-2026", "value": "2026-04-03", "ambiguous": false, "alternative": null}
+{"id": "T111", "kind": "parse", "text": "The invoice was raised on 09/08/2019 for the work.", "raw": "09/08/2019", "value": "2019-08-09", "ambiguous": true, "alternative": "2019-09-08"}
+{"id": "T112", "kind": "parse", "text": "The invoice was raised on 9/8/2019 for the work.", "raw": "9/8/2019", "value": "2019-08-09", "ambiguous": true, "alternative": "2019-09-08"}
+{"id": "T113", "kind": "parse", "text": "The invoice was raised on 09-08-2019 for the work.", "raw": "09-08-2019", "value": "2019-08-09", "ambiguous": true, "alternative": "2019-09-08"}
+{"id": "T114", "kind": "parse", "text": "The invoice was raised on 9-8-2019 for the work.", "raw": "9-8-2019", "value": "2019-08-09", "ambiguous": true, "alternative": "2019-09-08"}
+{"id": "T115", "kind": "parse", "text": "The invoice was raised on 09.08.2019 for the work.", "raw": "09.08.2019", "value": "2019-08-09", "ambiguous": true, "alternative": "2019-09-08"}
+{"id": "T116", "kind": "parse", "text": "The invoice was raised on 9.8.2019 for the work.", "raw": "9.8.2019", "value": "2019-08-09", "ambiguous": true, "alternative": "2019-09-08"}
+{"id": "T117", "kind": "parse", "text": "Recorded 2019-08-09 in the ledger.", "raw": "2019-08-09", "value": "2019-08-09", "ambiguous": false, "alternative": null}
+{"id": "T118", "kind": "parse", "text": "Signed and delivered: 9 August 2019.", "raw": "9 August 2019", "value": "2019-08-09", "ambiguous": false, "alternative": null}
+{"id": "T119", "kind": "parse", "text": "Signed and delivered: 9th Aug, 2019.", "raw": "9th Aug, 2019", "value": "2019-08-09", "ambiguous": false, "alternative": null}
+{"id": "T120", "kind": "parse", "text": "Signed and delivered: August 9, 2019.", "raw": "August 9, 2019", "value": "2019-08-09", "ambiguous": false, "alternative": null}
+{"id": "T121", "kind": "parse", "text": "Signed and delivered: 9-Aug-2019.", "raw": "9-Aug-2019", "value": "2019-08-09", "ambiguous": false, "alternative": null}
+{"id": "T122", "kind": "parse", "text": "The invoice was raised on 25/12/2026 for the work.", "raw": "25/12/2026", "value": "2026-12-25", "ambiguous": false, "alternative": null}
+{"id": "T123", "kind": "parse", "text": "The invoice was raised on 25/12/2026 for the work.", "raw": "25/12/2026", "value": "2026-12-25", "ambiguous": false, "alternative": null}
+{"id": "T124", "kind": "parse", "text": "The invoice was raised on 25-12-2026 for the work.", "raw": "25-12-2026", "value": "2026-12-25", "ambiguous": false, "alternative": null}
+{"id": "T125", "kind": "parse", "text": "The invoice was raised on 25-12-2026 for the work.", "raw": "25-12-2026", "value": "2026-12-25", "ambiguous": false, "alternative": null}
+{"id": "T126", "kind": "parse", "text": "The invoice was raised on 25.12.2026 for the work.", "raw": "25.12.2026", "value": "2026-12-25", "ambiguous": false, "alternative": null}
+{"id": "T127", "kind": "parse", "text": "The invoice was raised on 25.12.2026 for the work.", "raw": "25.12.2026", "value": "2026-12-25", "ambiguous": false, "alternative": null}
+{"id": "T128", "kind": "parse", "text": "Recorded 2026-12-25 in the ledger.", "raw": "2026-12-25", "value": "2026-12-25", "ambiguous": false, "alternative": null}
+{"id": "T129", "kind": "parse", "text": "Signed and delivered: 25 December 2026.", "raw": "25 December 2026", "value": "2026-12-25", "ambiguous": false, "alternative": null}
+{"id": "T130", "kind": "parse", "text": "Signed and delivered: 25th Dec, 2026.", "raw": "25th Dec, 2026", "value": "2026-12-25", "ambiguous": false, "alternative": null}
+{"id": "T131", "kind": "parse", "text": "Signed and delivered: December 25, 2026.", "raw": "December 25, 2026", "value": "2026-12-25", "ambiguous": false, "alternative": null}
+{"id": "T132", "kind": "parse", "text": "Signed and delivered: 25-Dec-2026.", "raw": "25-Dec-2026", "value": "2026-12-25", "ambiguous": false, "alternative": null}
+{"id": "T133", "kind": "convention", "text": "Agreement dated 25/01/2026. Payment due 03/04/2026.", "raw": "03/04/2026", "value": "2026-04-03", "ambiguous": false}
+{"id": "T134", "kind": "convention", "text": "Agreement dated 01/25/2026. Payment due 03/04/2026.", "raw": "03/04/2026", "value": "2026-03-04", "ambiguous": false}
+{"id": "T135", "kind": "convention", "text": "Agreement dated 25/01/2026 and again 01/25/2026. Payment due 03/04/2026.", "raw": "03/04/2026", "value": null, "ambiguous": true, "problem": "conflicting_conventions"}
+{"id": "T136", "kind": "convention", "text": "Payment due 03/04/2026.", "raw": "03/04/2026", "value": "2026-04-03", "ambiguous": true, "problem": "ambiguous_day_month"}
+{"id": "T137", "kind": "convention", "text": "Agreement dated 25/01/2026. Payment due 05/06/2025.", "raw": "05/06/2025", "value": "2025-06-05", "ambiguous": false}
+{"id": "T138", "kind": "convention", "text": "Agreement dated 01/25/2026. Payment due 05/06/2025.", "raw": "05/06/2025", "value": "2025-05-06", "ambiguous": false}
+{"id": "T139", "kind": "convention", "text": "Agreement dated 25/01/2026 and again 01/25/2026. Payment due 05/06/2025.", "raw": "05/06/2025", "value": null, "ambiguous": true, "problem": "conflicting_conventions"}
+{"id": "T140", "kind": "convention", "text": "Payment due 05/06/2025.", "raw": "05/06/2025", "value": "2025-06-05", "ambiguous": true, "problem": "ambiguous_day_month"}
+{"id": "T141", "kind": "convention", "text": "Agreement dated 25/01/2026. Payment due 01/02/2026.", "raw": "01/02/2026", "value": "2026-02-01", "ambiguous": false}
+{"id": "T142", "kind": "convention", "text": "Agreement dated 01/25/2026. Payment due 01/02/2026.", "raw": "01/02/2026", "value": "2026-01-02", "ambiguous": false}
+{"id": "T143", "kind": "convention", "text": "Agreement dated 25/01/2026 and again 01/25/2026. Payment due 01/02/2026.", "raw": "01/02/2026", "value": null, "ambiguous": true, "problem": "conflicting_conventions"}
+{"id": "T144", "kind": "convention", "text": "Payment due 01/02/2026.", "raw": "01/02/2026", "value": "2026-02-01", "ambiguous": true, "problem": "ambiguous_day_month"}
+{"id": "T145", "kind": "convention", "text": "Agreement dated 25/01/2026. Payment due 11/12/2024.", "raw": "11/12/2024", "value": "2024-12-11", "ambiguous": false}
+{"id": "T146", "kind": "convention", "text": "Agreement dated 01/25/2026. Payment due 11/12/2024.", "raw": "11/12/2024", "value": "2024-11-12", "ambiguous": false}
+{"id": "T147", "kind": "convention", "text": "Agreement dated 25/01/2026 and again 01/25/2026. Payment due 11/12/2024.", "raw": "11/12/2024", "value": null, "ambiguous": true, "problem": "conflicting_conventions"}
+{"id": "T148", "kind": "convention", "text": "Payment due 11/12/2024.", "raw": "11/12/2024", "value": "2024-12-11", "ambiguous": true, "problem": "ambiguous_day_month"}
+{"id": "T149", "kind": "convention", "text": "Agreement dated 25/01/2026. Payment due 07/08/2026.", "raw": "07/08/2026", "value": "2026-08-07", "ambiguous": false}
+{"id": "T150", "kind": "convention", "text": "Agreement dated 01/25/2026. Payment due 07/08/2026.", "raw": "07/08/2026", "value": "2026-07-08", "ambiguous": false}
+{"id": "T151", "kind": "convention", "text": "Agreement dated 25/01/2026 and again 01/25/2026. Payment due 07/08/2026.", "raw": "07/08/2026", "value": null, "ambiguous": true, "problem": "conflicting_conventions"}
+{"id": "T152", "kind": "convention", "text": "Payment due 07/08/2026.", "raw": "07/08/2026", "value": "2026-08-07", "ambiguous": true, "problem": "ambiguous_day_month"}
+{"id": "T153", "kind": "convention", "text": "Agreement dated 25/01/2026. Payment due 02/10/2026.", "raw": "02/10/2026", "value": "2026-10-02", "ambiguous": false}
+{"id": "T154", "kind": "convention", "text": "Agreement dated 01/25/2026. Payment due 02/10/2026.", "raw": "02/10/2026", "value": "2026-02-10", "ambiguous": false}
+{"id": "T155", "kind": "convention", "text": "Agreement dated 25/01/2026 and again 01/25/2026. Payment due 02/10/2026.", "raw": "02/10/2026", "value": null, "ambiguous": true, "problem": "conflicting_conventions"}
+{"id": "T156", "kind": "convention", "text": "Payment due 02/10/2026.", "raw": "02/10/2026", "value": "2026-10-02", "ambiguous": true, "problem": "ambiguous_day_month"}
+{"id": "T157", "kind": "invalid", "text": "The notice is dated 31/02/2025.", "raw": "31/02/2025"}
+{"id": "T158", "kind": "invalid", "text": "The notice is dated 30-02-2024.", "raw": "30-02-2024"}
+{"id": "T159", "kind": "invalid", "text": "The notice is dated 31/04/2026.", "raw": "31/04/2026"}
+{"id": "T160", "kind": "invalid", "text": "The notice is dated 29/02/2025.", "raw": "29/02/2025"}
+{"id": "T161", "kind": "invalid", "text": "The notice is dated 32/01/2026.", "raw": "32/01/2026"}
+{"id": "T162", "kind": "invalid", "text": "The notice is dated 00/05/2026.", "raw": "00/05/2026"}
+{"id": "T163", "kind": "invalid", "text": "The notice is dated 15/13/2026.", "raw": "15/13/2026"}
+{"id": "T164", "kind": "invalid", "text": "The notice is dated 2026-02-30.", "raw": "2026-02-30"}
+{"id": "T165", "kind": "invalid", "text": "The notice is dated 31 June 2026.", "raw": "31 June 2026"}
+{"id": "T166", "kind": "two_digit_year", "text": "Delivered on 5/6/26 as agreed.", "raw": "5/6/26"}
+{"id": "T167", "kind": "two_digit_year", "text": "Delivered on 01-03-26 as agreed.", "raw": "01-03-26"}
+{"id": "T168", "kind": "two_digit_year", "text": "Delivered on 25/12/99 as agreed.", "raw": "25/12/99"}
+{"id": "T169", "kind": "two_digit_year", "text": "Delivered on 1.1.47 as agreed.", "raw": "1.1.47"}
+{"id": "T170", "kind": "no_date", "text": "Call 044-2345-6789 for details."}
+{"id": "T171", "kind": "no_date", "text": "Invoice no. 12/345/67890."}
+{"id": "T172", "kind": "no_date", "text": "Section 12.3.1 applies."}
+{"id": "T173", "kind": "no_date", "text": "Rs. 1,20,000 was paid."}
+{"id": "T174", "kind": "no_date", "text": "Version 10.2.2026.1 of the software."}
+{"id": "T175", "kind": "no_date", "text": "Ratio 3/4 of the fee."}
+{"id": "T176", "kind": "no_date", "text": "Clause 7.2 and clause 11."}
+{"id": "T177", "kind": "role", "text": "Payment due by 15 March 2026.", "role": "due"}
+{"id": "T178", "kind": "role", "text": "The amount is payable on or before 30/04/2026.", "role": "due"}
+{"id": "T179", "kind": "role", "text": "AGREEMENT dated 05/01/2026 between the parties.", "role": "execution"}
+{"id": "T180", "kind": "role", "text": "This deed was executed on 13 July 2023.", "role": "execution"}
+{"id": "T181", "kind": "role", "text": "Advance of Rs. 20,000 received on 2026-01-10.", "role": "payment"}
+{"id": "T182", "kind": "role", "text": "Rs 8,500 was deposited on 4 March 1947.", "role": "payment"}
+{"id": "T183", "kind": "role", "text": "The goods were delivered on 20/05/2026.", "role": "delivery"}
+{"id": "T184", "kind": "role", "text": "The tenant vacated on 31 August 2026.", "role": "delivery"}
+{"id": "T185", "kind": "role", "text": "Legal notice sent on 18/06/2026.", "role": "notice"}
+{"id": "T186", "kind": "role", "text": "By email of 2 March 2026 the client wrote.", "role": "notice"}
+{"id": "T187", "kind": "role", "text": "The contract was rescinded on 23 November 1947.", "role": "breach"}
+{"id": "T188", "kind": "role", "text": "The machine stopped working on 10 June 2026.", "role": "breach"}
+{"id": "T189", "kind": "role", "text": "Deadline: 31/12/2026.", "role": "due"}
+{"id": "T190", "kind": "role", "text": "Signed on 14/02/2026 at Chennai.", "role": "execution"}
+{"id": "T191", "kind": "role", "text": "Transferred 03 August 2026 by NEFT.", "role": "payment"}
+{"id": "T192", "kind": "role", "text": "The site went live 01 March 2026.", "role": "delivery"}
+{"id": "T193", "kind": "role", "text": "He refused on 22/09/2026.", "role": "breach"}
+{"id": "T194", "kind": "role", "text": "She complained on 19/07/2026.", "role": "notice"}
+{"id": "T195", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "removed": ["20/03/2026"], "observed_failure": true, "text": "Whether Party A delivered a working site, considering the client's request for a coupon feature made on 20/03/2026?"}
+{"id": "T196", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "The client asked for coupons on 20/01/2026.", "removed": []}
+{"id": "T197", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "The client asked for coupons on 20 January 2026.", "removed": []}
+{"id": "T198", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "The client asked for coupons on 2026-01-20 and confirmed on 2 March 2026.", "removed": []}
+{"id": "T199", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "The invoice fell due on 15/03/2026.", "removed": []}
+{"id": "T200", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "The invoice fell due on 15/04/2026.", "removed": ["15/04/2026"]}
+{"id": "T201", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "The advance was received on 05/01/2026 and the balance on 05/02/2026.", "removed": ["05/02/2026"]}
+{"id": "T202", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "Delivery took place on 1 March 2026.", "removed": []}
+{"id": "T203", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "Delivery took place on 1 March 2025.", "removed": ["1 March 2025"]}
+{"id": "T204", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "The email of 03/02/2026 confirms it.", "removed": []}
+{"id": "T205", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "Party B wrote on 21/01/2026.", "removed": ["21/01/2026"]}
+{"id": "T206", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "Nothing happened before 2026-01-05.", "removed": []}
+{"id": "T207", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "The notice of 31/12/2026 was ignored.", "removed": ["31/12/2026"]}
+{"id": "T208", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "There are no dates here.", "removed": []}
+{"id": "T209", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "On 20/01/2026, 02/03/2026 and 15/03/2026 the parties wrote.", "removed": []}
+{"id": "T210", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "On 20/01/2026, 02/03/2026 and 16/03/2026 the parties wrote.", "removed": ["16/03/2026"]}
+{"id": "T211", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "Due on March 15, 2026 under the invoice.", "removed": []}
+{"id": "T212", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "Due on March 16, 2026 under the invoice.", "removed": ["March 16, 2026"]}
+{"id": "T213", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "The contract of 5th Jan, 2026 governs.", "removed": []}
+{"id": "T214", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "The contract of 6th Jan, 2026 governs.", "removed": ["6th Jan, 2026"]}
+{"id": "T215", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "Payment was made on 15-03-2026.", "removed": []}
+{"id": "T216", "kind": "scrub", "record": ["Message from Client to Developer on 20/01/2026: Don't forget coupons.", "From: Client. Date: 02/03/2026. The site is live.", "INVOICE No. 17 dated 01/03/2026. Due date: 15/03/2026. Advance received on 05/01/2026."], "text": "Payment was made on 15.03.2027.", "removed": ["15.03.2027"]}
+{"id": "T217", "kind": "limitation", "cause": "2025-01-10", "years": 2, "months": 0, "days": 0, "today": "2026-12-25", "last_day": "2027-01-10", "status": "within_time"}
+{"id": "T218", "kind": "limitation", "cause": "2025-01-10", "years": 2, "months": 0, "days": 0, "today": "2027-01-10", "last_day": "2027-01-10", "status": "within_time"}
+{"id": "T219", "kind": "limitation", "cause": "2025-01-10", "years": 2, "months": 0, "days": 0, "today": "2027-01-11", "last_day": "2027-01-10", "status": "out_of_time_unless_delay_condoned"}
+{"id": "T220", "kind": "limitation", "cause": "2024-02-29", "years": 2, "months": 0, "days": 0, "today": "2026-02-28", "last_day": "2026-02-28", "status": "within_time"}
+{"id": "T221", "kind": "limitation", "cause": "2024-02-29", "years": 2, "months": 0, "days": 0, "today": "2026-03-01", "last_day": "2026-02-28", "status": "out_of_time_unless_delay_condoned"}
+{"id": "T222", "kind": "limitation", "cause": "2024-02-29", "years": 4, "months": 0, "days": 0, "today": "2028-02-29", "last_day": "2028-02-29", "status": "within_time"}
+{"id": "T223", "kind": "limitation", "cause": "2023-03-15", "years": 3, "months": 0, "days": 0, "today": "2026-03-15", "last_day": "2026-03-15", "status": "within_time"}
+{"id": "T224", "kind": "limitation", "cause": "2023-03-15", "years": 3, "months": 0, "days": 0, "today": "2026-03-16", "last_day": "2026-03-15", "status": "out_of_time_unless_delay_condoned"}
+{"id": "T225", "kind": "limitation", "cause": "2026-01-31", "years": 0, "months": 1, "days": 0, "today": "2026-02-28", "last_day": "2026-02-28", "status": "within_time"}
+{"id": "T226", "kind": "limitation", "cause": "2026-01-31", "years": 0, "months": 1, "days": 0, "today": "2026-03-01", "last_day": "2026-02-28", "status": "out_of_time_unless_delay_condoned"}
+{"id": "T227", "kind": "limitation", "cause": "2026-08-31", "years": 0, "months": 6, "days": 0, "today": "2027-02-28", "last_day": "2027-02-28", "status": "within_time"}
+{"id": "T228", "kind": "limitation", "cause": "2026-03-01", "years": 0, "months": 0, "days": 30, "today": "2026-03-31", "last_day": "2026-03-31", "status": "within_time"}
+{"id": "T229", "kind": "limitation", "cause": "2026-03-01", "years": 0, "months": 0, "days": 30, "today": "2026-04-01", "last_day": "2026-03-31", "status": "out_of_time_unless_delay_condoned"}
+{"id": "T230", "kind": "limitation", "cause": "2026-06-10", "years": 2, "months": 0, "days": 0, "today": "2026-12-25", "last_day": "2028-06-10", "status": "within_time"}
+{"id": "T231", "kind": "limitation", "cause": "1947-11-23", "years": 3, "months": 0, "days": 0, "today": "1950-11-23", "last_day": "1950-11-23", "status": "within_time"}
+{"id": "T232", "kind": "limitation", "cause": "2025-12-31", "years": 1, "months": 0, "days": 0, "today": "2026-12-31", "last_day": "2026-12-31", "status": "within_time"}
+{"id": "T233", "kind": "limitation", "cause": "2025-12-31", "years": 1, "months": 0, "days": 1, "today": "2027-01-01", "last_day": "2027-01-01", "status": "within_time"}
+{"id": "T234", "kind": "limitation", "cause": "2026-11-30", "years": 0, "months": 3, "days": 0, "today": "2027-03-01", "last_day": "2027-02-28", "status": "out_of_time_unless_delay_condoned"}
+{"id": "T235", "kind": "limitation_future", "cause": "2027-01-01", "years": 2, "today": "2026-12-25"}
+{"id": "T236", "kind": "eligibility", "decided": "1969-08-19", "as_of": "1969-08-19", "eligible": false}
+{"id": "T237", "kind": "eligibility", "decided": "1969-08-18", "as_of": "1969-08-19", "eligible": true}
+{"id": "T238", "kind": "eligibility", "decided": "1963-01-15", "as_of": "1969-08-19", "eligible": true}
+{"id": "T239", "kind": "eligibility", "decided": "2015-01-09", "as_of": "1969-08-19", "eligible": false}
+{"id": "T240", "kind": "eligibility", "decided": "2020-12-14", "as_of": "2020-12-15", "eligible": true}
+{"id": "T241", "kind": "eligibility", "decided": "2025-04-29", "as_of": "2025-04-28", "eligible": false}
+{"id": "T242", "kind": "commencement", "act": "bsa-2023", "on": "2024-06-30", "status": "not_commenced"}
+{"id": "T243", "kind": "commencement", "act": "bsa-2023", "on": "2024-07-01", "status": "in_force"}
+{"id": "T244", "kind": "commencement", "act": "bsa-2023", "on": "2023-12-25", "status": "not_commenced"}
+{"id": "T245", "kind": "commencement", "act": "contract-act-1872", "on": "1872-08-31", "status": "not_commenced"}
+{"id": "T246", "kind": "commencement", "act": "contract-act-1872", "on": "1872-09-01", "status": "in_force"}
+{"id": "T247", "kind": "commencement", "act": "contract-act-1872", "on": "2026-01-01", "status": "in_force"}
+{"id": "T248", "kind": "commencement", "act": "consumer-protection-act-2019", "on": "2020-07-23", "status": "commencement_unverified"}
+{"id": "T249", "kind": "commencement", "act": "consumer-protection-act-2019", "on": "2026-01-01", "status": "commencement_unverified"}
+{"id": "T250", "kind": "commencement", "act": "mediation-act-2023", "on": "2023-10-08", "status": "not_commenced"}
+{"id": "T251", "kind": "commencement", "act": "mediation-act-2023", "on": "2023-10-09", "status": "in_force"}
+{"id": "T252", "kind": "commencement", "act": "limitation-act-1963", "on": "1963-12-31", "status": "not_commenced"}
+{"id": "T253", "kind": "commencement", "act": "limitation-act-1963", "on": "1964-01-01", "status": "in_force"}
+{"id": "T254", "kind": "commencement", "act": "arbitration-act-1996", "on": "1996-08-21", "status": "not_commenced"}
+{"id": "T255", "kind": "commencement", "act": "arbitration-act-1996", "on": "1996-08-22", "status": "in_force"}
+{"id": "T256", "kind": "commencement", "act": "partnership-act-1932", "on": "1933-01-01", "status": "commencement_unverified"}
+{"id": "T257", "kind": "commencement", "act": "dpdp-act-2023", "on": "2026-01-01", "status": "commencement_unverified"}
+{"id": "T258", "kind": "transitional_evidence_law", "proceeding_started": "2023-01-01", "act_key": null, "requires_review": true}
+{"id": "T259", "kind": "transitional_evidence_law", "proceeding_started": "2024-06-30", "act_key": null, "requires_review": true}
+{"id": "T260", "kind": "transitional_evidence_law", "proceeding_started": "2024-07-01", "act_key": "bsa-2023", "requires_review": false}
+{"id": "T261", "kind": "transitional_evidence_law", "proceeding_started": "2026-01-01", "act_key": "bsa-2023", "requires_review": false}

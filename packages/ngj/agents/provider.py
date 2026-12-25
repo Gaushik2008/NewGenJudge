@@ -29,6 +29,7 @@ class Usage:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     seconds: float = 0.0
+    repairs: int = 0  # times the model had to be asked again for valid structured output
 
     @property
     def total(self) -> int:
@@ -47,8 +48,9 @@ class OpenAICompatible:
     is_mock = False
 
     def __init__(self, base_url: str, model: str, api_key: str = "", timeout: float = 900,
-                 client: httpx.Client | None = None, reasoning_effort: str = ""):
+                 client: httpx.Client | None = None, reasoning_effort: str = "", fast_model: str = ""):
         self.base_url, self.model, self.reasoning_effort = base_url.rstrip("/"), model, reasoning_effort
+        self.fast_model = fast_model or model
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self.client = client or httpx.Client(timeout=timeout, headers=headers)
         self._failures, self._open_until = 0, 0.0
@@ -87,12 +89,13 @@ class OpenAICompatible:
         raise LLMError(f"provider call failed: {last!r}")
 
     def complete(self, *, agent: str, system: str, user: str, schema: type[BaseModel],
-                 context: dict | None = None, max_tokens: int = 2000) -> tuple[BaseModel, Usage]:
+                 context: dict | None = None, max_tokens: int = 2000, tier: str = "main") -> tuple[BaseModel, Usage]:
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         usage, started = Usage(), time.monotonic()
         for _ in range(3):  # initial try + two repairs
             payload = {
-                "model": self.model, "messages": messages, "temperature": 0.2, "max_tokens": max_tokens,
+                "model": self.fast_model if tier == "fast" else self.model, "messages": messages,
+                "temperature": 0.2, "max_tokens": max_tokens,
                 "response_format": {"type": "json_schema", "json_schema": {
                     "name": schema.__name__, "schema": schema.model_json_schema()}},
             }
@@ -108,6 +111,7 @@ class OpenAICompatible:
                 usage.seconds = time.monotonic() - started
                 return result, usage
             except (ValueError, ValidationError) as exc:
+                usage.repairs += 1
                 messages += [{"role": "assistant", "content": content[:4000]},
                              {"role": "user", "content": f"That did not match the required JSON schema: {str(exc)[:800]}\n"
                                                          "Reply again with one corrected JSON object only."}]
@@ -125,8 +129,8 @@ class MockProvider:
         self.calls: list[dict] = []
 
     def complete(self, *, agent: str, system: str, user: str, schema: type[BaseModel],
-                 context: dict | None = None, max_tokens: int = 2000) -> tuple[BaseModel, Usage]:
-        self.calls.append({"agent": agent, "system": system, "user": user, "schema": schema.__name__})
+                 context: dict | None = None, max_tokens: int = 2000, tier: str = "main") -> tuple[BaseModel, Usage]:
+        self.calls.append({"tier": tier, "agent": agent, "system": system, "user": user, "schema": schema.__name__})
         result = schema.model_validate(self.script(agent, schema, context or {}))
         return result, Usage(len(user) // 4, len(result.model_dump_json()) // 4, 0.0)
 
@@ -137,12 +141,15 @@ def get_provider():
         return MockProvider()
     if s.llm_provider in ("ollama", "openai_compatible"):
         effort = s.llm_reasoning_effort or ("none" if s.llm_provider == "ollama" else "")
-        provider = OpenAICompatible(s.llm_base_url, s.llm_model, s.llm_api_key, reasoning_effort=effort)
+        provider = OpenAICompatible(s.llm_base_url, s.llm_model, s.llm_api_key, reasoning_effort=effort,
+                                    fast_model=s.llm_model_fast)
         available = provider.models()
         if not available:
             raise LLMError("the configured provider lists no models")
         if not provider.model:
             raise LLMError(f"set NGJ_LLM_MODEL to one of: {', '.join(available[:20])}")
+        if provider.fast_model not in available:
+            raise LLMError(f"fast model {provider.fast_model!r} is not offered by the provider")
         if provider.model not in available:
             raise LLMError(f"model {provider.model!r} is not offered by the provider; available: {', '.join(available[:20])}")
         return provider

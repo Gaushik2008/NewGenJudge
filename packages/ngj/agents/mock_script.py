@@ -113,10 +113,12 @@ def default_script(agent: str, schema, ctx: dict) -> dict:
             state = ("both_partially_supported" if a and b else "a_better_supported" if a
                      else "b_better_supported" if b else "insufficient_evidence")
             statutes, judgments = _law(research) if state != "insufficient_evidence" else ([], [])
+            relied = " ".join(_first_sentences(e["text"], 3) for e in view["evidence"] if e["id"] in a + b)[:900]
             findings.append({"issue_id": i["id"], "state": state, "evidence_ids": a + b, "statutes": statutes,
                              "judgments": judgments, "argument_ids": [],
                              "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has "
-                                          "undisputed documents and the other side has none. No legal reasoning was performed.",
+                                          "undisputed documents and the other side has none. No legal reasoning was "
+                                          f"performed. The documents say: {relied}",
                              "burden": "", "unresolved": [] if a or b else ["No undisputed document addresses this issue."]})
         return {"findings": findings, "settlement_may_help": True,
                 "recommendation": "[MOCK] This run used the deterministic mock provider and is not an assessment."}

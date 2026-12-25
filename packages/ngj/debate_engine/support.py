@@ -1,0 +1,100 @@
+"""Does the cited material actually back the claim? Reference *existence* is checked in
+validate.py; this module checks *support*, by rules that can be explained to a reader:
+
+- quoted words must appear in a cited document (else: misquotation);
+- a quotation cut off just before a qualifying word in the source is flagged (selective quotation);
+- rupee amounts in the claim must appear in a cited document (else: unsupported figure);
+- the claim must share enough distinctive words with what it cites (else: the citation does not
+  appear to address the claim);
+- relying on a document the other side disputes, or on one that the other side's cited
+  document contradicts on a figure, is flagged;
+- a cited judgment page must share distinctive words with the point (else the page pin is dropped).
+
+These are lexical tests. They catch citations that plainly do not fit; they cannot confirm that
+a citation is legally sufficient. The level reported is therefore `lexical_support`, not truth.
+"""
+import re
+from decimal import Decimal, InvalidOperation
+
+from ngj.legal_engine.search import tokens
+
+_QUOTE = re.compile(r"[\"“']([^\"”']{12,300})[\"”']")
+_AMOUNT = re.compile(r"(?:Rs\.?|INR|₹)\s*([\d,]+(?:\.\d{1,2})?)", re.IGNORECASE)
+_QUALIFIERS = re.compile(r"^\W*(?:\w+\W+){0,4}?(not|unless|except|provided|only if|subject to|but|however|save)\b", re.IGNORECASE)
+_GENERIC = frozenset(["party", "parties", "contract", "agreement", "claim", "claims", "evidence", "document", "documents", "amount", "payment", "paid", "pay", "entitled", "case", "issue", "under", "law", "legal", "act", "section", "court"])
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9 ]", " ", re.sub(r"\s+", " ", text.lower())).strip()
+
+
+def _amounts(text: str) -> set[Decimal]:
+    out = set()
+    for m in _AMOUNT.finditer(text):
+        try:
+            out.add(Decimal(m.group(1).replace(",", "")).normalize())
+        except InvalidOperation:
+            continue
+    return out
+
+
+def distinctive(text: str) -> set[str]:
+    return {t for t in tokens(text) if len(t) > 3 and t not in _GENERIC and not t.isdigit()}
+
+
+def assess(claim: str, reasoning: str, cited: dict[int, dict], opposing: dict[int, dict] | None = None) -> dict:
+    """cited / opposing: {evidence_id: {"text": ..., "stance": ...}}. Returns the support record
+    stored with the argument: level, overlap and a list of plain-language flags."""
+    flags: list[str] = []
+    said = f"{claim} {reasoning}"
+    texts = {i: e["text"] for i, e in cited.items()}
+    joined = _norm(" ".join(texts.values()))
+    if not cited:
+        return {"level": "no_evidence_cited", "overlap": 0.0, "flags": [], "kinds": []}
+    kinds = []
+    for quote in _QUOTE.findall(said):
+        q = _norm(quote)
+        if len(q.split()) < 3:
+            continue
+        if q not in joined:
+            flags.append(f"Quotes words that are not in any cited document: “{quote[:80]}”.")
+            kinds.append("misquotation")
+            continue
+        for text in texts.values():
+            pos = _norm(text).find(q)
+            if pos >= 0 and _QUALIFIERS.match(_norm(text)[pos + len(q): pos + len(q) + 60]):
+                flags.append(f"Quotation stops just before a qualifying word in the source: “{quote[:60]}…”.")
+                kinds.append("selective_quotation")
+                break
+    cited_amounts = set().union(*(_amounts(t) for t in texts.values())) if texts else set()
+    missing = sorted(_amounts(said) - cited_amounts)
+    if missing:
+        flags.append("States an amount that is not in any cited document: " + ", ".join(f"Rs {a:f}" for a in missing) + ".")
+        kinds.append("unsupported_figure")
+    claim_words = distinctive(claim)
+    shared = len(claim_words & distinctive(" ".join(texts.values())))
+    overlap = shared / len(claim_words) if claim_words else 0.0
+    disputed = sorted(i for i, e in cited.items() if e.get("stance") == "disputed")
+    if disputed:
+        flags.append(f"Relies on evidence the other side disputes: {', '.join(f'#{i}' for i in disputed)}.")
+        kinds.append("disputed_evidence")
+    if opposing:
+        against = set().union(*(_amounts(e["text"]) for e in opposing.values()))
+        clash = sorted((_amounts(claim) & cited_amounts) - against) if against and _amounts(claim) else []
+        if clash and against:
+            flags.append("The figure relied on differs from the figures in the opposing document(s) cited against it.")
+            kinds.append("contradictory_evidence")
+    if overlap < 0.2 and shared < 3:  # long reasoning dilutes the ratio; three shared distinctive words is the floor
+        flags.append("The cited document(s) share almost no distinctive words with the claim; they do not appear to address it.")
+        kinds.append("citation_does_not_address_claim")
+        level = "not_shown"
+    elif (overlap < 0.45 and shared < 6) or kinds:
+        level = "partial"
+    else:
+        level = "lexical_support"
+    return {"level": level, "overlap": round(overlap, 2), "flags": flags, "kinds": kinds}
+
+
+def page_addresses_point(point_text: str, page_text: str) -> bool:
+    words = distinctive(point_text)
+    return bool(words) and len(words & distinctive(page_text)) / len(words) >= 0.15

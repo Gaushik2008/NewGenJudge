@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     llm_provider: str = "mock"
     llm_base_url: str = "http://localhost:11434/v1"
     llm_model: str = ""
+    llm_model_fast: str = ""  # optional smaller model for reading and question-framing
     llm_api_key: str = ""
     # Sent as `reasoning_effort` when set. "none" stops thinking models spending the whole output
     # budget on hidden reasoning; defaults to "none" for the ollama provider.

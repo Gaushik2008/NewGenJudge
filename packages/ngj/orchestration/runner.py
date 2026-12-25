@@ -19,6 +19,7 @@ from ngj.agents.contexts import View, build_view, render
 from ngj.agents.provider import BudgetExceeded, LLMError, get_provider
 from ngj.cases.models import Case, Submission, now
 from ngj.debate_engine import schemas as S
+from ngj.debate_engine import support
 from ngj.debate_engine.models import Argument, Proceeding, ProceedingEvent
 from ngj.debate_engine.validate import Corpus, check
 from ngj.evidence_engine import graph
@@ -26,8 +27,9 @@ from ngj.evidence_engine.models import Evidence
 from ngj.jurisdiction_engine import rules as jurisdiction
 from ngj.legal_engine.search import tokens
 from ngj.orchestration.research import research
-from ngj.precedent_engine.models import Judgment
+from ngj.precedent_engine.models import Judgment, JudgmentPage
 from ngj.security import audit
+from ngj.temporal_engine import engine as temporal
 
 DEFAULTS = {"max_rounds": 2, "token_budget": 250_000, "skip_human": False, "label_swap_test": True}
 SUPPORTED_STATES = ("a_better_supported", "b_better_supported", "both_partially_supported")
@@ -48,13 +50,39 @@ class Ctx:
         self.case: Case = session.get(Case, p.case_id)
         self.state: dict = copy.deepcopy(p.state or {})
         self.opt = {**DEFAULTS, **(p.options or {})}
+        self.mode = self.opt.get("mode", "comprehensive") if p.kind in ("trial", "replay") else "comprehensive"
+        if self.mode == "standard":
+            self.opt["max_rounds"] = 1
+        if self.mode != "comprehensive":
+            self.opt["label_swap_test"] = False
         self.cutoff = date.fromisoformat(self.opt["decided_before"]) if self.opt.get("decided_before") else None
         self.excluded_judgments = frozenset(self.opt.get("exclude_judgments", []))
         allowed = {j.key for j in session.scalars(select(Judgment))
                    if j.key not in self.excluded_judgments and (self.cutoff is None or j.decision_date < self.cutoff)}
         self.corpus = Corpus(session, allowed)
+        self.known_dates = self._known_dates()
         # what-if and reconsideration read the parent's transcript
         self.transcript_id = p.parent_id if p.kind in ("what_if", "reconsideration") else p.id
+
+    def _known_dates(self) -> set[str]:
+        """Every date in the disclosed record, plus the dates of the law in the corpus. A date a
+        model writes must be one of these."""
+        view = build_view(self.session, self.case, "neutral", answers=(self.p.state or {}).get("questions"))
+        texts = [s["text"] for s in view.statements] + [e["text"] for e in view.evidence] + \
+                [a["answer"] for a in view.answers] + [self.case.summary]
+        law = [j.decision_date for j in self.session.scalars(select(Judgment))]
+        return temporal.known_dates(texts, [self.case.dispute_date, *law])
+
+    def clean(self, agent: str, text: str) -> str:
+        """Strike out dates that are not in the record and log each one."""
+        cleaned, problems = temporal.scrub_dates(text, self.known_dates)
+        if problems:
+            self.reject(agent, text, problems)
+        return cleaned
+
+    def evidence_rows(self, ids: list[int]) -> dict[int, dict]:
+        rows = self.session.scalars(select(Evidence).where(Evidence.case_id == self.case.id, Evidence.id.in_(ids or [0])))
+        return {e.id: {"text": f"{e.title}. {e.text}", "stance": e.other_side_stance} for e in rows}
 
     def view(self, role: str) -> View:
         return build_view(self.session, self.case, role, answers=self.state.get("questions"),
@@ -85,7 +113,9 @@ class Ctx:
 
     # ---- model calls --------------------------------------------------------------------
     def _job(self, agent: str, system: str, user: str, schema, context: dict) -> dict:
-        return {"agent": agent, "system": system, "user": user, "schema": schema, "context": context}
+        # Reading and question-framing go to the fast model when one is configured; argument and judgment never do.
+        tier = "fast" if agent in ("Investigator", "LegalResearcher", "CrossExaminer") else "main"
+        return {"agent": agent, "system": system, "user": user, "schema": schema, "context": context, "tier": tier}
 
     def ask_many(self, jobs: list[dict]) -> list:
         if self.p.tokens_used >= self.opt["token_budget"]:
@@ -101,7 +131,10 @@ class Ctx:
             by_agent["calls"] += 1
             by_agent["tokens"] += usage.total
             by_agent["seconds"] = round(by_agent["seconds"] + usage.seconds, 1)
-            self.emit("agent.completed", agent=job["agent"], tokens=usage.total, seconds=round(usage.seconds, 1))
+            by_agent["repairs"] = by_agent.get("repairs", 0) + getattr(usage, "repairs", 0)
+            self.emit("agent.completed", agent=job["agent"], tokens=usage.total, seconds=round(usage.seconds, 1),
+                      prompt_tokens=usage.prompt_tokens, completion_tokens=usage.completion_tokens,
+                      repairs=getattr(usage, "repairs", 0), output=job["schema"].__name__)
             audit.record(self.session, "agent.executed", case_id=self.case.id, proceeding_id=self.p.id,
                          agent=job["agent"], model=self.llm.model, tokens=usage.total, output=job["schema"].__name__)
         return [r for r, _ in results]
@@ -122,12 +155,35 @@ class Ctx:
             self.reject(agent, point.claim, [f"unknown issue {point.issue_id!r}"])
             return False
         keep, problems = check(self.corpus, point, citable)
+        if not keep:
+            self.reject(agent, point.claim, problems)
+            return False
+        for field in ("claim", "reasoning"):
+            cleaned, bad_dates = temporal.scrub_dates(getattr(point, field), self.known_dates)
+            setattr(point, field, cleaned)
+            problems += bad_dates
+        # Existence is settled above; now whether the cited material backs the claim.
+        sup = support.assess(point.claim, point.reasoning, self.evidence_rows(point.evidence_ids),
+                             self.evidence_rows(point.opposing_evidence_ids))
+        if sup["level"] == "not_shown" and point.basis == "evidence":
+            point.basis = "allegation"
+            problems.append("cited evidence does not appear to address the claim; reclassified as an allegation")
+        problems += [f"support check: {f}" for f in sup["flags"]]
+        if point.basis == "law" and not point.statutes and not point.judgments:
+            point.basis = "inference"
+            problems.append("stated a legal conclusion without citing any authority; reclassified as an inference")
+        for j in point.judgments:
+            if j.scr_page is not None:
+                page = self.session.scalar(select(JudgmentPage).join(JudgmentPage.judgment).where(
+                    Judgment.key == j.key, JudgmentPage.scr_page == j.scr_page))
+                if page is not None and not support.page_addresses_point(f"{point.claim} {point.reasoning}", page.text):
+                    problems.append(f"{j.key}: SCR page {j.scr_page} does not appear to address the point; page reference dropped")
+                    j.scr_page = None
         if problems:
             self.reject(agent, point.claim, problems)
-        if not keep:
-            return False
         refs = {"evidence_ids": point.evidence_ids, "opposing_evidence_ids": point.opposing_evidence_ids,
-                "statutes": [s.model_dump() for s in point.statutes], "judgments": [j.model_dump() for j in point.judgments]}
+                "statutes": [s.model_dump() for s in point.statutes], "judgments": [j.model_dump() for j in point.judgments],
+                "support": sup}
         self.session.add(Argument(
             proceeding_id=self.p.id, case_id=self.case.id, ref=ref, agent=agent, side=side, stage=stage, round=round_,
             kind=kind, issue_id=point.issue_id, claim=point.claim, basis=point.basis, refs=refs,
@@ -170,23 +226,40 @@ def s_intake(c: Ctx):
                       f"before {c.opt['decided_before']} and the target judgment is hidden.")
     if c.p.kind == "what_if":
         labels.append("HYPOTHETICAL: a what-if scenario. The original case record is unchanged.")
-    c.state.update(one_sided="B" not in sides, labels=labels)
+    if c.mode != "comprehensive":
+        labels.append(f"{c.mode.upper()} MODE: a shorter proceeding. Omitted: " + "; ".join(MODES[c.mode]["omits"]) + ".")
+    c.state.update(one_sided="B" not in sides, labels=labels, mode=c.mode)
 
 
 def s_jurisdiction(c: Ctx):
     c.state["jurisdiction"] = jurisdiction.assess(c.session, c.case)
 
 
+def _facts_by_rule(view: View) -> S.Facts:
+    """Facts without a model: each disclosed document and what the other side said about it."""
+    status = {"admitted": "admitted", "disputed": "disputed"}
+    return S.Facts(facts=[S.Fact(statement=f"Document '{e['title']}' ({e['kind']}) was submitted by Party {e['side']}.",
+                                 evidence_ids=[e["id"]],
+                                 status=status.get(e["other_side_stance"], f"alleged_by_{e['side'].lower()}"))
+                          for e in view.evidence][:25],
+                   missing_evidence=[f"Party {s} has submitted no documents." for s in "AB"
+                                     if not any(e["side"] == s for e in view.evidence)])
+
+
 def s_facts(c: Ctx):
     view = c.view("neutral")
-    out = c.ask("Investigator", prompts.INVESTIGATOR, render(view) + "\n\nTASK: list the material facts.",
-                S.Facts, {"view": view.dict()})
+    if c.mode == "comprehensive":
+        out = c.ask("Investigator", prompts.INVESTIGATOR, render(view) + "\n\nTASK: list the material facts.",
+                    S.Facts, {"view": view.dict()})
+    else:
+        out = _facts_by_rule(view)
     facts = []
     for f in out.facts:
         bad = [i for i in f.evidence_ids if i not in view.citable_evidence_ids]
         if bad:
             c.reject("Investigator", f.statement, [f"cited evidence that does not exist or may not be cited: {bad}"])
             f.evidence_ids = [i for i in f.evidence_ids if i in view.citable_evidence_ids]
+        f.statement = c.clean("Investigator", f.statement)
         if f.status == "admitted" and not f.evidence_ids:
             f.status = "disputed"  # nothing on record shows both sides accept it
         facts.append(f.model_dump())
@@ -194,10 +267,20 @@ def s_facts(c: Ctx):
                    f"fact:{c.p.id}:{len(facts)}", f.statement, status=f.status)
     evidence = c.session.scalars(select(Evidence).where(Evidence.case_id == c.case.id, Evidence.disclosed.is_(True)))
     chronology = sorted(({"date": d["date"], "evidence_id": e.id, "snippet": d["snippet"]}
-                         for e in evidence if e.id in view.citable_evidence_ids for d in e.extracted.get("dates", [])),
+                         for e in evidence if e.id in view.citable_evidence_ids for d in e.extracted.get("dates", [])
+                         if d.get("date")),
                         key=lambda x: x["date"])
-    c.state["facts"] = {"facts": facts, "contradictions": out.contradictions,
+    c.state["facts"] = {"facts": facts, "contradictions": [c.clean("Investigator", x) for x in out.contradictions],
                         "missing_evidence": out.missing_evidence, "chronology": chronology[:100]}
+    _timeline(c)
+
+
+def _timeline(c: Ctx) -> None:
+    """Deterministic chronology, unclear dates and date contradictions (no model involved)."""
+    docs = [{"id": e.id, "title": e.title, "text": e.text} for e in c.session.scalars(
+        select(Evidence).where(Evidence.case_id == c.case.id, Evidence.disclosed.is_(True)))
+        if e.id not in set(c.opt.get("exclude_evidence", []))]
+    c.state["timeline"] = temporal.timeline(docs, c.case.dispute_date).dict()
 
 
 def s_issues(c: Ctx):
@@ -209,6 +292,9 @@ def s_issues(c: Ctx):
     view = c.view("neutral")
     out = c.ask("LegalResearcher", prompts.RESEARCHER, render(view) + "\n\nTASK: frame the legal issues.",
                 S.Issues, {"view": view.dict()})
+    for i in out.issues:
+        i.question = c.clean("LegalResearcher", i.question)
+        i.elements = [c.clean("LegalResearcher", e) for e in i.elements]
     c.state["issues"] = [i.model_dump() for i in out.issues]
     for i in out.issues:
         graph.node(c.session, c.case.id, "issue", f"issue:{c.p.id}:{i.id}", i.question)
@@ -247,7 +333,8 @@ def s_openings(c: Ctx):
         stored = sum(c.store(ref=f"{side}-open-{n}", agent=f"Advocate{side}", side=side, stage="openings",
                              kind="opening", point=p, citable=citable) for n, p in enumerate(out.points, 1))
         adverse = [j.model_dump() for j in out.adverse_authorities if j.key in c.corpus.judgment_pages]
-        c.state["openings"][side] = {"position": out.position, "requested_resolution": out.requested_resolution,
+        c.state["openings"][side] = {"position": c.clean(f"Advocate{side}", out.position),
+                                     "requested_resolution": c.clean(f"Advocate{side}", out.requested_resolution),
                                      "known_weaknesses": out.known_weaknesses, "adverse_authorities": adverse,
                                      "points_offered": len(out.points), "points_stored": stored}
 
@@ -259,8 +346,17 @@ def s_cross_exam(c: Ctx):
                     render(view) + _issues_block(c) + prompts.transcript_block(c.arguments()) +
                     "\n\nTASK: ask the clarification questions that matter. Ask none if none would change an outcome.",
                     S.Questions, {"view": view.dict(), "issues": c.state["issues"]})
-        c.state["questions"] = [{"id": f"Q{n}", **q.model_dump(), "answer": None, "answered_by": None}
-                                for n, q in enumerate(out.questions, 1)]
+        c.state["questions"] = [{"id": f"Q{n}", **q.model_dump(), "question": c.clean("CrossExaminer", q.question),
+                                 "answer": None, "answered_by": None} for n, q in enumerate(out.questions, 1)]
+        # Unclear dates become questions to the party whose document it is: a person must say.
+        sides = {e.id: e.side for e in c.session.scalars(select(Evidence).where(Evidence.case_id == c.case.id))}
+        for amb in c.state.get("timeline", {}).get("ambiguous", [])[:6]:
+            reading = f"Is it {amb['date']}" + (f" or {amb['alternative']}?" if amb.get("alternative") else "? Please give the full date.")
+            c.state["questions"].append({
+                "id": f"Q{len(c.state['questions']) + 1}", "to_side": sides.get(amb["evidence_id"], "A"),
+                "issue_id": c.state["issues"][0]["id"], "answer": None, "answered_by": None, "source": "temporal_engine",
+                "question": f"In evidence #{amb['evidence_id']} the date is written {amb['raw']!r}. {reading}",
+                "why": "The date can be read more than one way and no model is allowed to choose."})
     open_qs = [q for q in c.state["questions"] if q["answer"] is None]
     if open_qs and not c.opt["skip_human"] and not c.state.get("questions_closed"):
         c.p.state = c.state  # keep the questions across the pause
@@ -389,7 +485,10 @@ def s_closings(c: Ctx):
                 "disputed, the resolution sought, and how uncertain the case is.")
         jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Closing,
                            {"view": view.dict(), "side": side, "own_arguments": own}))
-    c.state["closings"] = {s: out.model_dump() for s, out in zip("AB", c.ask_many(jobs), strict=True)}
+    c.state["closings"] = {}
+    for side, out in zip("AB", c.ask_many(jobs), strict=True):
+        out.summary = c.clean(f"Advocate{side}", out.summary)
+        c.state["closings"][side] = out.model_dump()
 
 
 def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict]:
@@ -403,9 +502,13 @@ def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict
         keep, problems = check(c.corpus, f, view.citable_evidence_ids)
         if problems:
             c.reject(who, f.reasoning, problems)
+        f.reasoning, bad_dates = temporal.scrub_dates(f.reasoning, c.known_dates)
+        if bad_dates:
+            c.reject(who, f.reasoning, bad_dates)
         d = f.model_dump()
         d["argument_ids"] = [a for a in f.argument_ids if a in known_args]
-        d["guards"] = []
+        d["guards"] = ["a date not in the record was struck from the reasoning"] if bad_dates else []
+        d["support"] = support.assess(f.reasoning, "", c.evidence_rows(f.evidence_ids))
         if not keep:
             d.update(state="legal_review_required", reasoning="The assessment of this issue relied on an authority "
                      "that is not in the verified corpus, so it was withdrawn.", statutes=[], judgments=[])
@@ -414,6 +517,17 @@ def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict
             d["state"] = "insufficient_evidence"
             d["guards"].append("changed to insufficient_evidence: a position cannot be found better supported "
                                "without citing any evidence")
+        if d["state"] in SUPPORTED_STATES and d["support"]["level"] == "not_shown":
+            # A lexical test is too blunt to overturn a finding; it is surfaced for the reviewer instead.
+            d["guards"].append("support not shown: the evidence cited shares almost no distinctive words with the reasoning")
+            d.setdefault("unresolved", []).append("Whether the cited evidence actually supports this finding needs checking.")
+        for flag in d["support"]["flags"]:
+            if "does not appear to address" not in flag:
+                d["guards"].append(f"support check: {flag}")
+        if d["state"] in SUPPORTED_STATES and not d["statutes"] and not d["judgments"]:
+            d["guards"].append("no legal authority is cited for this finding: it rests on the documents alone and its "
+                               "legal basis is unverified")
+            d.setdefault("unresolved", []).append("The legal basis of this finding is not tied to a verified authority.")
         out.append(d)
     for i in c.state["issues"]:
         if i["id"] not in seen:
@@ -445,7 +559,8 @@ def s_judge(c: Ctx):
                 {"view": view.dict(), "issues": c.state["issues"], "research": law})
     c.state["judge_research"] = law
     c.state["assessment"] = {"version": 1, "by": "NeutralJudge", "findings": _guard(c, out.findings, view, "NeutralJudge"),
-                             "recommendation": out.recommendation, "settlement_may_help": out.settlement_may_help}
+                             "recommendation": c.clean("NeutralJudge", out.recommendation),
+                             "settlement_may_help": out.settlement_may_help}
     c.state["assessment_history"] = [copy.deepcopy(c.state["assessment"])]
 
 
@@ -551,9 +666,47 @@ def s_report(c: Ctx):
     c.state["report"] = build(c)
 
 
+ALWAYS_ON = [
+    "Civil-only scope guard and consent checks",
+    "Party names masked; confidential and undisclosed material never sent to any model",
+    "Every evidence, statute and judgment reference checked against the record and the corpus",
+    "Every date a model writes checked against the dates in the record",
+    "Evidence-support checks on every argument (quotation, figures, relevance)",
+    "Judge guards: no finding for a side without cited evidence; abstention allowed",
+    "Deterministic jurisdiction pointers, chronology and report integrity hash",
+]
+MODES = {
+    "express": {
+        "target": "1-3 minutes on a fast hosted provider (a target, not a promise)",
+        "stages": ["intake", "jurisdiction", "facts", "issues", "research", "openings", "judge", "report"],
+        "model_calls": "4 (issues, two openings in parallel, judge)",
+        "performs": ["Independent openings by both advocates with separate retrieval", "Neutral assessment"],
+        "omits": ["Model-based fact extraction (facts come from document stances and dates only)",
+                  "Cross-examination questions", "Challenge and rebuttal rounds", "ReverseTrial", "Closings",
+                  "Argument stress test", "Label-swap bias test", "Independent review"],
+    },
+    "standard": {
+        "target": "5-10 minutes on a fast hosted provider (a target, not a promise)",
+        "stages": ["intake", "jurisdiction", "facts", "issues", "research", "openings", "debate", "judge", "bias", "report"],
+        "model_calls": "8 (issues, two openings, two challenge sets, two rebuttal sets, judge)",
+        "performs": ["Independent openings", "One round of challenges and rebuttals", "Neutral assessment",
+                     "Procedural fairness checks"],
+        "omits": ["Model-based fact extraction", "Cross-examination questions", "Further debate rounds", "ReverseTrial",
+                  "Closings", "Argument stress test", "Label-swap bias test", "Independent review"],
+    },
+    "comprehensive": {
+        "target": "No time target: the full proceeding",
+        "stages": ["intake", "jurisdiction", "facts", "issues", "research", "openings", "cross_exam", "debate", "reverse",
+                   "closings", "judge", "stress", "bias", "review", "report"],
+        "model_calls": "about 17-21 depending on debate rounds",
+        "performs": ["Everything in standard", "Model-based fact extraction", "Cross-examination by the real parties",
+                     "Up to four debate rounds", "ReverseTrial", "Closings", "Argument stress test",
+                     "Label-swap bias test", "Independent review"],
+        "omits": [],
+    },
+}
 PIPELINES = {
-    "trial": ["intake", "jurisdiction", "facts", "issues", "research", "openings", "cross_exam", "debate", "reverse",
-              "closings", "judge", "stress", "bias", "review", "report"],
+    "trial": MODES["comprehensive"]["stages"],
     "what_if": ["intake", "judge", "stress", "report"],
     "reconsideration": ["intake", "review", "report"],
 }
@@ -563,6 +716,12 @@ STAGE_FN = {"intake": s_intake, "jurisdiction": s_jurisdiction, "facts": s_facts
             "reverse": s_reverse, "closings": s_closings, "judge": s_judge, "stress": s_stress, "bias": s_bias,
             "review": s_review, "report": s_report}
 FINAL = ("completed", "cancelled", "halted")
+
+
+def stages_for(p: Proceeding) -> list[str]:
+    if p.kind in ("trial", "replay"):
+        return MODES[(p.options or {}).get("mode", "comprehensive")]["stages"]
+    return PIPELINES[p.kind]
 
 
 def purge_partial(session: Session, p: Proceeding, stage: str) -> None:
@@ -587,7 +746,7 @@ def advance(session: Session, proceeding_id: str, llm=None) -> Proceeding:
         return p
     p.status, p.error, p.provider, p.model = "running", None, llm.name, llm.model
     session.commit()
-    stages = PIPELINES[p.kind]
+    stages = stages_for(p)
     while True:
         session.refresh(p)
         if p.status == "cancel_requested":

@@ -64,7 +64,9 @@ def build_view(session: Session, case: Case, role: str, *, answers: list[dict] |
         evidence.append({
             "id": e.id, "side": e.side, "title": apply_mask(e.title, mask), "kind": e.kind,
             "disclosed": e.disclosed, "other_side_stance": e.other_side_stance or "not stated",
-            "dates": [d["date"] for d in e.extracted.get("dates", [])][:20],
+            "dates": [d["date"] for d in e.extracted.get("dates", []) if d.get("date")][:20],
+            "date_readings": [{"raw": d.get("raw"), "date": d.get("date"), "role": d.get("role"), "problem": d.get("problem"),
+                               "alternative": d.get("alternative")} for d in e.extracted.get("dates", [])][:20],
             "amounts": e.extracted.get("amounts", [])[:20],
             "text": apply_mask(e.text[:EVIDENCE_CHARS], mask),
         })
@@ -100,6 +102,14 @@ def render(view: View) -> str:
                      f"other_side_stance={e['other_side_stance']!r}{note}>\nTitle: {e['title']}\n{e['text'] or '(no text could be read)'}\n</evidence>")
     if not view.evidence:
         lines.append("(no evidence has been submitted)")
+    dated = [(e["id"], d) for e in view.evidence for d in e.get("date_readings", [])]
+    if dated:
+        lines.append("\nVERIFIED DATES (read from the documents by fixed rules, day-first). Use these dates exactly; "
+                     "never state a date that is not listed here or in a party statement:")
+        for eid, d in dated:
+            note = "" if not d["problem"] else (f" UNCLEAR ({d['problem'].replace('_', ' ')}"
+                                                + (f"; could also be {d['alternative']}" if d["alternative"] else "") + ")")
+            lines.append(f"- evidence {eid}: {d['raw']} = {d['date'] or 'cannot be fixed'} ({d['role']}){note}")
     if view.answers:
         lines.append("\nANSWERS GIVEN BY THE PARTIES THEMSELVES:")
         lines += [f"- Party {a['to_side']} was asked: {a['question']} | Answer: {a['answer']}" for a in view.answers]

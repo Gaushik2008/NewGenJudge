@@ -7,7 +7,6 @@ import io
 import re
 import shutil
 import subprocess
-from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -80,39 +79,14 @@ def scan(path: Path) -> str:
     return {0: "clean", 1: "infected"}.get(result.returncode, "not_scanned")
 
 
-_MONTHS = {m: i for i, m in enumerate(
-    ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"], 1)}
-_MONTHS |= {m[:3]: i for m, i in list(_MONTHS.items())}
-_MON = "|".join(sorted(_MONTHS, key=len, reverse=True))
-_DATES = [
-    (re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b"), lambda m: (int(m[1]), int(m[2]), int(m[3]))),
-    # Indian convention: day first
-    (re.compile(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})\b"), lambda m: (int(m[3]), int(m[2]), int(m[1]))),
-    (re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MON})[a-z]*\.?,?\s+(\d{{4}})\b", re.IGNORECASE),
-     lambda m: (int(m[3]), _MONTHS[m[2].lower()[:3]], int(m[1]))),
-    (re.compile(rf"\b({_MON})[a-z]*\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(\d{{4}})\b", re.IGNORECASE),
-     lambda m: (int(m[3]), _MONTHS[m[1].lower()[:3]], int(m[2]))),
-]
 _AMOUNT = re.compile(r"(?:Rs\.?|INR|₹)\s*([\d,]+(?:\.\d{1,2})?)", re.IGNORECASE)
 
 
 def find_dates(text: str) -> list[dict]:
-    found = []
-    for pattern, parts in _DATES:
-        for m in pattern.finditer(text):
-            try:
-                d = date(*parts(m))
-            except ValueError:
-                continue
-            if 1900 <= d.year <= 2100:
-                snippet = re.sub(r"\s+", " ", text[max(0, m.start() - 80): m.end() + 80]).strip()
-                found.append({"date": d.isoformat(), "at": m.start(), "snippet": snippet})
-    seen, out = set(), []
-    for f in sorted(found, key=lambda f: f["at"]):
-        if (f["date"], f["at"]) not in seen:
-            seen.add((f["date"], f["at"]))
-            out.append(f)
-    return out
+    """Dated mentions with the original text kept beside the normalised value (see temporal_engine)."""
+    from ngj.temporal_engine.engine import parse_dates
+    return [{"date": m.value, "raw": m.raw, "at": m.start, "snippet": m.snippet, "role": m.role,
+             "problem": m.problem, "alternative": m.alternative} for m in parse_dates(text)]
 
 
 def find_amounts(text: str) -> list[str]:

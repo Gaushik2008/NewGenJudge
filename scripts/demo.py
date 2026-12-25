@@ -89,8 +89,8 @@ def main() -> None:
         args_ = client.get(f"/proceedings/{pid}/arguments", headers=h).json()
         result |= {"findings": {f["issue_id"]: f["state"] for f in report["assessment"]["findings"]},
                    "arguments_stored": len(args_), "rounds": report["debate"]["rounds"],
-                   "debate_ended": report["debate"]["ended"], "review": report["review"]["outcome"],
-                   "label_swap_inconsistent": (report["bias_audit"]["label_swap"] or {}).get("inconsistent"),
+                   "debate_ended": report["debate"]["ended"], "review": (report["review"] or {}).get("outcome"), "mode": report.get("mode"),
+                   "label_swap_inconsistent": ((report["bias_audit"] or {}).get("label_swap") or {}).get("inconsistent"),
                    "usage_by_agent": report["provenance"]["usage_by_agent"],
                    "report_sha256": report["integrity"]["sha256"]}
         if name.startswith("replay-"):

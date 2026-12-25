@@ -160,11 +160,13 @@ def stance(case_id: str, evidence_id: int, body: Stance, user: User = Depends(cu
 @router.get("/cases/{case_id}/chronology")
 def chronology(case_id: str, user: User = Depends(current_user), session: Session = Depends(get_session)):
     side = SIDE_OF_ROLE[membership(session, case_id, user).role]
-    entries = [{"date": d["date"], "evidence_id": e.id, "evidence_title": e.title, "side": e.side,
+    entries = [{"date": d["date"], "raw": d.get("raw"), "role": d.get("role"), "problem": d.get("problem"),
+                "alternative": d.get("alternative"), "evidence_id": e.id, "evidence_title": e.title, "side": e.side,
                 "snippet": d["snippet"]}
                for e in session.scalars(select(Evidence).where(Evidence.case_id == case_id))
                if visible(e, side) for d in e.extracted.get("dates", [])]
-    return sorted(entries, key=lambda x: (x["date"], x["evidence_id"]))
+    # dates that could not be fixed sort last and keep their original text
+    return sorted(entries, key=lambda x: (x["date"] is None, x["date"] or "", x["evidence_id"]))
 
 
 @router.get("/cases/{case_id}/graph")

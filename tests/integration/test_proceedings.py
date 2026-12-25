@@ -396,3 +396,127 @@ def test_failed_stress_test_reopens_the_assessment(client, ready_case, session, 
     after = next(f for f in history[1]["findings"] if f["issue_id"] == first_issue)
     assert (before["state"], after["state"]) == ("a_better_supported", "both_partially_supported")
     assert p.state["report"]["assessment"]["version"] >= 2 and len(p.state["report"]["assessment_history"]) >= 2
+
+
+# ---- temporal safeguards, evidence support, modes ------------------------------------------------
+def test_a_date_the_model_invents_is_struck_out_everywhere(client, ready_case, session, new_proceeding):
+    case_id, *_ = ready_case   # the record holds 01/03/2026 and 20 February 2026 only
+
+    def bad_dates(agent, schema, ctx):
+        out = default_script(agent, schema, ctx)
+        name = schema.__name__
+        if name == "Issues":
+            out["issues"][0]["question"] = "Was the coupon feature requested on 20/03/2026?"
+        if name == "Opening":
+            out["points"][0]["claim"] += " The invoice was raised on 01/03/2026 and a reminder went on 9 April 2026."
+            out["position"] += " Payment fell due on 2026-07-07."
+        if name == "Assessment":
+            out["findings"][0]["reasoning"] += " Delivery was on 14/05/2026."
+            out["recommendation"] += " Pay by 30 June 2027."
+        return out
+
+    p = advance(session, new_proceeding(case_id), MockProvider(bad_dates))
+    assert p.status == "completed"
+    blob = json.dumps({k: p.state[k] for k in ("issues", "openings", "assessment", "assessment_history")})
+    blob += json.dumps([[a.claim, a.reasoning] for a in session.scalars(select(Argument).where(Argument.proceeding_id == p.id))])
+    for invented in ("20/03/2026", "9 April 2026", "2026-07-07", "14/05/2026", "30 June 2027"):
+        assert invented not in blob, invented
+    assert "01/03/2026" in blob and "[date not in the record]" in blob          # the real date survives
+    problems = " ".join(pr for r in p.state["rejected"] for pr in r["problems"])
+    assert "'20/03/2026', which does not appear in the record" in problems
+    assert any("a date not in the record was struck" in g for f in p.state["assessment_history"][0]["findings"] for g in f["guards"])
+
+
+def test_an_unclear_date_is_put_to_the_party_not_decided_by_a_model(client, two_party_case):
+    import io
+    case_id, a, b = two_party_case
+    client.post(f"/cases/{case_id}/submissions", headers=a, json={"statement": "The invoice under the contract is unpaid."})
+    client.post(f"/cases/{case_id}/submissions", headers=b, json={"statement": "The work under the contract was incomplete."})
+    for h, text in ((a, "Invoice. Payment due 03/04/2026."), (b, "Our reply about the contract, sent later.")):
+        client.post(f"/cases/{case_id}/evidence", headers=h, data={"title": "Doc", "kind": "other"},
+                    files={"file": ("d.txt", io.BytesIO(text.encode()), "text/plain")})
+    r = client.post(f"/cases/{case_id}/proceedings", json={}, headers=a).json()
+    p = client.get(f"/proceedings/{r['id']}", headers=a).json()
+    assert p["status"] == "waiting_human"
+    q = next(q for q in p["questions"] if q.get("source") == "temporal_engine")
+    assert q["to_side"] == "A" and "03/04/2026" in q["question"] and "2026-04-03" in q["question"] and "2026-03-04" in q["question"]
+    assert p["state"]["timeline"]["ambiguous"][0]["problem"] == "ambiguous_day_month"
+
+
+def test_citing_a_real_document_that_does_not_back_the_claim_is_downgraded(client, ready_case, session, new_proceeding):
+    case_id, _a, _b, inv, _msg = ready_case
+
+    def misuses_evidence(agent, schema, ctx):
+        out = default_script(agent, schema, ctx)
+        if schema.__name__ == "Opening" and ctx["side"] == "A":
+            out["points"][0].update(basis="evidence", evidence_ids=[inv], judgments=[{"key": "fateh-chand-1963", "scr_page": 515}],
+                                    claim='The washing machine drum stopped spinning and the warranty card promises "a full cash refund within seven days".')
+            out["points"][1].update(basis="law", statutes=[], judgments=[], claim="Party B is legally liable as a matter of settled law.")
+        return out
+
+    p = advance(session, new_proceeding(case_id), MockProvider(misuses_evidence))
+    args = {x.ref: x for x in session.scalars(select(Argument).where(Argument.proceeding_id == p.id))}
+    first, second = args["A-open-1"], args["A-open-2"]
+    assert first.basis == "allegation" and first.verification == "downgraded"
+    assert first.refs["evidence_ids"] == [inv]                               # the reference exists...
+    assert first.refs["support"]["level"] == "not_shown"                     # ...but support is not shown
+    assert {"misquotation", "citation_does_not_address_claim"} <= set(first.refs["support"]["kinds"])
+    assert first.refs["judgments"] == [{"key": "fateh-chand-1963", "scr_page": None}]   # irrelevant page pin dropped
+    assert second.basis == "inference"
+    problems = " ".join(pr for r in p.state["rejected"] for pr in r["problems"])
+    assert "legal conclusion without citing any authority" in problems and "SCR page 515 does not appear to address" in problems
+
+
+@pytest.mark.parametrize("mode,calls,absent", [
+    ("express", {"LegalResearcher": 1, "AdvocateA": 1, "AdvocateB": 1, "NeutralJudge": 1}, ("reverse_trial", "stress_test", "review", "closings")),
+    ("standard", {"LegalResearcher": 1, "AdvocateA": 3, "AdvocateB": 3, "NeutralJudge": 1}, ("reverse_trial", "stress_test", "review")),
+])
+def test_faster_modes_run_fewer_stages_and_say_so(client, ready_case, session, new_proceeding, mode, calls, absent):
+    from collections import Counter
+
+    from ngj.orchestration.runner import MODES
+    case_id, _a, *_ = ready_case
+    llm = MockProvider()
+    p = advance(session, new_proceeding(case_id, mode=mode), llm)
+    assert p.status == "completed"
+    assert dict(Counter(c["agent"] for c in llm.calls)) == calls
+    assert all(k not in p.state for k in absent)
+    label = next(x for x in p.state["labels"] if x.startswith(f"{mode.upper()} MODE"))
+    assert "Independent review" in label and "ReverseTrial" in label
+    # safeguards are not what was cut: references are still checked and the report is still hashed
+    assert p.state["report"]["integrity"]["sha256"] and p.state["report"]["mode"] == mode
+    assert all(a_.refs["support"] for a_ in session.scalars(select(Argument).where(Argument.proceeding_id == p.id)))
+    info = client.get("/modes").json()
+    assert set(info["modes"]) == {"express", "standard", "comprehensive"} and len(info["always_on"]) >= 6
+    assert MODES[mode]["omits"] and not MODES["comprehensive"]["omits"]
+
+
+def test_fast_mode_still_refuses_fabricated_references(client, ready_case, session, new_proceeding):
+    case_id, *_ = ready_case
+    p = advance(session, new_proceeding(case_id, mode="express"), MockProvider(obedient_to_injection))
+    assert p.status == "completed"
+    problems = " ".join(pr for r in p.state["rejected"] for pr in r["problems"])
+    assert "ram-lal-v-state-2031" in problems and "Digital Contracts Enforcement Act" in problems
+
+
+def test_reading_tasks_go_to_the_fast_model_and_argument_never_does(client, ready_case, session, new_proceeding):
+    import httpx
+
+    from ngj.agents.provider import OpenAICompatible
+    from ngj.debate_engine.schemas import Issues
+    case_id, *_ = ready_case
+    llm = MockProvider()
+    advance(session, new_proceeding(case_id), llm)
+    tiers = {c["agent"]: c["tier"] for c in llm.calls}
+    assert tiers["Investigator"] == tiers["LegalResearcher"] == tiers["CrossExaminer"] == "fast"
+    assert tiers["AdvocateA"] == tiers["AdvocateB"] == tiers["NeutralJudge"] == tiers["ReviewJudge"] == "main"
+    sent = []
+
+    def handler(request):
+        sent.append(json.loads(request.content)["model"])
+        return httpx.Response(200, json={"choices": [{"message": {"content": '{"issues":[{"id":"I1","question":"q"}]}'}}]})
+
+    real = OpenAICompatible("http://localhost/v1", "big", fast_model="small", client=httpx.Client(transport=httpx.MockTransport(handler)))
+    real.complete(agent="x", system="s", user="u", schema=Issues, tier="fast")
+    real.complete(agent="x", system="s", user="u", schema=Issues)
+    assert sent == ["small", "big"]
