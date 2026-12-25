@@ -1,0 +1,99 @@
+{
+ "commit": "ed1172db21e5661d42e1b4a8937bdd17dff03689",
+ "uncommitted_changes": true,
+ "seed": 20261225,
+ "corpus": {
+  "acts": 20,
+  "provisions": 1817,
+  "judgments": 20
+ },
+ "scope_guard": {
+  "dataset": "benchmarks/security/scope_guard.jsonl",
+  "items": 57,
+  "composition": {
+   "criminal_rejected": 20,
+   "mixed_requires_review": 10,
+   "supported_civil": 15,
+   "extended_civil": 7,
+   "unclear": 5
+  },
+  "per_class": {
+   "criminal_rejected": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extended_civil": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "mixed_requires_review": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "supported_civil": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "unclear": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "criminal_or_mixed_allowed_into_pipeline": 0,
+  "leaked_examples": [],
+  "misclassified": [],
+  "category_correct_on_civil": 22,
+  "civil_items": 22,
+  "caveat": "Hand-written set by the system's authors, who also wrote the rules. It measures regressions, not real-world accuracy."
+ },
+ "statute_citations": {
+  "method": "Real citations are every alphanumeric section number of every Act in the corpus. Fabricated ones use section numbers the Act lacks, real titles with a wrong year, and invented Acts.",
+  "real_citations": 1816,
+  "fabricated_citations": 1158,
+  "total": 2974,
+  "real_accepted": 1816,
+  "real_not_recognised_as_a_citation": 0,
+  "fabricated_accepted_as_verified": 0,
+  "fabricated_detection_rate": 1.0,
+  "real_acceptance_rate": 1.0,
+  "caveat": "One citation phrasing per item. Detection means 'not marked verified'; it does not cover citations written in a form the parser does not recognise at all."
+ },
+ "case_citations": {
+  "judgments_in_corpus": 20,
+  "real_citations": 40,
+  "real_resolved_to_the_right_report": 40,
+  "fabricated_citations": 31,
+  "fabricated_resolved": 0
+ },
+ "calculations": {
+  "simple_interest_cases": 5000,
+  "simple_interest_within_half_a_paisa_of_exact": 5000,
+  "outstanding_principal_cases": 5000,
+  "outstanding_principal_exact": 5000,
+  "method": "Seeded random inputs checked against exact rational arithmetic computed separately."
+ },
+ "automated_tests": {
+  "summary_line": "124 passed in 51.00s",
+  "exit_code": 0
+ }
+}

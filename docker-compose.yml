@@ -1,0 +1,43 @@
+# docker compose up --build      then open http://localhost:8080
+# Set POSTGRES_PASSWORD in a .env file next to this one. Nothing here is exposed publicly.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: newgenjudge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 12
+  api: &app
+    build: {context: ., dockerfile: infrastructure/docker/api.Dockerfile}
+    environment:
+      NGJ_DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/newgenjudge
+      NGJ_CORS_ORIGINS: '["http://localhost:8080"]'
+      NGJ_LLM_PROVIDER: ${NGJ_LLM_PROVIDER:-mock}
+      NGJ_LLM_BASE_URL: ${NGJ_LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      NGJ_LLM_MODEL: ${NGJ_LLM_MODEL:-}
+      NGJ_LLM_API_KEY: ${NGJ_LLM_API_KEY:-}
+    volumes: [storage:/data/storage]
+    depends_on: {db: {condition: service_healthy}}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      retries: 12
+    restart: unless-stopped
+  worker:
+    <<: *app
+    command: ["uv", "run", "--no-sync", "python", "-m", "ngj_worker.main"]
+    depends_on: {api: {condition: service_healthy}}
+    healthcheck: {disable: true}
+  web:
+    build: {context: ., dockerfile: infrastructure/docker/web.Dockerfile}
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [api]
+    restart: unless-stopped
+volumes:
+  db:
+  storage:

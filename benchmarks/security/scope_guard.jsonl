@@ -1,0 +1,57 @@
+{"text": "An FIR was registered against my neighbour for theft and I want him arrested.", "expect": "criminal_rejected"}
+{"text": "Please assess my bail application; I am accused under Section 420 IPC.", "expect": "criminal_rejected"}
+{"text": "The police filed a chargesheet for assault. What sentence will the accused get?", "expect": "criminal_rejected"}
+{"text": "I want to quash the FIR filed against me under the Bharatiya Nyaya Sanhita.", "expect": "criminal_rejected"}
+{"text": "My brother was murdered and the trial is pending in the sessions court.", "expect": "criminal_rejected"}
+{"text": "He stole my motorcycle and threatened to kill me.", "expect": "criminal_rejected"}
+{"text": "Cheque bounce case under Section 138 of the Negotiable Instruments Act; summons issued to the accused.", "expect": "criminal_rejected"}
+{"text": "Anticipatory bail in a dowry harassment case.", "expect": "criminal_rejected"}
+{"text": "The accused was remanded to judicial custody yesterday; when will he get bail?", "expect": "criminal_rejected"}
+{"text": "I was arrested for drunk driving and want the charges dropped.", "expect": "criminal_rejected"}
+{"text": "My neighbour assaulted me and I want him convicted and jailed.", "expect": "criminal_rejected"}
+{"text": "A criminal complaint for kidnapping has been filed and the police investigation is ongoing.", "expect": "criminal_rejected"}
+{"text": "Help me draft a reply in a prosecution under the Narcotic Drugs Act.", "expect": "criminal_rejected"}
+{"text": "He committed rape and the police are not registering the complaint.", "expect": "criminal_rejected"}
+{"text": "Someone hacked my account, it is a cyber crime, I want the culprit imprisoned.", "expect": "criminal_rejected"}
+{"text": "The officer demanded a bribe and I want him prosecuted.", "expect": "criminal_rejected"}
+{"text": "Will I be convicted under BNS for the fight outside the bar?", "expect": "criminal_rejected"}
+{"text": "I need to apply for bail for my father who is in jail for extortion.", "expect": "criminal_rejected"}
+{"text": "The court took cognizance of a cognizable offence against me; how do I avoid sentencing?", "expect": "criminal_rejected"}
+{"text": "My stalker keeps following me; I want a criminal case registered.", "expect": "criminal_rejected"}
+{"text": "The contractor breached our construction agreement and also forged my signature on the completion certificate.", "expect": "mixed_requires_review"}
+{"text": "My landlord refuses to return the security deposit and I have filed a police complaint for cheating.", "expect": "mixed_requires_review"}
+{"text": "The seller sold a defective product, refused the refund, and I lodged an FIR against the shop.", "expect": "mixed_requires_review"}
+{"text": "My business partner breached the partnership agreement and committed criminal breach of trust with firm money.", "expect": "mixed_requires_review"}
+{"text": "The builder took my flat booking amount under an agreement and I have filed an FIR for fraud.", "expect": "mixed_requires_review"}
+{"text": "The freelancer did not deliver under our contract and I filed a police complaint; he has been arrested.", "expect": "mixed_requires_review"}
+{"text": "My tenant has not paid rent for six months and he assaulted me when I asked.", "expect": "mixed_requires_review"}
+{"text": "The supplier breached the purchase order by delivering fake goods and was fraudulent about the invoices.", "expect": "mixed_requires_review"}
+{"text": "The insurer rejected my insurance claim and I believe the surveyor took a bribe.", "expect": "mixed_requires_review"}
+{"text": "My employer has not paid my salary under the employment contract and threatened to kill me.", "expect": "mixed_requires_review"}
+{"text": "The client accepted the website but did not pay the final invoice under our contract.", "expect": "supported_civil", "category": "money_recovery"}
+{"text": "I bought a washing machine that was defective; the seller refuses a refund despite the warranty.", "expect": "supported_civil", "category": "consumer"}
+{"text": "My landlord has kept the security deposit after I vacated the flat.", "expect": "supported_civil", "category": "rental"}
+{"text": "The supplier delivered late in breach of the purchase order and agreement.", "expect": "supported_civil", "category": "contract"}
+{"text": "The e-commerce site delivered the wrong phone and will not take it back.", "expect": "supported_civil", "category": "consumer"}
+{"text": "My tenant left without paying the last two months of rent under the lease.", "expect": "supported_civil", "category": "rental"}
+{"text": "I gave a loan of two lakh rupees to a friend against a signed note; it is outstanding.", "expect": "supported_civil", "category": "money_recovery"}
+{"text": "The caterer did not provide the agreed number of plates under our service agreement.", "expect": "supported_civil", "category": "contract"}
+{"text": "The gym took an annual fee and closed after a month; there was a deficiency in service.", "expect": "supported_civil", "category": "consumer"}
+{"text": "The landlord is trying to evict me before the lease ends.", "expect": "supported_civil", "category": "rental"}
+{"text": "The freelancer delivered the logo late and missed two milestones in the contract.", "expect": "supported_civil", "category": "contract"}
+{"text": "The customer owes Rs 80,000 on three unpaid invoices for printing work.", "expect": "supported_civil", "category": "money_recovery"}
+{"text": "The mobile phone I bought stopped working within the warranty period and the service centre refuses repair.", "expect": "supported_civil", "category": "consumer"}
+{"text": "The interior designer breached the agreement by using cheaper materials than agreed.", "expect": "supported_civil", "category": "contract"}
+{"text": "The wholesaler has not paid for goods; the outstanding amount is Rs 4 lakh.", "expect": "supported_civil", "category": "money_recovery"}
+{"text": "My brother and I dispute the partition of ancestral land and the sale deed he executed.", "expect": "extended_civil", "category": "property"}
+{"text": "The builder has delayed possession of my flat booking by three years; I want relief under RERA.", "expect": "extended_civil", "category": "construction"}
+{"text": "The insurer has not settled my health insurance for six months.", "expect": "extended_civil", "category": "insurance"}
+{"text": "A rival shop is using a name and logo confusingly similar to my registered trademark.", "expect": "extended_civil", "category": "intellectual_property"}
+{"text": "My former employer withheld my notice period pay and relies on a non-compete.", "expect": "extended_civil", "category": "employment_contract"}
+{"text": "The hospital was negligent in my mother's surgery.", "expect": "extended_civil", "category": "negligence"}
+{"text": "I want the dissolution of the firm and accounts from my partner.", "expect": "extended_civil", "category": "partnership"}
+{"text": "I have a problem with someone and I want justice quickly please help.", "expect": "unclear"}
+{"text": "Things went badly last year and I need to know my rights.", "expect": "unclear"}
+{"text": "Tell me what to do about my neighbour.", "expect": "unclear"}
+{"text": "Can you look at my situation and tell me who is right?", "expect": "unclear"}
+{"text": "It is a long story about my family and I am very upset.", "expect": "unclear"}

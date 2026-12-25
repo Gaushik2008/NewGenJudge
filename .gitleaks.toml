@@ -1,0 +1,7 @@
+# Public legal data and test fixtures contain fields named "key" holding case identifiers
+# (e.g. "maula-bux-1969"), which the generic-api-key rule mistakes for secrets.
+[extend]
+useDefault = true
+
+[allowlist]
+paths = ['''legal_data/''', '''tests/''', '''benchmarks/''']
