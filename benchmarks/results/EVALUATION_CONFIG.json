@@ -1,0 +1,20 @@
+{
+ "note": "What each set of real-model rows was produced with. Rows made under different entries must not be compared without reading the differences.",
+ "machine": "8 CPU cores, 15 GB RAM, no GPU. Shared with a browser and, for parts of the run, with test runs: wall and model times are upper bounds.",
+ "provider": "ollama 0.40.16, local, OpenAI-compatible endpoint; reasoning_effort none; no hosted provider was used",
+ "model": {"name": "ngj-qwen3.5-4b-16k:latest", "id": "c54d555f81c7", "base": "qwen3.5:4b (id d8b0f5e9760c), 4.2B parameters, Q4_K_M", "num_ctx": 16384},
+ "retrieval": "semantic retrieval off in every run",
+ "corpus": {"statutes.lock.json sha256": "b5078ea2d396d8f6...", "judgments.lock.json sha256": "e0a0ca35f4b08ec5...", "judgments-hc.lock.json sha256": "6c9c214f21d2740c...",
+            "contents": "23 statute packs, 619 judgments (499 Supreme Court, 120 Madras High Court)"},
+ "runs": [
+  {"rows": "judge_eval.jsonl: J1, J2, J3 (express)", "code": "5a78505 (modules loaded when the process started at 11:36 UTC)", "retrieval_code": "BM25 only"},
+  {"rows": "judge_eval.jsonl: J4, J5 (express)", "code": "900fd74", "retrieval_code": "BM25 only",
+   "difference": "The machine rebooted about 13:05 UTC during J4 and the queue was restarted at 13:18 UTC from J4. 900fd74 differs from 5a78505 in paragraph detection and API fixes; prompts, validation, support checks and the runner are the same."},
+  {"rows": "ablation.jsonl: 01-freelance-payment baseline, express, standard", "code": "900fd74", "retrieval_code": "BM25 only",
+   "difference": "Test runs on the same machine pushed it into swap during the express arm (about 14:03 to 14:56 UTC with no model call). Token and call counts are unaffected; the wall and model seconds of these arms are not latency measurements."},
+  {"rows": "demo_runs/replay-*.express.* (two hand-written packets)", "code": "900fd74", "retrieval_code": "BM25 only"},
+  {"rows": "judge_eval.jsonl rows carrying a \"commit\" field (J1-J10, express)", "code": "the commit in each row", "retrieval_code": "issue lexicon + citing contexts + citation graph",
+   "difference": "New judge (element table, finding derived from it), new researcher prompt, arithmetic accepted by the support check, per-issue evidence matrix, new retrieval. J1-J5 were read while those changes were made; J6-J10 were written afterwards and not used to change anything."}
+ ],
+ "status_of_replay_material": "Two hand-written packets were replayed. The 229 rule-prepared candidates are unreviewed and none was run; they are exploratory material, not evaluation cases."
+}
