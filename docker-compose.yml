@@ -31,7 +31,7 @@ services:
     restart: unless-stopped
   worker:
     <<: *app
-    command: ["uv", "run", "--no-sync", "python", "-m", "ngj_worker.main"]
+    command: ["python", "-m", "ngj_worker.main"]
     depends_on: {api: {condition: service_healthy}}
     healthcheck: {disable: true}
   web:
