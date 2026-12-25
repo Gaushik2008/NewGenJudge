@@ -121,7 +121,9 @@ class Ctx:
     # ---- model calls --------------------------------------------------------------------
     def _job(self, agent: str, system: str, user: str, schema, context: dict) -> dict:
         # Reading and question-framing go to the fast model when one is configured; argument and judgment never do.
-        tier = "fast" if agent in ("Investigator", "LegalResearcher", "CrossExaminer") else "main"
+        # Reading and structuring go to the smaller model. Framing the issues and their elements is legal reasoning (a
+        # mis-framed element caused a wrong finding), so it stays with the main model, like advocacy, assessment and review.
+        tier = "fast" if agent in ("Investigator", "CrossExaminer") else "main"
         return {"agent": agent, "system": system, "user": user, "schema": schema, "context": context, "tier": tier}
 
     def ask_many(self, jobs: list[dict]) -> list:
@@ -141,9 +143,11 @@ class Ctx:
             by_agent["repairs"] = by_agent.get("repairs", 0) + getattr(usage, "repairs", 0)
             self.emit("agent.completed", agent=job["agent"], tokens=usage.total, seconds=round(usage.seconds, 1),
                       prompt_tokens=usage.prompt_tokens, completion_tokens=usage.completion_tokens,
-                      repairs=getattr(usage, "repairs", 0), output=job["schema"].__name__)
+                      repairs=getattr(usage, "repairs", 0), output=job["schema"].__name__,
+                      model=getattr(usage, "model", "") or self.llm.model)
             audit.record(self.session, "agent.executed", case_id=self.case.id, proceeding_id=self.p.id,
-                         agent=job["agent"], model=self.llm.model, tokens=usage.total, output=job["schema"].__name__)
+                         agent=job["agent"], model=getattr(usage, "model", "") or self.llm.model, tokens=usage.total,
+                         output=job["schema"].__name__)
         return [r for r, _ in results]
 
     def ask(self, agent, system, user, schema, context):
@@ -245,6 +249,9 @@ def s_intake(c: Ctx):
     labels = []
     if c.llm.is_mock:
         labels.append("MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything.")
+    elif not c.llm.is_external:
+        labels.append(f"OFFLINE LOCAL MODEL ({c.llm.model}): a small model run on this machine as a fallback. It has not shown "
+                      "reliable legal reasoning in this project's evaluations.")
     if "B" not in sides:
         labels.append("ONE-SIDED PRELIMINARY ASSESSMENT: Party B has not taken part. Their silence proves nothing "
                       "and no liability is inferred from it.")

@@ -5,7 +5,9 @@
 A provider failure raises; nothing downstream substitutes invented output for a failed call.
 """
 import json
+import os
 import re
+import threading
 import time
 from dataclasses import dataclass
 from urllib.parse import urlparse
@@ -30,6 +32,7 @@ class Usage:
     completion_tokens: int = 0
     seconds: float = 0.0
     repairs: int = 0  # times the model had to be asked again for valid structured output
+    model: str = ""   # the model that actually answered (the fast tier and the main tier are different models)
 
     @property
     def total(self) -> int:
@@ -44,16 +47,56 @@ def parse_json_object(text: str) -> dict:
     return json.loads(text[start:end + 1])
 
 
+class Limits:
+    """Shared by every provider object that talks to the same endpoint: how many calls may run at once, and how
+    often one may start. Held per endpoint for the life of the process."""
+
+    def __init__(self, concurrency: int, per_minute: int):
+        self.slots = threading.BoundedSemaphore(max(1, concurrency))
+        self.gap = 60.0 / per_minute if per_minute else 0.0
+        self._next, self._gate = 0.0, threading.Lock()
+
+    def wait_turn(self) -> None:
+        if not self.gap:
+            return
+        with self._gate:
+            now = time.monotonic()
+            start = max(now, self._next)
+            self._next = start + self.gap
+        time.sleep(max(0.0, start - now))
+
+
+_LIMITS: dict[str, Limits] = {}
+_LIMITS_LOCK = threading.Lock()
+
+
+def limits_for(endpoint: str, concurrency: int, per_minute: int) -> Limits:
+    with _LIMITS_LOCK:
+        return _LIMITS.setdefault(f"{endpoint}|{concurrency}|{per_minute}", Limits(concurrency, per_minute))
+
+
+def free_memory_mb() -> int | None:
+    try:
+        with open("/proc/meminfo") as f:
+            return next(int(line.split()[1]) // 1024 for line in f if line.startswith("MemAvailable"))
+    except (OSError, StopIteration, ValueError):
+        return None   # not Linux, or unreadable: the check is skipped, never guessed
+
+
 class OpenAICompatible:
     is_mock = False
 
     def __init__(self, base_url: str, model: str, api_key: str = "", timeout: float = 900,
-                 client: httpx.Client | None = None, reasoning_effort: str = "", fast_model: str = ""):
+                 client: httpx.Client | None = None, reasoning_effort: str = "", fast_model: str = "",
+                 max_concurrency: int = 0, requests_per_minute: int = 0, min_free_mb: int = 0):
         self.base_url, self.model, self.reasoning_effort = base_url.rstrip("/"), model, reasoning_effort
         self.fast_model = fast_model or model
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self.client = client or httpx.Client(timeout=timeout, headers=headers)
         self._failures, self._open_until = 0, 0.0
+        self.min_free_mb = min_free_mb
+        self.limits = limits_for(self.base_url, max_concurrency or (4 if self.is_external else 1), requests_per_minute)
+        self.plain_json = False   # set when the endpoint refuses response_format; the schema then goes in the prompt
 
     @property
     def name(self) -> str:
@@ -71,18 +114,29 @@ class OpenAICompatible:
     def _post(self, payload: dict) -> dict:
         if time.monotonic() < self._open_until:
             raise LLMError("provider circuit is open after repeated failures; try again shortly")
+        if not self.is_external and self.min_free_mb and (free := free_memory_mb()) is not None and free < self.min_free_mb:
+            # Better to stop at a checkpoint than to have the machine kill the model server, or the application, mid-call.
+            raise LLMError(f"not enough free memory for a local model call ({free} MB free, {self.min_free_mb} MB required); "
+                           "free memory or unload the model (ollama stop <model>) and resume the proceeding")
         last: Exception | None = None
         for attempt in range(3):
+            wait = min(2 ** attempt, 8)
             try:
-                r = self.client.post(f"{self.base_url}/chat/completions", json=payload)
+                with self.limits.slots:        # bounded concurrency, shared across proceedings
+                    self.limits.wait_turn()    # and the provider's request rate
+                    r = self.client.post(f"{self.base_url}/chat/completions", json=payload)
+                if r.status_code == 400 and "response_format" in payload and not self.plain_json:
+                    self.plain_json = True     # this endpoint does not take a JSON schema: say so to complete(), which re-asks
+                    raise LLMError("response_format refused")
                 if r.status_code in (429, 500, 502, 503, 504):
+                    wait = min(float(r.headers.get("retry-after", wait) or wait), 60) if r.status_code == 429 else wait
                     raise httpx.HTTPStatusError(f"HTTP {r.status_code}", request=r.request, response=r)
                 r.raise_for_status()
                 self._failures = 0
                 return r.json()
             except (httpx.HTTPError, ValueError) as exc:
                 last = exc
-                time.sleep(min(2 ** attempt, 8))
+                time.sleep(wait)
         self._failures += 1
         if self._failures >= 3:
             self._open_until = time.monotonic() + 60
@@ -91,17 +145,22 @@ class OpenAICompatible:
     def complete(self, *, agent: str, system: str, user: str, schema: type[BaseModel],
                  context: dict | None = None, max_tokens: int = 2000, tier: str = "main") -> tuple[BaseModel, Usage]:
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-        usage, started = Usage(), time.monotonic()
+        usage, started = Usage(model=self.fast_model if tier == "fast" else self.model), time.monotonic()
         for _ in range(3):  # initial try + two repairs
-            payload = {
-                "model": self.fast_model if tier == "fast" else self.model, "messages": messages,
-                "temperature": 0.2, "max_tokens": max_tokens,
-                "response_format": {"type": "json_schema", "json_schema": {
-                    "name": schema.__name__, "schema": schema.model_json_schema()}},
-            }
+            payload = {"model": usage.model, "messages": messages, "temperature": 0.2, "max_tokens": max_tokens}
+            if self.plain_json:
+                payload["messages"] = [*messages, {"role": "user", "content": "Reply with one JSON object that matches this JSON schema "
+                                                   "exactly, and nothing else:\n" + json.dumps(schema.model_json_schema())[:6000]}]
+            else:
+                payload["response_format"] = {"type": "json_schema", "json_schema": {"name": schema.__name__, "schema": schema.model_json_schema()}}
             if self.reasoning_effort:
                 payload["reasoning_effort"] = self.reasoning_effort
-            body = self._post(payload)
+            try:
+                body = self._post(payload)
+            except LLMError as exc:
+                if str(exc) != "response_format refused":
+                    raise
+                continue   # same question again, schema in the prompt this time
             u = body.get("usage") or {}
             usage.prompt_tokens += u.get("prompt_tokens", 0)
             usage.completion_tokens += u.get("completion_tokens", 0)
@@ -139,14 +198,26 @@ def get_provider():
     s = get_settings()
     if s.llm_provider == "mock":
         return MockProvider()
-    if s.llm_provider in ("ollama", "openai_compatible"):
+    if s.llm_provider in ("ollama", "openai_compatible", "nvidia"):
         effort = s.llm_reasoning_effort or ("none" if s.llm_provider == "ollama" else "")
-        provider = OpenAICompatible(s.llm_base_url, s.llm_model, s.llm_api_key, reasoning_effort=effort,
-                                    fast_model=s.llm_model_fast)
+        base, key, model, fast = s.llm_base_url, s.llm_api_key, s.llm_model, s.llm_model_fast
+        if s.llm_provider == "nvidia":
+            # Hosted NVIDIA endpoint. The key comes from the environment only (NGJ_LLM_API_KEY or NVIDIA_API_KEY); it is
+            # never written to a file by this code and never logged. The larger model does the reasoning, the smaller
+            # one the reading and structuring. If either is unavailable the run fails: nothing is swapped in for it.
+            base = base if "localhost" not in base else "https://integrate.api.nvidia.com/v1"
+            key = key or os.environ.get("NVIDIA_API_KEY", "")
+            model = model or "nvidia/nemotron-3.5-super-vl-120b-a12b"
+            fast = fast or "nvidia/nemotron-3.5-lightning-30b-a3b"
+            if not key:
+                raise LLMError("NGJ_LLM_PROVIDER=nvidia needs NGJ_LLM_API_KEY or NVIDIA_API_KEY in the environment")
+        provider = OpenAICompatible(base, model, key, reasoning_effort=effort, fast_model=fast, timeout=s.llm_timeout_seconds,
+                                    max_concurrency=s.llm_max_concurrency, requests_per_minute=s.llm_requests_per_minute,
+                                    min_free_mb=s.llm_min_free_mb)
         try:
             available = provider.models()
         except (httpx.HTTPError, ValueError, KeyError) as exc:  # unreachable provider must fail the run, not strand it
-            raise LLMError(f"cannot reach the model provider at {s.llm_base_url}: {type(exc).__name__}") from exc
+            raise LLMError(f"cannot reach the model provider at {base}: {type(exc).__name__}") from exc
         if not available:
             raise LLMError("the configured provider lists no models")
         if not provider.model:
