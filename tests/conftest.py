@@ -45,8 +45,10 @@ def session():
 @pytest.fixture(autouse=True)
 def _no_rate_limit():
     from ngj_api.auth import _limit
+    from ngj_api.proceedings import _start_limit
 
     _limit.hits.clear()
+    _start_limit.hits.clear()
 
 
 @pytest.fixture

@@ -14,7 +14,7 @@ from ngj.evidence_engine.models import Evidence
 from ngj.orchestration import report as reports
 from ngj.orchestration.runner import ALWAYS_ON, FINAL, MODES, Ctx, advance, stages_for
 from ngj.security import audit
-from ngj.security.auth import SIDE_OF_ROLE, current_user, membership
+from ngj.security.auth import SIDE_OF_ROLE, RateLimit, current_user, membership
 from ngj.shared.db import SessionLocal, get_session
 
 router = APIRouter(tags=["proceedings"])
@@ -60,7 +60,10 @@ def modes():
     return {"modes": MODES, "always_on": ALWAYS_ON}
 
 
-@router.post("/cases/{case_id}/proceedings", status_code=202)
+_start_limit = RateLimit(limit=30, window_seconds=3600)  # each run costs model time: cap starts per address
+
+
+@router.post("/cases/{case_id}/proceedings", status_code=202, dependencies=[Depends(_start_limit)])
 def start(case_id: str, body: Start, tasks: BackgroundTasks, user: User = Depends(current_user),
           session: Session = Depends(get_session)):
     membership(session, case_id, user, PARTIES)
@@ -299,7 +302,7 @@ def replay_list(_: User = Depends(current_user), session: Session = Depends(get_
     return out
 
 
-@router.post("/replay/{key}", status_code=202)
+@router.post("/replay/{key}", status_code=202, dependencies=[Depends(_start_limit)])
 def replay_start(key: str, tasks: BackgroundTasks, user: User = Depends(current_user),
                  session: Session = Depends(get_session)):
     from ngj.replay.engine import packets, start
