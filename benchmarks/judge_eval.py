@@ -37,7 +37,6 @@ from ngj.shared.db import SessionLocal
 from ngj_api.auth import _limit
 from ngj_api.main import app
 
-
 COMMIT = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
 
 
