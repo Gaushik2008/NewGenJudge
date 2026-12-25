@@ -18,7 +18,7 @@ from ngj.agents import prompts
 from ngj.agents.contexts import View, build_view, render
 from ngj.agents.provider import BudgetExceeded, LLMError, get_provider
 from ngj.cases.models import Case, Submission, now
-from ngj.debate_engine import attribution, levels, support
+from ngj.debate_engine import attribution, levels, support, verify
 from ngj.debate_engine import schemas as S
 from ngj.debate_engine.models import Argument, Proceeding, ProceedingEvent
 from ngj.debate_engine.validate import Corpus, check
@@ -29,6 +29,7 @@ from ngj.legal_engine.search import tokens
 from ngj.orchestration.research import research
 from ngj.precedent_engine.models import Judgment, JudgmentPage, JudgmentParagraph
 from ngj.security import audit
+from ngj.shared.config import get_settings
 from ngj.temporal_engine import engine as temporal
 
 DEFAULTS = {"max_rounds": 2, "token_budget": 250_000, "skip_human": False, "label_swap_test": True}
@@ -123,7 +124,9 @@ class Ctx:
         # Reading and question-framing go to the fast model when one is configured; argument and judgment never do.
         # Reading and structuring go to the smaller model. Framing the issues and their elements is legal reasoning (a
         # mis-framed element caused a wrong finding), so it stays with the main model, like advocacy, assessment and review.
-        tier = "fast" if agent in ("Investigator", "CrossExaminer") else "main"
+        # Whom a fact favours and whether a document supports a claim are read by the smaller model, which makes them a
+        # different model's reading from the advocate's or judge's; the second, independent evidence reading is the main model's.
+        tier = "fast" if agent in ("Investigator", "CrossExaminer", "FactAttributionVerifier", "EvidenceVerifier") else "main"
         return {"agent": agent, "system": system, "user": user, "schema": schema, "context": context, "tier": tier}
 
     def ask_many(self, jobs: list[dict]) -> list:
@@ -152,6 +155,23 @@ class Ctx:
 
     def ask(self, agent, system, user, schema, context):
         return self.ask_many([self._job(agent, system, user, schema, context)])[0]
+
+    def supported(self, claim: str, reasoning: str, evidence_ids: list[int], opposing_ids: list[int]) -> dict:
+        """Whether the cited documents back the claim: by rule, and with a hosted model also by meaning (debate_engine/verify.py).
+        A local model is not asked unless NGJ_SEMANTIC_SUPPORT=on: on a CPU each reading costs minutes."""
+        cited, opposing = self.evidence_rows(evidence_ids), self.evidence_rows(opposing_ids)
+        mode = get_settings().semantic_support
+        if mode == "off" or (mode == "auto" and not self.llm.is_external):
+            return support.assess(claim, reasoning, cited, opposing)
+
+        def read(user: str, second: bool):
+            try:
+                return self.ask("EvidenceReviewer" if second else "EvidenceVerifier", verify.SYSTEM, user, verify.Reading, {})
+            except BudgetExceeded:
+                raise
+            except LLMError:
+                return None     # no reading: the rule result stands, nothing is accepted on a failed call
+        return verify.verify(claim, reasoning, cited, opposing, read)
 
     # ---- storing checked arguments ------------------------------------------------------
     def reject(self, agent: str, what: str, problems: list[str]) -> None:
@@ -183,11 +203,12 @@ class Ctx:
             setattr(point, field, cleaned)
             problems += bad_dates
         # Existence is settled above; now whether the cited material backs the claim.
-        sup = support.assess(point.claim, point.reasoning, self.evidence_rows(point.evidence_ids),
-                             self.evidence_rows(point.opposing_evidence_ids))
-        if sup["level"] == "not_shown" and point.basis == "evidence":
+        sup = self.supported(point.claim, point.reasoning, point.evidence_ids, point.opposing_evidence_ids)
+        unbacked = sup["classification"] in ("insufficient_evidence", "contradicted") if sup.get("method") == "hybrid" else sup["level"] == "not_shown"
+        if unbacked and point.basis == "evidence":
             point.basis = "allegation"
-            problems.append("cited evidence does not appear to address the claim; reclassified as an allegation")
+            problems.append("cited evidence does not appear to address the claim; reclassified as an allegation" if sup["level"] == "not_shown"
+                            else f"the cited evidence was read as {sup['classification'].replace('_', ' ')}; reclassified as an allegation")
         problems += [f"support check: {f}" for f in sup["flags"]]
         if point.basis == "law" and not point.statutes and not point.judgments:
             point.basis = "inference"

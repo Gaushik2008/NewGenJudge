@@ -96,6 +96,7 @@ class OpenAICompatible:
         self._failures, self._open_until = 0, 0.0
         self.min_free_mb, self.unload_wait = min_free_mb, 3.0
         self.limits = limits_for(self.base_url, max_concurrency or (4 if self.is_external else 1), requests_per_minute)
+        self.deep_agents, self.deep_effort = frozenset(), ""   # agents given their own reasoning effort (NGJ_LLM_DEEP_AGENTS)
         self.plain_json = False   # set when the endpoint refuses response_format; the schema then goes in the prompt
 
     @property
@@ -155,15 +156,19 @@ class OpenAICompatible:
                  context: dict | None = None, max_tokens: int = 2000, tier: str = "main") -> tuple[BaseModel, Usage]:
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         usage, started = Usage(model=self.fast_model if tier == "fast" else self.model), time.monotonic()
+        # Hosted reasoning models spend output tokens on hidden reasoning before the answer (seen: 400 to 950 on a two-line
+        # question, and an empty answer when the limit ran out first), so they get headroom on top of the answer's own limit.
+        budget = max_tokens + 4000 if self.is_external else max_tokens
         for _ in range(3):  # initial try + two repairs
-            payload = {"model": usage.model, "messages": messages, "temperature": 0.2, "max_tokens": max_tokens}
+            payload = {"model": usage.model, "messages": messages, "temperature": 0.2, "max_tokens": budget}
             if self.plain_json:
                 payload["messages"] = [*messages, {"role": "user", "content": "Reply with one JSON object that matches this JSON schema "
                                                    "exactly, and nothing else:\n" + json.dumps(schema.model_json_schema())[:6000]}]
             else:
                 payload["response_format"] = {"type": "json_schema", "json_schema": {"name": schema.__name__, "schema": schema.model_json_schema()}}
-            if self.reasoning_effort:
-                payload["reasoning_effort"] = self.reasoning_effort
+            effort = self.deep_effort if agent in self.deep_agents else self.reasoning_effort
+            if effort:
+                payload["reasoning_effort"] = effort
             try:
                 body = self._post(payload)
             except LLMError as exc:
@@ -174,6 +179,10 @@ class OpenAICompatible:
             usage.prompt_tokens += u.get("prompt_tokens", 0)
             usage.completion_tokens += u.get("completion_tokens", 0)
             content = body["choices"][0]["message"].get("content") or ""
+            if body["choices"][0].get("finish_reason") == "length":
+                usage.repairs += 1
+                budget = min(budget * 2, 32000)     # cut off mid-answer: the same question again with more room
+                continue
             try:
                 result = schema.model_validate(parse_json_object(content))
                 usage.seconds = time.monotonic() - started
@@ -208,7 +217,11 @@ def get_provider():
     if s.llm_provider == "mock":
         return MockProvider()
     if s.llm_provider in ("ollama", "openai_compatible", "nvidia"):
-        effort = s.llm_reasoning_effort or ("none" if s.llm_provider == "ollama" else "")
+        # nvidia: traced on one express case, the larger model spent 6,000 to 8,000 hidden reasoning tokens on every call at
+        # the endpoint's default effort and at "low" alike (75 to 120 s a call, answers cut off at the limit); with "none" the
+        # same calls take seconds. "none" is also how the local model runs, so the two are compared like for like. Set
+        # NGJ_LLM_REASONING_EFFORT to change it.
+        effort = s.llm_reasoning_effort or ("none" if s.llm_provider in ("ollama", "nvidia") else "")
         base, key, model, fast = s.llm_base_url, s.llm_api_key, s.llm_model, s.llm_model_fast
         if s.llm_provider == "nvidia":
             # Hosted NVIDIA endpoint. The key comes from the environment only (NGJ_LLM_API_KEY or NVIDIA_API_KEY); it is
@@ -223,6 +236,7 @@ def get_provider():
         provider = OpenAICompatible(base, model, key, reasoning_effort=effort, fast_model=fast, timeout=s.llm_timeout_seconds,
                                     max_concurrency=s.llm_max_concurrency, requests_per_minute=s.llm_requests_per_minute,
                                     min_free_mb=s.llm_min_free_mb)
+        provider.deep_agents, provider.deep_effort = frozenset(x.strip() for x in s.llm_deep_agents.split(",") if x.strip()), s.llm_deep_effort
         try:
             available = provider.models()
         except (httpx.HTTPError, ValueError, KeyError) as exc:  # unreachable provider must fail the run, not strand it

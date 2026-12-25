@@ -95,3 +95,17 @@ def test_the_hosted_preset_takes_its_key_from_the_environment_and_fails_without_
     monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
     with pytest.raises(P.LLMError, match="needs NGJ_LLM_API_KEY or NVIDIA_API_KEY"):
         P.get_provider()
+
+
+def test_an_answer_cut_off_by_the_token_limit_is_asked_again_with_more_room():
+    sent = []
+
+    def handler(request):
+        import json
+        sent.append(json.loads(request.content)["max_tokens"])
+        if len(sent) == 1:
+            return httpx.Response(200, json={"choices": [{"message": {"content": '{"answ'}, "finish_reason": "length"}], "usage": {}})
+        return ok()
+    hosted = P.OpenAICompatible("https://example.org/v1", "m", client=client(handler))
+    out, usage = hosted.complete(agent="x", system="s", user="u", schema=Out, max_tokens=500)
+    assert out.answer == "x" and sent == [4500, 9000] and usage.repairs == 1

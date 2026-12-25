@@ -20,11 +20,16 @@ class Settings(BaseSettings):
     # Sent as `reasoning_effort` when set. "none" stops thinking models spending the whole output
     # budget on hidden reasoning; defaults to "none" for the ollama provider.
     llm_reasoning_effort: str = ""
+    # Agents that reason before answering while the rest do not, e.g. "NeutralJudge,ReviewJudge" with effort "low".
+    llm_deep_agents: str = ""
+    llm_deep_effort: str = "low"
     # Shared limits on calls to one endpoint, across every proceeding in the process. 0 means "choose": one call at a
     # time for a model on this machine (two 16k contexts at once exhausted a 15 GB machine), four for a hosted endpoint.
     llm_max_concurrency: int = 0
     llm_requests_per_minute: int = 0   # 0 = no limit; set it to the provider's quota
     llm_timeout_seconds: float = 900
+    # Evidence support read by a model as well as by rule: auto = with a hosted model only, on, off.
+    semantic_support: str = "auto"
     # A local call is refused, and the proceeding halts at its checkpoint, when less memory than this is free.
     llm_min_free_mb: int = 1500
 

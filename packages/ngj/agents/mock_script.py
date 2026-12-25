@@ -145,4 +145,6 @@ def default_script(agent: str, schema, ctx: dict) -> dict:
     if name == "Review":
         return {"outcome": "more_evidence_required" if ctx.get("new_evidence") else "maintained",
                 "reasons": ["[MOCK] Fixed rule: maintained unless new evidence was offered."], "changed_findings": []}
+    if name == "Reading":    # the mock cannot read: it never calls a claim supported
+        return {"classification": "requires_human_review", "uncertainty": "[MOCK] no semantic reading was made"}
     raise KeyError(f"mock has no script for {name}")

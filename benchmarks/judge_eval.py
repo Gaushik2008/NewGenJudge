@@ -75,7 +75,8 @@ def main() -> None:
                    "verdict": score(case["expected"]["direction"], [f["state"] for f in findings]) if p.status == "completed" else "run_failed",
                    "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commit": COMMIT,
                    # which arm of benchmarks/model_matrix.sh this is, and the model used for reading and structuring
-                   "config": os.environ.get("NGJ_EVAL_CONFIG", ""), "fast_model": os.environ.get("NGJ_LLM_MODEL_FAST", ""), **m,
+                   "config": os.environ.get("NGJ_EVAL_CONFIG", ""), "fast_model": os.environ.get("NGJ_LLM_MODEL_FAST", ""),
+                   "reasoning": os.environ.get("NGJ_LLM_DEEP_AGENTS", ""), **m,
                    "findings_detail": [{"issue": f["issue_id"], "state": f["state"], "evidence": f["evidence_ids"], "guards": f.get("guards", []),
                                         "reasoning": f["reasoning"][:400]} for f in findings]}
         with out.open("a") as f:
