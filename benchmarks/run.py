@@ -19,6 +19,8 @@ from pathlib import Path
 
 _tmp = tempfile.mkdtemp(prefix="ngj-bench-")
 os.environ["NGJ_DATABASE_URL"] = f"sqlite:///{_tmp}/bench.db"
+os.environ["NGJ_MALWARE_SCAN"] = "false"  # ClamAV takes ~10 s a file; the scanner is not what is measured here
+os.environ["NGJ_STORAGE_DIR"] = f"{_tmp}/storage"
 for p in ("packages", "apps/api", "apps/worker"):
     sys.path.insert(0, p)
 
@@ -172,10 +174,12 @@ def pipeline_mock() -> dict:
     from ngj.agents.provider import MockProvider
     from ngj.debate_engine.models import Argument, Proceeding
     from ngj.orchestration.runner import advance
+    from ngj_api.auth import _limit
     from ngj_api.main import app
     client, rows = TestClient(app), []
     for path in sorted(Path("benchmarks/demos").glob("*.json")):
         for mode in ("express", "standard", "comprehensive"):
+            _limit.hits.clear()  # thirty sign-ups from one address would trip the login rate limit
             cid, _ = demo.build(client, json.loads(path.read_text()))
             with SessionLocal() as s:
                 p = Proceeding(case_id=cid, kind="trial", options={"skip_human": True, "mode": mode})
@@ -243,6 +247,40 @@ def markdown(r: dict) -> str:
               f"Caveat: {sg['caveat']}", ""]
     if sg["misclassified"]:
         lines += ["Misclassified:"] + [f"- expected {m['expected']}, got {m['got']}: {m['text']}" for m in sg["misclassified"]] + [""]
+    t, es, pm = r["temporal"], r["evidence_support"], r["pipeline_mock"]
+    lines += ["## Temporal reasoning (deterministic)", "", (f"{t['scenarios']} frozen scenarios: {t['by_kind']}. Result: **{t['result']}** "
+              "(the file also holds two non-scenario tests). The set includes the date a real model invented during development."), "",
+              "## Evidence support checks (deterministic)", "",
+              (f"{es['items']} hand-labelled claim/document pairs. Exact match with the labels: **{es['exact_match']} of {es['items']}**. "
+              f"Supported claims wrongly flagged: {es['supported_claims_wrongly_flagged']} of {es['supported_claims']}."), "",
+              "| Problem kind | TP | FP | FN | Precision | Recall |", "|---|---:|---:|---:|---:|---:|"]
+    lines += [f"| {k} | {v['tp']} | {v['fp']} | {v['fn']} | {v['precision']} | {v['recall']} |" for k, v in es["per_kind"].items()]
+    lines += ["", "Failures:"] + [f"- {f['id']}: expected {f['expected']}, got {f['got']}: {f['claim']}" for f in es["failures"]]
+    lines += ["", f"Caveat: {es['caveat']}", "",
+              "## Pipeline mechanics (mock provider)", "",
+              (f"Provider: {pm['provider']}. {pm['completed']} of {pm['runs']} runs completed (5 synthetic scenarios × 3 modes). "
+              f"Model calls by mode: {pm['calls_by_mode']}."), "",
+              f"- Every stored argument carries a support record: {pm['every_argument_has_a_support_record']}",
+              f"- Every challenge received an answer: {pm['every_challenge_answered']}",
+              f"- Procedural fairness checks all passed: {pm['procedural_checks_all_passed']}",
+              f"- Label-swap inconsistencies: {pm['label_swap_inconsistencies']}",
+              f"- The no-evidence scenario abstains in every mode: {pm['insufficient_evidence_scenario_abstains_in_every_mode']}", "",
+              "These show the plumbing behaves as designed. The mock does no reasoning, so they say nothing about quality.", ""]
+    abl = Path("benchmarks/results/ablation.jsonl")
+    if abl.exists():
+        rows = [json.loads(line) for line in abl.read_text().splitlines()]
+        lines += ["## Real model: ablation rows recorded so far", "",
+                  ("From `benchmarks/ablation.py`. One run per arm; **too few to support any conclusion** about whether adversarial "
+                  "reasoning helps. Shown so the numbers are on the record."), "",
+                  "| Arm | Model | Calls | Wall s | Tokens | Findings taking a side | Abstaining | Findings citing evidence | Arguments | With evidence | Downgraded | Dates struck | References refused | Support flags |",
+                  "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        lines += [f"| {x['arm']} | {x['model']} | {x['model_calls']} | {x['wall_seconds']} | {x['tokens']} | {x['findings_taking_a_side']} | "
+                  f"{x['findings_abstaining']} | {x['findings_citing_evidence']} | {x['arguments_stored']} | {x['arguments_with_evidence']} | "
+                  f"{x['arguments_downgraded']} | {x['invented_dates_struck']} | {x['references_refused']} | {x['support_flags']} |" for x in rows]
+        lines += ["", "The full comprehensive real-model proceeding is reported separately in REAL_MODEL_RUN.md; latency by mode in PERFORMANCE_REPORT.md.", ""]
+    lines += ["## Not measured", "",
+              ("Citation applicability, reasoning quality, contradiction detection on real case material, fairness across cases, "
+              "historical replay performance with a real model, hosted-provider latency and cost. See EVALUATION_METHODOLOGY.md."), ""]
     return "\n".join(lines)
 
 

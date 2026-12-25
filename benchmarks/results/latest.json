@@ -1,9 +1,10 @@
 {
- "commit": "ed1172db21e5661d42e1b4a8937bdd17dff03689",
+ "commit": "c6f7efdf402a9f195cb07a520ad34a3ff7544c60",
  "uncommitted_changes": true,
  "seed": 20261225,
  "corpus": {
   "acts": 20,
+  "constitutional_articles": 13,
   "provisions": 1817,
   "judgments": 20
  },
@@ -92,8 +93,374 @@
   "outstanding_principal_exact": 5000,
   "method": "Seeded random inputs checked against exact rational arithmetic computed separately."
  },
+ "temporal": {
+  "dataset": "benchmarks/temporal/scenarios.jsonl (frozen; built by build_scenarios.py with expected values worked out independently of the engine)",
+  "scenarios": 261,
+  "by_kind": {
+   "parse": 132,
+   "convention": 24,
+   "invalid": 9,
+   "two_digit_year": 4,
+   "no_date": 7,
+   "role": 18,
+   "scrub": 22,
+   "limitation": 18,
+   "limitation_future": 1,
+   "eligibility": 6,
+   "commencement": 16,
+   "transitional_evidence_law": 4
+  },
+  "includes_observed_real_model_failure": true,
+  "result": "263 passed in 5.27s",
+  "exit_code": 0
+ },
+ "evidence_support": {
+  "dataset": "benchmarks/support/cases.jsonl (frozen, hand-labelled)",
+  "items": 32,
+  "supported_claims": 10,
+  "supported_claims_wrongly_flagged": 0,
+  "exact_match": 30,
+  "per_kind": {
+   "misquotation": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "selective_quotation": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667
+   },
+   "unsupported_figure": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "citation_does_not_address_claim": {
+    "tp": 6,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.8571,
+    "recall": 1.0,
+    "f1": 0.9231
+   },
+   "disputed_evidence": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "contradictory_evidence": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "failures": [
+   {
+    "id": "S21",
+    "claim": "The rental agreement makes the security deposit \"refundable within 15 days of vacating\" in full.",
+    "expected": [
+     "selective_quotation"
+    ],
+    "got": []
+   },
+   {
+    "id": "S30",
+    "claim": "The warranty promises \"lifetime replacement of the whole machine\" and a refund of Rs. 32,000.",
+    "expected": [
+     "misquotation",
+     "unsupported_figure"
+    ],
+    "got": [
+     "citation_does_not_address_claim",
+     "misquotation",
+     "unsupported_figure"
+    ]
+   }
+  ],
+  "caveat": "Short synthetic claims written by the system's authors. The checks are lexical: they catch citations that plainly do not fit and cannot confirm that a citation is legally sufficient."
+ },
+ "pipeline_mock": {
+  "provider": "mock-extractive-v1 (deterministic; measures plumbing, not reasoning)",
+  "runs": 15,
+  "completed": 15,
+  "calls_by_mode": {
+   "express": [
+    4
+   ],
+   "standard": [
+    8
+   ],
+   "comprehensive": [
+    17,
+    21
+   ]
+  },
+  "every_argument_has_a_support_record": true,
+  "every_challenge_answered": true,
+  "procedural_checks_all_passed": true,
+  "label_swap_inconsistencies": 0,
+  "insufficient_evidence_scenario_abstains_in_every_mode": true,
+  "rows": [
+   {
+    "scenario": "01-freelance-payment",
+    "mode": "express",
+    "status": "completed",
+    "model_calls": 4,
+    "arguments": 4,
+    "arguments_with_a_support_record": 4,
+    "challenges": 0,
+    "challenges_answered": 0,
+    "procedural_checks_passed": null,
+    "label_swap_inconsistent": null,
+    "states": [
+     "a_better_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "01-freelance-payment",
+    "mode": "standard",
+    "status": "completed",
+    "model_calls": 8,
+    "arguments": 12,
+    "arguments_with_a_support_record": 12,
+    "challenges": 4,
+    "challenges_answered": 4,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": null,
+    "states": [
+     "a_better_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "01-freelance-payment",
+    "mode": "comprehensive",
+    "status": "completed",
+    "model_calls": 21,
+    "arguments": 20,
+    "arguments_with_a_support_record": 20,
+    "challenges": 6,
+    "challenges_answered": 6,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": 0,
+    "states": [
+     "a_better_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "02-consumer-refund",
+    "mode": "express",
+    "status": "completed",
+    "model_calls": 4,
+    "arguments": 4,
+    "arguments_with_a_support_record": 4,
+    "challenges": 0,
+    "challenges_answered": 0,
+    "procedural_checks_passed": null,
+    "label_swap_inconsistent": null,
+    "states": [
+     "both_partially_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "02-consumer-refund",
+    "mode": "standard",
+    "status": "completed",
+    "model_calls": 8,
+    "arguments": 12,
+    "arguments_with_a_support_record": 12,
+    "challenges": 4,
+    "challenges_answered": 4,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": null,
+    "states": [
+     "both_partially_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "02-consumer-refund",
+    "mode": "comprehensive",
+    "status": "completed",
+    "model_calls": 21,
+    "arguments": 20,
+    "arguments_with_a_support_record": 20,
+    "challenges": 6,
+    "challenges_answered": 6,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": 0,
+    "states": [
+     "both_partially_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "03-rental-deposit",
+    "mode": "express",
+    "status": "completed",
+    "model_calls": 4,
+    "arguments": 4,
+    "arguments_with_a_support_record": 4,
+    "challenges": 0,
+    "challenges_answered": 0,
+    "procedural_checks_passed": null,
+    "label_swap_inconsistent": null,
+    "states": [
+     "a_better_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "03-rental-deposit",
+    "mode": "standard",
+    "status": "completed",
+    "model_calls": 8,
+    "arguments": 12,
+    "arguments_with_a_support_record": 12,
+    "challenges": 4,
+    "challenges_answered": 4,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": null,
+    "states": [
+     "a_better_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "03-rental-deposit",
+    "mode": "comprehensive",
+    "status": "completed",
+    "model_calls": 21,
+    "arguments": 20,
+    "arguments_with_a_support_record": 20,
+    "challenges": 6,
+    "challenges_answered": 6,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": 0,
+    "states": [
+     "a_better_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "04-commercial-supply",
+    "mode": "express",
+    "status": "completed",
+    "model_calls": 4,
+    "arguments": 4,
+    "arguments_with_a_support_record": 4,
+    "challenges": 0,
+    "challenges_answered": 0,
+    "procedural_checks_passed": null,
+    "label_swap_inconsistent": null,
+    "states": [
+     "a_better_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "04-commercial-supply",
+    "mode": "standard",
+    "status": "completed",
+    "model_calls": 8,
+    "arguments": 12,
+    "arguments_with_a_support_record": 12,
+    "challenges": 4,
+    "challenges_answered": 4,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": null,
+    "states": [
+     "a_better_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "04-commercial-supply",
+    "mode": "comprehensive",
+    "status": "completed",
+    "model_calls": 21,
+    "arguments": 20,
+    "arguments_with_a_support_record": 20,
+    "challenges": 6,
+    "challenges_answered": 6,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": 0,
+    "states": [
+     "a_better_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "08-insufficient-evidence",
+    "mode": "express",
+    "status": "completed",
+    "model_calls": 4,
+    "arguments": 4,
+    "arguments_with_a_support_record": 4,
+    "challenges": 0,
+    "challenges_answered": 0,
+    "procedural_checks_passed": null,
+    "label_swap_inconsistent": null,
+    "states": [
+     "insufficient_evidence"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "08-insufficient-evidence",
+    "mode": "standard",
+    "status": "completed",
+    "model_calls": 8,
+    "arguments": 12,
+    "arguments_with_a_support_record": 12,
+    "challenges": 4,
+    "challenges_answered": 4,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": null,
+    "states": [
+     "insufficient_evidence"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "08-insufficient-evidence",
+    "mode": "comprehensive",
+    "status": "completed",
+    "model_calls": 17,
+    "arguments": 16,
+    "arguments_with_a_support_record": 16,
+    "challenges": 4,
+    "challenges_answered": 4,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": 0,
+    "states": [
+     "insufficient_evidence"
+    ],
+    "report_hash_present": true
+   }
+  ]
+ },
  "automated_tests": {
-  "summary_line": "124 passed in 51.00s",
+  "summary_line": "433 passed in 142.21s (0:02:22)",
   "exit_code": 0
  }
 }
