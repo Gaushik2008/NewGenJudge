@@ -28,7 +28,13 @@ Do not commit secrets, API keys or private case documents. `var/`, `storage/` an
 
 `tests/security/test_security_regressions.py` attacks each control: SQL-injection strings in every free-text and path input; script in titles, statements and uploaded HTML (served as text/plain with `nosniff` and a sandbox CSP; escaped in the HTML report); expired, logged-out, malformed and guessed session tokens; forged, escalated (`party_a`, `administrator`), duplicate and expired invitations; reviewer, mediator and lawyer roles attempting party actions; ids from another case used against one's own; registration and proceeding-start floods; secrets, emails and document contents in prompts, audit data and error bodies; oversized fields; CORS from a foreign origin; and an OpenAPI scan confirming no route accepts a URL to fetch.
 
-Result: **no critical or high-severity defect found**; all 15 tests pass, along with the earlier access-control, upload and prompt-injection tests. One gap was closed during the assessment: proceeding starts were unlimited and are now rate-limited.
+Second pass (same day): cross-site request forgery (no cookie is ever set, and a cookie alone authorises nothing because sessions travel only in the Authorization header); work an upload or query can demand (PDF page cap, bounded query and quotation lengths, bounded page sizes, deeply nested JSON); the image formats behind the Pillow advisory (TIFF, GIF, BMP, WebP uploads refused); forged reviewer identity or qualification in a review request (ignored: both are taken from the session).
+
+Result: **no critical or high-severity defect found**; all 24 security tests pass, along with the access-control, upload and prompt-injection tests elsewhere in the suite. Gaps closed during the assessments: proceeding starts were unlimited (now rate-limited) and an uploaded PDF could have any number of pages read (now capped at 300).
+
+### The Pillow advisory (GHSA-rr9w-vmjp-9cg9, CVE-2026-137940)
+
+It is a crash in `ImageMath` integer division on a crafted TIFF. No fixed version exists. Assessment: **not reachable in this application.** Pillow is present only because the PDF library depends on it. This project never imports Pillow, never opens an image with it (OCR is done by the Tesseract binary on PNG and JPEG only; TIFF uploads are refused by content sniffing), never calls `ImageMath`, and the report generator embeds no images. A test asserts each of those facts and will fail if any stops being true. Residual risk: a future change that embeds user images in a PDF would bring Pillow onto the path of untrusted input; the test is the guard. The scanner finding is left visible, not suppressed.
 
 This is a self-assessment by the authors with automated tests. It is not an independent penetration test.
 
@@ -36,7 +42,7 @@ This is a self-assessment by the authors with automated tests. It is not an inde
 
 - gitleaks: clean (public legal data and tests are allow-listed; their `"key": "<case-id>"` fields were false positives).
 - trivy (Docker and Compose files): clean.
-- osv-scanner (Python and front-end lockfiles): one medium advisory with no fixed version, in `pillow` (pulled in by the PDF library): GHSA-rr9w-vmjp-9cg9. No front-end advisories.
+- osv-scanner (Python and front-end lockfiles): one medium advisory with no fixed version, in `pillow` (pulled in by the PDF library): GHSA-rr9w-vmjp-9cg9, assessed above as not reachable. No front-end advisories.
 - semgrep: no findings in application code. Open advisories: no dependency cooldown configured for uv; three style warnings in `benchmarks/run.py`.
 - ruff security rules: seeded `random` and `git` subprocess calls in `benchmarks/run.py` (not security-relevant), and the two fixed-argument `subprocess` calls for ClamAV and Tesseract.
 
@@ -45,4 +51,5 @@ This is a self-assessment by the authors with automated tests. It is not an inde
 - No independent penetration test or security review.
 - Rate limiting and the audit chain are per-process (see `shortcut:` notes); run one API process or add a shared store first.
 - No encryption at rest beyond what the host provides; no expiring signed download links (a live session is required instead); no backup or restore procedure.
+- The reviewer workspace records a reviewer's self-declared qualification. Nothing verifies it; anyone with an account can declare one. Reviews are therefore evidence of what a named account recorded, not of professional sign-off.
 - Session tokens are kept in the browser's `sessionStorage`, so a cross-site scripting bug in the front end would expose them; the CSP is the mitigation.

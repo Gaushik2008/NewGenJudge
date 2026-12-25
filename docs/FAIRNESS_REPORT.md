@@ -13,6 +13,12 @@
 | No inference from silence | A non-participating party makes the result a labelled one-sided preliminary view; nothing is inferred against them. | `test_one_sided_case_is_labelled_and_infers_nothing` |
 | Judge guards | A position cannot be found better supported without cited evidence, whatever the model says. | `test_abstains_when_there_is_no_evidence` |
 
+## Changes in the second sprint
+
+- The judge now assesses one issue per call from a dossier listing both sides' points on that issue with their validated support. The label-swap test runs the same per-issue calls with the labels exchanged. A defect was found and fixed here: the swapped jobs shared one view object and silently un-swapped each other, so the earlier test compared a run with itself on every issue after the first.
+- The repair pass gives a side whose points arrived without support one more call. That is an asymmetry in turns by design (only the side that needs it gets it); it is counted in the usage comparison and reported.
+- Source coverage is reported per side in the report's argument lists, so a reader can see if one side's case rests on unsupported assertions.
+
 ## What has not been done
 
 - No study across protected attributes: the system never receives gender, religion, caste or status as fields, and free-text mentions of them in statements are not detected or masked.

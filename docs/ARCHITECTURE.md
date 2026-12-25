@@ -31,13 +31,25 @@ apps/web  (React, Vite)  ──/api──▶  apps/api (FastAPI)  ──▶  Pos
 2. **Existence** (`debate_engine/validate.py`): evidence ids, provisions, judgments and pages must exist and be citable; prose citations must resolve.
 3. **Support and time** (`debate_engine/support.py`, `temporal_engine/engine.py`): quoted words must be in the cited document; a quotation that stops before a qualifier is flagged; figures must be in the cited document; the claim must share distinctive words with what it cites; a cited report page must relate to the point; every date must be a date found in the record. Failures downgrade the point (evidence → allegation, law → inference), strike the date, and are logged in the report.
 
+## How an argument is built (evidence first)
+
+1. Issues are framed; each advocate retrieves law separately.
+2. Each call shows the advocate, for every document, the opening lines plus the sentences closest to the issue (the full document is in the inspector), the verified dates, and an outline of the debate with full text only for the points it must answer.
+3. The advocate returns points. A document it named only in the sentence ("the email (id=3)") is recovered as a citation if it exists and is citable.
+4. Points that still cite nothing go back once ("repair") with the documents and law, to be given a real reference or marked unsupported. The system attaches nothing itself.
+5. Every reference is validated (existence, paragraph, quotation), then checked for support, then given its five verification levels (`debate_engine/levels.py`).
+6. Unsupported points are kept as allegations or inferences and are never treated as established.
+7. The judge assesses each issue in its own call from a dossier of that issue; the recommendation is composed by rule from the findings.
+
+Source coverage = supported material assertions / all material assertions, computed per proceeding (`orchestration/report.py`).
+
 ## Execution modes
 
 | Mode | Model calls | Stages |
 |---|---|---|
-| express | 4 | intake, jurisdiction, facts (by rule), issues, research, openings, judge, report |
-| standard | 8 | express + one debate round + procedural fairness checks |
-| comprehensive | 17–21 | everything: model fact extraction, cross-examination, up to four rounds, ReverseTrial, closings, stress test, label-swap test, independent review |
+| express | 3 + one per issue (+ up to 2 repairs) | intake, jurisdiction, facts (by rule), issues, research, openings, judge, report |
+| standard | 7 + one per issue (+ repairs) | express + one debate round + procedural fairness checks |
+| comprehensive | about 20–30 | everything: model fact extraction, cross-examination, up to four rounds, ReverseTrial, closings, stress test, label-swap test, independent review |
 
 The checks in the three layers above, masking, consent and the judge guards are identical in every mode (`ALWAYS_ON` in `orchestration/runner.py`; a test runs the fabrication attack in express mode). `GET /modes` lists what each mode omits and the same list is printed on the report. A fourth arm, `baseline` (one model with retrieval, no advocates), exists only for ablation.
 
