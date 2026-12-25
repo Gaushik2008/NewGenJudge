@@ -101,9 +101,9 @@ def statute_citations(session) -> dict:
 
 def case_citations(session) -> dict:
     js = session.scalars(select(Judgment)).all()
-    real = [j.citation for j in js] + [j.neutral_citation for j in js]
+    real = [c for j in js for c in (j.citation, j.neutral_citation) if c]   # High Court copies carry neither
     ok = sum(find_by_citation(session, c) is not None and find_by_citation(session, c).key == j.key
-             for j in js for c in (j.citation, j.neutral_citation))
+             for j in js for c in (j.citation, j.neutral_citation) if c)
     fake = [f"[{y}] {v} SCR {p}" for y in (2031, 2040, 2055) for v in (1, 2, 3) for p in (5, 77, 913)] + \
            [f"{y} INSC {n}" for y in (2031, 2040) for n in (4, 99999)]
     wrong = sum(find_by_citation(session, c) is not None for c in fake)
@@ -148,8 +148,11 @@ def evidence_support() -> dict:
     return {"held_out": evaluate.run("cases-test.jsonl"), "original": evaluate.run("cases.jsonl"), "fresh": evaluate.run("cases-v2.jsonl"),
             "protocol": "Three sets. cases.jsonl and cases-test.jsonl are development sets: every mismatch in them was read and the rules "
                         "were changed in response (cases-test.jsonl stood at 57 of 69 before). cases-v2.jsonl (52 claims on nine new "
-                        "documents, labelled with one of six support classes) was written before those rule changes, scored once "
-                        "afterwards, and not used to change anything: it is the only figure here that measures unseen claims. All three "
+                        "documents, labelled with one of six support classes) was written before those rule changes and scored once "
+                        "afterwards: **41 of 52, with 5 of 35 unsupported claims accepted. That first score is the only measurement of "
+                        "unseen claims.** Rules were then changed again because the demonstration case exposed three false rejections "
+                        "(a clause split at \"Rs.\", an exemption read as a contradiction, a duration read as a count); the figure below "
+                        "is the set's score after those changes and is a development figure. All three "
                         "were written and labelled by the system's authors; no independent annotator has reviewed any label.",
             "caveat": "Short synthetic claims. The checks are lexical and rule-based: they catch claims that plainly misstate a "
                       "document and cannot confirm that a citation is legally sufficient. Targets of 95% and 98%: not met on unseen claims."}

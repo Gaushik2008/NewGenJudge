@@ -91,3 +91,18 @@ def test_a_claim_that_states_the_condition_is_not_flagged_for_omitting_it():
     lease = {1: {"stance": "admitted", "text": "Security deposit Rs. 60,000, refundable within 15 days of vacating, less unpaid rent and the cost of repairs."}}
     assert "condition_omitted" not in support.assess("Unpaid rent may be deducted from the refundable security deposit.", "", lease)["kinds"]
     assert "condition_omitted" in support.assess("The security deposit is refundable within 15 days of vacating.", "", lease)["kinds"]
+
+
+def test_a_real_contract_clause_exemptions_figures_and_clause_scope():
+    """Found on the demonstration case: each of these was wrongly rejected before."""
+    contract = {1: {"stance": "admitted", "text": "Clause 7: For each day of delay the Supplier shall pay the Buyer Rs. 12,500 as agreed damages. "
+                                                  "Clause 11: Neither party is liable for delay caused by strikes, provided it gives written notice within 7 days."}}
+    notice = {1: {"stance": "admitted", "text": "The landlord is called upon to refund the security deposit of Rs. 1,50,000 within 15 days, failing which proceedings will be filed."}}
+
+    def c(claim, docs):
+        return support.assess(claim, "", docs)["classification"]
+    assert c("The agreement excuses delay caused by strikes.", contract) == "partially_supported"          # true, but the notice condition is left out
+    assert c("The agreement fixes Rs 12,500 a day for delay, so Rs 2,50,000 is due for 20 days.", contract) == "directly_supported"
+    assert c("The supplier is liable for delay caused by strikes.", contract) == "contradicted"
+    assert c("The agreed damages come to Rs 4,00,000 under the agreement for delay.", contract) != "directly_supported"
+    assert "negation_mismatch" not in support.assess("The security deposit was Rs. 1,50,000.", "", notice)["kinds"]   # "failing which" is another clause

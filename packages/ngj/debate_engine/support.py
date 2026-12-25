@@ -87,7 +87,7 @@ def distinctive(text: str) -> set[str]:
     return {t for t in tokens(text) if len(t) > 3 and t not in _GENERIC and not t.isdigit()}
 
 
-_NEG = re.compile(r"\b(not|no|never|neither|nor|none|cannot|without|refus\w+|fail\w+|den(y|ied|ies)|reject\w+|n't|outside|exclud\w+)\b", re.IGNORECASE)
+_NEG = re.compile(r"\b(not|no|never|neither|nor|none|cannot|without|refus\w+|fail\w+|den(y|ied|ies)|reject\w+|n't|outside|exclud\w+|excus\w+|exempt\w*|reliev\w+)\b", re.IGNORECASE)
 _COND = re.compile(r"\b(if|provided|unless|only after|only if|subject to|on condition|conditional|less (unpaid|the)|until|once)\b", re.IGNORECASE)
 _HEDGE = re.compile(r"\b(may|might|possibl[ey]|about|approximately|around|perhaps|tentativ\w+|discuss\w+|propos\w+|could)\b", re.IGNORECASE)
 _CATEGORICAL = re.compile(r"\b(agreed|promised|confirmed|undertook|guaranteed|committed|will|would deliver|settled)\b", re.IGNORECASE)
@@ -98,10 +98,11 @@ _INFER = re.compile(r"\b(must have|must be|clearly (intends?|shows?|means?)|prov
                     r"can only mean|therefore .* (waived|admitted|accepted|intended))\b", re.IGNORECASE)
 
 
+_SENTENCE = re.compile(r"(?<!\bRs\.)(?<!\bNo\.)(?<!\bCl\.)(?<=[.!?;])\s+|\n+")   # "Rs. 12,500" is not a sentence end
 _FUNCTION = frozenset(["from", "more", "than", "unless", "with", "have", "been", "will", "were", "this", "that", "they", "their", "there",
                        "would", "after", "before", "only", "into", "each", "when", "also", "said", "says", "wrote", "shows", "records"])
 _NUMBER_OF = re.compile(r"\b(\d{1,6})(?:\s+of\s+the\s+(\d{1,6}))?\s+([a-z]{4,})\b", re.IGNORECASE)
-_NOT_COUNTED = re.compile(r"^(jan|feb|mar|apr|may|june?|july?|aug|sep|oct|nov|dec|more|less|than|percent|rupee)", re.IGNORECASE)
+_NOT_COUNTED = re.compile(r"^(days?$|weeks?$|months?$|years?$|hours?$|jan|feb|mar|apr|may|june?|july?|aug|sep|oct|nov|dec|more|less|than|percent|rupee)", re.IGNORECASE)
 
 
 def _content(text: str) -> set[str]:
@@ -117,13 +118,19 @@ def _counts(text: str) -> dict[str, set[int]]:
     return out
 
 
+def _negative(sentence: str, words: set[str]) -> bool:
+    """A negative counts only in the clause that is about the claim: in "refund the deposit within
+    15 days, failing which proceedings will be filed", nothing negative is said about the deposit."""
+    return any(_NEG.search(c) and words & _content(c) for c in re.split(r"[,;:]|\bwhich\b|\bbut\b", sentence))
+
+
 def _best_sentence(claim: str, texts: list[str]) -> tuple[str, float]:
     """The sentence in the cited documents closest to the claim, and the share of the claim's
     distinctive words it contains."""
     words = distinctive(claim)
     best, score = "", 0.0
     for text in texts:
-        for sent in re.split(r"(?<=[.!?;])\s+|\n+", text):
+        for sent in _SENTENCE.split(text):
             share = len(words & distinctive(sent)) / len(words) if words else 0.0
             if share > score:
                 best, score = sent, share
@@ -138,8 +145,12 @@ def _propositional(claim: str, texts: dict[int, str]) -> list[tuple[str, str]]:
     bare = _QUOTE.sub(" ", claim)  # a quotation is judged by the quotation checks, not these
     quoted = bool(_QUOTE.search(claim))
     words = _content(claim)
-    sentences = [x for t in texts.values() for x in re.split(r"(?<=[.!?;])\s+|\n+", t)]
+    sentences = [x for t in texts.values() for x in _SENTENCE.split(t)]
     close = [x for x in sentences if words and len(words & _content(x)) / len(words) >= 0.4]
+    # A claim that states a figure is about the sentence that carries that figure, whatever else shares its words.
+    with_figure = [x for x in sentences if _amounts(bare) & _amounts(x)]
+    if with_figure:
+        close = [x for x in close if x in with_figure] or with_figure[:1]
     if close:
         if not any(x == sent for x in close):
             sent = max(close, key=lambda x: len(words & _content(x)))
@@ -149,7 +160,7 @@ def _propositional(claim: str, texts: dict[int, str]) -> list[tuple[str, str]]:
         # ("An extension was agreed" against "... discussed a possible extension ... No extension was agreed.").
         rest = words - _content(sent)
         mismatch = (not any(_NEG.search(x) for x in close)) if neg_c else \
-            bool(_NEG.search(sent)) or any(_NEG.search(x) and rest & _content(x) for x in close)
+            _negative(sent, words) or any(_negative(x, words) and rest & _content(x) for x in close)
         condition = _COND.search(sent)
         if mismatch:
             out.append(("negation_mismatch", "The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."))
