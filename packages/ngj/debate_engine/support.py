@@ -149,8 +149,8 @@ def _propositional(claim: str, texts: dict[int, str]) -> list[tuple[str, str]]:
     close = [x for x in sentences if words and len(words & _content(x)) / len(words) >= 0.4]
     # A claim that states a figure is about the sentence that carries that figure, whatever else shares its words.
     with_figure = [x for x in sentences if _amounts(bare) & _amounts(x)]
-    if with_figure:
-        close = [x for x in close if x in with_figure] or with_figure[:1]
+    if with_figure:   # and if that sentence is not otherwise close to the claim, no sentence is compared with it
+        close = [x for x in close if x in with_figure]
     if close:
         if not any(x == sent for x in close):
             sent = max(close, key=lambda x: len(words & _content(x)))
