@@ -2,9 +2,9 @@
 
 Written by `benchmarks/run.py`; do not edit by hand. Raw results: `benchmarks/results/latest.json`.
 
-- Commit: `c6f7efdf402a9f195cb07a520ad34a3ff7544c60` plus uncommitted changes
+- Commit: `aa6ebeb57bae52b02605e2184036033738d3622c`
 - Corpus: 20 Acts, 1817 provisions, 20 judgments
-- Automated tests on this run: 433 passed in 142.21s (0:02:22)
+- Automated tests on this run: 433 passed in 103.14s (0:01:43)
 
 These figures cover the deterministic parts only. Nothing here measures the quality of any model's legal reasoning; see EVALUATION_METHODOLOGY.md for what was not measured.
 
@@ -50,7 +50,7 @@ Caveat: Hand-written set by the system's authors, who also wrote the rules. It m
 
 ## Temporal reasoning (deterministic)
 
-261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 5.27s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
+261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 2.78s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
 
 ## Evidence support checks (deterministic)
 
