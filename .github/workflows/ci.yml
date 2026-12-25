@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        db: [sqlite, postgres]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ngj
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - name: Tests (migrations run in the session fixture)
+        env:
+          NGJ_DATABASE_URL: ${{ matrix.db == 'postgres' && 'postgresql+psycopg://postgres:ci@localhost:5432/ngj' || '' }}
+        run: |
+          if [ -z "$NGJ_DATABASE_URL" ]; then unset NGJ_DATABASE_URL; fi
+          uv run pytest -q

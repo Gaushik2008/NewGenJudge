@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+var/
+node_modules/
+dist/
+.pytest_cache/
+.ruff_cache/
+*.db
+test-results/
+playwright-report/
+# private case material never belongs in git
+storage/

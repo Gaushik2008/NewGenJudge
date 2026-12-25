@@ -1,0 +1,34 @@
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+from ngj.shared.config import get_settings
+from ngj.shared.db import get_session
+
+DISCLAIMER = (
+    "NewGenJudge produces AI-assisted, non-binding assessments of Indian civil disputes. "
+    "It is not a court, does not give legal advice and does not issue orders."
+)
+
+app = FastAPI(title="NewGenJudge API", description=DISCLAIMER, version="0.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=get_settings().cors_origins,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.get("/ready")
+def ready(session: Session = Depends(get_session)):
+    try:
+        session.execute(text("SELECT 1"))
+    except Exception as exc:  # database down is the one thing readiness reports
+        raise HTTPException(503, "database unavailable") from exc
+    return {"status": "ready", "llm_provider": get_settings().llm_provider}
