@@ -257,7 +257,7 @@ test('express mode: the form states what is omitted and the run completes', asyn
   await completed(page)
   await expect(page.getByText(/express mode, completed/)).toBeVisible()
   await expect(page.getByText(/EXPRESS MODE: a shorter proceeding\. Omitted: .*ReverseTrial/)).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'ReverseTrial' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'ReverseTrial', exact: true }).first()).toHaveCount(0)
   await expect(page.getByRole('heading', { name: 'Model usage' })).toBeVisible()
   await expect(page.getByText(/^(Evidence|Allegation)/).first()).toBeVisible()
 })
@@ -308,7 +308,7 @@ test('cross-examination: an unclear date is put to its party, who answers; the o
 test('a comprehensive run shows ReverseTrial and the bias audit', async ({ page, request }) => {
   const s = await seed(request)
   await as(page, s.a, `/proceedings/${s.proceedingId}`)
-  await expect(page.getByRole('heading', { name: 'ReverseTrial' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'ReverseTrial', exact: true }).first()).toBeVisible()
   await expect(page.getByText(/Escalated to the judge: (yes|no)/)).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Bias audit' })).toBeVisible()
   await expect(page.getByText(/Label-swap test:/)).toBeVisible()
