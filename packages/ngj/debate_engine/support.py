@@ -43,6 +43,63 @@ def distinctive(text: str) -> set[str]:
     return {t for t in tokens(text) if len(t) > 3 and t not in _GENERIC and not t.isdigit()}
 
 
+_NEG = re.compile(r"\b(not|no|never|neither|nor|none|cannot|without|refus\w+|fail\w+|den(y|ied|ies)|reject\w+|n't)\b", re.IGNORECASE)
+_COND = re.compile(r"\b(if|provided|unless|only after|only if|subject to|on condition|conditional|less (unpaid|the)|at its option|until)\b", re.IGNORECASE)
+_HEDGE = re.compile(r"\b(may|might|possibl[ey]|about|approximately|around|perhaps|tentativ\w+|discuss\w+|propos\w+|could)\b", re.IGNORECASE)
+_CATEGORICAL = re.compile(r"\b(agreed|promised|confirmed|undertook|guaranteed|committed|will|would deliver|settled)\b", re.IGNORECASE)
+_TOTAL = re.compile(r"\b(in full|fully|entire|whole|all \d+|all the|full price|complete(ly)? (paid|repaid|delivered))\b", re.IGNORECASE)
+_PARTIAL = re.compile(r"\b(advance|part(ial|ly)?|balance|outstanding|instalments? (have|has) been received|\d+ of the \d+|remaining|"
+                      r"three instalments|some of|due date)\b", re.IGNORECASE)
+_INFER = re.compile(r"\b(must have|must be|clearly (intends?|shows?|means?)|proves? that|it follows|necessarily|obviously|"
+                    r"can only mean|therefore .* (waived|admitted|accepted|intended))\b", re.IGNORECASE)
+
+
+def _best_sentence(claim: str, texts: list[str]) -> tuple[str, float]:
+    """The sentence in the cited documents closest to the claim, and the share of the claim's
+    distinctive words it contains."""
+    words = distinctive(claim)
+    best, score = "", 0.0
+    for text in texts:
+        for sent in re.split(r"(?<=[.!?;])\s+|\n+", text):
+            share = len(words & distinctive(sent)) / len(words) if words else 0.0
+            if share > score:
+                best, score = sent, share
+    return best, score
+
+
+def _propositional(claim: str, texts: dict[int, str]) -> list[tuple[str, str]]:
+    """Checks on what the document says versus what the claim says it says. Each needs the claim
+    and one sentence of the document to be about the same thing (40% of the claim's words)."""
+    from ngj.temporal_engine.engine import known_dates, parse_dates
+    out = []
+    sent, share = _best_sentence(claim, list(texts.values()))
+    bare = _QUOTE.sub(" ", claim)  # a quotation is judged by the quotation checks, not these
+    quoted = bool(_QUOTE.search(claim))
+    if share >= 0.4:
+        words = distinctive(claim)
+        close = [x for t in texts.values() for x in re.split(r"(?<=[.!?;])\s+|\n+", t)
+                 if words and len(words & distinctive(x)) / len(words) >= 0.4]
+        neg_c = bool(_NEG.search(claim))  # the whole claim, quotation included
+        # A negative claim needs some matching sentence that is negative; a positive claim must not rest on a negative one.
+        mismatch = (not any(_NEG.search(x) for x in close)) if neg_c else bool(_NEG.search(sent))
+        cond_s = bool(_COND.search(sent))
+        if mismatch:
+            out.append(("negation_mismatch", "The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."))
+        if cond_s and not _COND.search(claim) and not mismatch and not quoted:
+            out.append(("condition_omitted", "The document states this subject to a condition that the claim leaves out."))
+        if _HEDGE.search(sent) and _CATEGORICAL.search(bare) and not _HEDGE.search(bare):
+            out.append(("ambiguity_ignored", "The document is tentative on this point; the claim states it as settled."))
+    all_text = " ".join(texts.values())
+    claim_dates = {m.value for m in parse_dates(bare) if m.value}
+    if claim_dates and not claim_dates <= known_dates(list(texts.values())):
+        out.append(("date_mismatch", "The claim gives a date that is not in the cited document."))
+    if _TOTAL.search(bare) and _PARTIAL.search(all_text) and not _TOTAL.search(all_text):
+        out.append(("overstated_payment", "The claim says all or in full; the document records only part."))
+    if _INFER.search(bare):
+        out.append(("unsupported_inference", "The claim draws a conclusion about intention, fault or waiver that the document does not state."))
+    return out
+
+
 def assess(claim: str, reasoning: str, cited: dict[int, dict], opposing: dict[int, dict] | None = None) -> dict:
     """cited / opposing: {evidence_id: {"text": ..., "stance": ...}}. Returns the support record
     stored with the argument: level, overlap and a list of plain-language flags."""
@@ -85,6 +142,9 @@ def assess(claim: str, reasoning: str, cited: dict[int, dict], opposing: dict[in
         if clash and against:
             flags.append("The figure relied on differs from the figures in the opposing document(s) cited against it.")
             kinds.append("contradictory_evidence")
+    for kind, flag in _propositional(claim, texts):
+        kinds.append(kind)
+        flags.append(flag)
     if overlap < 0.2 and shared < 3:  # long reasoning dilutes the ratio; three shared distinctive words is the floor
         flags.append("The cited document(s) share almost no distinctive words with the claim; they do not appear to address it.")
         kinds.append("citation_does_not_address_claim")

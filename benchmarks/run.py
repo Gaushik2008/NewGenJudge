@@ -143,25 +143,15 @@ def temporal() -> dict:
 
 
 def evidence_support() -> dict:
-    from ngj.debate_engine import support
-    docs = json.loads(Path("benchmarks/support/documents.json").read_text())["documents"]
-    rows = [json.loads(line) for line in Path("benchmarks/support/cases.jsonl").read_text().splitlines()]
-    kinds = ["misquotation", "selective_quotation", "unsupported_figure", "citation_does_not_address_claim",
-             "disputed_evidence", "contradictory_evidence"]
-    got = []
-    for r in rows:
-        opposing = {2: {"text": docs[r["opposing"]], "stance": "admitted"}} if r["opposing"] else None
-        res = support.assess(r["claim"], "", {1: {"text": docs[r["cited"]], "stance": r["stance"]}}, opposing)
-        got.append((r, set(res["kinds"])))
-    per = {k: prf(sum(k in r["expect"] and k in g for r, g in got), sum(k not in r["expect"] and k in g for r, g in got),
-                  sum(k in r["expect"] and k not in g for r, g in got)) for k in kinds}
-    clean = [(r, g) for r, g in got if not r["expect"]]
-    return {"dataset": "benchmarks/support/cases.jsonl (frozen, hand-labelled)", "items": len(rows),
-            "supported_claims": len(clean), "supported_claims_wrongly_flagged": sum(bool(g) for _, g in clean),
-            "exact_match": sum(set(r["expect"]) == g for r, g in got), "per_kind": per,
-            "failures": [{"id": r["id"], "claim": r["claim"], "expected": r["expect"], "got": sorted(g)} for r, g in got if set(r["expect"]) != g],
-            "caveat": "Short synthetic claims written by the system's authors. The checks are lexical: they catch citations "
-                      "that plainly do not fit and cannot confirm that a citation is legally sufficient."}
+    sys.path.insert(0, "benchmarks/support")
+    import evaluate
+    return {"held_out": evaluate.run("cases-test.jsonl"), "original": evaluate.run("cases.jsonl"),
+            "protocol": "The held-out set (cases-test.jsonl) was written before the negation, condition, date, payment, inference and "
+                        "ambiguity checks existed. It was scored once, general defects were fixed against the original set, and it was "
+                        "scored again; its failures have therefore been seen and it is no longer untouched. Both sets were written and "
+                        "labelled by the system's authors, not by an independent annotator.",
+            "caveat": "Short synthetic claims. The checks are lexical and rule-based: they catch claims that plainly misstate a "
+                      "document and cannot confirm that a citation is legally sufficient. Target of 98% exact match: not met."}
 
 
 def pipeline_mock() -> dict:
@@ -250,13 +240,16 @@ def markdown(r: dict) -> str:
     t, es, pm = r["temporal"], r["evidence_support"], r["pipeline_mock"]
     lines += ["## Temporal reasoning (deterministic)", "", (f"{t['scenarios']} frozen scenarios: {t['by_kind']}. Result: **{t['result']}** "
               "(the file also holds two non-scenario tests). The set includes the date a real model invented during development."), "",
-              "## Evidence support checks (deterministic)", "",
-              (f"{es['items']} hand-labelled claim/document pairs. Exact match with the labels: **{es['exact_match']} of {es['items']}**. "
-              f"Supported claims wrongly flagged: {es['supported_claims_wrongly_flagged']} of {es['supported_claims']}."), "",
-              "| Problem kind | TP | FP | FN | Precision | Recall |", "|---|---:|---:|---:|---:|---:|"]
-    lines += [f"| {k} | {v['tp']} | {v['fp']} | {v['fn']} | {v['precision']} | {v['recall']} |" for k, v in es["per_kind"].items()]
-    lines += ["", "Failures:"] + [f"- {f['id']}: expected {f['expected']}, got {f['got']}: {f['claim']}" for f in es["failures"]]
-    lines += ["", f"Caveat: {es['caveat']}", "",
+              "## Evidence support checks (deterministic)", "", es["protocol"], ""]
+    for name, d in (("Held-out set", es["held_out"]), ("Original set", es["original"])):
+        lines += [f"### {name} ({d['dataset']}, {d['items']} items)", "",
+                  f"- Exact match with the labels: **{d['exact_match']} of {d['items']}** ({d['exact_match_share']:.1%})",
+                  f"- Flawed claims in which at least one problem was detected: {d['problem_detected_share']:.1%}",
+                  f"- Sound claims wrongly flagged: {d['clean_claims_wrongly_flagged']} of {d['clean_claims']}", "",
+                  "| Problem kind | TP | FP | FN | Precision | Recall |", "|---|---:|---:|---:|---:|---:|"]
+        lines += [f"| {k} | {v['tp']} | {v['fp']} | {v['fn']} | {v['precision']} | {v['recall']} |" for k, v in d["per_kind"].items()]
+        lines += ["", "Failures:"] + [f"- {f['id']}: expected {f['expected']}, got {f['got']}: {f['claim']}" for f in d["failures"]] + [""]
+    lines += [f"Caveat: {es['caveat']}", "",
               "## Pipeline mechanics (mock provider)", "",
               (f"Provider: {pm['provider']}. {pm['completed']} of {pm['runs']} runs completed (5 synthetic scenarios × 3 modes). "
               f"Model calls by mode: {pm['calls_by_mode']}."), "",

@@ -1,0 +1,69 @@
+{"id": "X001", "claim": "The client wrote that the site is live and orders are coming through.", "cited": "email", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X002", "claim": "The client said it had not yet received the coupon feature.", "cited": "email", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X003", "claim": "The client will pay the balance only after the coupon feature is delivered.", "cited": "email", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X004", "claim": "The loan of Rs. 2,00,000 is repayable in ten monthly instalments of Rs. 20,000.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X005", "claim": "Three instalments have been received under the loan note.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X006", "claim": "Interest is not payable unless an instalment is more than 30 days late.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X007", "claim": "480 of the 500 cartons ordered were received on 20 May 2026.", "cited": "delivery", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X008", "claim": "12 cartons were damaged in transit and the buyer has not accepted them.", "cited": "delivery", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X009", "claim": "No extension was agreed on the call of 14 February 2026.", "cited": "minutes", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X010", "claim": "The parties discussed a possible extension of about two weeks.", "cited": "minutes", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X011", "claim": "A refund is available within 10 days of delivery if the product is unused.", "cited": "policy", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X012", "claim": "Opened products are not refundable under the refund policy.", "cited": "policy", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X013", "claim": "Shipping charges are never refunded.", "cited": "policy", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X014", "claim": "The security deposit is refundable less unpaid rent and the cost of repairing damage beyond normal wear and tear.", "cited": "lease", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X015", "claim": "Neither party is liable for delay caused by strikes, provided it gives written notice within 7 days.", "cited": "contract", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X016", "claim": "The invoice for the final website development milestone is dated 01/03/2026 and due on 15/03/2026.", "cited": "invoice", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X017", "claim": "The company may repair or, at its option, replace a defective part within 24 months of purchase.", "cited": "warranty", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X018", "claim": "The monthly rent under the rental agreement is Rs. 20,000.", "cited": "lease", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X019", "claim": "The supplier said it may be able to deliver earlier if the port reopens.", "cited": "minutes", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X020", "claim": "The buyer has not accepted the damaged cartons.", "cited": "delivery", "stance": "admitted", "opposing": null, "expect": []}
+{"id": "X021", "claim": "The client confirmed it had received the coupon feature.", "cited": "email", "stance": "admitted", "opposing": null, "expect": ["negation_mismatch"]}
+{"id": "X022", "claim": "An extension was agreed on the call of 14 February 2026.", "cited": "minutes", "stance": "admitted", "opposing": null, "expect": ["negation_mismatch"]}
+{"id": "X023", "claim": "The buyer accepted the damaged cartons.", "cited": "delivery", "stance": "admitted", "opposing": null, "expect": ["negation_mismatch"]}
+{"id": "X024", "claim": "Opened products are refundable under the refund policy.", "cited": "policy", "stance": "admitted", "opposing": null, "expect": ["negation_mismatch"]}
+{"id": "X025", "claim": "Shipping charges are refunded.", "cited": "policy", "stance": "admitted", "opposing": null, "expect": ["negation_mismatch"]}
+{"id": "X026", "claim": "Interest is payable on the loan from the date of the note.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": ["negation_mismatch"]}
+{"id": "X027", "claim": "Damage caused by overloading or misuse is covered by the warranty.", "cited": "warranty", "stance": "admitted", "opposing": null, "expect": ["negation_mismatch"]}
+{"id": "X028", "claim": "The parties are liable for delay caused by strikes.", "cited": "contract", "stance": "admitted", "opposing": null, "expect": ["negation_mismatch"]}
+{"id": "X029", "claim": "The client will pay the balance.", "cited": "email", "stance": "admitted", "opposing": null, "expect": ["condition_omitted"]}
+{"id": "X030", "claim": "A refund is available within 10 days of delivery.", "cited": "policy", "stance": "admitted", "opposing": null, "expect": ["condition_omitted"]}
+{"id": "X031", "claim": "The supplier said it would deliver earlier.", "cited": "minutes", "stance": "admitted", "opposing": null, "expect": ["condition_omitted"]}
+{"id": "X032", "claim": "Neither party is liable for delay caused by strikes.", "cited": "contract", "stance": "admitted", "opposing": null, "expect": ["condition_omitted"]}
+{"id": "X033", "claim": "The security deposit is refundable within 15 days of vacating.", "cited": "lease", "stance": "admitted", "opposing": null, "expect": ["condition_omitted"]}
+{"id": "X034", "claim": "The client wrote on 12 March 2026 that the site is live and orders are coming through.", "cited": "email", "stance": "admitted", "opposing": null, "expect": ["date_mismatch"]}
+{"id": "X035", "claim": "The loan note is dated 5 February 2026.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": ["date_mismatch"]}
+{"id": "X036", "claim": "The cartons were received on 20 June 2026.", "cited": "delivery", "stance": "admitted", "opposing": null, "expect": ["date_mismatch"]}
+{"id": "X037", "claim": "The call discussing a possible extension took place on 24 February 2026.", "cited": "minutes", "stance": "admitted", "opposing": null, "expect": ["date_mismatch"]}
+{"id": "X038", "claim": "The website development invoice fell due on 15/04/2026.", "cited": "invoice", "stance": "admitted", "opposing": null, "expect": ["date_mismatch"]}
+{"id": "X039", "claim": "The borrower has repaid the loan in full.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": ["overstated_payment"]}
+{"id": "X040", "claim": "All 500 cartons ordered were received.", "cited": "delivery", "stance": "admitted", "opposing": null, "expect": ["overstated_payment"]}
+{"id": "X041", "claim": "The client has paid the full price for the website development.", "cited": "invoice", "stance": "admitted", "opposing": null, "expect": ["overstated_payment"]}
+{"id": "X042", "claim": "The entire loan of Rs. 2,00,000 has been received back in instalments.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": ["overstated_payment"]}
+{"id": "X043", "claim": "The loan was for Rs. 3,00,000 repayable in instalments.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": ["unsupported_figure"]}
+{"id": "X044", "claim": "The instalments under the loan note are Rs. 25,000 a month.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": ["unsupported_figure"]}
+{"id": "X045", "claim": "The monthly rent under the rental agreement is Rs. 28,000.", "cited": "lease", "stance": "admitted", "opposing": null, "expect": ["unsupported_figure"]}
+{"id": "X046", "claim": "The final website development milestone on the invoice is Rs. 35,000.", "cited": "invoice", "stance": "admitted", "opposing": null, "expect": ["unsupported_figure"]}
+{"id": "X047", "claim": "The client wrote \"we are delighted with every feature and will pay at once\" about the site being live.", "cited": "email", "stance": "admitted", "opposing": null, "expect": ["misquotation"]}
+{"id": "X048", "claim": "The refund policy says \"all products are refundable at any time\" within its terms on delivery.", "cited": "policy", "stance": "admitted", "opposing": null, "expect": ["misquotation"]}
+{"id": "X049", "claim": "The loan note says \"interest is payable monthly at 24 per cent\" on the instalments.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": ["misquotation"]}
+{"id": "X050", "claim": "The minutes record that \"an extension of four weeks was agreed\" on the call.", "cited": "minutes", "stance": "admitted", "opposing": null, "expect": ["misquotation"]}
+{"id": "X051", "claim": "The refund policy says \"a refund is available within 10 days of delivery\" for any product.", "cited": "policy", "stance": "admitted", "opposing": null, "expect": ["selective_quotation"]}
+{"id": "X052", "claim": "The loan note says \"Interest is not payable\" on the loan.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": ["selective_quotation"]}
+{"id": "X053", "claim": "The client wrote \"We will pay the balance\" after the site went live.", "cited": "email", "stance": "admitted", "opposing": null, "expect": ["selective_quotation"]}
+{"id": "X054", "claim": "The tenant vacated the flat on 31 August 2026.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim"]}
+{"id": "X055", "claim": "The washing machine motor failed within a month.", "cited": "minutes", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim"]}
+{"id": "X056", "claim": "The developer missed the coupon feature.", "cited": "policy", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim"]}
+{"id": "X057", "claim": "The landlord repainted the flat.", "cited": "delivery", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim"]}
+{"id": "X058", "claim": "The borrower pledged gold jewellery as security.", "cited": "email", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim"]}
+{"id": "X059", "claim": "The supplier's lorry broke down near the port.", "cited": "invoice", "stance": "admitted", "opposing": null, "expect": ["citation_does_not_address_claim"]}
+{"id": "X060", "claim": "The parties agreed an extension of two weeks.", "cited": "minutes", "stance": "admitted", "opposing": null, "expect": ["ambiguity_ignored", "negation_mismatch"]}
+{"id": "X061", "claim": "The supplier promised to deliver earlier.", "cited": "minutes", "stance": "admitted", "opposing": null, "expect": ["ambiguity_ignored"]}
+{"id": "X062", "claim": "Because the site is live, the client must have been fully satisfied with the work.", "cited": "email", "stance": "admitted", "opposing": null, "expect": ["unsupported_inference"]}
+{"id": "X063", "claim": "Since three instalments have been received, the borrower clearly intends to repay the whole loan.", "cited": "loan", "stance": "admitted", "opposing": null, "expect": ["unsupported_inference"]}
+{"id": "X064", "claim": "As 12 cartons were damaged, the supplier must have packed them negligently.", "cited": "delivery", "stance": "admitted", "opposing": null, "expect": ["unsupported_inference"]}
+{"id": "X065", "claim": "The discussion of an extension proves that the buyer waived the delivery date.", "cited": "minutes", "stance": "admitted", "opposing": null, "expect": ["unsupported_inference"]}
+{"id": "X066", "claim": "The client wrote that the site is live and orders are coming through.", "cited": "email", "stance": "disputed", "opposing": null, "expect": ["disputed_evidence"]}
+{"id": "X067", "claim": "480 of the 500 cartons ordered were received.", "cited": "delivery", "stance": "disputed", "opposing": null, "expect": ["disputed_evidence"]}
+{"id": "X068", "claim": "The painter was paid Rs. 15,000 for repainting the flat.", "cited": "receipt", "stance": "admitted", "opposing": "bank", "expect": ["contradictory_evidence"]}
+{"id": "X069", "claim": "The receipt records Rs. 15,000 paid to the painter for repainting the flat.", "cited": "receipt", "stance": "disputed", "opposing": "bank", "expect": ["contradictory_evidence", "disputed_evidence"]}
