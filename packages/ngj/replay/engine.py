@@ -68,7 +68,7 @@ def packets() -> dict[str, dict]:
     return {p.stem: json.loads(p.read_text()) for p in sorted((LEGAL_DATA / "replay").glob("*.json"))}
 
 
-def start(session: Session, user: User, key: str) -> Proceeding:
+def start(session: Session, user: User, key: str, mode: str = "comprehensive") -> Proceeding:
     packet = packets()[key] if key in packets() else candidate_packet(session, key)
     target = session.scalar(select(Judgment).where(Judgment.key == key))
     if target is None:
@@ -99,7 +99,7 @@ def start(session: Session, user: User, key: str) -> Proceeding:
                              other_side_note="Recorded in the report; set by the replay packet, not by a person."))
     p = Proceeding(case_id=case.id, kind="replay", started_by=user.id, options={
         "skip_human": True, "replay_key": key, "decided_before": target.decision_date.isoformat(),
-        "exclude_judgments": [key], "from_candidate": bool(packet.get("from_candidate"))})
+        "exclude_judgments": [key], "from_candidate": bool(packet.get("from_candidate")), "mode": mode})
     session.add(p)
     session.flush()
     audit.record(session, "replay.started", case_id=case.id, actor_id=user.id, proceeding_id=p.id, target=key)

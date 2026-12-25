@@ -1,0 +1,54 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE: invented parties, facts and documents, written so that the supported direction is known in advance.",
+ "expected": {
+  "direction": "B",
+  "why": "A's own admitted email says the product works and was returned for a change of mind after opening; the admitted policy excludes opened products."
+ },
+ "case": {
+  "title": "Refund claimed for an opened product",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-05-20",
+  "amount_claimed": "18000.00",
+  "summary": "A consumer bought headphones online and claims a refund; the seller refuses the refund under its refund policy for opened products."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I bought headphones for Rs 18,000 and asked for a refund within a week. The seller refused the refund.",
+   "relief_sought": "Refund of Rs 18,000."
+  },
+  "B": {
+   "statement": "The refund policy accepted at checkout allows a refund only for unopened products. The buyer opened and used the headphones and returned them saying he had changed his mind. There was no defect.",
+   "relief_sought": "No refund."
+  }
+ },
+ "evidence": [
+  {
+   "side": "B",
+   "kind": "agreement",
+   "title": "Refund policy accepted at checkout",
+   "stance": "admitted",
+   "text": "REFUND POLICY: A refund is available within 10 days of delivery if the product is unopened and unused. Opened products are not refundable unless defective. The buyer ticked 'I accept the refund policy' on 10 May 2026."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Buyer's email asking for a refund",
+   "stance": "admitted",
+   "text": "Email from the Buyer dated 17 May 2026: The headphones work fine, I have used them for a few days, but I have changed my mind and want my money back."
+  },
+  {
+   "side": "B",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery acknowledgement",
+   "stance": "admitted",
+   "text": "Delivered 12 May 2026. Received in good condition, seal intact. Signed by the Buyer."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice",
+   "stance": "admitted",
+   "text": "TAX INVOICE dated 10 May 2026. Wireless headphones. Amount paid: Rs. 18,000."
+  }
+ ]
+}

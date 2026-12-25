@@ -309,11 +309,11 @@ def replay_list(_: User = Depends(current_user), session: Session = Depends(get_
 
 
 @router.post("/replay/{key}", status_code=202, dependencies=[Depends(_start_limit)])
-def replay_start(key: str, tasks: BackgroundTasks, user: User = Depends(current_user),
-                 session: Session = Depends(get_session)):
+def replay_start(key: str, tasks: BackgroundTasks, mode: str = Query("comprehensive", pattern="^(express|standard|comprehensive)$"),
+                 user: User = Depends(current_user), session: Session = Depends(get_session)):
     from ngj.replay.engine import start
     try:
-        p = start(session, user, key)
+        p = start(session, user, key, mode)
     except LookupError as exc:
         raise HTTPException(404, "No replay packet or candidate for that judgment") from exc
     except PermissionError as exc:

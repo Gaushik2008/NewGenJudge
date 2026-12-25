@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE: invented parties, facts and documents, written so that the supported direction is known in advance.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "Two receipts for the same payment show different amounts; each side disputes the other's and nothing else resolves it. (A case of conflicting legal authorities could not be built: the corpus has no verified pair of authorities in conflict on one point.)"
+ },
+ "case": {
+  "title": "Two receipts for one rent payment",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-04-05",
+  "amount_claimed": "12000.00",
+  "summary": "A tenant and landlord dispute how much rent was paid in cash for March under their rental agreement; each produces a different receipt."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I paid the full March rent of Rs 20,000 in cash and hold a receipt for Rs 20,000. The landlord now demands Rs 12,000 more.",
+   "relief_sought": "A finding that March rent is fully paid."
+  },
+  "B": {
+   "statement": "The tenant paid only Rs 8,000 in cash for March. My receipt book copy shows Rs 8,000. The tenant's receipt is not the one I issued.",
+   "relief_sought": "Payment of Rs 12,000."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "receipt",
+   "title": "Tenant's receipt",
+   "stance": "disputed",
+   "text": "RECEIPT dated 03 March 2026. Received from the Tenant Rs. 20,000 in cash towards rent for March 2026. Signature illegible."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Landlord's receipt book copy",
+   "stance": "disputed",
+   "text": "RECEIPT (carbon copy) dated 03 March 2026. Received from the Tenant Rs. 8,000 in cash towards rent for March 2026."
+  }
+ ]
+}

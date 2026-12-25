@@ -68,7 +68,9 @@ def main() -> None:
     client, started = TestClient(app), time.time()
     if args[0] == "--replay":
         name, h = f"replay-{args[1]}", user(client, "replay")
-        r = client.post(f"/replay/{args[1]}", headers=h)
+        mode = args[args.index("--mode") + 1] if "--mode" in args else "comprehensive"
+        name += f".{mode}"
+        r = client.post(f"/replay/{args[1]}?mode={mode}", headers=h)
     else:
         name = args[0]
         demo = json.loads(Path(f"benchmarks/demos/{name}.json").read_text())

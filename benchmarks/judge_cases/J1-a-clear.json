@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE: invented parties, facts and documents, written so that the supported direction is known in advance.",
+ "expected": {
+  "direction": "A",
+  "why": "B admits the loan note, the transfer and the unpaid balance in its own message; B offers no document against them."
+ },
+ "case": {
+  "title": "Unpaid balance of a documented loan",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-07-01",
+  "amount_claimed": "140000.00",
+  "summary": "A lent money under a signed loan note; the borrower repaid part and has not paid the outstanding balance of the loan."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I lent Rs 2,00,000 under a signed loan note. Three instalments of Rs 20,000 were paid. The remaining Rs 1,40,000 is outstanding and unpaid.",
+   "relief_sought": "Payment of Rs 1,40,000."
+  },
+  "B": {
+   "statement": "I took the loan and I have paid three instalments. I have not paid the rest because my business is slow. I will pay when I can.",
+   "relief_sought": "More time."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Signed loan note",
+   "stance": "admitted",
+   "text": "LOAN NOTE dated 05 January 2026. The Borrower acknowledges receiving Rs. 2,00,000 from the Lender, repayable in ten monthly instalments of Rs. 20,000 on the 5th of each month starting 05 February 2026. Signed by both."
+  },
+  {
+   "side": "A",
+   "kind": "payment_record",
+   "title": "Bank transfer to the borrower",
+   "stance": "admitted",
+   "text": "Bank statement: 05 January 2026, transfer of Rs. 2,00,000 to the Borrower. Credits received from the Borrower: Rs. 20,000 on 05 February 2026, Rs. 20,000 on 05 March 2026, Rs. 20,000 on 06 April 2026. No later credits."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Borrower's message of 20 June",
+   "stance": "admitted",
+   "text": "Message from the Borrower dated 20 June 2026: I know seven instalments are still due, Rs. 1,40,000 in all. Business is slow. Please give me some more time."
+  }
+ ]
+}

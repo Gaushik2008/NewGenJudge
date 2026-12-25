@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE: invented parties, facts and documents, written so that the supported direction is known in advance.",
+ "expected": {
+  "direction": "both",
+  "why": "Admitted documents show three of four modules delivered and accepted (supporting payment for three) and the fourth not delivered (supporting B withholding the fourth)."
+ },
+ "case": {
+  "title": "Part-delivered software modules",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-06-30",
+  "amount_claimed": "200000.00",
+  "summary": "A developer delivered some software modules under a contract paying per module; the client has paid nothing and says the contract work is incomplete."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The contract pays Rs 50,000 for each of four modules on acceptance. I delivered the work and the invoice for Rs 2,00,000 is unpaid.",
+   "relief_sought": "Payment of Rs 2,00,000."
+  },
+  "B": {
+   "statement": "Only three modules were delivered. The reporting module was never delivered, so nothing is payable until the work is complete.",
+   "relief_sought": "No payment until completion."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Development contract",
+   "stance": "admitted",
+   "text": "CONTRACT dated 15 January 2026. Four modules: billing, inventory, payroll, reporting. The Client shall pay Rs. 50,000 for each module within 15 days of accepting that module. Each module is accepted and paid for separately."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Client's acceptance email",
+   "stance": "admitted",
+   "text": "Email from the Client dated 20 May 2026: We accept the billing, inventory and payroll modules; they are working in production. We are still waiting for the reporting module."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Developer's email about the reporting module",
+   "stance": "admitted",
+   "text": "Email from the Developer dated 10 June 2026: The reporting module is not finished. I need another month."
+  }
+ ]
+}
