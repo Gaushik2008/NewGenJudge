@@ -32,7 +32,7 @@ So the model is the whole cost, and the debate is half of it. On a CPU the "para
 | Fast-model routing for reading tasks (`NGJ_LLM_MODEL_FAST`) | Implemented and tested; not exercised on a real second model |
 | Adaptive debate rounds (stop when nothing is contested or challenges repeat) | Implemented; the real run used both rounds |
 | No database transaction held across a model call | Implemented |
-| Retrieval | BM25 in memory: about a millisecond per query. EMBEDDING_STATUS |
+| Retrieval | BM25 in memory: about a millisecond per query. Optional semantic fusion: the public corpus (2,530 passages) was embedded once with local `nomic-embed-text` (about 25 minutes on this CPU, cached on disk, never recomputed for unchanged text). One paraphrased query took 0.3 s with BM25 alone and 0.8 s with fusion; fusion surfaced *Fateh Chand* where BM25 did not, and neither surfaced *Maula Bux* or section 74. That is one query, not a retrieval benchmark: retrieval quality is unmeasured. The cache is not committed (rebuild with `scripts/build_embeddings.py`) and semantic search is off unless `NGJ_EMBED_MODEL` is set, so every recorded proceeding used BM25 only |
 | Incremental reassessment | What-if and reconsideration re-run only the judge or the reviewer, not the debate |
 | Provider-specific: `reasoning_effort: none` for Ollama thinking models; larger context variant | Implemented after the first real call returned empty output and the second was silently truncated at 4,096 tokens |
 | Compact contexts | Evidence is capped at 2,500 characters a document. Prompts still reach about 10,000 tokens by the judge stage; no summarisation step was built |

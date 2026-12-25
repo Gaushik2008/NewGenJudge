@@ -138,7 +138,7 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Constitutional applicability reasoning (public vs private law) | **Not built**; Articles are never auto-retrieved for private disputes |
 | Corpus audit with live re-check against India Code | Implemented; 60 of 60 sampled sections identical |
 | Execution modes express / standard / comprehensive with identical safeguards; fast-model routing; schema-repair counts | Implemented, verified by tests |
-| Semantic retrieval: cached public-corpus embeddings fused with BM25, BM25 fallback | Implemented, verified by tests with a fake embedder; see PERFORMANCE_REPORT.md for whether the cache was built |
+| Semantic retrieval: cached public-corpus embeddings fused with BM25, BM25 fallback | Implemented, verified by tests with a fake embedder; cache built once locally with nomic-embed-text (2,530 passages) and tried on one query; retrieval quality not benchmarked; off by default |
 | Full real-model proceeding (comprehensive) | **Completed**: 20 calls, 106.7 min on CPU, 120,754 tokens; trace committed; see docs/REAL_MODEL_RUN.md |
 | Ablation: single-model baseline vs adversarial arms | Script implemented; real-model rows in benchmarks/results/ablation.jsonl; too few runs to conclude anything (see BENCHMARK_REPORT.md) |
 | Historical replay | 2 hand-written packets with automatic outcome-leakage check. **Target of 50 not met** |
