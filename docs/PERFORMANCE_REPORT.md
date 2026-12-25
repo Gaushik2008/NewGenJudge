@@ -16,6 +16,25 @@ All times below were measured on the development laptop: 8 CPU cores, 15 GB RAM,
 - Cost: local inference, so no provider charges. Cost per proceeding on a hosted provider = tokens × that provider's price; with the token counts above this can be worked out for any price list, but none was measured.
 - Schema repairs (the model having to be re-asked for valid output): 0 in the baseline and express runs. Not recorded for the comprehensive run, which started before that counter existed.
 
+## Measured: evaluation queue of 25 December 2026 (commit 900fd74, same model, CPU only)
+
+| Run | Mode | Model calls | Tokens | Wall min | Note |
+|---|---|---:|---:|---:|---|
+| Judge case J1 | express | 7 | 25,364 | 39.9 | machine shared with test runs |
+| Judge case J2 | express | 6 | 19,345 | 26.6 | shared |
+| Judge case J3 | express | 6 | 19,779 | 13.8 | |
+| Judge case J4 | express | 7 | 18,955 | 12.4 | |
+| Judge case J5 | express | 6 | 19,740 | 17.1 | |
+| Ablation, 01-freelance-payment | baseline | 4 | 13,615 | 10.0 | |
+| Ablation, 01-freelance-payment | express | 7 | 26,310 | (73.4) | not a latency figure: the machine was swapping for about 53 minutes of it |
+| Ablation, 01-freelance-payment | standard | 11 | 51,648 | (102.1) | not a latency figure, same cause |
+
+- Express on this hardware: 12 to 17 minutes when the machine is otherwise idle, about 19,000 to 26,000 tokens.
+- Standard costs roughly twice the tokens of express. On this model and this one scenario it produced the same number of findings taking a side (one) and three times the arguments, 16 of 26 downgraded by the support checks. One run per arm; see BENCHMARK_REPORT.md.
+- The model server's memory grew from about 6.8 GB to 10.6 GB over four hours of continuous use and exhausted the machine; unloading the model between batches (`ollama stop <model>`) returns it.
+- The citing-context retrieval index adds a few seconds at first use (1 s of regex over 12,071 pages plus tokenising); an earlier version that ran every citation pattern took 27 s and was replaced.
+- Retrieval itself: about 0.07 s for provisions and 0.05 s for judgments per query once the indexes are built.
+
 ## Where the time goes (comprehensive run, seconds per stage)
 
 debate 2,986 (two rounds, four batches of two parallel calls) · closings 471 · openings 457 · review 402 · bias label-swap 391 · judge 378 · reverse 366 · stress 321 · cross-examination 309 · facts 202 · issues 116 · everything deterministic (intake, jurisdiction, retrieval, validation, report) under 1 second in total.

@@ -2,21 +2,23 @@
 
 Scored by the authors against the brief's own rubric, with the evidence for each score. **This is not 10/10 and is not claimed to be.** No lawyer and no independent reviewer has assessed the system.
 
-## Score: 67 / 100
+## Score: 70 / 100
 
-| Category | Weight | Score | Evidence | What holds it back |
-|---|---:|---:|---|---|
-| Indian constitutional and statutory intelligence | 12 | 7 | 20 Acts / 1,817 sections from India Code with checksums; live re-check 60/60 identical; 13 Articles from the official PDF; commencement never guessed; temporal engine with 261 scenarios | No per-section amendment history, no State law, no Schedules or Rules, only 13 Articles, no reasoning about when constitutional provisions apply |
-| Historical precedent intelligence | 13 | 5 | 20 Supreme Court reports with page pinpoints and PDF hashes; citation graph (226 mentions); bench-strength and Article 141 rules; temporal retrieval | 20 cases against a target of 500; no ratio extraction; no treatment (overruling) data; no High Courts or commissions; paragraph-level citation absent |
-| Dual-agent adversarial innovation | 15 | 10 | Separate prompts and retrieval; full real-model proceeding with 9 challenges and 9 rebuttals; existence, support and date checks on every argument; adverse-authority field; explicit concessions supported | On the small local model only 6 of 30 arguments cited evidence and none was conceded; ablation (one run per arm) shows no measurable difference from a single model; no lawyer graded the arguments |
-| Evidence grounding and verification | 10 | 8 | Hashing, type sniffing, ClamAV, OCR, custody trail; support checks 30/32 on a labelled set; disclosure control | Lexical support checks only; no automatic contradiction detection between documents; no encryption at rest |
-| Agentic orchestration | 10 | 8 | Durable stage runner with pause, resume, cancel, crash recovery, budgets; survived a 107-minute real run; three modes | Not LangGraph (a deliberate choice, documented); in-process background execution; no multi-worker locking |
-| Advanced innovation modules | 10 | 7 | ReverseTrial, what-if, stress test with re-opening, label-swap test, reconsideration, timeline, precedent comparison, replay with leakage check | Replay has 2 packets, not 50; Precedent Battle is an API and screen, not part of the debate |
-| Fairness, safety and abstention | 8 | 6 | Name masking, equal turns, label-swap test, judge guards, civil-only scope guard (57-item set), abstention shown on real runs | Scope rules are keyword-based; no fairness study across cases; free-text identity mentions not masked |
-| Security and privacy | 8 | 6 | Attack suite (15 tests) plus access-control, upload, injection tests; scanners run; no agent sees confidential material | Self-assessed only; per-process rate limiter and audit lock; no backups; no compliance assessment |
-| UI/UX and accessibility | 5 | 4 | Nine screens to a pinned design; screenshots; 22 browser tests incl. phone layouts and keyboard skip link | No screen-reader testing; live/failed views have no UI test |
-| Testing and reproducibility | 5 | 4 | See the counts in BENCHMARK_REPORT.md; CI on SQLite, PostgreSQL and browser; clean-clone check; frozen datasets | No real-model evaluation set; benchmark sets written by the authors |
-| Deployment and documentation | 4 | 2 | Local run verified from a clean clone; documentation set; Docker files linted | Docker and Compose never built or run; nothing deployed |
+Recalculated on 25 December 2026 against the same rubric and weights. The previous figure was 67. Three rows went up on measured evidence, two went down because a stricter measurement replaced a kinder one.
+
+| Category | Weight | Score | Was | Evidence | What holds it back |
+|---|---:|---:|---:|---|---|
+| Indian constitutional and statutory intelligence | 12 | 8 | 7 | 22 Acts and 13 Articles with checksums; 919 amendment events; retrieval by legal issue, section number and courts' own citations; held-out statute recall@10 0.48 against 0.22 for plain BM25 | Half the labelled provisions are still outside the first ten; no earlier wording of any amended section; 499 of 702 headnote-named provisions are in Acts not in the corpus; Tamil Nadu tenancy Act is a PRS-prepared copy |
+| Historical precedent intelligence | 13 | 8 | 5 | 619 judgments pinned by citation and PDF hash; 13,597 printed paragraphs; 1,581 reporter holdings; citation graph used in retrieval; a cited paragraph that reports counsel's submission is flagged | Nothing officially verified; holdings are the reporter's words and unreviewed; treatment known for 14 judgments; held-out judgment recall@10 0.45; no consumer commissions |
+| Dual-agent adversarial innovation | 15 | 9 | 10 | Separate advocates, challenges tied to a named argument, rebuttals tied to the challenge, repetition dropped, per-issue evidence matrix before argument | On the local model the standard mode used 51.6k tokens against 26.3k for express and produced the same single finding that takes a side; no concession in any run; no lawyer graded an argument |
+| Evidence grounding and verification | 10 | 7 | 8 | Hashing, sniffing, OCR, custody; six support classes; dates, rupee amounts, counted quantities and quotations checked by rule; 0 false acceptances on 101 development claims | On 52 unseen claims 5 of 35 unsupported ones were accepted and class accuracy was 79%; wrong attribution between parties is not detected |
+| Agentic orchestration | 10 | 8 | 8 | Durable stage runner with pause, resume, cancel, budgets; restart recovery now passes in CI on the Docker stack | In-process execution; a reboot lost one case mid-run and it had to be restarted from the beginning |
+| Advanced innovation modules | 10 | 7 | 7 | ReverseTrial, what-if, stress test, label swap, reconsideration, timeline, replay with leakage check and six mandatory reviewer checks | Two replays run on a real model and both took no side on every issue the court decided; 229 candidates unreviewed |
+| Fairness, safety and abstention | 8 | 6 | 6 | Both no-evidence and conflicting-document cases abstained correctly; unnecessary abstention and unsupported decisiveness are scored separately | Of the three cases with a supported answer the old judge got one; rerun with the element-table judge is reported in BENCHMARK_REPORT.md when complete; five cases is not a study |
+| Security and privacy | 8 | 6 | 6 | Attack suite; third scanner pass with no new finding | Self-assessed only |
+| UI/UX and accessibility | 5 | 4 | 4 | Unchanged; 36 browser tests pass in CI | No screen-reader testing |
+| Testing and reproducibility | 5 | 4 | 4 | 499 tests; frozen retrieval and support sets kept apart from development sets; every real-model row tied to a commit and model build | Labels are the authors' own or proxies; no independent annotator |
+| Deployment and documentation | 4 | 3 | 2 | Images built and the stack (PostgreSQL, API, worker, web) run and restarted in CI | Nothing deployed anywhere |
 
 ## Critical blockers named in the brief
 
@@ -39,7 +41,7 @@ No blocker is present, but the absence of blockers is not readiness for real use
 
 ## What would move the score most
 
-1. A capable hosted model, then a graded evaluation by an Indian lawyer on 20–30 cases (the dual-agent and fairness scores rest on this).
+1. A capable hosted model, then a graded evaluation by an Indian lawyer on 20–30 cases (the dual-agent and fairness scores rest on this). No hosted credentials were configured for this project, so none was benchmarked and no charge was incurred.
 2. Corpus growth through the same pipeline: more Supreme Court reports are a manifest edit away; High Courts need a new source.
 3. A lawyer-reviewed treatments file so overruled cases can be marked.
 4. Running the Docker stack once.

@@ -146,6 +146,25 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Front end polish and screenshots; 22 browser tests over 16 workflows | Done; provider-failure workflow is API-level; live/failed/halted views have no UI test |
 | Defects found by browser tests and fixed | Unreachable provider left a run queued; apostrophes read as quotations; budget-halted run could not resume |
 
+## Third round: intelligence optimisation (25 December 2026)
+
+| Area | Status |
+|---|---|
+| Real-model queue at 900fd74 (5 judge cases, 3 ablation arms, 2 replays) | **Completed**, after a reboot killed it during J4 and it was restarted from J4. Configuration of every row: benchmarks/results/EVALUATION_CONFIG.json |
+| Judge cases, old judge | 3 of 5 correct at case level: both abstention cases and the mixed case; "A stronger" scored partly, "B stronger" abstained on everything |
+| Retrieval: issue lexicon (110 concepts), citing-context expansion, section- and case-name matching, citation graph, RRF | Implemented, verified by tests. Held-out recall@10: statutes 0.22 to 0.48, judgments 0.40 to 0.45. **Targets 0.85 / 0.80 not met** |
+| Tried and dropped (no gain on development queries) | Stemming, Act priors, query splitting, BM25 parameter changes, headnote and paragraph fields, issue-profile matching of judgments. Semantic retrieval stays off |
+| Retrieval query sets | 79 development, 47 frozen; label bug fixed (sub-section numbers were read as sections) |
+| Evidence support: six classes, counted quantities, negation across sentences, conditions, selective quotation | Implemented, verified by tests. Development sets 64/69 and 30/32 with no false acceptance; **unseen set 41/52, 5 of 35 unsupported claims accepted. Target 95% not met** |
+| NeutralJudge element table; finding derived from the table; arithmetic accepted by the support check | Implemented, verified by tests with the mock provider. Real-model rerun: see BENCHMARK_REPORT.md |
+| Issue-level evidence matrix shown to advocates before argument; advocacy counters in the ablation rows | Implemented, verified by tests. Effect on a real model **not measured** |
+| Paragraph role by cue phrase (party submission, finding, separate opinion) checked on cited paragraphs | Implemented, verified by tests. Most paragraphs stay unclassified |
+| Replay: six reviewer checks required to approve a packet; prioritised queue of 229 candidates (56 pass the automatic checks) | Implemented, verified by tests. **No candidate reviewed; none run** |
+| Historical statutory wording | **Not obtained.** 117 of 428 commonly used provisions carry amendment events and are flagged for review when the dispute predates the amendment |
+| Hosted model benchmarking | **Blocked**: no hosted credentials configured for this project. Provider-independent configuration exists and is tested; nothing was charged |
+| CI: SQLite, PostgreSQL, browser, Docker build, runtime and restart recovery | **Passing** on main. The restart-recovery step had been failing intermittently (nginx kept the API's old address); fixed |
+| Independent review of any label, holding or packet | **None** |
+
 ## Phase 11 — Front end and security hardening
 
 | Item | Status |
