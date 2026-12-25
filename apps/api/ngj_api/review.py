@@ -81,6 +81,14 @@ def submit(body: NewReview, user: User = Depends(current_user), session: Session
         target = session.get(model, int(body.target_id)) if body.target_id.isdigit() else None
         if target is None:
             raise HTTPException(404, "Nothing to review with that id")
+    if body.target_type == "replay_packet":
+        from ngj.replay.candidates import build
+        j = session.scalar(select(Judgment).where(Judgment.key == body.target_id))
+        cand = build(session, j) if j else None
+        if cand is None:
+            raise HTTPException(404, "No replay candidate for that judgment")
+        if body.verdict == "approved" and not cand["leakage_report"]["clean"]:
+            raise HTTPException(409, "This candidate still contains identifying or outcome words; it cannot be approved as it stands")
     previous = session.scalar(select(Review).where(Review.target_type == body.target_type, Review.target_id == body.target_id,
                                                    Review.reviewer_id == user.id).order_by(Review.id.desc()))
     r = Review(target_type=body.target_type, target_id=body.target_id, reviewer_id=user.id,

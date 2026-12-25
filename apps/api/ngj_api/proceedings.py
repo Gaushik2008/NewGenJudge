@@ -311,10 +311,13 @@ def replay_list(_: User = Depends(current_user), session: Session = Depends(get_
 @router.post("/replay/{key}", status_code=202, dependencies=[Depends(_start_limit)])
 def replay_start(key: str, tasks: BackgroundTasks, user: User = Depends(current_user),
                  session: Session = Depends(get_session)):
-    from ngj.replay.engine import packets, start
-    if key not in packets():
-        raise HTTPException(404, "No replay packet for that judgment")
-    p = start(session, user, key)
+    from ngj.replay.engine import start
+    try:
+        p = start(session, user, key)
+    except LookupError as exc:
+        raise HTTPException(404, "No replay packet or candidate for that judgment") from exc
+    except PermissionError as exc:
+        raise HTTPException(409, str(exc)) from exc
     tasks.add_task(run, p.id)
     return summary(p)
 
@@ -329,3 +332,16 @@ def replay_comparison(proceeding_id: str, user: User = Depends(current_user), se
     if p.status != "completed":
         raise HTTPException(409, "The actual judgment is revealed only after the replay has finished")
     return compare(session, p)
+
+
+@router.get("/replay/candidates")
+def replay_candidates(only_clean: bool = True, limit: int = Query(100, ge=1, le=500), _: User = Depends(current_user),
+                      session: Session = Depends(get_session)):
+    """Replay packets prepared by rule from reporters' headnotes, for a reviewer to approve or reject.
+    The case identity and result are withheld here; they are shown to the reviewer in the review screen
+    only through the judgment's own library page."""
+    from ngj.replay.candidates import all_candidates
+    items = all_candidates(session, only_clean)
+    return {"count": len(items), "approved_for_evaluation": sum(c["usable_for_evaluation"] for c in items),
+            "note": "Candidates are prepared by rule and are not verified evaluation packets until a declared reviewer approves them.",
+            "items": [{k: v for k, v in c.items() if k != "hidden_until_reveal"} for c in items[:limit]]}

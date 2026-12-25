@@ -42,16 +42,40 @@ def leakage(packet: dict, target) -> list[str]:
     return sorted(g for g in giveaways if g in visible)
 
 
+def candidate_packet(session: Session, key: str) -> dict:
+    """A runnable packet from a reviewer-approved candidate. Refuses unreviewed candidates."""
+    from ngj.replay.candidates import build
+    target = session.scalar(select(Judgment).where(Judgment.key == key))
+    cand = build(session, target) if target else None
+    if cand is None:
+        raise LookupError("no replay candidate for that judgment")
+    if not cand["usable_for_evaluation"]:
+        raise PermissionError("this candidate has not been approved by a reviewer and cannot be used for evaluation")
+    category = "consumer" if re.search(r"consumer|deficiency in service", cand["facts"], re.IGNORECASE) else \
+        "rental" if re.search(r"tenan|landlord|lease|rent\b", cand["facts"], re.IGNORECASE) else "contract"
+    return {"key": key, "authored": "Prepared by rule from the official reporter's headnote and approved by a reviewer whose "
+                                    "qualification is self-declared. Not hand-written; no issue-by-issue court findings are encoded.",
+            "category": category, "title": "Dispute replayed from a reported case (candidate packet)",
+            "summary": cand["facts"][:600], "dispute_date": target.decision_date.isoformat(), "amount_claimed": None,
+            "statements": {"A": {"statement": "Party A relies on the facts recorded in the facts document and asks that its case be accepted.", "relief_sought": ""},
+                           "B": {"statement": "Party B relies on the facts recorded in the facts document and asks that Party A's case be rejected.", "relief_sought": ""}},
+            "documents": [{"side": "A", "kind": "other", "title": "Facts as recorded", "stance": "admitted", "scr_pages": [], "text": cand["facts"]}],
+            "issues": [], "outcome": {"disposition": target.disposal_nature, "summary": "See the reporter's holdings below.", "scr_pages": []},
+            "statutes_applied_by_court": [], "authorities_relied_on": [], "from_candidate": True}
+
+
 def packets() -> dict[str, dict]:
     return {p.stem: json.loads(p.read_text()) for p in sorted((LEGAL_DATA / "replay").glob("*.json"))}
 
 
 def start(session: Session, user: User, key: str) -> Proceeding:
-    packet = packets()[key]
+    packet = packets()[key] if key in packets() else candidate_packet(session, key)
     target = session.scalar(select(Judgment).where(Judgment.key == key))
     if target is None:
         raise LookupError("the target judgment is not in the corpus")
-    if (leaks := leakage(packet, target)):
+    # Hand-written packets are held to the strict word list; candidates carry their own leakage report
+    # (their procedural history may name the court below, which does not reveal this Court's result).
+    if not packet.get("from_candidate") and (leaks := leakage(packet, target)):
         raise ValueError(f"replay packet {key} could reveal the case or its outcome: {leaks}")
     case = Case(title=f"[Historical replay] {packet['title']}", summary=packet["summary"], category=packet["category"],
                 scope_status="supported_civil", scope_reasons=["Historical replay of a reported civil judgment (simulation)."],
@@ -75,7 +99,7 @@ def start(session: Session, user: User, key: str) -> Proceeding:
                              other_side_note="Recorded in the report; set by the replay packet, not by a person."))
     p = Proceeding(case_id=case.id, kind="replay", started_by=user.id, options={
         "skip_human": True, "replay_key": key, "decided_before": target.decision_date.isoformat(),
-        "exclude_judgments": [key]})
+        "exclude_judgments": [key], "from_candidate": bool(packet.get("from_candidate"))})
     session.add(p)
     session.flush()
     audit.record(session, "replay.started", case_id=case.id, actor_id=user.id, proceeding_id=p.id, target=key)
@@ -84,7 +108,9 @@ def start(session: Session, user: User, key: str) -> Proceeding:
 
 
 def compare(session: Session, p: Proceeding) -> dict:
-    packet = packets()[p.options["replay_key"]]
+    from ngj.precedent_engine.models import JudgmentHolding
+    key = p.options["replay_key"]
+    packet = packets()[key] if key in packets() else candidate_packet(session, key)
     target = session.scalar(select(Judgment).where(Judgment.key == packet["key"]))
     findings = {f["issue_id"]: f for f in p.state["assessment"]["findings"]}
     args = list(session.scalars(select(Argument).where(Argument.proceeding_id == p.id)))
@@ -118,9 +144,14 @@ def compare(session: Session, p: Proceeding) -> dict:
         "contamination_controls": {
             "target_excluded_from_retrieval": True, "law_frozen_before": target.decision_date.isoformat(),
             "judgments_available_at_the_time": len(available),
-            "outcome_leakage_check": {"words_found_in_agent_visible_packet": leakage(packet, target)},
+            "outcome_leakage_check": {"words_found_in_agent_visible_packet": [] if packet.get("from_candidate") else leakage(packet, target)},
             "later_or_target_judgments_cited": leaked,  # must be empty; reference checks enforce it
             "names_replaced": True},
+        "reporter_holdings": [h.text for h in session.scalars(select(JudgmentHolding).where(
+            JudgmentHolding.judgment_id == target.id, JudgmentHolding.kind == "reporter_headnote_holding"))][:8],
+        "our_findings": [{"issue": next((i["question"] for i in p.state["issues"] if i["id"] == f["issue_id"]), f["issue_id"]),
+                          "state": f["state"]} for f in findings.values()],
+        "packet_kind": "candidate prepared by rule, reviewer-approved" if packet.get("from_candidate") else "hand-written from the report",
         "our_recommendation": p.state["assessment"]["recommendation"],
         "limitations": LIMITS, "packet_note": packet["authored"],
     }

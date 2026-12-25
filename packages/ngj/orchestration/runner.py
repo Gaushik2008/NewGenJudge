@@ -316,7 +316,7 @@ def _timeline(c: Ctx) -> None:
 
 
 def s_issues(c: Ctx):
-    if c.p.kind == "replay":  # use the issues the court decided, so the comparison is like for like
+    if c.p.kind == "replay" and not c.opt.get("from_candidate"):  # hand-written packet: use the issues the court decided
         from ngj.replay.engine import packets
         c.state["issues"] = [{"id": i["id"], "question": i["question"], "elements": []}
                              for i in packets()[c.opt["replay_key"]]["issues"]]

@@ -101,3 +101,33 @@ def test_second_packet_replays_with_nothing_available_before_1961(client, signup
     assert c["contamination_controls"]["later_or_target_judgments_cited"] == []
     assert [i["court_favoured"] for i in c["issues"]] == ["B", "B", "not_decided"]
     assert c["issues"][2]["comparison"] == "the court did not decide this issue"
+
+
+def test_replay_candidates_are_prepared_by_rule_and_gated_by_review(client, signup, session):
+    from ngj.replay.candidates import build
+    r = signup("cand")
+    listing = client.get("/replay/candidates", headers=r).json()
+    assert listing["count"] >= 5 and listing["approved_for_evaluation"] == 0 and "not verified evaluation packets" in listing["note"]
+    item = next(c for c in listing["items"] if c["key"] == "kailash-nath-2015")
+    assert item["review_status"] == "unreviewed_candidate" and item["usable_for_evaluation"] is False
+    assert "hidden_until_reveal" not in item and item["leakage_report"]["clean"]
+    j = session.scalar(select(Judgment).where(Judgment.key == "kailash-nath-2015"))
+    facts = item["facts"].lower()
+    for giveaway in ("kailash", "delhi development", "held:", "set aside", "appeal allowed", "s.c.r", "insc", "gogoi", "nariman", "civil appeal no"):
+        assert giveaway not in facts, giveaway
+    assert "party a" in facts and len(item["facts"]) > 600
+    assert build(session, j)["hidden_until_reveal"]["title"] == j.title           # the identity is kept, but only server-side
+    # an unreviewed candidate cannot be run
+    assert client.post("/replay/kailash-nath-2015", headers=r).status_code == 409
+    # approval by a declared reviewer makes it runnable, and the run is labelled as a candidate packet
+    client.put("/review/declaration", json={"declaration": "Self-declared reviewer for a test"}, headers=r)
+    ok = client.post("/review", json={"target_type": "replay_packet", "target_id": "kailash-nath-2015", "verdict": "approved"}, headers=r)
+    assert ok.status_code == 201
+    p = client.post("/replay/kailash-nath-2015", headers=r).json()
+    c = client.get(f"/proceedings/{p['id']}/replay", headers=r).json()
+    assert c["packet_kind"] == "candidate prepared by rule, reviewer-approved" and c["reporter_holdings"] and c["our_findings"]
+    assert c["contamination_controls"]["later_or_target_judgments_cited"] == []
+    assert client.post("/review", json={"target_type": "replay_packet", "target_id": "no-such-case", "verdict": "approved"}, headers=r).status_code == 404
+    # withdraw the approval so other tests see a clean slate
+    client.post("/review", json={"target_type": "replay_packet", "target_id": "kailash-nath-2015", "verdict": "needs_more_work"}, headers=r)
+    assert client.post("/replay/kailash-nath-2015", headers=r).status_code == 409
