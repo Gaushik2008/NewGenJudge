@@ -32,11 +32,32 @@ Prepare two browser profiles signed in as two users, with the case, statements a
 
 If the live run is still going at 2:00, switch to the recorded comprehensive proceeding for the argument and bench steps, and say so.
 
+## Primary demonstration: the late delivery (`04-commercial-supply`)
+
+One synthetic dispute that shows what a chatbot does not do. A retailer claims Rs 2,50,000 under a clause fixing Rs 12,500 for each day of delay; the supplier says a port strike excused the delay and that the sum is a penalty.
+
+| What to show | Where | Why it matters |
+|---|---|---|
+| The obligation and the conflict | Summary and Evidence: clause 6 (time of the essence), clause 7 (Rs 12,500 a day), clause 11 (strikes excused **provided** written notice is given within 7 days), the supplier's notice dated 10 May for a strike that began on 22 April | Both parties rely on the same contract |
+| Retrieval by legal issue | Courtroom, research panel: "liquidated damages, penalty", section 74 and section 73 of the Contract Act, *Fateh Chand*, *Maula Bux*, *Kailash Nath*, each with "matched on" | The words "penalty" and "delay" reach the law without naming a section |
+| A meaningful challenge | Advocate A's challenge to B's strike point, tied to B's argument by its id | Challenges answer a named argument, not the case in general |
+| An unsupported assertion corrected | B's point "the agreement excuses delay caused by strikes" marked **partially supported: the document states this subject to a condition that the claim leaves out** | The correction comes from a rule on the document's own words, not from a model's opinion |
+| Arithmetic accepted, invention refused | A's Rs 2,50,000 (12,500 × 20 days) passes; any figure not derivable from the documents is flagged | Figures are checked, not trusted |
+| A traceable assessment | Bench: the element table for each issue (who had to show what, established, contested or not shown, with document ids) and the finding that follows from it | The finding can be audited line by line; the judge may take no view |
+| Invented law rejected | Legal Library → Check citations: `Section 12 of the Digital Contracts Enforcement Act, 2021 and [2031] 4 SCR 1` | Nothing outside the verified corpus can be cited |
+
+Run it live with `uv run python scripts/demo.py 04-commercial-supply --mode express` (or `--mode standard`), or through the UI.
+
+**Recorded fallbacks, and what each one is.** Say which you are showing; the report names the model and date.
+- `benchmarks/demo_runs/01-freelance-payment.ngj-qwen3.5-4b-16k-latest.*`: a full comprehensive proceeding on the local model (recorded earlier, before the judge's element table existed).
+- `benchmarks/demo_runs/replay-*.express.ngj-qwen3.5-4b-16k-latest.*`: the two historical replays on the local model, recorded 25 December 2026.
+- `04-commercial-supply` has **no real-model recording**: only a MOCK run, which carries a MOCK RUN notice and shows plumbing, not reasoning. Do not present it as inference.
+
 ## Historical replay demonstration (separate, 3 minutes)
 
 1. Historical Replay → *Maula Bux* → Start. The packet shows Party A and Party B, no names, no court, no result.
 2. Courtroom: point at the HISTORICAL REPLAY notice (law frozen before 19 August 1969, target hidden) and at the retrieved cases: only decisions that existed then, such as *Fateh Chand*.
-3. Reveal: the Court's disposition, issue-by-issue comparison (same direction / opposite / we took no side), which provisions and authorities the Court used and whether the advocates found them, and the contamination controls.
+3. Reveal: the Court's disposition (on the recorded local-model replay the system took no side on any of the three issues; say so), issue-by-issue comparison (same direction / opposite / we took no side), which provisions and authorities the Court used and whether the advocates found them, and the contamination controls.
 4. Read the limitations aloud: a model may know the case; a match is not proof of correctness.
 
 `uv run python scripts/demo.py --replay maula-bux-1969` does the same from the command line. A second packet, *Murlidhar Chiranjilal* (1961), has almost no earlier case law in the corpus, which shows the temporal cutoff biting.
