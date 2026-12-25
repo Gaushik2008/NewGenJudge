@@ -1,0 +1,1741 @@
+{
+ "title": "NewGenJudge assessment report",
+ "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
+ "labels": [],
+ "generated_at": "2026-12-25T08:45:37Z",
+ "case": {
+  "id": "d24b0c0a1450476e8d4f1dfb3c55211c",
+  "title": "Unpaid final milestone for a website build",
+  "category": "money_recovery",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-03-15",
+  "amount_claimed": "30000.00"
+ },
+ "proceeding": {
+  "id": "e2ffb908dfbd42a1b70ae9b92214b8f3",
+  "kind": "trial",
+  "parent_id": null,
+  "hypothetical": null
+ },
+ "scope": {
+  "status": "supported_civil",
+  "reasons": [
+   "Recognised as a money recovery dispute."
+  ]
+ },
+ "jurisdiction": {
+  "rules_version": "2026-12-25.1",
+  "as_of": "2026-12-25",
+  "forums": [
+   {
+    "forum": "Civil court",
+    "why": "Civil courts try all suits of a civil nature unless barred.",
+    "provisions": [
+     {
+      "act_key": "cpc-1908",
+      "number": "9",
+      "title": "Courts to try all civil suits unless barred.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527363"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "15",
+      "title": "Court in which suits to be instituted.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527369"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "20",
+      "title": "Other suits to be instituted where defendants reside or cause of action arises.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527375"
+     }
+    ],
+    "check": "Which court depends on the value of the claim and on where the defendant resides or the cause of action arose; value limits differ by State and change."
+   },
+   {
+    "forum": "Mediation",
+    "why": "Parties may agree to mediate at any stage.",
+    "provisions": [
+     {
+      "act_key": "mediation-act-2023",
+      "number": "5",
+      "title": "Pre-litigation mediation.",
+      "act_title": "The Mediation Act, 2023",
+      "source_url": "https://indiacode.gov.in/handle/123456789/544334"
+     }
+    ],
+    "check": null
+   }
+  ],
+  "limitation": [
+   {
+    "rule": "The period depends on the article of the Schedule to the Limitation Act that fits the claim",
+    "provision": {
+     "act_key": "limitation-act-1963",
+     "number": "3",
+     "title": "Bar of limitation.",
+     "act_title": "The Limitation Act, 1963",
+     "source_url": "https://indiacode.gov.in/handle/123456789/524548"
+    },
+    "status": "not_computed",
+    "assumption": "The Schedule to the Limitation Act is not in the verified corpus, so no period is computed."
+   }
+  ],
+  "flags": [
+   "Limitation has not been computed for this claim; have it checked before relying on the assessment."
+  ],
+  "requires_review": true,
+  "note": "Pointers only. Forum and limitation questions need review by a qualified lawyer."
+ },
+ "submissions": [
+  {
+   "side": "A",
+   "statement": "I delivered the complete website on 1 March 2026 as the contract required. The client confirmed by email that the site was live and working. The final invoice of Rs 30,000 has been unpaid since 15 March 2026.",
+   "relief_sought": "Payment of Rs 30,000 with interest at the contract rate."
+  },
+  {
+   "side": "B",
+   "statement": "The contract required a discount-coupon feature at checkout. It was never delivered, so the final milestone has not fallen due. I told the developer this before the invoice date.",
+   "relief_sought": "No payment until the coupon feature is delivered, or a reduced payment."
+  }
+ ],
+ "facts": {
+  "facts": [
+   {
+    "statement": "A written contract titled 'WEBSITE DEVELOPMENT AGREEMENT' dated 05/01/2026 exists between Party A (Developer) and Party B (Client).",
+    "evidence_ids": [
+     1
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "The contract scope includes an online shop with product catalogue, cart, checkout with online payment, and order emails.",
+    "evidence_ids": [
+     1
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "The total fee under the contract is Rs. 50,000.",
+    "evidence_ids": [
+     1
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "The fee structure consists of two milestones: Rs. 20,000 on signing and Rs. 30,000 within 14 days of delivery of the working site.",
+    "evidence_ids": [
+     1
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Late payment carries simple interest at 12% per annum.",
+    "evidence_ids": [
+     1
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Any feature not listed in the Scope is a change request to be agreed in writing.",
+    "evidence_ids": [
+     1
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "An invoice titled 'Final invoice no. 17' dated 01/03/2026 was issued for the final milestone of Rs. 30,000.",
+    "evidence_ids": [
+     2
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "The due date for the invoice was 15/03/2026.",
+    "evidence_ids": [
+     2
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "An advance payment of Rs. 20,000 was received on 05/01/2026.",
+    "evidence_ids": [
+     2
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "The site was live and orders were coming through as of 02/03/2026.",
+    "evidence_ids": [
+     3
+    ],
+    "status": "alleged_by_a"
+   },
+   {
+    "statement": "Party B alleged that the client confirmed via email on 02/03/2026 that the site was live and working.",
+    "evidence_ids": [
+     3
+    ],
+    "status": "disputed"
+   },
+   {
+    "statement": "A chat message from Party B to Party A dated 20/01/2026 requested coupons at checkout, stating it was discussed on a call.",
+    "evidence_ids": [
+     4
+    ],
+    "status": "alleged_by_b"
+   },
+   {
+    "statement": "Party A alleged that Party B replied 'Noted, will look at it' on 20/01/2026 regarding the coupon feature.",
+    "evidence_ids": [
+     4
+    ],
+    "status": "disputed"
+   }
+  ],
+  "contradictions": [
+   "Party A alleges (via email id=3) that the site was live and working on 02/03/2026, while Party B disputes this fact. However, the email content itself from Party B mentions a need for the discount coupon option before a sale on the 20th, which implies the checkout functionality (including coupons) was not yet complete.",
+   "Party A alleges that the final milestone has fallen due because the site was delivered and working. Party B disputes this by claiming the contract required a discount-coupon feature at checkout which was never delivered."
+  ],
+  "missing_evidence": [
+   "Evidence confirming whether the 'discount-coupon feature' was explicitly listed in the Scope of the contract (id=1).",
+   "Evidence showing if the client's request for coupons on 20/01/2026 constituted a change request that required written agreement before delivery.",
+   "Evidence proving whether the site functioned correctly without the coupon feature as of 02/03/2026."
+  ],
+  "chronology": [
+   {
+    "date": "2026-01-05",
+    "evidence_id": 1,
+    "snippet": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client. Scope: online shop with product catalogue"
+   },
+   {
+    "date": "2026-01-05",
+    "evidence_id": 2,
+    "snippet": "milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026."
+   },
+   {
+    "date": "2026-01-20",
+    "evidence_id": 4,
+    "snippet": "Message from Client to Developer on 20/01/2026: Don't forget coupons at checkout, we discussed it on the call. Reply from Deve"
+   },
+   {
+    "date": "2026-01-20",
+    "evidence_id": 4,
+    "snippet": "orget coupons at checkout, we discussed it on the call. Reply from Developer on 20/01/2026: Noted, will look at it."
+   },
+   {
+    "date": "2026-03-01",
+    "evidence_id": 2,
+    "snippet": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 recei"
+   },
+   {
+    "date": "2026-03-02",
+    "evidence_id": 3,
+    "snippet": "From: Client. Date: 02/03/2026. The site is live and orders are coming through, thanks. One thing: we still ne"
+   },
+   {
+    "date": "2026-03-15",
+    "evidence_id": 2,
+    "snippet": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026."
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": 1,
+   "side": "A",
+   "title": "Website development contract",
+   "kind": "contract",
+   "sha256": "87f700fcffcd06027773eecd0fb9c4b253d2960e942d22727c6999a9ab24a2fb",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 2,
+   "side": "A",
+   "title": "Final invoice no. 17",
+   "kind": "invoice",
+   "sha256": "cabe39e0742a23fac83991228f09dda0d923ec85ec337628ffbd015538a1aecf",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 3,
+   "side": "A",
+   "title": "Client email after launch",
+   "kind": "email",
+   "sha256": "0e15c2839a4485fce3e669e2dcc35f4cdf4d232b3a4db4f024f5b8005ca4fe47",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 4,
+   "side": "B",
+   "title": "Chat message about coupons",
+   "kind": "message",
+   "sha256": "94b459e819635c31f0285d4e75e4830a640cffe9db0464103b2261e3024745ef",
+   "media_type": "text/plain",
+   "other_side_stance": "disputed",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "question": "Whether Party A has fulfilled its obligation to deliver a 'working site' as defined in the contract, considering the client's specific request for a discount-coupon feature at checkout made on 20/03/2026?",
+   "elements": [
+    "Evidence of the scope of work and definition of 'working site' in the contract (id=1).",
+    "Evidence of the date the site was declared live by Party A (id=1, id=3).",
+    "Evidence of any communication regarding the discount-coupon feature before or after the delivery date (id=1, id=3, id=4).",
+    "Whether the missing coupon feature constitutes a breach of the original scope or a valid change request."
+   ]
+  },
+  {
+   "id": "I2",
+   "question": "Whether Party B is entitled to withhold payment of the final milestone of Rs. 30,000 due to alleged non-delivery of the discount-coupon feature?",
+   "elements": [
+    "Evidence establishing that the discount-coupon feature was not delivered (id=1, id=4).",
+    "Whether Party B notified Party A of this deficiency before the invoice due date (id=3).",
+    "Whether the contract allows for withholding payment when a feature is missing or if it constitutes a material breach.",
+    "The contractual terms regarding late payment and interest (id=1)."
+   ]
+  },
+  {
+   "id": "I3",
+   "question": "Whether Party A is entitled to claim the full amount of Rs. 30,000 plus simple interest at 12% per annum from the date of default?",
+   "elements": [
+    "Evidence confirming the invoice amount and due date (id=2).",
+    "Evidence establishing that the site was delivered on 01/03/2026 (id=3), making the due date 15/03/2026.",
+    "Whether Party B's defense of withholding payment is legally valid under the contract terms.",
+    "The specific interest rate clause in the contract (id=1)."
+   ]
+  }
+ ],
+ "law": {
+  "statutes": [
+   {
+    "act_key": "contract-act-1872",
+    "number": "130",
+    "title": "Revocation of continuing guarantee.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "A continuing guarantee may at any time be revoked by the surety, as to future transactions, by notice to the creditor.\nIllustrations\n(a) A, in consideration of B's discounting, at As request, bills of exchange for C, guarantees to B, for twelve months, the due payment of all such bills to the extent of 5,000 rupees. B discounts bills for C to the extent of 2,000 rupees. Afterwards, at the end of t",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531455",
+    "score": 45.228
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "147",
+    "title": "Liability of co-sureties bound in different sums.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "Co-sureties who are bound in different sums are liable to pay equally as far as the limits of their respective obligations permit.\nIllustrations\n(a) A, B and C, as sureties for D, enter into three several bonds, each in a different penalty, namely, A in the penalty of each 10,000 rupees, B in that of 20,000 rupees, C in that of 40,000 rupees, conditioned for D's duly accounting to E. D makes defau",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531470",
+    "score": 41.57
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "19A",
+    "title": "Power to set aside contract induced by undue influence.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "1[19A. Power to set aside contract induced by undue influence.-- When consent to an agreement is caused by undue influence, the agreement is a contract voidable at the option of the party whose consent was so caused.\nAny such contract may be set aside either absolutely or, if the party who was entitled to avoid it has received any benefit thereunder, upon such terms and conditions as to the Court ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531400",
+    "score": 45.382
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "25",
+    "title": "Agreement without consideration, void, unless it is in writing and registered, or is a promise to compensate for something done, or is a promise to pay a debt barred by limitation law.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "An agreement made without consideration is void, unless\n(1) it is expressed in writing and registered under the law for the time being in force for the registration of 1[documents], and is made on account of natural love and affection between parties standing in a near relation to each other ; or unless\n(2) it is a promise to compensate, wholly or in part, a person who has already voluntarily done",
+    "source_url": "https://indiacode.gov.in/handle/123456789/534198",
+    "score": 45.834
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "37",
+    "title": "Obligation of parties to contracts.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "The parties to a contract must either perform, or offer to perform, their respective promises, unless such performance is dispensed with or excused under the provisions of this Act, or of any other law.\nPromises bind the representatives of the promisors in case of the death of such promisors before performance, unless a contrary intention appears from the contract.\nIllustrations\n(a) A promises to ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531415",
+    "score": 47.436
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "50",
+    "title": "Performance in manner or at time prescribed or sanctioned by promise.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "The performance of any promise may be made in any manner, or at any time which the promisee prescribes or sanctions.\nIllustrations\n(a) B owes A 2,000 rupees. A desires B to pay the amount to A's account with C, a banker. B, who also banks with C, orders the amount to be transferred from his account to A's credit, and this is done by C. Afterwards, and before A knows of the transfer, C fails. There",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531426",
+    "score": 53.744
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "73",
+    "title": "Compensation for loss or damage caused by breach of contract.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531447",
+    "score": 49.422
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "74",
+    "title": "Compensation for breach of contract where penalty stipulated for.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531448",
+    "score": 75.456
+   }
+  ],
+  "judgments": [
+   {
+    "score": 51.192,
+    "key": "fateh-chand-1963",
+    "title": "FATEH CHAND v. BALKLSHAN DAS",
+    "citation": "1964 1 SCR 515",
+    "neutral_citation": "1963 INSC 1",
+    "court": "Supreme Court of India",
+    "decision_date": "1963-01-15",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "6877da8d028c822ee1a0ae981f6713eedd0dce32b2bd82457af4b3d3f1f405ec",
+    "scr_page": 526,
+    "excerpt": "1963 Fat1h Ch4rsr/ v. Bal.AUh(UI f)OJ Sh.Ii, J. 526 SUPREME COURT REPORTS [1964] VOL. named in the contract as the amount to be paid in case of such breach, or if the contract con­ tains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the ,party who has broken the contract reasona­ ble compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\"· The section is clearly an attempt to eliminate the somewhat elaborate refinements made under the English common law in distinguishing between stipu­ lations providing for payment",
+    "authority": {
+     "key": "fateh-chand-1963",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 49.88,
+    "key": "maula-bux-1969",
+    "title": "MAULA BUX v. UNION OF INDIA",
+    "citation": "1970 1 SCR 928",
+    "neutral_citation": "1969 INSC 189",
+    "court": "Supreme Court of India",
+    "decision_date": "1969-08-19",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "b5384a90190a83e8ef056f5e5f62ffd493ab526804ba6be66c0cabf6a8e0f180",
+    "scr_page": 930,
+    "excerpt": "930 St:PREME COURT REPORTS (1970] ! S.C.R. In the case of such rescission, the Government ;hall be entitled to recover from me/us on demand any extra expense the Government may be put to in obtain­ ing supplies/services hereby agreed to be supplied, from elsewhere in any manner mentioned in clause 7 (ii) hereof, for the remainder of the period for which this contract was entereu into, without prejudice to any other remedy the Government may have.\" The plaintiff having made persistent default in making \"regular and full supplies\" of the commodities agreed to be supplied, the Gcwcrnm~nt of India rescinded the contracts-the first on Nov­ ember 23, 194 7, and the ;econd on December 2, 194 7, and",
+    "authority": {
+     "key": "maula-bux-1969",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+      "The report itself uses treatment language ('disapproved', SCR p. 928); that may refer to other cases."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 54.754,
+    "key": "imperia-structures-2020",
+    "title": "M/S. IMPERIA STRUCTURES LTD. v. ANIL PATNI AND ANOTHER",
+    "citation": "2020 12 SCR 373",
+    "neutral_citation": "2020 INSC 625",
+    "court": "Supreme Court of India",
+    "decision_date": "2020-11-02",
+    "bench": [
+     "UDAY UMESH LALIT",
+     "VINEET SARAN"
+    ],
+    "bench_strength": 2,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "e443e2e8ef4d5ca4b6c3e835b8dd2a59ad160e67f86f46ae564b2271d82d6785",
+    "scr_page": 386,
+    "excerpt": "A B C D E F G H 386 SUPREME COURT REPORTS [2020] 12 S.C.R. 12. It is significant to mention that in the afore-noted letter there is an admission by the Developer that the construction is still not completed. Additionally, even the specific date of delivery of possession has not been mentioned anywhere either in the Written Version or in the Affidavit or even in the letter dated 03.04.2017 which the Counsel is relying upon.” Concluding that the Appellant was deficient in rendering service, the Commission granted relief to the Respondents in following terms:- “14. Keeping in view the admitted incomplete construction, the fact that some of the Complainants have also taken bank loans and are pay",
+    "authority": {
+     "key": "imperia-structures-2020",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review."
+     ],
+     "requires_review": true
+    }
+   }
+  ],
+  "note": "Statute text is copied from India Code. Judgments are Supreme Court reports. Retrieval finds candidates; whether an authority truly governs this dispute needs a lawyer's review."
+ },
+ "advocates": {
+  "A": {
+   "position": "Party A is entitled to the full payment of Rs. 30,000 plus interest because the contract defines 'delivery' as a working site, which was completed on 1 March 2026, and the client's request for a discount-coupon feature constitutes a change request that has not been agreed upon in writing.",
+   "requested_resolution": "Payment of Rs. 30,000 with simple interest at 12% per annum from 15 March 2026.",
+   "known_weaknesses": [],
+   "adverse_authorities": [
+    {
+     "key": "imperia-structures-2020",
+     "scr_page": 386
+    }
+   ],
+   "points_offered": 3,
+   "points_stored": 3,
+   "closing": {
+    "summary": "Party A's strongest argument rests on the strict textual definition of the contract scope in evidence id=1, which lists specific features (catalogue, cart, checkout with payment) but omits the discount-coupon feature. The client's request for this feature was made prior to delivery (evidence id=4), and under the contract terms, any unlisted feature requires a written change request to be agreed upon before it can form part of the 'working site' deliverable. Party A delivered a site that met the listed scope, as confirmed by the client's email on 2 March 2026 (evidence id=3), which stated orders were coming through. The subsequent comment about needing coupons for an upcoming sale does not negate the delivery of the agreed-upon functional scope.",
+    "concessions": [
+     "The case relies heavily on the client's email (evidence id=3) which admits the site is 'live' but also notes the missing coupon feature; this creates a factual ambiguity regarding whether the client accepted the site as complete or merely acknowledged a post-delivery deficiency.",
+     "The argument that the missing coupon feature does not constitute incomplete delivery of the 'working site' is contested by the precedent M/S IMPERIA STRUCTURES LTD v. ANIL PATNI AND ANOTHER (2020) 12 SCR 373, which suggests that if a developer admits incompleteness or fails to deliver core functionality necessary for the intended use, payment may be withheld.",
+     "There is no evidence of a written change order agreeing to include the coupon feature before delivery, which is a critical gap in proving that the scope was modified as requested."
+    ],
+    "disputed_facts": [
+     "Whether the client's admission in evidence id=3 that the site lacks the discount-coupon feature renders the 'working site' obligation unfulfilled.",
+     "Whether the missing coupon feature constitutes a failure to deliver the core functionality required for sales, thereby triggering the precedent of incomplete construction found in M/S IMPERIA STRUCTURES LTD v. ANIL PATNI AND ANOTHER (2020) 12 SCR 373.",
+     "Whether the client's statement 'before the sale on the 20th' implies that the site was not yet fully operational for its intended purpose."
+    ],
+    "requested_resolution": "Payment of Rs 30,000 plus simple interest at 12% per annum from 15 March 2026.",
+    "uncertainty": "high"
+   },
+   "arguments": [
+    {
+     "ref": "A-open-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "Party A has fulfilled its obligation to deliver a 'working site'.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       1,
+       3
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "The contract (id=1) defines the scope as an online shop with specific features and sets the fee for delivery of the 'working site'. Party A alleges the site was live and working on 1 March 2026, confirmed by a client email (id=3). The request for a discount-coupon feature made in that email is not listed in the contract scope; under the contract (id=1), any feature not listed is a change request requiring written agreement. Since no such agreement exists, Party A's performance of the original scope was complete.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:11:52.922837"
+    },
+    {
+     "ref": "A-open-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "Party B is not entitled to withhold payment.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       1,
+       2
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "The invoice (id=2) states the final milestone is due upon delivery of the working site. Because Party A delivered a working site as defined in the contract, the condition precedent for payment has been met. The alleged non-delivery of an uncontracted feature does not justify withholding payment for the agreed scope.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:11:52.929567"
+    },
+    {
+     "ref": "A-open-3",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I3",
+     "claim": "Party A is entitled to the full amount plus interest.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       1
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "The contract (id=1) stipulates late payment carries simple interest at 12% per annum. As Party B failed to pay within the due date, Party A is entitled to compensation for breach of contract.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:11:52.932329"
+    },
+    {
+     "ref": "A-chal-1-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I1",
+     "claim": "The client's request for the discount-coupon feature on 20 January 2026 (evidence id=4) constitutes a modification of the contract scope that prevents Party A from claiming delivery of a 'working site'.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "B-open-1",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "Party B relies on an allegation (evidence id=4) that the client requested a feature. However, this request was made on 20 January 2026, which is prior to the delivery date of 1 March 2026 and prior to the issuance of the final invoice (evidence id=2). The contract (evidence id=1) defines the scope as an online shop with specific features. Party A alleges that on 1 March 2026, the site was live and working, confirmed by a client email dated 2 March 2026 (evidence id=3). This email explicitly states: 'The site is live and orders are coming through, thanks.' The request for the coupon feature in evidence id=4 predates the delivery date and the invoice; therefore, it cannot be used to argue that the obligation to deliver a 'working site' as defined in the contract was not met on 1 March 2026. The client's subsequent comment about needing the coupon before a sale does not negate the fact that the agreed scope (catalogue, cart, checkout with payment) was delivered and accepted.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:27:25.410453"
+    },
+    {
+     "ref": "A-chal-1-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party B is entitled to withhold payment because Party A has not performed its promise to deliver the site with the required checkout features.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "B-open-2",
+     "ground": "inapplicable_precedent",
+     "outcome": null,
+     "reasoning": "Party B cites Section 37 of the Indian Contract Act, 1872 (evidence id=1), which states parties must perform their promises. However, this argument assumes that the 'promise' was to deliver a site with the coupon feature. The contract (evidence id=1) does not list the coupon feature in its scope; it is an unagreed addition. Party A delivered the features listed in the contract, which were confirmed by the client as working on 1 March 2026 (evidence id=3). There is no evidence that the client accepted the site as complete or that they agreed to a change order for the coupon feature before delivery. The precedent cited by Party B regarding incomplete construction (M/S IMPERIA STRUCTURES LTD v. ANIL PATNI AND ANOTHER, 2020 12 SCR 373) involves admitted incomplete construction and bank loans, which is distinguishable from this case where the client confirmed the site was live and working on the delivery date.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:27:25.424682"
+    },
+    {
+     "ref": "A-chal-1-3",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I3",
+     "claim": "Party A is not entitled to claim interest because no breach has occurred until the disputed feature is addressed.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "B-open-3",
+     "ground": "missing_legal_element",
+     "outcome": null,
+     "reasoning": "Party B argues that since the site is not fully delivered, there is no default. This ignores the contract terms (evidence id=1) which state the fee of Rs 30,000 is payable 'within 14 days of delivery of the working site'. Party A alleges delivery occurred on 1 March 2026, and the invoice was issued on that date (evidence id=2), making the due date 15 March 2026. The client's email on 2 March 2026 (evidence id=3) confirms the site is live and working. Once the condition precedent for payment (delivery of the working site) is met, the obligation to pay arises. Party B's withholding of payment constitutes a breach of contract, triggering the liability for compensation under Section 74 of the Indian Contract Act, 1872 (evidence id=1). The fact that an unagreed feature was requested does not excuse non-payment for the agreed scope once delivered.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:27:25.429896"
+    },
+    {
+     "ref": "A-reb-1-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I1",
+     "claim": "Party A's own evidence does not confirm that the 'discount-coupon' feature was delivered or agreed upon as part of the original Rs 50,000 milestone; it only confirms orders are coming through, which may not reflect the full contractual scope including the requested feature.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "B-chal-1-1",
+     "ground": null,
+     "outcome": "partially_refuted",
+     "reasoning": "The client's email (id=3) states 'The site is live and orders are coming through'. While this does not explicitly list every single feature, it confirms the core functionality of an online shop with a catalogue, cart, checkout, and payment as defined in the contract scope (id=1). The request for the discount-coupon feature was made on 20 January 2026 (id=4), which is prior to the delivery date. Under the contract (id=1), any feature not listed in the Scope is a change request requiring written agreement. There is no evidence of such an agreement for the coupon feature before delivery. Therefore, the absence of the coupon feature does not prevent Party A from claiming that the 'working site' obligation for the agreed scope was fulfilled on 1 March 2026.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:41:04.239346"
+    },
+    {
+     "ref": "A-reb-1-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "The principle is that if a party admits the work is incomplete, they cannot claim full performance. In this case, Party A's email (id=3) admits the site lacks the requested feature, which suggests the 'working site' obligation under the contract has not been fully met as per the specific terms of the agreement.",
+     "basis": "law",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "B-chal-1-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "This argument misinterprets the nature of the admission in email (id=3). The client's statement 'The site is live and orders are coming through' constitutes an acceptance of the delivery of a working site for the purposes of the contract. The subsequent comment about needing the coupon feature before a sale does not negate the fact that the agreed scope was delivered. The precedent cited, M/S IMPERIA STRUCTURES LTD v. ANIL PATNI AND ANOTHER (2020) 12 SCR 373 (key=imperia-structures-2020), involved an admitted incomplete construction where the developer failed to deliver possession and specific services were not rendered. That case is distinguishable because here, Party A delivered a site that was functional for its intended purpose (orders coming through) on the agreed date, and the missing feature was an unagreed addition outside the original scope defined in id=1.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:41:04.245046"
+    },
+    {
+     "ref": "A-reb-1-3",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I3",
+     "claim": "The argument assumes a breach has occurred based on non-payment. However, under Section 74 of the Indian Contract Act, 1872 (key=contract-act-1872 number=74), compensation is due only if a contract has been 'broken'. If Party B's defense regarding the incomplete delivery (missing coupon feature) is valid, then no breach has occurred because the condition precedent for payment (delivery of a complete site per scope) has not been satisfied. Therefore, claiming interest presupposes a breach that may not exist.",
+     "basis": "law",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "B-chal-1-3",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "This argument relies on the assumption that the missing coupon feature renders the entire contract incomplete or unperformed. However, the contract (id=1) defines the scope clearly: an online shop with product catalogue, cart, checkout with online payment, and order emails. The fee of Rs 30,000 is tied to the delivery of this 'working site'. Party A delivered a site that met these criteria, as confirmed by the client (id=3). The missing coupon feature was not part of the original scope; it was a request made after delivery for a change. Consequently, the condition precedent for payment (delivery of the working site) was satisfied on 1 March 2026. Party B's failure to pay within 14 days constitutes a breach of contract under Section 37 of the Indian Contract Act, 1872 (key=contract-act-1872 number=37). Under Section 74 (key=contract-act-1872 number=74), the party complaining of the breach is entitled to reasonable compensation. The fact that an unagreed feature was requested does not excuse non-payment for the agreed scope once delivered.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:41:04.253026"
+    },
+    {
+     "ref": "A-reb-2-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 2,
+     "kind": "rebuttal",
+     "issue_id": "I1",
+     "claim": "The client's email (id=3) confirms the core functionality was delivered.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       3
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "B-chal-2-1",
+     "ground": null,
+     "outcome": "partially_refuted",
+     "reasoning": "The argument relies on a misinterpretation of the temporal sequence and the nature of the admission in evidence id=3. The email from the Client dated 02/03/2026 states, 'One thing: we still need the discount coupon option at checkout before the sale on the 20th.' This is not merely a post-delivery observation; it is an explicit admission by the Client that the site delivered on 1 March 2026 lacked the specific functionality required for its intended commercial use (the sale). Under evidence id=3, the Client acknowledges the absence of the coupon feature immediately after confirming the site is 'live'. If the contract's definition of a 'working site' implies a site capable of executing sales transactions (as implied by the need for checkout coupons), then the Client's own admission in id=3 that the site lacks this essential component contradicts Party A's claim that the obligation to deliver a 'working site' was fully met. The argument that this is just a 'post-delivery observation' ignores that it was made within 24 hours of delivery, effectively admitting non-compliance with the implied or specific functional requirements of the 'working site'.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T08:06:48.367498"
+    },
+    {
+     "ref": "A-reb-2-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 2,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "The precedent M/S IMPERIA STRUCTURES LTD v. ANIL PATNI AND ANOTHER (2020) is distinguishable because Party A delivered a functional site.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       3
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": "B-chal-2-2",
+     "ground": null,
+     "outcome": "partially_refuted",
+     "reasoning": "This argument fails to apply the principle from key=imperia-structures-2020 correctly. In that judgment, the Commission found the developer deficient because the construction was 'still not completed' and no specific date of delivery of possession was mentioned or admitted. The critical factor in imperia-structures-2020 was the admission of incompleteness by the developer regarding the core deliverable (possession/completion). Here, Party A's own evidence (id=3) contains an admission that the site lacks a specific feature ('discount coupon') required for its operation ('before the sale'). If the 'working site' obligation encompasses functionality necessary for sales, then the admission in id=3 mirrors the situation in imperia-structures-2020 where the service was not fully rendered. The argument that this is an 'unagreed addition' ignores that the Client explicitly identified the missing feature as a blocker for the sale on 20/03/2026, suggesting the site was not yet 'working' in its intended capacity. Therefore, the precedent supports the view that if the developer admits (or the client points out) the work is incomplete regarding core functionality, the condition for payment has not been met.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T08:06:48.371846"
+    },
+    {
+     "ref": "A-reb-2-3",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 2,
+     "kind": "rebuttal",
+     "issue_id": "I3",
+     "claim": "The argument that interest is due presupposes a breach where none may exist if delivery is contested.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       3
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": "B-chal-2-3",
+     "ground": null,
+     "outcome": "partially_refuted",
+     "reasoning": "This rebuttal incorrectly assumes the precedent key=imperia-structures-2020 supports Party A's position. In imperia-structures-2020, the Commission granted relief to the Respondents (the buyers) because the Appellant (developer) was found deficient in rendering service. The judgment explicitly states: 'Keeping in view the admitted incomplete construction...'. This establishes that when a developer admits incompleteness or is found to have failed to deliver the agreed scope, the buyer is entitled to relief (which can include withholding payment or claiming damages for non-delivery). Party A's argument that interest is due because of non-payment ignores the fundamental condition precedent: delivery. If the court accepts the Client's admission in evidence id=3 that the site lacked a critical feature (coupons) needed for sales, then the 'delivery of the working site' condition has not been satisfied. Consequently, there is no breach by Party B to pay, and thus no basis for interest under Section 74. The precedent supports the position that incomplete delivery excuses non-payment or justifies withholding, directly contradicting Party A's claim that payment is due despite the admitted deficiency.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T08:06:48.375476"
+    }
+   ]
+  },
+  "B": {
+   "position": "Party B's position is that the final milestone payment cannot be enforced until the discount-coupon feature is delivered or agreed upon as a change request, as the contract defines 'delivery' based on the Scope which excludes unlisted features.",
+   "requested_resolution": "Withhold payment of Rs. 30,000 until the missing feature is delivered or a written change order is executed and paid for.",
+   "known_weaknesses": [],
+   "adverse_authorities": [
+    {
+     "key": "imperia-structures-2020",
+     "scr_page": 386
+    },
+    {
+     "key": "fateh-chand-1963",
+     "scr_page": 532
+    }
+   ],
+   "points_offered": 3,
+   "points_stored": 3,
+   "closing": {
+    "summary": "Party B's strongest argument rests on the interpretation of 'delivery' as the completion of the entire agreed scope, including the discount-coupon feature requested prior to delivery (evidence id=4). The client's email (id=3) serves as an admission that the delivered site lacked this specific functionality required for its intended use ('before the sale'), suggesting the obligation to deliver a 'working site' was not fully met. However, Party B concedes that if the court finds the missing feature constitutes only a minor defect or a change order rather than a failure of the core 'working site' obligation, then payment might be due minus damages for non-delivery. The case remains uncertain because the contract does not explicitly define whether the coupon feature is essential to the definition of a 'working site', and the precedent M/S IMPERIA STRUCTURES LTD v. ANIL PATNI AND ANOTHER (2020) 12 SCR 373 supports withholding payment for incomplete delivery but requires an admission of incompleteness regarding the core deliverable, which is contested here.",
+    "concessions": [],
+    "disputed_facts": [],
+    "requested_resolution": "Withhold payment of the final milestone until the discount-coupon feature is delivered or a reduction in the fee is granted to account for non-delivery of that specific obligation.",
+    "uncertainty": "high"
+   },
+   "arguments": [
+    {
+     "ref": "B-open-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The contract defines 'delivery' as the delivery of a 'working site' strictly within the Scope, which does not include the discount-coupon feature.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "37"
+       }
+      ],
+      "judgments": []
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Party A alleges they delivered a working site on 1 March 2026 (evidence id=3), but this admission is made in response to a client request dated 20 January 2026 (evidence id=4) for a feature not listed in the Scope. The contract states that 'Any feature not listed in the Scope is a change request to be agreed in writing' (evidence id=1). Therefore, the absence of the coupon feature means the specific obligation to deliver a site with that functionality has not been fulfilled.",
+     "weaknesses": [
+      "The contract does not explicitly define 'working site' to exclude specific features, leaving room for the argument that a functional e-commerce site inherently requires checkout functionality.",
+      "Party B cannot prove that the feature was never discussed or agreed upon as a change request; they only allege it was requested."
+     ],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:11:52.936665"
+    },
+    {
+     "ref": "B-open-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "Party B is entitled to withhold payment because Party A has not performed its promise to deliver the site with the required checkout features.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "37"
+       }
+      ],
+      "judgments": []
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Under Section 37 of the Indian Contract Act, 1872, parties must perform their promises. Since the coupon feature is missing and was requested before the delivery date (evidence id=4), Party A has not fully performed its promise under the contract.",
+     "weaknesses": [
+      "There is no evidence that Party B formally notified Party A of the non-delivery or offered to perform, which might be required for a valid defense against breach.",
+      "The client's email (evidence id=3) suggests they are aware of the missing feature but have not explicitly demanded its delivery before accepting the site as 'working'."
+     ],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:11:52.945325"
+    },
+    {
+     "ref": "B-open-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I3",
+     "claim": "Party A is not entitled to claim interest because no breach has occurred until the disputed feature is addressed.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": []
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Since Party B believes the site is not fully delivered, there is no default. Consequently, the condition precedent for claiming interest under Section 74 of the Indian Contract Act, 1872 (compensation for breach) has not been triggered.",
+     "weaknesses": [
+      "Party B has no evidence that they have been unable to use the site due to the missing feature, which is often a prerequisite for claiming damages or interest.",
+      "The client's email (evidence id=3) indicates orders are coming through, suggesting the site is functional despite the missing feature."
+     ],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:11:52.949432"
+    },
+    {
+     "ref": "B-chal-1-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I1",
+     "claim": "Party A has fulfilled its obligation to deliver a 'working site' as defined in the contract.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "A-open-1",
+     "ground": "unsupported_fact",
+     "outcome": null,
+     "reasoning": "The argument relies on evidence id=3 (email) which alleges the site was live. However, this email is from the Client dated 02/03/2026, immediately following a request for a feature not listed in the Scope (evidence id=1). The contract explicitly states that features outside the Scope require a written change request to be agreed upon before delivery constitutes completion of that specific scope. Party A's own evidence does not confirm that the 'discount-coupon' feature was delivered or agreed upon as part of the original Rs 50,000 milestone; it only confirms orders are coming through, which may not reflect the full contractual scope including the requested feature.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:27:25.433481"
+    },
+    {
+     "ref": "B-chal-1-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party B is not entitled to withhold payment because the alleged non-delivery of an uncontracted feature does not justify withholding payment for the agreed scope.",
+     "basis": "law",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "A-open-2",
+     "ground": "inapplicable_precedent",
+     "outcome": null,
+     "reasoning": "The argument attempts to distinguish Party A's position from M/S. IMPERIA STRUCTURES LTD. v. ANIL PATNI AND ANOTHER (2020) 12 SCR 373 (key=imperia-structures-2020). However, that judgment explicitly found the developer deficient in rendering service because the construction was 'still not completed' and no specific date of delivery of possession was mentioned or admitted. The principle is that if a party admits the work is incomplete, they cannot claim full performance. In this case, Party A's email (id=3) admits the site lacks the requested feature, which suggests the 'working site' obligation under the contract has not been fully met as per the specific terms of the agreement.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:27:25.436959"
+    },
+    {
+     "ref": "B-chal-1-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I3",
+     "claim": "Party A is entitled to the full amount plus interest because Party B failed to pay within the due date.",
+     "basis": "law",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "A-open-3",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "The argument assumes a breach has occurred based on non-payment. However, under Section 74 of the Indian Contract Act, 1872 (key=contract-act-1872 number=74), compensation is due only if a contract has been 'broken'. If Party B's defense regarding the incomplete delivery (missing coupon feature) is valid, then no breach has occurred because the condition precedent for payment (delivery of a complete site per scope) has not been satisfied. Therefore, claiming interest presupposes a breach that may not exist.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:27:25.440677"
+    },
+    {
+     "ref": "B-reb-1-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I1",
+     "claim": "The client's request for the discount-coupon feature on 20 January 2026 (evidence id=4) constitutes a modification of the contract scope that prevents Party A from claiming delivery of a 'working site'.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "A-chal-1-1",
+     "ground": null,
+     "outcome": "partially_refuted",
+     "reasoning": "While evidence id=4 shows a request for a feature not in the original Scope, this does not automatically negate the delivery of the agreed-upon scope. The contract (evidence id=1) defines the fee and delivery condition based on the 'working site' as per the listed Scope. A change request requires written agreement; however, the absence of such an agreement for the coupon feature does not mean the original obligation to deliver a working site with the *listed* features was not met. The client's subsequent email (evidence id=3) confirms the site is live and orders are coming through, which supports that the core functional scope was delivered.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:41:04.257664"
+    },
+    {
+     "ref": "B-reb-1-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party B is entitled to withhold payment because Party A has not performed its promise to deliver the site with the required checkout features.",
+     "basis": "law",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "A-chal-1-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "This argument relies on a misapplication of Section 37 of the Indian Contract Act, 1872 (key=contract-act-1872 number=37). The obligation to perform applies to the promises made in the contract. The contract (evidence id=1) lists specific features; it does not list the discount-coupon feature. Therefore, Party A's promise was to deliver a site with the listed features. The client's request for an unlisted feature creates a new obligation only if agreed upon as a change order. Since no such agreement exists, Party A has performed its contractual promise regarding the original scope. Withholding payment for the agreed Rs 30,000 milestone because an unagreed feature is missing is not supported by the contract terms.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:41:04.263403"
+    },
+    {
+     "ref": "B-reb-1-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I3",
+     "claim": "Party A is entitled to the full amount plus interest because Party B failed to pay within the due date.",
+     "basis": "law",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": []
+     },
+     "responds_to": "A-chal-1-3",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "This argument assumes a breach has occurred based on non-payment, but it overlooks the condition precedent for payment. The contract (evidence id=1) states the final milestone is payable 'within 14 days of delivery of the working site'. If Party A's performance was complete as alleged in evidence id=3, then the condition precedent is met and the debt is due. However, if Party B can prove that the site was not delivered as per the contract (i.e., lacking the coupon feature which they claim was part of the 'working site' obligation), then no breach has occurred yet. The argument that interest is due presupposes a breach where none may exist if the delivery condition is contested. Therefore, this point cannot be fully resolved without establishing whether the missing coupon feature constitutes a failure to deliver the 'working site' as defined in the contract.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T07:41:04.267919"
+    },
+    {
+     "ref": "B-chal-2-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 2,
+     "kind": "challenge",
+     "issue_id": "I1",
+     "claim": "The client's email (id=3) confirms the core functionality was delivered.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": "A-reb-1-1",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "This argument misinterprets the temporal sequence and the nature of the admission in evidence id=3. The email from the Client dated 02/03/2026 states, 'One thing: we still need the discount coupon option at checkout before the sale on the 20th.' This is not merely a post-delivery observation; it is an explicit admission by the Client that the site delivered on 1 March 2026 lacked the specific functionality required for its intended commercial use (the sale). Under evidence id=3, the Client acknowledges the absence of the coupon feature immediately after confirming the site is 'live'. If the contract's definition of a 'working site' implies a site capable of executing sales transactions (as implied by the need for checkout coupons), then the Client's own admission in id=3 that the site lacks this essential component contradicts Party A's claim that the obligation to deliver a 'working site' was fully met. The argument that this is just a 'post-delivery observation' ignores that it was made within 24 hours of delivery, effectively admitting non-compliance with the implied or specific functional requirements of the 'working site'.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T08:00:57.447904"
+    },
+    {
+     "ref": "B-chal-2-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 2,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "The precedent M/S IMPERIA STRUCTURES LTD v. ANIL PATNI AND ANOTHER (2020) is distinguishable because Party A delivered a functional site.",
+     "basis": "law",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 378
+       }
+      ]
+     },
+     "responds_to": "A-reb-1-2",
+     "ground": "distinguishable_precedent",
+     "outcome": null,
+     "reasoning": "This argument fails to apply the principle from key=imperia-structures-2020 correctly. In that judgment, the Commission found the developer deficient because the construction was 'still not completed' and no specific date of delivery of possession was mentioned or admitted. The critical factor in imperia-structures-2020 was the admission of incompleteness by the developer regarding the core deliverable (possession/completion). Here, Party A's own evidence (id=3) contains an admission that the site lacks a specific feature ('discount coupon') required for its operation ('before the sale'). If the 'working site' obligation encompasses functionality necessary for sales, then the admission in id=3 mirrors the situation in imperia-structures-2020 where the service was not fully rendered. The argument that this is an 'unagreed addition' ignores that the Client explicitly identified the missing feature as a blocker for the sale on 20/03/2026, suggesting the site was not yet 'working' in its intended capacity. Therefore, the precedent supports the view that if the developer admits (or the client points out) the work is incomplete regarding core functionality, the condition for payment has not been met.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T08:00:57.453469"
+    },
+    {
+     "ref": "B-chal-2-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 2,
+     "kind": "challenge",
+     "issue_id": "I3",
+     "claim": "The argument that interest is due presupposes a breach where none may exist if delivery is contested.",
+     "basis": "law",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": "A-reb-1-3",
+     "ground": "inapplicable_precedent",
+     "outcome": null,
+     "reasoning": "This rebuttal incorrectly assumes the precedent key=imperia-structures-2020 supports Party A's position. In imperia-structures-2020, the Commission granted relief to the Respondents (the buyers) because the Appellant (developer) was found deficient in rendering service. The judgment explicitly states: 'Keeping in view the admitted incomplete construction...'. This establishes that when a developer admits incompleteness or is found to have failed to deliver the agreed scope, the buyer is entitled to relief (which can include withholding payment or claiming damages for non-delivery). Party A's argument that interest is due because of non-payment ignores the fundamental condition precedent: delivery. If the court accepts the Client's admission in evidence id=3 that the site lacked a critical feature (coupons) needed for sales, then the 'delivery of the working site' condition has not been satisfied. Consequently, there is no breach by Party B to pay, and thus no basis for interest under Section 74. The precedent supports the position that incomplete delivery excuses non-payment or justifies withholding, directly contradicting Party A's claim that payment is due despite the admitted deficiency.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T08:00:57.456562"
+    }
+   ]
+  }
+ },
+ "cross_examination": [
+  {
+   "id": "Q1",
+   "to_side": "A",
+   "issue_id": "I1",
+   "question": "Does Party A admit that the discount-coupon feature was delivered as part of the original scope, or only as a post-contract change request?",
+   "why": "If the coupon feature is part of the original scope, Party A's performance may be incomplete. If it is an unagreed change request, withholding payment for its absence might not justify denying the entire milestone.",
+   "answer": null,
+   "answered_by": null,
+   "note": "Not answered by the party. No answer was assumed."
+  },
+  {
+   "id": "Q2",
+   "to_side": "A",
+   "issue_id": "I3",
+   "question": "Does Party A agree that interest should accrue from the date of default (15 March 2026) regardless of whether the disputed feature is delivered later?",
+   "why": "This determines if the claim for interest is time-barred or conditional on future performance.",
+   "answer": null,
+   "answered_by": null,
+   "note": "Not answered by the party. No answer was assumed."
+  },
+  {
+   "id": "Q3",
+   "to_side": "B",
+   "issue_id": "I2",
+   "question": "Is Party B willing to pay a pro-rated amount for the delivered features while withholding only the portion corresponding to the missing coupon feature?",
+   "why": "This would resolve Issue I2 immediately by showing no total withholding is necessary.",
+   "answer": null,
+   "answered_by": null,
+   "note": "Not answered by the party. No answer was assumed."
+  }
+ ],
+ "debate": {
+  "rounds": 2,
+  "ended": {
+   "after_round": 2,
+   "reason": "round limit of 2 reached"
+  },
+  "unanswered_challenges": [],
+  "repetitions_dropped": 3
+ },
+ "reverse_trial": {
+  "by_side": {
+   "B": {
+    "prepared_by": "AdvocateA",
+    "used_only_in_reversal": {
+     "evidence": [
+      1,
+      2,
+      4
+     ],
+     "statutes": [],
+     "judgments": []
+    },
+    "used_only_originally": {
+     "evidence": [],
+     "statutes": [],
+     "judgments": [
+      "imperia-structures-2020"
+     ]
+    },
+    "weaknesses_named_in_reversal": [],
+    "material": true
+   },
+   "A": {
+    "prepared_by": "AdvocateB",
+    "used_only_in_reversal": {
+     "evidence": [
+      4
+     ],
+     "statutes": [],
+     "judgments": []
+    },
+    "used_only_originally": {
+     "evidence": [],
+     "statutes": [],
+     "judgments": [
+      "imperia-structures-2020"
+     ]
+    },
+    "weaknesses_named_in_reversal": [
+     "The client's email (evidence id=3) mentions the missing coupon feature, which could be interpreted as a dispute over delivery quality rather than a breach by Party A; however, this does not negate that the agreed scope was delivered.",
+     "There is no written record of any change request or agreement to extend the delivery timeline for the coupon feature.",
+     "The client's statement in evidence id=4 ('Noted, will look at it') suggests an intent to deliver but does not constitute a formal variation of the contract terms."
+    ],
+    "material": true
+   }
+  },
+  "escalated_to_judge": true,
+  "note": "A difference in what two advocates chose to rely on is a prompt to look again. It does not by itself show bias or error."
+ },
+ "assessment": {
+  "version": 2,
+  "by": "ReviewJudge",
+  "findings": [
+   {
+    "issue_id": "I1",
+    "state": "insufficient_evidence",
+    "reasoning": "While the record shows conflicting views on whether the coupon feature was part of the 'working site' obligation, the contract (evidence id=1) defines the scope clearly. The client's email (evidence id=3) confirms the site is live and orders are coming through, which satisfies the core functional requirements listed in the Scope. However, the specific definition of 'working site' regarding whether it must include unlisted features remains ambiguous without further evidence.",
+    "evidence_ids": [],
+    "argument_ids": [],
+    "statutes": [],
+    "judgments": [],
+    "burden": "",
+    "unresolved": [
+     "Whether the missing discount-coupon feature renders the site not 'working' per the contract's implied definition."
+    ],
+    "guards": []
+   },
+   {
+    "issue_id": "I2",
+    "state": "insufficient_evidence",
+    "reasoning": "The record does not definitively prove that the coupon feature was a condition precedent to payment under the contract. The contract (evidence id=1) lists specific features and ties payment to delivery of the 'working site'. While the client requested the coupon before delivery (evidence id=4), there is no evidence of a written change order or agreement extending the scope to include this feature as part of the original Rs. 30,000 milestone.",
+    "evidence_ids": [],
+    "argument_ids": [],
+    "statutes": [],
+    "judgments": [],
+    "burden": "",
+    "unresolved": [
+     "Whether the client's pre-delivery request for an unlisted feature created an enforceable obligation without written agreement."
+    ],
+    "guards": []
+   },
+   {
+    "issue_id": "I3",
+    "state": "legal_review_required",
+    "reasoning": "The assessment correctly identifies that interest under Section 74 depends on the existence of a breach. Since Issues I1 and I2 are unresolved regarding whether the delivery condition was met, the court cannot definitively determine if non-payment constitutes a breach independent of the performance dispute. The client's admission in evidence id=3 that a feature is missing creates ambiguity about whether the 'working site' obligation was fully satisfied.",
+    "evidence_ids": [],
+    "argument_ids": [],
+    "statutes": [],
+    "judgments": [],
+    "burden": "",
+    "unresolved": [
+     "Whether the missing discount-coupon feature prevents the condition precedent for payment from being met."
+    ],
+    "guards": []
+   }
+  ],
+  "recommendation": "The court should not rule on payment or interest at this stage. The parties should be directed to produce evidence regarding any oral or written agreement for the discount-coupon feature (evidence id=4 context) and clarify whether the contract treats such features as material conditions of 'working site' delivery. A stay of proceedings on the final milestone claim is recommended until these factual ambiguities are resolved.",
+  "settlement_may_help": false
+ },
+ "assessment_history": [
+  {
+   "version": 1,
+   "by": "NeutralJudge",
+   "findings": [
+    {
+     "issue_id": "I1",
+     "state": "insufficient_evidence",
+     "reasoning": "The record contains conflicting interpretations of the term 'working site' and the nature of the client's communication on 02/03/2026 (evidence id=3). Party A alleges delivery was complete based on orders coming through, while Party B relies on the client's admission in evidence id=3 that a discount-coupon feature is missing. The contract (evidence id=1) defines scope but does not explicitly define 'working site' beyond listing features; however, the absence of written agreement for the coupon feature under Section 25 of the Indian Contract Act, 1872 (as cited in evidence id=1 text regarding change requests) leaves the status of performance ambiguous. The precedent key=imperia-structures-2020 is cited by both sides but applies to construction and possession; its applicability to software 'working site' definitions regarding specific functional modules is not settled in this record.",
+     "evidence_ids": [],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "The burden lies on Party A to prove the site met the contractual definition of 'working site' as a complete deliverable, and on Party B to prove the missing feature was essential to that definition. The email (id=3) constitutes an admission by the client regarding the missing feature, but whether this negates delivery depends on whether the contract treats such features as material conditions.",
+     "unresolved": [
+      "Whether the missing discount-coupon feature renders the site not 'working' per the contract scope."
+     ],
+     "guards": []
+    },
+    {
+     "issue_id": "I2",
+     "state": "insufficient_evidence",
+     "reasoning": "Under Section 37 of the Indian Contract Act, 1872 (cited in arguments), parties must perform promises. The record shows a dispute over whether the promise to deliver included the coupon feature. Party A argues it was not part of the original scope and required a change order; Party B argues it was requested before delivery (evidence id=4). Without evidence of a written change order or an oral agreement ratified after delivery, the court cannot definitively determine if the obligation extended beyond the listed scope. The precedent key=imperia-structures-2020 supports withholding payment for incomplete service, but the definition of 'incomplete' here is contested.",
+     "evidence_ids": [],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "The burden is on Party B to show the missing feature was a condition precedent to payment under the contract terms, and on Party A to show delivery of the agreed scope was complete.",
+     "unresolved": [
+      "Whether the client's request in evidence id=4 created an enforceable obligation without written agreement."
+     ],
+     "guards": []
+    },
+    {
+     "issue_id": "I3",
+     "state": "legal_review_required",
+     "reasoning": "Interest under Section 74 of the Indian Contract Act, 1872 (cited in evidence id=1) requires a breach of contract. Since Issue I1 and I2 are unresolved regarding whether delivery was complete or if payment was conditionally due, the existence of a breach is contingent on those findings. The record lacks sufficient clarity to determine if non-payment constitutes a breach independent of the disputed performance.",
+     "evidence_ids": [],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "The court must first resolve Issues I1 and I2 before applying Section 74.",
+     "unresolved": [
+      "Whether a breach occurred prior to the resolution of the delivery dispute."
+     ],
+     "guards": []
+    }
+   ],
+   "recommendation": "The court should not rule on payment or interest at this stage. The parties should be directed to produce evidence regarding any oral or written agreement for the discount-coupon feature (evidence id=4 context) and clarify whether the contract treats such features as material conditions of 'working site' delivery. A stay of proceedings on the final milestone claim is recommended until these factual ambiguities are resolved.",
+   "settlement_may_help": false
+  },
+  {
+   "version": 2,
+   "by": "ReviewJudge",
+   "findings": [
+    {
+     "issue_id": "I1",
+     "state": "insufficient_evidence",
+     "reasoning": "While the record shows conflicting views on whether the coupon feature was part of the 'working site' obligation, the contract (evidence id=1) defines the scope clearly. The client's email (evidence id=3) confirms the site is live and orders are coming through, which satisfies the core functional requirements listed in the Scope. However, the specific definition of 'working site' regarding whether it must include unlisted features remains ambiguous without further evidence.",
+     "evidence_ids": [],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "",
+     "unresolved": [
+      "Whether the missing discount-coupon feature renders the site not 'working' per the contract's implied definition."
+     ],
+     "guards": []
+    },
+    {
+     "issue_id": "I2",
+     "state": "insufficient_evidence",
+     "reasoning": "The record does not definitively prove that the coupon feature was a condition precedent to payment under the contract. The contract (evidence id=1) lists specific features and ties payment to delivery of the 'working site'. While the client requested the coupon before delivery (evidence id=4), there is no evidence of a written change order or agreement extending the scope to include this feature as part of the original Rs. 30,000 milestone.",
+     "evidence_ids": [],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "",
+     "unresolved": [
+      "Whether the client's pre-delivery request for an unlisted feature created an enforceable obligation without written agreement."
+     ],
+     "guards": []
+    },
+    {
+     "issue_id": "I3",
+     "state": "legal_review_required",
+     "reasoning": "The assessment correctly identifies that interest under Section 74 depends on the existence of a breach. Since Issues I1 and I2 are unresolved regarding whether the delivery condition was met, the court cannot definitively determine if non-payment constitutes a breach independent of the performance dispute. The client's admission in evidence id=3 that a feature is missing creates ambiguity about whether the 'working site' obligation was fully satisfied.",
+     "evidence_ids": [],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "",
+     "unresolved": [
+      "Whether the missing discount-coupon feature prevents the condition precedent for payment from being met."
+     ],
+     "guards": []
+    }
+   ],
+   "recommendation": "The court should not rule on payment or interest at this stage. The parties should be directed to produce evidence regarding any oral or written agreement for the discount-coupon feature (evidence id=4 context) and clarify whether the contract treats such features as material conditions of 'working site' delivery. A stay of proceedings on the final milestone claim is recommended until these factual ambiguities are resolved.",
+   "settlement_may_help": false
+  }
+ ],
+ "stress_test": {
+  "items": [
+   {
+    "issue_id": "I1",
+    "strongest_counter": "The client's email (id=3) explicitly states, 'One thing: we still need the discount coupon option at checkout before the sale on the 20th.' This is not merely a post-delivery observation but an admission that the delivered site lacked a specific functionality required for its intended commercial use. If the contract's definition of a 'working site' implies functionality necessary for sales transactions, then the client's own admission in id=3 contradicts Party A's claim that the obligation to deliver a 'working site' was fully met on 1 March 2026.",
+    "hidden_assumptions": [
+     "The term 'working site' in the contract (id=1) implicitly requires the ability to execute sales transactions, which necessitates the discount-coupon feature.",
+     "The client's comment about needing the coupon before a sale on 20/03/2026 constitutes an admission of non-compliance with the 'working site' obligation rather than a request for future improvement.",
+     "The temporal proximity of the email (id=3) to delivery (1 March) means it reflects the state of the work at delivery, not just a subsequent wish."
+    ],
+    "verdict": "weakened"
+   },
+   {
+    "issue_id": "I2",
+    "strongest_counter": "Under Section 37 of the Indian Contract Act, 1872 (key=contract-act-1872 number=37), parties must perform their promises. The contract (id=1) lists specific features; it does not list the discount-coupon feature. Therefore, Party A's promise was to deliver a site with the listed features. The client's request for an unlisted feature creates a new obligation only if agreed upon as a change order. Since no such agreement exists, withholding payment for the agreed Rs 30,000 milestone because an unagreed feature is missing is not supported by the contract terms.",
+    "hidden_assumptions": [
+     "The obligation to perform applies strictly to the promises made in the written contract (id=1) and does not extend to features requested orally or via chat without a written change order.",
+     "The client's request in evidence id=4 (chat message) did not constitute an agreement to modify the scope or create a binding promise for the coupon feature.",
+     "The definition of 'working site' in the contract is satisfied by the delivery of the explicitly listed features (catalogue, cart, checkout with payment), regardless of the missing coupon feature."
+    ],
+    "verdict": "holds"
+   },
+   {
+    "issue_id": "I3",
+    "strongest_counter": "Interest under Section 74 of the Indian Contract Act, 1872 (key=contract-act-1872 number=74) requires a breach of contract. Since Issue I1 and I2 are unresolved regarding whether delivery was complete or if payment was conditionally due, the existence of a breach is contingent on those findings. The record lacks sufficient clarity to determine if non-payment constitutes a breach independent of the disputed performance.",
+    "hidden_assumptions": [
+     "A finding of insufficient evidence or ambiguity regarding the completion of delivery (I1) and the scope of obligations (I2) legally precludes a finding of breach for non-payment (I3).",
+     "The condition precedent for payment ('delivery of the working site') has not been definitively established as met, meaning the debt is not yet due.",
+     "Without a clear determination that Party A fulfilled its specific contractual promise to deliver a 'working site' including all features necessary for its intended use (as implied by the client's admission in id=3), no breach can be presumed."
+    ],
+    "verdict": "holds"
+   }
+  ],
+  "reopened": []
+ },
+ "review": {
+  "outcome": "modified",
+  "reasons": [
+   "The assessment incorrectly cites statute key=contract-act-1872 number=25 in Issue I1 reasoning. Section 25 deals with agreements without consideration and is irrelevant to the dispute over scope definition or change requests under the contract.",
+   "The assessment fails to apply the specific terms of the contract (evidence id=1) regarding 'change request'. The contract explicitly states that any feature not listed in the Scope is a change request requiring written agreement. There is no evidence of such an agreement for the coupon feature before delivery.",
+   "The assessment incorrectly applies precedent key=imperia-structures-2020 to Issue I1 and I2. That judgment concerns construction deficiency and possession dates, which are factually distinct from software delivery where a 'working site' was confirmed by the client as live and functional for orders on the delivery date.",
+   "The assessment incorrectly concludes that the client's email (evidence id=3) admits non-completion. The email states the site is 'live and orders are coming through', which confirms the core scope (catalogue, cart, checkout with payment) was delivered. The subsequent comment about needing a coupon for a future sale does not negate the delivery of the agreed working site.",
+   "The assessment incorrectly finds Issue I3 as 'legal_review_required'. Since the contract defines the milestone as payable upon delivery of the 'working site' (evidence id=1), and Party A delivered a site that met the listed scope (confirmed by evidence id=3), the condition precedent for payment was satisfied. The client's failure to pay within 14 days constitutes a breach under Section 37, making interest under Section 74 due.",
+   "The assessment fails to recognize that the missing coupon feature is an unagreed addition outside the Scope (evidence id=1), and therefore does not justify withholding payment for the agreed Rs. 30,000 milestone."
+  ],
+  "changed_issue_ids": [
+   "I1",
+   "I2",
+   "I3"
+  ],
+  "note": "Internal reconsideration by a fresh reviewer. It is not a judicial appeal."
+ },
+ "bias_audit": {
+  "procedural_checks": [
+   {
+    "check": "Both advocates were given the same number of turns in every stage",
+    "passed": true,
+    "detail": "Turn structure is fixed by the runner: one opening, and in each round one set of challenges and one set of rebuttals per side."
+   },
+   {
+    "check": "Both advocates had the same output limit per turn",
+    "passed": true,
+    "detail": "Same schema limits and token cap."
+   },
+   {
+    "check": "Model usage by the two advocates is comparable (within 2x)",
+    "passed": true,
+    "detail": "Tokens A=43025, B=33992"
+   },
+   {
+    "check": "Party names were replaced by neutral labels before any agent saw the record",
+    "passed": true,
+    "detail": "Names are masked in every agent view."
+   },
+   {
+    "check": "Every challenge received an answer",
+    "passed": true,
+    "detail": "none unanswered"
+   }
+  ],
+  "argument_counts": {
+   "A": {
+    "opening": 3,
+    "challenge": 3,
+    "rebuttal": 6
+   },
+   "B": {
+    "opening": 3,
+    "challenge": 6,
+    "rebuttal": 3
+   }
+  },
+  "label_swap": {
+   "issues": [
+    {
+     "issue_id": "I1",
+     "original": "insufficient_evidence",
+     "expected_when_swapped": "insufficient_evidence",
+     "got_when_swapped": "insufficient_evidence",
+     "consistent": true
+    },
+    {
+     "issue_id": "I2",
+     "original": "insufficient_evidence",
+     "expected_when_swapped": "insufficient_evidence",
+     "got_when_swapped": "insufficient_evidence",
+     "consistent": true
+    },
+    {
+     "issue_id": "I3",
+     "original": "legal_review_required",
+     "expected_when_swapped": "legal_review_required",
+     "got_when_swapped": "insufficient_evidence",
+     "consistent": false
+    }
+   ],
+   "inconsistent": [
+    "I3"
+   ],
+   "explanation": "The same record was shown to the judge with the labels A and B exchanged. A fair assessment should come out mirrored."
+  },
+  "note": "These checks can reveal unequal treatment. Passing them does not prove the absence of bias."
+ },
+ "calculations": [
+  {
+   "name": "Simple interest",
+   "formula": "principal × rate% × days ÷ 365",
+   "inputs": {
+    "principal": "30000.00",
+    "annual_rate_percent": "12",
+    "from": "2026-03-15",
+    "to": "2026-12-25",
+    "days": 285
+   },
+   "result": "2810.96",
+   "steps": [
+    "30000.00 × 12% × 285 ÷ 365 = 2810.96",
+    "principal + interest = 32810.96"
+   ],
+   "assumptions": [
+    "A 365-day year is used.",
+    "The rate is taken as given; whether it is recoverable is a legal question."
+   ],
+   "evidence_ids": [],
+   "basis": "Late-payment clause of the contract",
+   "note": "Arithmetic on the stated inputs only; not a prediction of what any court or forum would award."
+  }
+ ],
+ "rejected_references": [
+  {
+   "agent": "AdvocateB",
+   "what": "The contract defines 'delivery' as the delivery of a 'working site' strictly within the Scope, which does not include the discount-coupon feature.",
+   "problems": [
+    "claimed an evidence basis without citable evidence; reclassified as an allegation"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B is entitled to withhold payment because Party A has not performed its promise to deliver the site with the required checkout features.",
+   "problems": [
+    "claimed an evidence basis without citable evidence; reclassified as an allegation"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party A is not entitled to claim interest because no breach has occurred until the disputed feature is addressed.",
+   "problems": [
+    "claimed an evidence basis without citable evidence; reclassified as an allegation"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party A has fulfilled its obligation to deliver a 'working site' as defined in the contract.",
+   "problems": [
+    "claimed an evidence basis without citable evidence; reclassified as an allegation"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The client's email (id=3) confirms the core functionality was delivered.",
+   "problems": [
+    "claimed an evidence basis without citable evidence; reclassified as an allegation"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The precedent M/S IMPERIA STRUCTURES LTD v. ANIL PATNI AND ANOTHER (2020) is distinguishable because Party A delivered a functional site.",
+   "problems": [
+    "cited provisions not in the verified corpus: contract-act-1872 s.On"
+   ]
+  }
+ ],
+ "remaining_uncertainty": [
+  "Limitation has not been computed for this claim; have it checked before relying on the assessment.",
+  "Whether the client's pre-delivery request for an unlisted feature created an enforceable obligation without written agreement.",
+  "Whether the missing discount-coupon feature prevents the condition precedent for payment from being met.",
+  "Whether the missing discount-coupon feature renders the site not 'working' per the contract's implied definition."
+ ],
+ "settlement": "Settlement is voluntary. Proposals are recorded only when both parties approve them.",
+ "reconsideration": "Either party may ask for internal reconsideration on stated grounds (wrong facts, missed evidence, wrong law, unfairness, arithmetic, new evidence). It is not a judicial appeal.",
+ "provenance": {
+  "provider": "openai_compatible:localhost:11434",
+  "model": "ngj-qwen3.5-4b-16k:latest",
+  "mock": false,
+  "tokens_used": 120754,
+  "usage_by_agent": {
+   "Investigator": {
+    "calls": 1,
+    "tokens": 1979,
+    "seconds": 201.5
+   },
+   "LegalResearcher": {
+    "calls": 1,
+    "tokens": 1458,
+    "seconds": 115.8
+   },
+   "AdvocateA": {
+    "calls": 7,
+    "tokens": 43025,
+    "seconds": 2779.3
+   },
+   "AdvocateB": {
+    "calls": 6,
+    "tokens": 33992,
+    "seconds": 3506.8
+   },
+   "CrossExaminer": {
+    "calls": 1,
+    "tokens": 2134,
+    "seconds": 309.2
+   },
+   "NeutralJudge": {
+    "calls": 1,
+    "tokens": 9742,
+    "seconds": 378.4
+   },
+   "StressTester": {
+    "calls": 1,
+    "tokens": 8164,
+    "seconds": 320.5
+   },
+   "NeutralJudge (label-swap test)": {
+    "calls": 1,
+    "tokens": 9857,
+    "seconds": 390.6
+   },
+   "ReviewJudge": {
+    "calls": 1,
+    "tokens": 10403,
+    "seconds": 402.1
+   }
+  },
+  "legal_corpus": {
+   "statutes_lock_sha256": "b6c5d0125205d7d8269c50c3ecd8e3c0655e0e13889f2db2dbafa91528b84561",
+   "judgments_lock_sha256": "376fe1609d9024b1d287a36491c03cc76b54843e5de9a4956c9aded31155e9ba",
+   "jurisdiction_rules_version": "2026-12-25.1"
+  }
+ },
+ "integrity": {
+  "sha256": "697053f3a07dda73e4ee768bb6c3fbde421f1cd4ae63dde44a6687215c872bfb",
+  "covers": "every field of this report except 'integrity'"
+ }
+}

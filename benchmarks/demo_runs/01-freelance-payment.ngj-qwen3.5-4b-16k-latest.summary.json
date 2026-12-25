@@ -1,0 +1,118 @@
+{
+ "scenario": "01-freelance-payment",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "openai_compatible:localhost:11434",
+ "model": "ngj-qwen3.5-4b-16k:latest",
+ "tokens_used": 120754,
+ "wall_seconds": 6400.4,
+ "labels": [],
+ "rejected_references": [
+  {
+   "agent": "AdvocateB",
+   "what": "The contract defines 'delivery' as the delivery of a 'working site' strictly within the Scope, which does not include the discount-coupon feature.",
+   "problems": [
+    "claimed an evidence basis without citable evidence; reclassified as an allegation"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B is entitled to withhold payment because Party A has not performed its promise to deliver the site with the required checkout features.",
+   "problems": [
+    "claimed an evidence basis without citable evidence; reclassified as an allegation"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party A is not entitled to claim interest because no breach has occurred until the disputed feature is addressed.",
+   "problems": [
+    "claimed an evidence basis without citable evidence; reclassified as an allegation"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party A has fulfilled its obligation to deliver a 'working site' as defined in the contract.",
+   "problems": [
+    "claimed an evidence basis without citable evidence; reclassified as an allegation"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The client's email (id=3) confirms the core functionality was delivered.",
+   "problems": [
+    "claimed an evidence basis without citable evidence; reclassified as an allegation"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The precedent M/S IMPERIA STRUCTURES LTD v. ANIL PATNI AND ANOTHER (2020) is distinguishable because Party A delivered a functional site.",
+   "problems": [
+    "cited provisions not in the verified corpus: contract-act-1872 s.On"
+   ]
+  }
+ ],
+ "findings": {
+  "I1": "insufficient_evidence",
+  "I2": "insufficient_evidence",
+  "I3": "legal_review_required"
+ },
+ "arguments_stored": 30,
+ "rounds": 2,
+ "debate_ended": {
+  "after_round": 2,
+  "reason": "round limit of 2 reached"
+ },
+ "review": "modified",
+ "label_swap_inconsistent": [
+  "I3"
+ ],
+ "usage_by_agent": {
+  "Investigator": {
+   "calls": 1,
+   "tokens": 1979,
+   "seconds": 201.5
+  },
+  "LegalResearcher": {
+   "calls": 1,
+   "tokens": 1458,
+   "seconds": 115.8
+  },
+  "AdvocateA": {
+   "calls": 7,
+   "tokens": 43025,
+   "seconds": 2779.3
+  },
+  "AdvocateB": {
+   "calls": 6,
+   "tokens": 33992,
+   "seconds": 3506.8
+  },
+  "CrossExaminer": {
+   "calls": 1,
+   "tokens": 2134,
+   "seconds": 309.2
+  },
+  "NeutralJudge": {
+   "calls": 1,
+   "tokens": 9742,
+   "seconds": 378.4
+  },
+  "StressTester": {
+   "calls": 1,
+   "tokens": 8164,
+   "seconds": 320.5
+  },
+  "NeutralJudge (label-swap test)": {
+   "calls": 1,
+   "tokens": 9857,
+   "seconds": 390.6
+  },
+  "ReviewJudge": {
+   "calls": 1,
+   "tokens": 10403,
+   "seconds": 402.1
+  }
+ },
+ "report_sha256": "697053f3a07dda73e4ee768bb6c3fbde421f1cd4ae63dde44a6687215c872bfb"
+}
