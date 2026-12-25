@@ -1,0 +1,115 @@
+{
+ "label": "HISTORICAL REPLAY: a simulation. The comparison below is descriptive, not a score of correctness.",
+ "target": {
+  "key": "maula-bux-1969",
+  "title": "MAULA BUX v. UNION OF INDIA",
+  "citation": "1970 1 SCR 928",
+  "neutral_citation": "1969 INSC 189",
+  "court": "Supreme Court of India",
+  "decision_date": "1969-08-19",
+  "bench": [],
+  "bench_strength": null,
+  "verification_status": "mirror_sourced_official_reporter",
+  "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+  "pdf_sha256": "b5384a90190a83e8ef056f5e5f62ffd493ab526804ba6be66c0cabf6a8e0f180",
+  "disposal_nature": "Appeal(s) allowed"
+ },
+ "actual_outcome": {
+  "disposition": "Appeal allowed",
+  "summary": "The Supreme Court set aside the High Court's decree and ordered Party B to pay Party A Rs 18,500 with interest at 3% a year from the date of the suit. It also recorded that Party A was in breach and had caused considerable inconvenience, and ordered each side to bear its own costs.",
+  "scr_pages": [
+   935
+  ]
+ },
+ "issues": [
+  {
+   "id": "I1",
+   "question": "Were the deposits earnest money that may be forfeited as such?",
+   "court_held": "No. A deposit as security for due performance is not earnest money, which is a part-payment showing an intention to buy.",
+   "court_favoured": "A",
+   "court_scr_pages": [
+    931
+   ],
+   "our_state": "insufficient_evidence",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I2",
+   "question": "Does the law on sums named for breach and penalties apply where money already deposited is forfeited?",
+   "court_held": "Yes. Section 74 of the Contract Act applies to forfeiture of an amount already paid; the court may award only reasonable compensation, not exceeding the amount.",
+   "court_favoured": "A",
+   "court_scr_pages": [
+    932,
+    933
+   ],
+   "our_state": "legal_review_required",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I3",
+   "question": "May the buyer keep the deposits as compensation without proving its loss?",
+   "court_held": "Not here. Where loss can be worked out in money, the party claiming compensation must prove it; the buyer could have proved its replacement costs and did not attempt to.",
+   "court_favoured": "A",
+   "court_scr_pages": [
+    934,
+    935
+   ],
+   "our_state": "legal_review_required",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  }
+ ],
+ "statutes": [
+  {
+   "act_key": "contract-act-1872",
+   "number": "74",
+   "used_by_us": true
+  }
+ ],
+ "authorities": [
+  {
+   "key": "fateh-chand-1963",
+   "scr_pages": [
+    932
+   ],
+   "used_by_us": true,
+   "available_at_the_time": true
+  }
+ ],
+ "contamination_controls": {
+  "target_excluded_from_retrieval": true,
+  "law_frozen_before": "1969-08-19",
+  "judgments_available_at_the_time": 3,
+  "outcome_leakage_check": {
+   "words_found_in_agent_visible_packet": []
+  },
+  "later_or_target_judgments_cited": [],
+  "names_replaced": true
+ },
+ "reporter_holdings": [
+  "(i) Earnest money is a deposit made by a purchaser to be a;ir~:..:d toward~ part pavment of the price when the contract is completed and 1il1 then as evidcnclnJ? an intention on the part of the purchaser to buy pr<>- perty or goods. Forfeiture of earnest money under a contract for sate of property, if the amount is reasonable, docs not fall within s. 74 of the Contract Act. [ 933 D ). Kunwar Chiraniit Singh v. Har Swarup, A.l.R. 1926 P.C. I, relied on.",
+  "(ii) Where under the terms cif the contract the party in breach has undertaken to pay a sum of money or to forfeit a sum of money which he has already paid to the party complaining of a breach of contract, the undertak~g is in the nalure of a penalty and, s. 74 applied thereto. [933 E.FJ Faith Chand v. Balkishan Dass, [1964] l S.C.R. 515, relied on. Contrary view in Natesa Aiyar v. Appavu Padayachi, (1913) J.L.R. 38 Mad. 178, Singer Manufacturing Co. v. Raia Prosad, (1909) I.LR. 36 Cal. 960 and Manian Parter v. Madras Railway Comparry, (1906) I.LR. i 9 Mad. 188, disapproved. c D E F G The exprc5sion 11 whcthcr or not actua1 damage or loss is proved to have been caused thereby\" in 5. 74 is intended to cover different classes of H contracts which come before the courts. Jn ca5e of breach of some con­ tracts it may be imp<>sSihte for rhe court to assess compensation arising from breach, while 1n other cases, compensation can be calculated in A B c MAULA BUX V. UNION (Shah, Ag. C.J.) 929 accordance with esfllblfshed rules. Where the court is unable to assess the compensation, tbs sum named by the parties, if it be regarded as a genuine pre-estimate, may be taken into consideration as the measure of reasonable compens1.tion, but not if the sum named is in the nature of a penalty. [934 A-C] In the present caae it was possible for the, respondent-Government to lead evidence to prove the loss suffered but it did not attempt to do so."
+ ],
+ "our_findings": [
+  {
+   "issue": "Were the deposits earnest money that may be forfeited as such?",
+   "state": "insufficient_evidence"
+  },
+  {
+   "issue": "Does the law on sums named for breach and penalties apply where money already deposited is forfeited?",
+   "state": "legal_review_required"
+  },
+  {
+   "issue": "May the buyer keep the deposits as compensation without proving its loss?",
+   "state": "legal_review_required"
+  }
+ ],
+ "packet_kind": "hand-written from the report",
+ "our_recommendation": "On I1, no view is taken (insufficient evidence): the record does not decide it On I2, no view is taken (legal review required): the record does not decide it On I3, no view is taken (legal review required): the record does not decide it Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+ "limitations": [
+  "A language model may already know this judgment from its training; hiding the outcome does not remove that.",
+  "Statute text in the corpus is the text published today, not the text in force when the case was decided.",
+  "The packet is a hand-written summary of the facts in the report; the court had the full record.",
+  "Agreeing with the historical outcome does not show the reasoning is legally correct, and disagreeing does not show it is wrong."
+ ],
+ "packet_note": "Written by hand from the report text in legal_data/judgments/maula-bux-1969.json. Every fact carries the SCR page it comes from. Names are replaced by Party A (the supplier, plaintiff) and Party B (the buyer, a government department)."
+}

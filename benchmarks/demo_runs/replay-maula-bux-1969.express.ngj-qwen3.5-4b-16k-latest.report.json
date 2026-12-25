@@ -1,0 +1,1273 @@
+{
+ "title": "NewGenJudge assessment report",
+ "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
+ "labels": [
+  "HISTORICAL REPLAY: a simulation on a packet written from a reported judgment. Law is frozen before 1969-08-19 and the target judgment is hidden.",
+  "EXPRESS MODE: a shorter proceeding. Omitted: Model-based fact extraction (facts come from document stances and dates only); Cross-examination questions; Challenge and rebuttal rounds; ReverseTrial; Closings; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "generated_at": "2026-12-25T17:20:05Z",
+ "case": {
+  "id": "940e3691e0a742a98d149581eb3e794d",
+  "title": "[Historical replay] Security deposits kept after two supply contracts were ended",
+  "category": "contract",
+  "state": null,
+  "dispute_date": "1947-11-23",
+  "amount_claimed": "18500.00"
+ },
+ "proceeding": {
+  "id": "cfba6c63ba794ff58a48736bf3fedcaa",
+  "kind": "replay",
+  "parent_id": null,
+  "hypothetical": null
+ },
+ "scope": {
+  "status": "supported_civil",
+  "reasons": [
+   "Historical replay of a reported civil judgment (simulation)."
+  ]
+ },
+ "jurisdiction": {
+  "rules_version": "2026-12-25.1",
+  "as_of": "2026-12-25",
+  "forums": [
+   {
+    "forum": "Civil court",
+    "why": "Civil courts try all suits of a civil nature unless barred.",
+    "provisions": [
+     {
+      "act_key": "cpc-1908",
+      "number": "9",
+      "title": "Courts to try all civil suits unless barred.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527363"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "15",
+      "title": "Court in which suits to be instituted.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527369"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "20",
+      "title": "Other suits to be instituted where defendants reside or cause of action arises.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527375"
+     }
+    ],
+    "check": "Which court depends on the value of the claim and on where the defendant resides or the cause of action arose; value limits differ by State and change."
+   },
+   {
+    "forum": "Commercial Court",
+    "why": "The dispute may be a 'commercial dispute' of specified value.",
+    "provisions": [
+     {
+      "act_key": "commercial-courts-act-2015",
+      "number": "2",
+      "title": "Definitions.",
+      "act_title": "The Commercial Courts Act, 2015",
+      "source_url": "https://indiacode.gov.in/handle/123456789/547147"
+     },
+     {
+      "act_key": "commercial-courts-act-2015",
+      "number": "12A",
+      "title": "Pre-Institution Mediation and Settlement.",
+      "act_title": "The Commercial Courts Act, 2015",
+      "source_url": "https://indiacode.gov.in/handle/123456789/537608"
+     }
+    ],
+    "check": "Depends on the definition of commercial dispute and the specified value in force. Pre-institution mediation may be mandatory where no urgent interim relief is sought."
+   },
+   {
+    "forum": "Mediation",
+    "why": "Parties may agree to mediate at any stage.",
+    "provisions": [
+     {
+      "act_key": "mediation-act-2023",
+      "number": "5",
+      "title": "Pre-litigation mediation.",
+      "act_title": "The Mediation Act, 2023",
+      "source_url": "https://indiacode.gov.in/handle/123456789/544334"
+     }
+    ],
+    "check": null
+   }
+  ],
+  "limitation": [
+   {
+    "rule": "The period depends on the article of the Schedule to the Limitation Act that fits the claim",
+    "provision": {
+     "act_key": "limitation-act-1963",
+     "number": "3",
+     "title": "Bar of limitation.",
+     "act_title": "The Limitation Act, 1963",
+     "source_url": "https://indiacode.gov.in/handle/123456789/524548"
+    },
+    "status": "not_computed",
+    "assumption": "The Schedule to the Limitation Act is not in the verified corpus, so no period is computed."
+   }
+  ],
+  "flags": [
+   "Limitation has not been computed for this claim; have it checked before relying on the assessment.",
+   "No State was given, so territorial jurisdiction was not considered."
+  ],
+  "requires_review": true,
+  "note": "Pointers only. Forum and limitation questions need review by a qualified lawyer."
+ },
+ "constitutional": {
+  "nature": "private_civil",
+  "state_actor_indicated": false,
+  "public_law_remedy_indicated": false,
+  "articles": [
+   {
+    "article": "141",
+    "relevance": "relevant",
+    "why": "The law declared by the Supreme Court binds all courts. This is why Supreme Court decisions in the corpus are treated as binding, and only their ratio.",
+    "requires_review": false
+   },
+   {
+    "article": "13",
+    "relevance": "not_applicable",
+    "why": "No law is being challenged as inconsistent with fundamental rights.",
+    "requires_review": false
+   },
+   {
+    "article": "136",
+    "relevance": "not_applicable",
+    "why": "A discretionary power of the Supreme Court to grant special leave to appeal; relevant only after other courts have decided.",
+    "requires_review": false
+   },
+   {
+    "article": "137",
+    "relevance": "not_applicable",
+    "why": "The Supreme Court's power to review its own judgments.",
+    "requires_review": false
+   },
+   {
+    "article": "14",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "142",
+    "relevance": "not_applicable",
+    "why": "A power of the Supreme Court alone to do complete justice in a matter before it. No other body, and not this system, has it.",
+    "requires_review": false
+   },
+   {
+    "article": "19",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "21",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "226",
+    "relevance": "not_applicable",
+    "why": "Writ jurisdiction is not ordinarily available against a private person in a private dispute.",
+    "requires_review": false
+   },
+   {
+    "article": "227",
+    "relevance": "not_applicable",
+    "why": "The High Court's superintendence over courts and tribunals can matter after a tribunal or subordinate court has decided; it is not a first remedy and not a ground of claim.",
+    "requires_review": false
+   },
+   {
+    "article": "300A",
+    "relevance": "not_applicable",
+    "why": "Article 300A protects against deprivation of property without authority of law by the State; a private party withholding money or property is a civil wrong, not a constitutional one.",
+    "requires_review": false
+   },
+   {
+    "article": "32",
+    "relevance": "not_applicable",
+    "why": "Article 32 enforces fundamental rights against the State.",
+    "requires_review": false
+   },
+   {
+    "article": "39A",
+    "relevance": "not_applicable",
+    "why": "A Directive Principle about legal aid; nothing described calls for it.",
+    "requires_review": false
+   }
+  ],
+  "requires_review": false,
+  "note": "Triage by fixed rules from the description. Whether a body is 'the State' and whether a constitutional remedy lies are questions for a lawyer. No constitutional Article is applied by this system to decide a private dispute."
+ },
+ "submissions": [
+  {
+   "side": "A",
+   "statement": "I lodged Rs 10,000 and Rs 8,500 as security for due performance of two contracts to supply food to Party B. Party B ended both contracts, saying my supplies were not regular and full, and kept both deposits under clause 8. Party B has not shown that it lost anything because of my default.",
+   "relief_sought": "Return of Rs 18,500 with interest."
+  },
+  {
+   "side": "B",
+   "statement": "Party A persistently failed to make regular and full supplies, so we rescinded both contracts as clause 8 allows. Clause 8 says the security deposit stands forfeited on rescission. The deposits were in the nature of earnest money and a genuine pre-estimate of our loss, so we may keep them whether or not actual loss is proved. Prices were rising and replacement supplies were hard to get.",
+   "relief_sought": "Keep the forfeited deposits."
+  }
+ ],
+ "mode": "express",
+ "timeline": {
+  "events": [
+   {
+    "evidence_id": 1,
+    "title": "The two supply contracts (as recorded)",
+    "raw": "20 February 1947",
+    "date": "1947-02-20",
+    "role": "execution",
+    "snippet": "Contract C/74 dated 20 February 1947: Party A to supply potatoes to Party B; Rs 10,000 deposited as security for due",
+    "problem": null
+   },
+   {
+    "evidence_id": 1,
+    "title": "The two supply contracts (as recorded)",
+    "raw": "4 March 1947",
+    "date": "1947-03-04",
+    "role": "execution",
+    "snippet": "ty B; Rs 10,000 deposited as security for due performance. Contract C/120 dated 4 March 1947: Party A to supply poultry, eggs and fish for one year; Rs 8,500 deposited for",
+    "problem": null
+   },
+   {
+    "evidence_id": 3,
+    "title": "Rescission of both contracts",
+    "raw": "23 November 1947",
+    "date": "1947-11-23",
+    "role": "breach",
+    "snippet": "lt in making regular and full supplies. Party B rescinded the first contract on 23 November 1947 and the second on 2 December 1947 and forfeited the amounts deposited.",
+    "problem": null
+   },
+   {
+    "evidence_id": 3,
+    "title": "Rescission of both contracts",
+    "raw": "2 December 1947",
+    "date": "1947-12-02",
+    "role": "breach",
+    "snippet": "ies. Party B rescinded the first contract on 23 November 1947 and the second on 2 December 1947 and forfeited the amounts deposited.",
+    "problem": null
+   }
+  ],
+  "ambiguous": [],
+  "contradictions": [],
+  "clarifications": []
+ },
+ "facts": {
+  "facts": [
+   {
+    "statement": "Document 'The two supply contracts (as recorded)' (contract) was submitted by Party A.",
+    "evidence_ids": [
+     1
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Clause 8 of the contracts (rescission and forfeiture)' (contract) was submitted by Party B.",
+    "evidence_ids": [
+     2
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Rescission of both contracts' (notice) was submitted by Party B.",
+    "evidence_ids": [
+     3
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'State of the evidence on loss' (other) was submitted by Party A.",
+    "evidence_ids": [
+     4
+    ],
+    "status": "admitted"
+   }
+  ],
+  "contradictions": [],
+  "missing_evidence": [],
+  "chronology": [
+   {
+    "date": "1947-02-20",
+    "evidence_id": 1,
+    "snippet": "Contract C/74 dated 20 February 1947: Party A to supply potatoes to Party B; Rs 10,000 deposited as security for due"
+   },
+   {
+    "date": "1947-03-04",
+    "evidence_id": 1,
+    "snippet": "ty B; Rs 10,000 deposited as security for due performance. Contract C/120 dated 4 March 1947: Party A to supply poultry, eggs and fish for one year; Rs 8,500 deposited for"
+   },
+   {
+    "date": "1947-11-23",
+    "evidence_id": 3,
+    "snippet": "lt in making regular and full supplies. Party B rescinded the first contract on 23 November 1947 and the second on 2 December 1947 and forfeited the amounts deposited."
+   },
+   {
+    "date": "1947-12-02",
+    "evidence_id": 3,
+    "snippet": "ies. Party B rescinded the first contract on 23 November 1947 and the second on 2 December 1947 and forfeited the amounts deposited."
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": 1,
+   "side": "A",
+   "title": "The two supply contracts (as recorded)",
+   "kind": "contract",
+   "sha256": "68235947bef234f240c3a4c79a137b6acc528850d4705f10984953d27a529968",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 2,
+   "side": "B",
+   "title": "Clause 8 of the contracts (rescission and forfeiture)",
+   "kind": "contract",
+   "sha256": "3b30bd5fb937c6eaae282f142c00b1ab97156d647b80e9a2c24e473262f70ab6",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 3,
+   "side": "B",
+   "title": "Rescission of both contracts",
+   "kind": "notice",
+   "sha256": "a8664cfd1537abef78c6b12212dbda21b984defeb909889bc455f7ad23cc521a",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 4,
+   "side": "A",
+   "title": "State of the evidence on loss",
+   "kind": "other",
+   "sha256": "acaef52b8e93c72a65970fe22a26191c4d6de2843c56a1e10a98cd4b92fdc11c",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "question": "Were the deposits earnest money that may be forfeited as such?",
+   "elements": []
+  },
+  {
+   "id": "I2",
+   "question": "Does the law on sums named for breach and penalties apply where money already deposited is forfeited?",
+   "elements": []
+  },
+  {
+   "id": "I3",
+   "question": "May the buyer keep the deposits as compensation without proving its loss?",
+   "elements": []
+  }
+ ],
+ "law": {
+  "statutes": [
+   {
+    "act_key": "contract-act-1872",
+    "number": "54",
+    "title": "Effect of default as to that promise which should be first performed, in contract consisting of reciprocal promises.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "When a contract consists of reciprocal promises, such that one of them cannot be performed, or that its performance cannot be claimed till the other has been performed, and the promisor of the promise last mentioned fails to perform it, such promisor cannot claim the performance of the reciprocal promise, and must make compensation to the other party to the contract for any loss which such other p",
+    "source_url": "https://indiacode.gov.in/handle/123456789/534202",
+    "score": 35.639
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "73",
+    "title": "Compensation for loss or damage caused by breach of contract.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531447",
+    "score": 19.269
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "74",
+    "title": "Compensation for breach of contract where penalty stipulated for.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531448",
+    "score": 22.987
+   },
+   {
+    "act_key": "sale-of-goods-act-1930",
+    "number": "54",
+    "title": "Sale not generally rescinded by lien or stoppage in transit.",
+    "act_title": "The Sale of Goods Act, 1930",
+    "text": "(1) Subject to the provisions of this section, a contract of sale is not rescinded by the mere exercise by an unpaid seller of his right of lien or stoppage in transit.\n(2) Where the goods are of a perishable nature, or where the unpaid seller who has exercised his right of lien or stoppage in transit gives notice to the buyer of his intention to re-sell, the unpaid seller may, if the buyer does n",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524743",
+    "score": 32.216
+   },
+   {
+    "act_key": "sale-of-goods-act-1930",
+    "number": "59",
+    "title": "Remedy for breach of warranty.",
+    "act_title": "The Sale of Goods Act, 1930",
+    "text": "(1) Where there is a breach of warranty by file seller, or where the buyer elects or is compelled to treat any breach of a condition on the part of the seller as a breach of warranty, the buyer is not by reason only of such breach of warranty entitled to reject the goods; but he may—\n(a) set up against the seller the breach of warranty in diminution or extinction of the price; or\n(b) sue the selle",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524749",
+    "score": 19.178
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "12",
+    "title": "Specific performance of part of contract.",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "(1) Except as otherwise hereinafter provided in this section, the court shall not direct the specific performance of a part of a contract.\n(2) Where a party to a contract is unable to perform the whole of his part of it, but the part which must be left unperformed be a only a small proportion to the whole in value and admits of compensation in money, the court may, at the suit of either party, dir",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524833",
+    "score": 18.47
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "22",
+    "title": "Power to grant relief for possession, partition, refund of earnest money, etc.",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "(1) Notwithstanding anything to the contrary contained in the Code of Civil Procedure,1908 (5 of 1908), any person suing for the specific performance of a contract for the transfer of immovable property may, in an appropriate case, ask for--\n(a) possession, or partition and separate possession, of the property in addition to such performance; or\n(b) any other relief to which he may be entitled, in",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524844",
+    "score": 22.436
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "23",
+    "title": "Liquidation of damages not a bar to specific performance.",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "(1) A contract, otherwise proper to be specifically enforced, may be so enforced, though a sum be named in itas the amount to be paid in case of its breach and the party in default is willing to pay the same, if the court, having regard to the terms of the contract and other attending circumstances, is satisfied that the sum was named only for the purpose of securing performance of the contract an",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524845",
+    "score": 18.458
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "28",
+    "title": "Rescission in certain circumstances of contracts for the sale or lease of immovable property, the specific performance of which has been decreed.",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "(1) Where in any suit a decree for specific performance of a contract for the sale or lease of immovable property has been made and the purchaser or lessee does not, within the period allowed by the decree or such further period as the court may allow, pay the purchase money or other sum which the court has ordered him to pay, the vendor or lessor may apply in the same suit in which the decree is ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524851",
+    "score": 33.459
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "8",
+    "title": "Liability of person in possession, not as owner, to deliver to persons entitled to immediate possession.",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "Any person having the possession or control of a particular article of movable property, of which he is not the owner, may be compelled specifically to deliver it to the person entitled to its immediate possession, in any of the following cases:--\n(a) when the thing claimed is held by the defendant as the agent or trustee of the plaintiff;\n(b) when compensation in money would not afford the plaint",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524829",
+    "score": 32.258
+   }
+  ],
+  "judgments": [
+   {
+    "score": 25.358,
+    "key": "murlidhar-chiranjilal-1961",
+    "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+    "citation": "1962 1 SCR 653",
+    "neutral_citation": "1961 INSC 125",
+    "court": "Supreme Court of India",
+    "decision_date": "1961-03-29",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "cd0d45e8fdb891a53415f2779efe9908dff4ec666384498a92153192743212d6",
+    "scr_page": 660,
+    "excerpt": "1961 ]l1urlidhar Chiranji.lal v. H arishchandra Dwarkadas TVanchoo ]. 660 SUPREME {JOURT REPORTS [1962] may include loss that may have beeu suffered by the buyers because of the failure to honour the inter­ mediate contract of re-sale made by them; in the other the goods were purchased by the party for his own business for a particular purpose which the sellers were expected to know and if any loss resulted from the delay in the supply the sellers would be liable for that loss also, if they had knowledge that such loss was likely to result. The question is whether the present is a case like these two cases at all. It is urged on behalf of the respondent that the seller knew that the goods we",
+    "authority": {
+     "key": "murlidhar-chiranjilal-1961",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 35.463,
+    "key": "fateh-chand-1963",
+    "title": "FATEH CHAND v. BALKLSHAN DAS",
+    "citation": "1964 1 SCR 515",
+    "neutral_citation": "1963 INSC 1",
+    "court": "Supreme Court of India",
+    "decision_date": "1963-01-15",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "6877da8d028c822ee1a0ae981f6713eedd0dce32b2bd82457af4b3d3f1f405ec",
+    "scr_page": 528,
+    "excerpt": "1963 F111h Clwiui •• &Ins,... Dai S1.a1i, J. 528 SUPREME COURT REPORTS [1964] VOL. already been received by the party aggrieved. There b however no warrant for the assumption made by some of the High Courts in India, thats. 74 applies only to cases where the aggrieved party is seeking to receive some amount on breach of contract and not to cases where upon breach of contract an amount recei­ ved under the contract is sought to be forfeited. In our judgment the expression \"the contract contains any other stipulation by way of pena]Jy'· comprehen­ sively applies to every covenant involving a penalty whether it is for payment on breach of contract of money or delivery of property in future, or ",
+    "authority": {
+     "key": "fateh-chand-1963",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking."
+     ],
+     "requires_review": true
+    }
+   }
+  ],
+  "note": "Statute text is copied from India Code. Judgments are Supreme Court reports. Retrieval finds candidates; whether an authority truly governs this dispute needs a lawyer's review."
+ },
+ "advocates": {
+  "A": {
+   "position": "Party A seeks the return of security deposits totaling Rs 18,500 (Rs 10,000 + Rs 8,500) as they were lodged for due performance and not forfeited because Party B failed to prove actual loss or that the deposits constituted a genuine pre-estimate of loss.",
+   "requested_resolution": "Return of security deposits with interest.",
+   "known_weaknesses": [],
+   "adverse_authorities": [
+    {
+     "key": "fateh-chand-1963",
+     "scr_page": 525,
+     "paragraph": null,
+     "quote": null,
+     "proposition": "The court held that where a sum is expressly named as earnest money, it may be forfeited without proof of loss. The Attorney-General did not challenge the right to forfeit Rs. 1,000 paid as earnest money."
+    },
+    {
+     "key": "murlidhar-chiranjilal-1961",
+     "scr_page": 653,
+     "paragraph": null,
+     "quote": null,
+     "proposition": "The judgment discusses scenarios where sellers may retain sums if the buyer knew of resale contracts or specific business purposes, suggesting forfeiture is permissible in certain commercial contexts without full proof of loss."
+    }
+   ],
+   "points_offered": 3,
+   "points_stored": 3,
+   "closing": null,
+   "arguments": [
+    {
+     "ref": "A-open-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The deposits were not earnest money but security for due performance, and forfeiture requires proof of actual loss or that the sum was a genuine pre-estimate.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       1
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": false,
+         "applicability_note": "Commenced on 1872-09-01; not marked repealed at source. Whether a particular section was amended after that date is answered by the section's as-of query. This section has been amended but the footnote gives no effective date for at least one change, so whether the corpus text applied on that date cannot be decided here."
+        }
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525,
+        "paragraph": null,
+        "quote": null,
+        "proposition": null,
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "legally_applicable": true,
+         "authority": "binding",
+         "treatment": "treated_without_adverse_note",
+         "applicability_note": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\" Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+         "professionally_reviewed": false
+        }
+       },
+       {
+        "key": "murlidhar-chiranjilal-1961",
+        "scr_page": 653,
+        "paragraph": null,
+        "quote": null,
+        "proposition": null,
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "legally_applicable": true,
+         "authority": "binding",
+         "treatment": "treatment_unknown",
+         "applicability_note": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\" Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking. Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+         "professionally_reviewed": false
+        }
+       }
+      ],
+      "support": {
+       "level": "not_shown",
+       "overlap": 0.15,
+       "flags": [
+        "The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+       ],
+       "kinds": [
+        "citation_does_not_address_claim"
+       ]
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Party A alleges the deposits were lodged for 'due performance' under the contracts (evidence 1), whereas Party B's claim relies on them being earnest money. The law distinguishes between security for performance and earnest money; forfeiture of security generally requires proof of loss or a clear stipulation that it acts as a penalty which cannot be enforced without proof of damage.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T17:07:19.823100"
+    },
+    {
+     "ref": "A-open-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "The clause in the contracts (evidence 2) does not operate as a valid penalty that can be enforced without proof of loss, especially given the context of supply contracts where damages are measured by actual loss.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       2
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": false,
+         "applicability_note": "Commenced on 1872-09-01; not marked repealed at source. Whether a particular section was amended after that date is answered by the section's as-of query. This section has been amended but the footnote gives no effective date for at least one change, so whether the corpus text applied on that date cannot be decided here."
+        }
+       },
+       {
+        "act_key": "contract-act-1872",
+        "number": "73",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": true,
+         "applicability_note": "Commenced on 1872-09-01; not marked repealed at source. Whether a particular section was amended after that date is answered by the section's as-of query. India Code prints no amendment footnote for this section, so its text is taken as unchanged since enactment. Footnotes can be incomplete; check if the point is critical."
+        }
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526,
+        "paragraph": null,
+        "quote": null,
+        "proposition": null,
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "legally_applicable": true,
+         "authority": "binding",
+         "treatment": "treated_without_adverse_note",
+         "applicability_note": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\" Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+         "professionally_reviewed": false
+        }
+       },
+       {
+        "key": "murlidhar-chiranjilal-1961",
+        "scr_page": 660,
+        "paragraph": null,
+        "quote": null,
+        "proposition": null,
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "legally_applicable": true,
+         "authority": "binding",
+         "treatment": "treatment_unknown",
+         "applicability_note": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\" Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking. Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+         "professionally_reviewed": false
+        }
+       }
+      ],
+      "support": {
+       "level": "partial",
+       "overlap": 0.17,
+       "flags": [],
+       "kinds": []
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Clause 8 (evidence 2) states the deposit stands forfeited 'without prejudice to any other remedy,' implying it is not an exclusive remedy. Under s. 74 of the Indian Contract Act, if a sum is named as a penalty, the court allows reasonable compensation not exceeding that sum only if actual damage is proved or the sum is a genuine pre-estimate. Party B has not shown the deposits were a genuine pre-estimate of loss.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T17:07:19.853456"
+    },
+    {
+     "ref": "A-open-3",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I3",
+     "claim": "Party B cannot keep the deposits as compensation without proving its loss, as it led no evidence of rates or incidental charges incurred in obtaining supplies elsewhere.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       3,
+       4
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "73",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": true,
+         "applicability_note": "Commenced on 1872-09-01; not marked repealed at source. Whether a particular section was amended after that date is answered by the section's as-of query. India Code prints no amendment footnote for this section, so its text is taken as unchanged since enactment. Footnotes can be incomplete; check if the point is critical."
+        }
+       }
+      ],
+      "judgments": [],
+      "support": {
+       "level": "lexical_support",
+       "overlap": 0.5,
+       "flags": [],
+       "kinds": []
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Under s. 73 of the Indian Contract Act, compensation is for 'loss or damage caused' which naturally arose from the breach. Party B alleges prices were rising and replacement was hard to get (evidence 3), but admits it led no evidence on rates or charges (evidence 4). Without proof of actual loss, a forfeiture clause cannot be enforced as a penalty.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T17:07:19.864365"
+    }
+   ]
+  },
+  "B": {
+   "position": "Party B seeks to retain the security deposits as compensation for breach of contract under Clause 8, arguing that the deposits were forfeited due to Party A's persistent default in supplying food regularly and fully, without requiring proof of actual loss.",
+   "requested_resolution": "Retention of Rs 18,500 (Rs 10,000 + Rs 8,500) as security deposits forfeited under Clause 8 of the contracts; rejection of Party A's claim for return of the deposits with interest.",
+   "known_weaknesses": [],
+   "adverse_authorities": [
+    {
+     "key": "fateh-chand-1963",
+     "scr_page": 526,
+     "paragraph": null,
+     "quote": "The section is clearly an attempt to eliminate the somewhat elaborate refinements made under the English common law in distinguishing between stipulations providing for payment... The measure of damages in the case of breach of a stipulation by way of penalty is by s. 74 reasonable compensation not exceeding the penalty stipulated for.",
+     "proposition": null
+    },
+    {
+     "key": "fateh-chand-1963",
+     "scr_page": 527,
+     "paragraph": null,
+     "quote": "(i) where the contract names a sum to be paid in case of breach and (ii) where the contract contains any other stipulation by way of penalty. We are in the present case not concerned to decide whether a covenant of forfeiture of deposit for due performance of a contract falls within the first class.",
+     "proposition": null
+    },
+    {
+     "key": "murlidhar-chiranjilal-1961",
+     "scr_page": 653,
+     "paragraph": null,
+     "quote": "The question is whether the present is a case like these two cases at all. It is urged on behalf of the respondent that the seller knew that the goods were...",
+     "proposition": null
+    }
+   ],
+   "points_offered": 3,
+   "points_stored": 3,
+   "closing": null,
+   "arguments": [
+    {
+     "ref": "B-open-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The deposits were not 'earnest money' in the sense that allows automatic forfeiture, but rather security deposits tied to a specific penalty clause (Clause 8) which stipulates forfeiture upon rescission for non-performance.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       1,
+       2
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "partial",
+       "overlap": 0.28,
+       "flags": [],
+       "kinds": []
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Party A alleges it lodged Rs 10,000 and Rs 8,500 as security (alleged in evidence id=1). Party B argues these were forfeited under Clause 8 because Party A failed to perform. The distinction between 'earnest money' (often refundable unless total loss is proven) and a penalty/security deposit for specific performance matters.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T17:07:19.871978"
+    },
+    {
+     "ref": "B-open-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "The law on sums named for breach (Section 74 of the Contract Act) applies where a sum is named as the amount to be paid in case of breach, regardless of whether actual loss is proved.",
+     "basis": "inference",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "no_evidence_cited",
+       "overlap": 0.0,
+       "flags": [],
+       "kinds": []
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Clause 8 states the deposit 'shall stand forfeited' upon rescission. If this clause is viewed as naming a sum payable on breach, Section 74 applies, allowing recovery without proof of actual damage.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T17:07:19.877511"
+    },
+    {
+     "ref": "B-open-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I3",
+     "claim": "The buyer may keep the deposits as compensation without proving its loss because Clause 8 explicitly allows forfeiture and does not require a separate proof of damages.",
+     "basis": "inference",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "no_evidence_cited",
+       "overlap": 0.0,
+       "flags": [],
+       "kinds": []
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Party B argues that since the contract itself stipulates forfeiture, the court should enforce the clause. However, judicial interpretation often requires distinguishing between a genuine pre-estimate of loss (penalty) and an arbitrary penalty.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-25T17:07:19.879986"
+    }
+   ]
+  }
+ },
+ "source_coverage": {
+  "material_assertions": 6,
+  "with_validated_support": 4,
+  "share": 0.667,
+  "by_kind": {
+   "opening": {
+    "assertions": 6,
+    "supported": 4
+   }
+  },
+  "unsupported_refs": [
+   "B-open-2",
+   "B-open-3"
+  ],
+  "definition": "Supported = an evidence reference that passed the support check, or a verified statute or judgment. Unsupported points are kept, labelled as allegations or inferences, and never treated as established."
+ },
+ "repairs": {
+  "points_without_support": 0,
+  "given_support": 0,
+  "marked_unsupported": 0
+ },
+ "citation_levels": {
+  "statutes": {
+   "citations": 4,
+   "exists": {
+    "yes": 4,
+    "no": 0,
+    "not_determined": 0
+   },
+   "text_matches": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 4
+   },
+   "supports_proposition": {
+    "yes": 4,
+    "no": 0,
+    "not_determined": 0
+   },
+   "legally_applicable": {
+    "yes": 2,
+    "no": 2,
+    "not_determined": 0
+   },
+   "professionally_reviewed": {
+    "yes": 0,
+    "no": 4,
+    "not_determined": 0
+   }
+  },
+  "judgments": {
+   "citations": 4,
+   "exists": {
+    "yes": 4,
+    "no": 0,
+    "not_determined": 0
+   },
+   "text_matches": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 4
+   },
+   "supports_proposition": {
+    "yes": 4,
+    "no": 0,
+    "not_determined": 0
+   },
+   "legally_applicable": {
+    "yes": 4,
+    "no": 0,
+    "not_determined": 0
+   },
+   "professionally_reviewed": {
+    "yes": 0,
+    "no": 4,
+    "not_determined": 0
+   }
+  },
+  "note": "Five separate questions per citation. 'Supports' is a lexical screen and 'applicable' means nothing known rules it out; neither is a legal opinion. Only 'professionally reviewed' involves a person."
+ },
+ "recovered_evidence_mentions": 0,
+ "cross_examination": [],
+ "debate": {
+  "rounds": 0,
+  "ended": null,
+  "unanswered_challenges": [],
+  "repetitions_dropped": 0
+ },
+ "reverse_trial": null,
+ "assessment": {
+  "version": 1,
+  "by": "NeutralJudge",
+  "findings": [
+   {
+    "issue_id": "I1",
+    "state": "insufficient_evidence",
+    "reasoning": "The evidence provided establishes the existence of contracts containing a security deposit and a specific forfeiture clause (Clause 8), but it does not resolve the legal question of whether such deposits constitute 'earnest money' under the law or if they are merely security for performance. Party A alleges the deposits were for due performance and require proof of loss, while Party B relies on the contractual stipulation that forfeiture applies upon rescission. The provided statutes (Contract Act s. 73, Specific Relief Act s. 22) and judgments (Fateh Chand, Murlidhar) discuss penalties and damages but do not definitively categorize security deposits in supply contracts as 'earnest money' subject to automatic forfeiture without proof of loss, nor do they explicitly confirm that a contractual clause for forfeiture overrides the general rule against forfeiting security unless it is a genuine pre-estimate of loss. The record lacks evidence on whether the parties intended the deposit to be earnest money or security, and whether the specific penalty clause was reasonable under the circumstances.",
+    "evidence_ids": [
+     1,
+     2
+    ],
+    "argument_ids": [],
+    "statutes": [],
+    "judgments": [],
+    "burden": "",
+    "unresolved": [],
+    "guards": [],
+    "support": {
+     "level": "lexical_support",
+     "overlap": 0.14,
+     "flags": [],
+     "kinds": []
+    }
+   },
+   {
+    "issue_id": "I2",
+    "state": "legal_review_required",
+    "reasoning": "The record contains a conflict between the contractual clause (evidence 2) and the statutory interpretation regarding penalties versus damages. Evidence 2 establishes that the contract stipulates forfeiture without proof of loss. However, evidence 4 notes that Party B led no evidence of actual loss incurred. While statute act_key=contract-act-1872 number=74 supports recovery of reasonable compensation not exceeding the penalty regardless of proven loss, judgment key=fateh-chand-1963 scr_page=528 explicitly distinguishes between a sum 'paid in case of breach' (s. 74) and a sum 'received under the contract' sought to be forfeited upon rescission, stating s. 74 does not apply to forfeiture cases. The current dispute involves whether the specific contractual clause constitutes a valid penalty enforceable without proof of loss or if it is merely earnest money subject to actual loss proof (s. 73). The provided judgment excerpts do not definitively resolve the applicability of s. 74 to this specific type of supply contract forfeiture, nor do they provide a precedent on whether such a clause in these contracts operates as a penalty under Indian law requiring proof of loss. Consequently, the legal question remains unresolved by the cited authorities.",
+    "evidence_ids": [
+     2,
+     3,
+     4
+    ],
+    "argument_ids": [],
+    "statutes": [
+     {
+      "act_key": "contract-act-1872",
+      "number": "74"
+     },
+     {
+      "act_key": "contract-act-1872",
+      "number": "73"
+     }
+    ],
+    "judgments": [
+     {
+      "key": "fateh-chand-1963",
+      "scr_page": 528,
+      "paragraph": null,
+      "quote": null,
+      "proposition": null
+     },
+     {
+      "key": "murlidhar-chiranjilal-1961",
+      "scr_page": 660,
+      "paragraph": null,
+      "quote": null,
+      "proposition": null
+     }
+    ],
+    "burden": "",
+    "unresolved": [],
+    "guards": [],
+    "support": {
+     "level": "lexical_support",
+     "overlap": 0.1,
+     "flags": [],
+     "kinds": []
+    }
+   },
+   {
+    "issue_id": "I3",
+    "state": "legal_review_required",
+    "reasoning": "The evidence establishes that Party B rescinded the contracts under Clause 8 and forfeited the deposits, but provides no judicial determination on whether such forfeiture is permissible without proof of actual loss. While evidence id=2 states the contractual terms allowing forfeiture, and evidence id=4 notes the lack of evidence regarding loss incurred by Party B, there is no cited judgment or statute in the provided lists that definitively resolves the conflict between a contractual forfeiture clause and the general principle under Section 73 of the Indian Contract Act, 1872 (cited as act_key=contract-act-1872 number=73) that compensation should be limited to loss naturally arising from the breach. The judgment key=fateh-chand-1963 discusses penalties but does not explicitly settle the specific issue of security deposits versus earnest money forfeiture without proof of loss in this context. Consequently, the legal uncertainty regarding the enforceability of Clause 8's forfeiture provision against the statutory requirement to prove loss prevents a reliable assessment.",
+    "evidence_ids": [
+     2,
+     4
+    ],
+    "argument_ids": [],
+    "statutes": [],
+    "judgments": [],
+    "burden": "",
+    "unresolved": [],
+    "guards": [],
+    "support": {
+     "level": "lexical_support",
+     "overlap": 0.11,
+     "flags": [],
+     "kinds": []
+    }
+   }
+  ],
+  "recommendation": "On I1, no view is taken (insufficient evidence): the record does not decide it On I2, no view is taken (legal review required): the record does not decide it On I3, no view is taken (legal review required): the record does not decide it Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+  "settlement_may_help": false
+ },
+ "assessment_history": [
+  {
+   "version": 1,
+   "by": "NeutralJudge",
+   "findings": [
+    {
+     "issue_id": "I1",
+     "state": "insufficient_evidence",
+     "reasoning": "The evidence provided establishes the existence of contracts containing a security deposit and a specific forfeiture clause (Clause 8), but it does not resolve the legal question of whether such deposits constitute 'earnest money' under the law or if they are merely security for performance. Party A alleges the deposits were for due performance and require proof of loss, while Party B relies on the contractual stipulation that forfeiture applies upon rescission. The provided statutes (Contract Act s. 73, Specific Relief Act s. 22) and judgments (Fateh Chand, Murlidhar) discuss penalties and damages but do not definitively categorize security deposits in supply contracts as 'earnest money' subject to automatic forfeiture without proof of loss, nor do they explicitly confirm that a contractual clause for forfeiture overrides the general rule against forfeiting security unless it is a genuine pre-estimate of loss. The record lacks evidence on whether the parties intended the deposit to be earnest money or security, and whether the specific penalty clause was reasonable under the circumstances.",
+     "evidence_ids": [
+      1,
+      2
+     ],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "",
+     "unresolved": [],
+     "guards": [],
+     "support": {
+      "level": "lexical_support",
+      "overlap": 0.14,
+      "flags": [],
+      "kinds": []
+     }
+    },
+    {
+     "issue_id": "I2",
+     "state": "legal_review_required",
+     "reasoning": "The record contains a conflict between the contractual clause (evidence 2) and the statutory interpretation regarding penalties versus damages. Evidence 2 establishes that the contract stipulates forfeiture without proof of loss. However, evidence 4 notes that Party B led no evidence of actual loss incurred. While statute act_key=contract-act-1872 number=74 supports recovery of reasonable compensation not exceeding the penalty regardless of proven loss, judgment key=fateh-chand-1963 scr_page=528 explicitly distinguishes between a sum 'paid in case of breach' (s. 74) and a sum 'received under the contract' sought to be forfeited upon rescission, stating s. 74 does not apply to forfeiture cases. The current dispute involves whether the specific contractual clause constitutes a valid penalty enforceable without proof of loss or if it is merely earnest money subject to actual loss proof (s. 73). The provided judgment excerpts do not definitively resolve the applicability of s. 74 to this specific type of supply contract forfeiture, nor do they provide a precedent on whether such a clause in these contracts operates as a penalty under Indian law requiring proof of loss. Consequently, the legal question remains unresolved by the cited authorities.",
+     "evidence_ids": [
+      2,
+      3,
+      4
+     ],
+     "argument_ids": [],
+     "statutes": [
+      {
+       "act_key": "contract-act-1872",
+       "number": "74"
+      },
+      {
+       "act_key": "contract-act-1872",
+       "number": "73"
+      }
+     ],
+     "judgments": [
+      {
+       "key": "fateh-chand-1963",
+       "scr_page": 528,
+       "paragraph": null,
+       "quote": null,
+       "proposition": null
+      },
+      {
+       "key": "murlidhar-chiranjilal-1961",
+       "scr_page": 660,
+       "paragraph": null,
+       "quote": null,
+       "proposition": null
+      }
+     ],
+     "burden": "",
+     "unresolved": [],
+     "guards": [],
+     "support": {
+      "level": "lexical_support",
+      "overlap": 0.1,
+      "flags": [],
+      "kinds": []
+     }
+    },
+    {
+     "issue_id": "I3",
+     "state": "legal_review_required",
+     "reasoning": "The evidence establishes that Party B rescinded the contracts under Clause 8 and forfeited the deposits, but provides no judicial determination on whether such forfeiture is permissible without proof of actual loss. While evidence id=2 states the contractual terms allowing forfeiture, and evidence id=4 notes the lack of evidence regarding loss incurred by Party B, there is no cited judgment or statute in the provided lists that definitively resolves the conflict between a contractual forfeiture clause and the general principle under Section 73 of the Indian Contract Act, 1872 (cited as act_key=contract-act-1872 number=73) that compensation should be limited to loss naturally arising from the breach. The judgment key=fateh-chand-1963 discusses penalties but does not explicitly settle the specific issue of security deposits versus earnest money forfeiture without proof of loss in this context. Consequently, the legal uncertainty regarding the enforceability of Clause 8's forfeiture provision against the statutory requirement to prove loss prevents a reliable assessment.",
+     "evidence_ids": [
+      2,
+      4
+     ],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "",
+     "unresolved": [],
+     "guards": [],
+     "support": {
+      "level": "lexical_support",
+      "overlap": 0.11,
+      "flags": [],
+      "kinds": []
+     }
+    }
+   ],
+   "recommendation": "On I1, no view is taken (insufficient evidence): the record does not decide it On I2, no view is taken (legal review required): the record does not decide it On I3, no view is taken (legal review required): the record does not decide it Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+   "settlement_may_help": false
+  }
+ ],
+ "stress_test": null,
+ "review": null,
+ "bias_audit": null,
+ "calculations": [],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "The deposits were not earnest money but security for due performance, and forfeiture requires proof of actual loss or that the sum was a genuine pre-estimate.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The law on sums named for breach (Section 74 of the Contract Act) applies where a sum is named as the amount to be paid in case of breach, regardless of whether actual loss is proved.",
+   "problems": [
+    "cited provisions not in the verified corpus: contract-act-1872 s.{\"section\": \"74\", \"text\": \"Compensation for breach of contract where penalty stipulated for. | 1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed\"",
+    "stated a legal conclusion without citing any authority; reclassified as an inference"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The buyer may keep the deposits as compensation without proving its loss because Clause 8 explicitly allows forfeiture and does not require a separate proof of damages.",
+   "problems": [
+    "cited provisions not in the verified corpus: contract-act-1872 s.{\"section\": \"74\", \"text\": \"Compensation for breach of contract where penalty stipulated for. | 1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed\"",
+    "stated a legal conclusion without citing any authority; reclassified as an inference"
+   ]
+  }
+ ],
+ "remaining_uncertainty": [
+  "Limitation has not been computed for this claim; have it checked before relying on the assessment.",
+  "No State was given, so territorial jurisdiction was not considered."
+ ],
+ "settlement": "Settlement is voluntary. Proposals are recorded only when both parties approve them.",
+ "reconsideration": "Either party may ask for internal reconsideration on stated grounds (wrong facts, missed evidence, wrong law, unfairness, arithmetic, new evidence). It is not a judicial appeal.",
+ "provenance": {
+  "provider": "openai_compatible:localhost:11434",
+  "model": "ngj-qwen3.5-4b-16k:latest",
+  "mock": false,
+  "tokens_used": 27702,
+  "usage_by_agent": {
+   "AdvocateA": {
+    "calls": 1,
+    "tokens": 4303,
+    "seconds": 227.6,
+    "repairs": 0
+   },
+   "AdvocateB": {
+    "calls": 1,
+    "tokens": 4404,
+    "seconds": 563.7,
+    "repairs": 0
+   },
+   "NeutralJudge": {
+    "calls": 3,
+    "tokens": 18995,
+    "seconds": 1383.5,
+    "repairs": 1
+   }
+  },
+  "legal_corpus": {
+   "statutes_lock_sha256": "b5078ea2d396d8f6282300b8c4f266a4634f86ed41264f330d83a59452cfbb9f",
+   "judgments_lock_sha256": "e0a0ca35f4b08ec5b11d6a95f1ee3b6693596b8211749f4b9b14f45c8e66d92c",
+   "jurisdiction_rules_version": "2026-12-25.1"
+  }
+ },
+ "integrity": {
+  "sha256": "04952379c42e87d2a81e2fe5d5f2a265dc36a5871cacd42188342dd7959c0abb",
+  "covers": "every field of this report except 'integrity'"
+ }
+}

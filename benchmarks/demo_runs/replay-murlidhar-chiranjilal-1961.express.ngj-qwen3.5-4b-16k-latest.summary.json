@@ -1,0 +1,89 @@
+{
+ "scenario": "replay-murlidhar-chiranjilal-1961.express",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "openai_compatible:localhost:11434",
+ "model": "ngj-qwen3.5-4b-16k:latest",
+ "tokens_used": 16578,
+ "wall_seconds": 501.3,
+ "labels": [
+  "HISTORICAL REPLAY: a simulation on a packet written from a reported judgment. Law is frozen before 1961-03-29 and the target judgment is hidden.",
+  "EXPRESS MODE: a shorter proceeding. Omitted: Model-based fact extraction (facts come from document stances and dates only); Cross-examination questions; Challenge and rebuttal rounds; ReverseTrial; Closings; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "The buyer's loss is measured by the price in the destination city because Party B knew the goods were to be sold there, making this a special damage recoverable under the Indian Contract Act.",
+   "problems": [
+    "cited provisions not in the verified corpus: contract-act-1872 s.{\"key\": \"contract-act-1872\", \"number\": 73}"
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party A has proved a recoverable loss because the contract was for delivery to the destination city via railway receipt, and Party B failed to provide the receipt.",
+   "problems": [
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "No recoverable loss has been proved because Party A did not establish the price of similar canvas in the delivery town on 5 August 1947.",
+   "problems": [
+    "support check: The claim gives a date that is not in the cited document."
+   ]
+  }
+ ],
+ "findings": {
+  "I1": "insufficient_evidence",
+  "I2": "insufficient_evidence",
+  "I3": "insufficient_evidence"
+ },
+ "arguments_stored": 6,
+ "rounds": 0,
+ "debate_ended": null,
+ "review": null,
+ "mode": "express",
+ "label_swap_inconsistent": null,
+ "usage_by_agent": {
+  "AdvocateA": {
+   "calls": 1,
+   "tokens": 3387,
+   "seconds": 297.1,
+   "repairs": 0
+  },
+  "AdvocateB": {
+   "calls": 1,
+   "tokens": 3505,
+   "seconds": 155.1,
+   "repairs": 0
+  },
+  "NeutralJudge": {
+   "calls": 3,
+   "tokens": 9686,
+   "seconds": 441.4,
+   "repairs": 0
+  }
+ },
+ "report_sha256": "9c4916466fcac54e580c1ca99f30ce5537541769aad670d4dee653c4270796d4",
+ "replay": [
+  {
+   "id": "I1",
+   "court_favoured": "B",
+   "our_state": "insufficient_evidence",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I2",
+   "court_favoured": "B",
+   "our_state": "insufficient_evidence",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I3",
+   "court_favoured": "not_decided",
+   "our_state": "insufficient_evidence",
+   "comparison": "the court did not decide this issue"
+  }
+ ]
+}

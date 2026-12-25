@@ -1,0 +1,91 @@
+{
+ "scenario": "replay-maula-bux-1969.express",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "openai_compatible:localhost:11434",
+ "model": "ngj-qwen3.5-4b-16k:latest",
+ "tokens_used": 27702,
+ "wall_seconds": 1332.1,
+ "labels": [
+  "HISTORICAL REPLAY: a simulation on a packet written from a reported judgment. Law is frozen before 1969-08-19 and the target judgment is hidden.",
+  "EXPRESS MODE: a shorter proceeding. Omitted: Model-based fact extraction (facts come from document stances and dates only); Cross-examination questions; Challenge and rebuttal rounds; ReverseTrial; Closings; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "The deposits were not earnest money but security for due performance, and forfeiture requires proof of actual loss or that the sum was a genuine pre-estimate.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The law on sums named for breach (Section 74 of the Contract Act) applies where a sum is named as the amount to be paid in case of breach, regardless of whether actual loss is proved.",
+   "problems": [
+    "cited provisions not in the verified corpus: contract-act-1872 s.{\"section\": \"74\", \"text\": \"Compensation for breach of contract where penalty stipulated for. | 1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed\"",
+    "stated a legal conclusion without citing any authority; reclassified as an inference"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The buyer may keep the deposits as compensation without proving its loss because Clause 8 explicitly allows forfeiture and does not require a separate proof of damages.",
+   "problems": [
+    "cited provisions not in the verified corpus: contract-act-1872 s.{\"section\": \"74\", \"text\": \"Compensation for breach of contract where penalty stipulated for. | 1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed\"",
+    "stated a legal conclusion without citing any authority; reclassified as an inference"
+   ]
+  }
+ ],
+ "findings": {
+  "I1": "insufficient_evidence",
+  "I2": "legal_review_required",
+  "I3": "legal_review_required"
+ },
+ "arguments_stored": 6,
+ "rounds": 0,
+ "debate_ended": null,
+ "review": null,
+ "mode": "express",
+ "label_swap_inconsistent": null,
+ "usage_by_agent": {
+  "AdvocateA": {
+   "calls": 1,
+   "tokens": 4303,
+   "seconds": 227.6,
+   "repairs": 0
+  },
+  "AdvocateB": {
+   "calls": 1,
+   "tokens": 4404,
+   "seconds": 563.7,
+   "repairs": 0
+  },
+  "NeutralJudge": {
+   "calls": 3,
+   "tokens": 18995,
+   "seconds": 1383.5,
+   "repairs": 1
+  }
+ },
+ "report_sha256": "04952379c42e87d2a81e2fe5d5f2a265dc36a5871cacd42188342dd7959c0abb",
+ "replay": [
+  {
+   "id": "I1",
+   "court_favoured": "A",
+   "our_state": "insufficient_evidence",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I2",
+   "court_favoured": "A",
+   "our_state": "legal_review_required",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I3",
+   "court_favoured": "A",
+   "our_state": "legal_review_required",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  }
+ ]
+}

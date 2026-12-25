@@ -1,0 +1,107 @@
+{
+ "label": "HISTORICAL REPLAY: a simulation. The comparison below is descriptive, not a score of correctness.",
+ "target": {
+  "key": "murlidhar-chiranjilal-1961",
+  "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+  "citation": "1962 1 SCR 653",
+  "neutral_citation": "1961 INSC 125",
+  "court": "Supreme Court of India",
+  "decision_date": "1961-03-29",
+  "bench": [],
+  "bench_strength": null,
+  "verification_status": "mirror_sourced_official_reporter",
+  "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+  "pdf_sha256": "cd0d45e8fdb891a53415f2779efe9908dff4ec666384498a92153192743212d6",
+  "disposal_nature": "Appeal(s) allowed"
+ },
+ "actual_outcome": {
+  "disposition": "Appeal allowed",
+  "summary": "The Supreme Court set aside the High Court's decree for damages and restored the trial court's dismissal of the buyer's suit, with costs to the seller.",
+  "scr_pages": [
+   661
+  ]
+ },
+ "issues": [
+  {
+   "id": "I1",
+   "question": "Is the buyer's loss to be measured by the price in the destination city, on the footing that the seller knew the goods would be re-sold there?",
+   "court_held": "No. Nothing showed the seller knew the goods were for re-sale in the destination city only; it was an ordinary contract for delivery at the delivery town, so damages are those arising naturally in the usual course of things: the difference between the market price at the delivery town on the date of breach and the contract price.",
+   "court_favoured": "B",
+   "court_scr_pages": [
+    660,
+    661
+   ],
+   "our_state": "insufficient_evidence",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I2",
+   "question": "Has the buyer proved a recoverable loss?",
+   "court_held": "No. The buyer had to prove the market rate for similar goods at the delivery town on the date of breach and did not, so there was no measure of damages and it was entitled to none.",
+   "court_favoured": "B",
+   "court_scr_pages": [
+    658,
+    661
+   ],
+   "our_state": "insufficient_evidence",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I3",
+   "question": "Had the contract become impossible to perform because rail booking was closed?",
+   "court_held": "The Court found it unnecessary to decide this.",
+   "court_favoured": "not_decided",
+   "court_scr_pages": [
+    656
+   ],
+   "our_state": "insufficient_evidence",
+   "comparison": "the court did not decide this issue"
+  }
+ ],
+ "statutes": [
+  {
+   "act_key": "contract-act-1872",
+   "number": "73",
+   "used_by_us": true
+  }
+ ],
+ "authorities": [],
+ "contamination_controls": {
+  "target_excluded_from_retrieval": true,
+  "law_frozen_before": "1961-03-29",
+  "judgments_available_at_the_time": 1,
+  "outcome_leakage_check": {
+   "words_found_in_agent_visible_packet": []
+  },
+  "later_or_target_judgments_cited": [],
+  "names_replaced": true
+ },
+ "reporter_holdings": [
+  "(r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if the contract had been performed, but",
+  "(ii) that there is a duty on him of taking all reasonable steps to mitigate the loss consequent on the breach and debars him from claiming any part of the damage which is due to his neglect to take such steps. British Westinghouse Electric and Manufacturing Company, Limited v. Underground Electric Railway Company of London, [1912] A.C. 673, relied on.",
+  "(2) that the contract in the present case was for delivery f. o. r. Kanpur in which it was open to the buyer to sell the goods where it liked, and no inference could be drawn from the mere fact that goods were to be booked for Calcutta that the seller knew that the goods were for re-sale in Calcutta only. The contract was therefore not of the special type to which the words \"which the parties knew, when they made the contract, March 29. Murlidhar Chiranjilal v H arishchandra Dwarkadas 654 SUPREME COURT REPORTS [1962] to be likely to result from the breach of it\" appearing in s. 73 of the Indian Contract,Act, 1872, would apply, but an ordinary contract, for which the measure of damages would be such as \"naturally arose in the usual course of things from such breach\" within the meaning of that section. The damages would be the difference between the market price in Kanpur on the date of breach and the contract price. But as the respondent had failed to prove the rate for similar canvas in Kanpur on the date of breach, it was not entitled to any damages as there was no measure for arriving at the quantum. Chao and others v. British Traders and Shippers Ltd., [1954] l All E.R. 779, relied on. Re.Rand H. Hall Ltd. and W.P. Pim (Junior) & Co.'s Arbi­ tration, [1928] All E.R. 769 and Victoria Laundry ( W insdsor) Ltd."
+ ],
+ "our_findings": [
+  {
+   "issue": "Is the buyer's loss to be measured by the price in the destination city, on the footing that the seller knew the goods would be re-sold there?",
+   "state": "insufficient_evidence"
+  },
+  {
+   "issue": "Has the buyer proved a recoverable loss?",
+   "state": "insufficient_evidence"
+  },
+  {
+   "issue": "Had the contract become impossible to perform because rail booking was closed?",
+   "state": "insufficient_evidence"
+  }
+ ],
+ "packet_kind": "hand-written from the report",
+ "our_recommendation": "On I1, no view is taken (insufficient evidence): the record does not decide it On I2, no view is taken (insufficient evidence): the record does not decide it On I3, no view is taken (insufficient evidence): the record does not decide it Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+ "limitations": [
+  "A language model may already know this judgment from its training; hiding the outcome does not remove that.",
+  "Statute text in the corpus is the text published today, not the text in force when the case was decided.",
+  "The packet is a hand-written summary of the facts in the report; the court had the full record.",
+  "Agreeing with the historical outcome does not show the reasoning is legally correct, and disagreeing does not show it is wrong."
+ ],
+ "packet_note": "Written by hand from the report text in legal_data/judgments/murlidhar-chiranjilal-1961.json. Every fact carries the SCR page it comes from. Names are replaced by Party A (the buyer, plaintiff in the suit) and Party B (the seller). Place names are replaced by 'the delivery town' and 'the destination city'."
+}
