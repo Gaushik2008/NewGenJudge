@@ -10,6 +10,7 @@ from collections import Counter
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from ngj.legal_engine import embeddings
 from ngj.legal_engine.models import Act, Provision
 
 _WORD = re.compile(r"[a-z0-9]+")
@@ -65,7 +66,13 @@ def search_provisions(session: Session, query: str, act_keys: list[str] | None =
     if act_keys:
         allowed = set(session.scalars(
             select(Provision.id).join(Act).where(Act.key.in_(act_keys))))
-    hits = _index(session).search(query, allowed, k)
+    hits = _index(session).search(query, allowed, k * 3)
+    shas = dict(session.execute(select(Provision.id, Provision.sha256).where(Provision.text != "")).all())
+    if allowed is not None:
+        shas = {i: h for i, h in shas.items() if i in allowed}
+    meaning = embeddings.semantic_ranking(query, shas, k * 3)
+    # With no semantic ranking this is BM25 order unchanged; with one, the two are fused and de-duplicated.
+    hits = embeddings.fuse([i for i, _ in hits], meaning, k=k) if meaning else hits[:k]
     by_id = {p.id: p for p in session.scalars(select(Provision).where(Provision.id.in_([i for i, _ in hits])))}
     return [{"score": round(score, 3), **provision_dict(by_id[i])} for i, score in hits]
 

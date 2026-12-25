@@ -8,10 +8,12 @@ from pathlib import Path
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from ngj.legal_engine import embeddings
 from ngj.legal_engine.citations import SCR_PATTERN as _SCR
 from ngj.legal_engine.loader import LEGAL_DATA, PackIntegrityError
 from ngj.legal_engine.search import BM25, tokens
 from ngj.precedent_engine.models import Judgment, JudgmentLink, JudgmentPage
+from ngj.shared.config import get_settings
 
 _INSC = re.compile(r"\b(\d{4})\s*[: ]?\s*INSC\s*[: ]?\s*(\d+)\b", re.IGNORECASE)
 _TREATMENT = re.compile(r"\b(overrul\w+|per incuriam|no longer good law|impliedly overruled|stands? overruled|"
@@ -119,6 +121,11 @@ def search_judgments(session: Session, query: str, *, decided_before: date | Non
                          if j.key not in exclude_keys and (decided_before is None or j.decision_date < decided_before)}
     allowed_pages = {p for p, j in page_to_judgment.items() if j in allowed_judgments}
     hits, per_judgment, out = index.search(query, allowed_pages, k * 6), {}, []
+    texts = dict(session.execute(select(JudgmentPage.id, JudgmentPage.text).where(JudgmentPage.id.in_(allowed_pages or [0]))).all()) \
+        if get_settings().embed_model else {}
+    meaning = embeddings.semantic_ranking(query, {i: embeddings.passage_key(t) for i, t in texts.items()}, k * 6)
+    if meaning:  # temporal and exclusion filters were applied before ranking, so fusion cannot leak a later case
+        hits = embeddings.fuse([i for i, _ in hits], meaning, k=k * 6)
     pages = {p.id: p for p in session.scalars(select(JudgmentPage).where(JudgmentPage.id.in_([i for i, _ in hits])))}
     for page_id, score in hits:
         j = allowed_judgments[page_to_judgment[page_id]]
