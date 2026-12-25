@@ -121,7 +121,8 @@ class Element(BaseModel):
 
 class Finding(BaseModel):
     issue_id: str
-    elements: list[Element] = Field([], max_length=8)
+    # Required: a real model left the table out when it was optional, and the finding then rested on its label alone.
+    elements: list[Element] = Field(min_length=1, max_length=8)
     state: FindingState
     reasoning: str = Field(max_length=1800)
     evidence_ids: list[int] = []

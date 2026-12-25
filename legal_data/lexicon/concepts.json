@@ -1973,6 +1973,29 @@
     "it-act-2000:12",
     "it-act-2000:13"
    ]
+  },
+  {
+   "concept": "loan and repayment of money lent",
+   "triggers": [
+    "loan",
+    "money lent",
+    "lent",
+    "borrow",
+    "repay",
+    "instalment",
+    "installment",
+    "promissory note",
+    "hand loan",
+    "outstanding balance"
+   ],
+   "provisions": [
+    "contract-act-1872:73",
+    "interest-act-1978:3",
+    "limitation-act-1963:18",
+    "limitation-act-1963:19",
+    "contract-act-1872:126",
+    "bsa-2023:104"
+   ]
   }
  ],
  "abbreviations": {
