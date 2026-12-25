@@ -144,3 +144,14 @@ def test_pdf_text_and_scan_indicator(client, two_party_case):
     e = up(client, case_id, a, data=buf.getvalue(), name="scan.pdf").json()
     assert e["media_type"] == "application/pdf"
     assert any("No text layer" in i for i in e["indicators"])
+
+
+def test_deleting_a_case_removes_its_files(client, two_party_case):
+    case_id, a, b = two_party_case
+    e = up(client, case_id, a).json()
+    stored = files.stored_path(case_id, e["sha256"])
+    assert stored.exists()
+    client.delete(f"/cases/{case_id}", headers=a)
+    assert stored.exists()  # one party alone cannot delete
+    assert client.delete(f"/cases/{case_id}", headers=b).json() == {"deleted": True}
+    assert not stored.exists() and not stored.parent.exists()

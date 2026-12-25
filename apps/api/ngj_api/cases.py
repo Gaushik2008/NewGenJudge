@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ngj.cases.models import AuditEvent, Case, CaseMember, Invitation, Submission, User, now
+from ngj.evidence_engine import files
 from ngj.security import audit, scope_guard
 from ngj.security.auth import SIDE_OF_ROLE, current_user, membership, token_hash
 from ngj.shared.db import get_session
@@ -214,6 +215,7 @@ def delete_case(case_id: str, user: User = Depends(current_user), session: Sessi
         audit.record(session, "case.deleted", case_id=case_id, actor_id=user.id)
         session.delete(case)
         session.commit()
+        files.delete_case_files(case_id)  # after the commit: a failed delete must not leave rows without files
         return {"deleted": True}
     case.deletion_requested_by = sorted(requested)
     audit.record(session, "case.deletion_requested", case_id=case_id, actor_id=user.id)

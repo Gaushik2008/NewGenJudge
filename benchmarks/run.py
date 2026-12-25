@@ -136,6 +136,39 @@ def test_suite() -> dict:
     return {"summary_line": out.stdout.strip().splitlines()[-1], "exit_code": out.returncode}
 
 
+def markdown(r: dict) -> str:
+    sg, sc, cc, ca = r["scope_guard"], r["statute_citations"], r["case_citations"], r["calculations"]
+    lines = [
+        "# Benchmark report", "",
+        "Written by `benchmarks/run.py`; do not edit by hand. Raw results: `benchmarks/results/latest.json`.", "",
+        f"- Commit: `{r['commit']}`" + (" plus uncommitted changes" if r["uncommitted_changes"] else ""),
+        f"- Corpus: {r['corpus']['acts']} Acts, {r['corpus']['provisions']} provisions, {r['corpus']['judgments']} judgments",
+        f"- Automated tests on this run: {r['automated_tests']['summary_line']}", "",
+        "These figures cover the deterministic parts only. Nothing here measures the quality of any model's legal "
+        "reasoning; see EVALUATION_METHODOLOGY.md for what was not measured.", "",
+        "## Statute citation verification", "", sc["method"], "",
+        "| | Count |", "|---|---:|",
+        f"| Real citations | {sc['real_citations']} |", f"| Real citations accepted | {sc['real_accepted']} |",
+        f"| Fabricated citations | {sc['fabricated_citations']} |",
+        f"| Fabricated citations accepted as verified (false accepts) | {sc['fabricated_accepted_as_verified']} |", "",
+        f"Caveat: {sc['caveat']}", "",
+        "## Case citation resolution", "",
+        f"{cc['real_resolved_to_the_right_report']} of {cc['real_citations']} real citations (SCR and neutral, {cc['judgments_in_corpus']} "
+        f"judgments) resolved to the right report. {cc['fabricated_resolved']} of {cc['fabricated_citations']} invented citations resolved to anything.", "",
+        "## Money arithmetic", "", ca["method"], "",
+        f"- Simple interest: {ca['simple_interest_within_half_a_paisa_of_exact']} of {ca['simple_interest_cases']} within half a paisa of the exact value.",
+        f"- Outstanding principal: {ca['outstanding_principal_exact']} of {ca['outstanding_principal_cases']} exact.", "",
+        "## Civil scope guard", "", f"{sg['items']} hand-written descriptions: {sg['composition']}.", "",
+        "| Class | TP | FP | FN | Precision | Recall | F1 |", "|---|---:|---:|---:|---:|---:|---:|"]
+    lines += [f"| {k} | {v['tp']} | {v['fp']} | {v['fn']} | {v['precision']} | {v['recall']} | {v['f1']} |" for k, v in sg["per_class"].items()]
+    lines += ["", f"Criminal or mixed descriptions allowed into the pipeline: **{sg['criminal_or_mixed_allowed_into_pipeline']}**. "
+              f"Civil category correct: {sg['category_correct_on_civil']} of {sg['civil_items']}.", "",
+              f"Caveat: {sg['caveat']}", ""]
+    if sg["misclassified"]:
+        lines += ["Misclassified:"] + [f"- expected {m['expected']}, got {m['got']}: {m['text']}" for m in sg["misclassified"]] + [""]
+    return "\n".join(lines)
+
+
 def main() -> None:
     command.upgrade(Config("alembic.ini"), "head")
     with SessionLocal() as s:
@@ -151,6 +184,7 @@ def main() -> None:
                   "calculations": calculations(), "automated_tests": test_suite()}
     Path("benchmarks/results").mkdir(exist_ok=True)
     Path("benchmarks/results/latest.json").write_text(json.dumps(result, indent=1))
+    Path("docs/BENCHMARK_REPORT.md").write_text(markdown(result))
     brief = json.loads(json.dumps(result))
     brief["scope_guard"].pop("leaked_examples")
     print(json.dumps(brief, indent=1))

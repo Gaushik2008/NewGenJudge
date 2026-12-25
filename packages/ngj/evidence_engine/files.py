@@ -62,6 +62,12 @@ def stored_path(case_id: str, digest: str) -> Path:
     return Path(get_settings().storage_dir) / case_id / digest
 
 
+def delete_case_files(case_id: str) -> None:
+    if not re.fullmatch(r"[0-9a-f]{32}", case_id):
+        raise ValueError("bad storage key")
+    shutil.rmtree(Path(get_settings().storage_dir) / case_id, ignore_errors=True)
+
+
 def scan(path: Path) -> str:
     """clean | infected | not_scanned. Uses ClamAV when it is installed; never claims a scan it did not run."""
     exe = shutil.which("clamdscan") or shutil.which("clamscan")

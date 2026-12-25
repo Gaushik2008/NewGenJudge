@@ -1,9 +1,40 @@
 # Security
 
-Legal documents are sensitive. Report a vulnerability privately through GitHub's
-"Report a vulnerability" (Security tab) on this repository; please do not open a public issue.
+Legal documents are sensitive. Report a vulnerability privately through GitHub's "Report a vulnerability" (Security tab) on this repository; please do not open a public issue.
 
-Do not commit secrets, API keys or private case documents. `var/`, `storage/` and `.env` are
-git-ignored for that reason.
+Do not commit secrets, API keys or private case documents. `var/`, `storage/` and `.env` are git-ignored for that reason.
 
-The security controls that are implemented and tested are listed in PROGRESS.md.
+## Controls in place (each has tests unless noted)
+
+| Area | Control |
+|---|---|
+| Passwords | Argon2id; minimum 10 characters |
+| Sessions | Opaque random tokens, SHA-256 hashed at rest, 12-hour life, revocable; sent as a bearer header (no cookies, so no CSRF surface) |
+| Login | Rate limited per address; same error for unknown email and wrong password |
+| Authorization | Checked on the server for every case, evidence, proceeding, report and settlement route; non-members get 404; roles limit what members can do |
+| Invitations | Random token, hashed at rest, bound to the invited email, single use, 14-day expiry |
+| Uploads | 15 MB limit; type decided by content; only PDF, PNG, JPEG, text; stored by hash, never by user-supplied path; ClamAV scan when installed (checked by hand, not in the suite) |
+| Downloads | Hash re-verified; `nosniff` and a sandboxing CSP on the response |
+| Injection | SQL only through SQLAlchemy parameters; no HTML from users or sources is rendered unescaped; outbound fetches go only to fixed hosts in ingestion scripts (no user-supplied URLs, so no SSRF surface) |
+| Prompt injection | Evidence is fenced and declared untrusted; more importantly, every reference a model emits is checked, so injected instructions cannot create an accepted citation or evidence link |
+| Agents | No tools at all: agents cannot read files, call URLs or write to the database. They return structured text that code validates |
+| Confidentiality | No agent prompt contains confidential submissions, undisclosed evidence or settlement ranges |
+| External AI | Blocked unless every party consents |
+| Audit | Hash-chained events; tampering is detectable (`verify_chain`) |
+| Headers | `nosniff`, `X-Frame-Options: DENY`, `no-referrer`, `no-store`, restrictive CSP; CORS limited to configured origins |
+| Supply chain | CI actions pinned to commit SHAs; lockfiles committed |
+
+## Scanner results (25 December 2026, `secscan`)
+
+- gitleaks: clean after allow-listing public legal data and tests, whose `"key": "<case-id>"` fields were false positives.
+- semgrep: no findings in application code. Advisory left open: no dependency cooldown configured for uv.
+- osv-scanner: one medium advisory with no fixed version, in `pillow` (pulled in by the PDF library): GHSA-rr9w-vmjp-9cg9. Front-end dependencies were scanned while the front end was still being built and need a rescan.
+- trivy (Docker and compose files): no medium or higher findings.
+- ruff security rules: two `subprocess` calls (ClamAV, Tesseract) flagged for review; both use a fixed argument list with no shell and no user-controlled arguments.
+
+## Not done
+
+- No independent penetration test or security review.
+- Rate limiting and the audit chain are per-process (see `shortcut:` notes); run one API process or add a shared store first.
+- No encryption at rest beyond what the host provides; no expiring signed download links (a live session is required instead); no backup or restore procedure.
+- Session tokens are kept in the browser's `sessionStorage`, so a cross-site scripting bug in the front end would expose them; the CSP is the mitigation.
