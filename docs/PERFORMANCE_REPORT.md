@@ -1,0 +1,42 @@
+# Performance report
+
+All times below were measured on the development laptop: 8 CPU cores, 15 GB RAM, no GPU, Ollama running `qwen3.5:4b` with a 16,384-token context (`ngj-qwen3.5-4b-16k`). **No hosted provider was available, so hosted inference has not been measured at all.** The mode targets (express 1–3 minutes, standard 5–10 minutes) are targets for a fast hosted provider and are unverified.
+
+## Measured: local CPU, real model, scenario 01-freelance-payment
+
+| Mode | Model calls | Wall time | Tokens | Source |
+|---|---:|---:|---:|---|
+| baseline (single model + retrieval; ablation control) | 2 | 3.9 min | 5,728 | benchmarks/results/ablation.jsonl |
+| express | 4 | 9.6 min | 14,401 | benchmarks/results/ablation.jsonl |
+| standard | 8 | not run on the real model | | |
+| comprehensive | 20 | 106.7 min | 120,754 | docs/REAL_MODEL_RUN.md |
+
+- The comprehensive run shared the machine with test suites and browser tests for much of its length; single calls ranged from 2 to 20 minutes. It is an upper bound for this hardware, not a clean benchmark.
+- One run per mode. No variance is reported because there is nothing to compute it from.
+- Cost: local inference, so no provider charges. Cost per proceeding on a hosted provider = tokens × that provider's price; with the token counts above this can be worked out for any price list, but none was measured.
+- Schema repairs (the model having to be re-asked for valid output): 0 in the baseline and express runs. Not recorded for the comprehensive run, which started before that counter existed.
+
+## Where the time goes (comprehensive run, seconds per stage)
+
+debate 2,986 (two rounds, four batches of two parallel calls) · closings 471 · openings 457 · review 402 · bias label-swap 391 · judge 378 · reverse 366 · stress 321 · cross-examination 309 · facts 202 · issues 116 · everything deterministic (intake, jurisdiction, retrieval, validation, report) under 1 second in total.
+
+So the model is the whole cost, and the debate is half of it. On a CPU the "parallel" advocate calls do not actually overlap: Ollama processes them one after another unless `OLLAMA_NUM_PARALLEL` is raised and memory allows.
+
+## What was done about speed
+
+| Measure | State |
+|---|---|
+| Advocates prepared in parallel (threads) | Implemented; effective only when the provider serves requests concurrently |
+| Modes that cut model calls from ~20 to 8 or 4 without removing safeguards | Implemented; express measured above |
+| Deterministic fact extraction in express and standard (one model call fewer) | Implemented |
+| Fast-model routing for reading tasks (`NGJ_LLM_MODEL_FAST`) | Implemented and tested; not exercised on a real second model |
+| Adaptive debate rounds (stop when nothing is contested or challenges repeat) | Implemented; the real run used both rounds |
+| No database transaction held across a model call | Implemented |
+| Retrieval | BM25 in memory: about a millisecond per query. EMBEDDING_STATUS |
+| Incremental reassessment | What-if and reconsideration re-run only the judge or the reviewer, not the debate |
+| Provider-specific: `reasoning_effort: none` for Ollama thinking models; larger context variant | Implemented after the first real call returned empty output and the second was silently truncated at 4,096 tokens |
+| Compact contexts | Evidence is capped at 2,500 characters a document. Prompts still reach about 10,000 tokens by the judge stage; no summarisation step was built |
+
+## Mock provider (plumbing only)
+
+With the deterministic mock a comprehensive proceeding completes in under a second (21 calls). That measures the non-model overhead and nothing else.

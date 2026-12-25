@@ -18,7 +18,7 @@ Written by `scripts/corpus_audit.py` on 2026-12-25. Counts are of the files in t
 | Citation-graph mentions (distinct SCR citations found in the reports) | 226 |
 | Judgments with subsequent treatment reviewed by a lawyer | 0 of 20 |
 | Unverified legal records | 0 |
-| Historical replay packets | 1 (maula-bux-1969) |
+| Historical replay packets | 2 (maula-bux-1969, murlidhar-chiranjilal-1961) |
 
 ## Integrity
 
@@ -80,6 +80,10 @@ All 20 statute packs, 1817 provision checksums and 20 judgment packs match their
 | vidya-drolia-2020 | [2020] 11 S.C.R. 1001 | 2020 INSC 697 | 2020-12-14 | 3 | 180 |
 | dawoodi-bohra-2023 | [2023] 1 S.C.R. 293 | 2023 INSC 115 | 2023-02-10 | 5 | 24 |
 | rutu-mihir-panchal-2025 | [2025] 4 S.C.R. 1983 | 2025 INSC 593 | 2025-04-29 | 2 | 23 |
+
+## Live re-check against India Code
+
+60 randomly chosen sections (fixed seed) were fetched again from India Code and compared by SHA-256: **60 identical**, 0 changed at source, 0 could not be fetched.
 
 ## What is absent
 

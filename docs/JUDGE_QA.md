@@ -8,13 +8,21 @@
 
 **Where does the law come from?** Statutes from India Code's public API (20 Acts, 1,817 sections, each with a checksum). Judgments from the Supreme Court's e-SCR reports via the AWS Open Data mirror (20 reports). Nothing is generated from model memory.
 
-**How big is the corpus really?** Small: 20 Acts, 20 judgments. No Constitution, no State law, no High Courts. The brief's targets of 500+ judgments are not met. See LEGAL_LIMITATIONS.md.
+**How big is the corpus really?** Small: 20 Acts (1,817 sections), 13 Articles of the Constitution, 20 Supreme Court judgments. No State law, no High Courts, no consumer commissions. The target of 500+ judgments is not met. docs/CORPUS_AUDIT.md has the exact counts and a live re-check against India Code (60 of 60 sampled sections identical).
 
 **Does it know if a case was overruled?** No. Authority ranking uses court and bench strength only. Overruling would come from a lawyer-reviewed file that does not exist yet.
 
-**Did you compare it with ChatGPT, Gemini or Claude?** No. No comparative evaluation or ablation was run and no superiority claim is made.
+**Did you compare it with ChatGPT, Gemini or Claude?** No, and no superiority claim is made.
 
-**Which model runs it?** Any OpenAI-compatible endpoint. Development used a deterministic mock (labelled MOCK everywhere) and a small local model on a CPU. Reasoning quality depends on the model and has not been graded by a lawyer.
+**Does the debate actually help?** Not shown. One ablation was run on a small local model: a single model with retrieval, and the express debate, on the same synthetic case. Both ended with the judge taking no side on every issue. The debate produced six evidence-cited arguments and two support flags that the single model had no equivalent of, but one run per arm on a 4-billion-parameter model proves nothing either way.
+
+**Has it run on a real model end to end?** Yes, once in full: 20 model calls, 107 minutes on a CPU, every stage executed, trace committed (docs/REAL_MODEL_RUN.md). It invented a date and once wrote like a court; both are now caught by rule.
+
+**What happens with dates?** They are read by fixed rules, day-first. A date a model writes that is not in the documents is struck out. A date like 03/04/2026 is put to the party as a question; no model chooses.
+
+**Which model runs it?** Any OpenAI-compatible endpoint. Development used a deterministic mock (labelled MOCK everywhere) and `qwen3.5:4b` on a CPU. No hosted model was used, so hosted speed is unmeasured. Reasoning quality depends on the model and has not been graded by a lawyer.
+
+**How fast is it?** On the CPU: express 9.6 minutes, comprehensive 107 minutes. Express and standard are designed for a few minutes on a hosted provider; that is a target, not a measurement.
 
 **Can one party read the other's private material?** No. Tests attack this directly (other users, other cases, undisclosed evidence, confidential submissions). No agent sees confidential material either.
 
