@@ -47,3 +47,23 @@ jobs:
         run: |
           pnpm exec playwright install --with-deps chromium-headless-shell
           pnpm exec playwright test
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build images and start the stack (PostgreSQL, API, worker, web)
+        run: |
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env
+          docker compose up -d --build
+      - name: Workflow through the running stack
+        run: infrastructure/docker/smoke.sh
+      - name: Worker is running
+        run: docker compose ps --format '{{.Service}} {{.State}}' | tee /dev/stderr | grep -q '^worker running'
+      - name: Restart recovery
+        run: |
+          docker compose restart
+          infrastructure/docker/restart_check.sh
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail 150
