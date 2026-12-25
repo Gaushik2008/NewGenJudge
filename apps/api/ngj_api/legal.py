@@ -10,7 +10,7 @@ from ngj.legal_engine.loader import LEGAL_DATA
 from ngj.legal_engine.models import Act, Provision
 from ngj.legal_engine.search import provision_dict, search_provisions
 from ngj.precedent_engine import authority, corpus
-from ngj.precedent_engine.models import Judgment, JudgmentLink, JudgmentPage
+from ngj.precedent_engine.models import Judgment, JudgmentLink, JudgmentPage, JudgmentParagraph
 from ngj.shared.db import get_session
 
 router = APIRouter(prefix="/legal", tags=["legal library"])
@@ -122,8 +122,8 @@ def get_judgment(key: str, forum_state: str | None = None, session: Session = De
             "page_kind": j.source.get("page_kind", "scr"), "numbered_paragraphs": len(j.paragraphs),
             "holdings_recorded": sum(h.kind == "reporter_headnote_holding" for h in j.holdings),
             "treatment_mentions": j.treatment_mentions,
-            "treatment_note": "Words such as 'overruled' found in this report. They are leads for a lawyer to check "
-                              "and may refer to other cases. Later treatment of this case by other courts is not tracked.",
+            "treatment_note": "Words such as 'overruled' found in this report's own text; they may refer to other cases. How later "
+                              "judgments in the corpus treated this one is under /reasoning (treatment), limited to this corpus.",
             "cites": [{"citation": c.cited_citation, "in_corpus": in_corpus.get(c.cited_id), "at_scr_page": c.scr_page} for c in cites],
             "cited_by": [{"key": k, "title": t, "at_scr_page": pg} for k, t, pg in cited_by],
             "not_extracted": "Ratio decidendi, obiter dicta and the issues decided are not machine-extracted; read the pages."}
@@ -158,8 +158,8 @@ def timeline(on: date, session: Session = Depends(get_session)):
         select(Judgment).where(Judgment.decision_date <= on).order_by(Judgment.decision_date))]
     later = session.scalar(select(func.count()).select_from(Judgment).where(Judgment.decision_date > on))
     return {"on": on, "acts": acts, "judgments_decided_by_then": decided, "judgments_decided_later": later,
-            "limits": "Section-level amendment dates are not tracked: Act status is by commencement and repeal only, "
-                      "and statute text is as published on the retrieval date."}
+            "limits": "Act status here is by commencement and repeal. Amendments to individual sections are recorded as dated "
+                      "events (see a section's as-of query); the earlier wording of an amended section is not in the corpus."}
 
 
 @router.get("/corpus")
@@ -180,9 +180,13 @@ def corpus_status(session: Session = Depends(get_session)):
             "judgment_pages": session.scalar(select(func.count()).select_from(JudgmentPage)),
             "statutes_retrieved": {"earliest": min(a.retrieved_at for a in acts), "latest": max(a.retrieved_at for a in acts)} if acts else None,
             "lock_sha256": locks,
+            "judgments_by_court": dict(session.execute(select(Judgment.court, func.count()).group_by(Judgment.court)).all()),
+            "numbered_paragraphs": session.scalar(select(func.count()).select_from(JudgmentParagraph)),
+            "territories": sorted({a.territory for a in acts if a.territory}),
             "not_in_corpus": ["The rest of the Constitution of India (only selected Articles are included)",
-                              "Indian Evidence Act, 1872", "State tenancy Acts",
-                              "Schedules, Orders and Rules", "High Court, tribunal and consumer commission decisions"]}
+                              "Indian Evidence Act, 1872", "State laws other than the Tamil Nadu tenancy Act",
+                              "Schedules, Orders and Rules", "High Courts other than Madras; tribunals and consumer commissions",
+                              "Earlier wording of amended sections (amendment events are recorded, old text is not)"]}
 
 
 @router.get("/judgments/{key}/paragraphs")

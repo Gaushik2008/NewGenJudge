@@ -14,11 +14,19 @@ export const when = (s: string) => instant(s).toLocaleString('en-IN', { dateStyl
 export const isLive = (status?: string) => status === 'queued' || status === 'running' || status === 'cancel_requested'
 export const STATE_TEXT: Record<string, string> = {
   a_better_supported: "Party A's position is better supported", b_better_supported: "Party B's position is better supported",
-  both_partially_supported: 'Both positions are partly supported', insufficient_evidence: 'Insufficient evidence (no view taken)',
-  legal_uncertainty: 'Material legal uncertainty (no view taken)', jurisdictional_uncertainty: 'Jurisdictional uncertainty (no view taken)',
-  settlement_may_be_appropriate: 'Voluntary settlement may be appropriate', legal_review_required: 'Qualified legal review required (no view taken)',
+  both_partially_supported: 'Both positions are partly supported', insufficient_evidence: 'No view taken: insufficient evidence',
+  legal_uncertainty: 'No view taken: material legal uncertainty', jurisdictional_uncertainty: 'No view taken: jurisdictional uncertainty',
+  settlement_may_be_appropriate: 'Voluntary settlement may be appropriate', legal_review_required: 'No view taken: qualified legal review required',
   outside_scope: 'Outside supported scope',
 }
+
+/** How a judgment's text was obtained. None of these means a court or lawyer has checked it. */
+const PROVENANCE: Record<string, string> = {
+  mirror_sourced_official_reporter: 'Official report (e-SCR) obtained from a public mirror',
+  mirror_sourced_court_copy: "Court copy from a public mirror of eCourts; not compared with the court's site",
+}
+export const provenance = (s: string) => PROVENANCE[s] ?? words(s)
+export const RELEVANCE: Record<string, string> = { relevant: 'Relevant', indirectly_relevant: 'Indirectly relevant', not_applicable: 'Not applicable' }
 
 export const useGet = <T,>(path: string, enabled = true) => useQuery({ queryKey: [path], queryFn: () => api<T>(path), enabled })
 

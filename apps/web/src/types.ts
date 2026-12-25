@@ -13,7 +13,17 @@ export interface Evidence {
   text?: string; dates?: { date: string; snippet: string }[]; amounts?: unknown[]
 }
 export interface StatuteRef { act_key: string; number: string }
-export interface CaseRef { key: string; scr_page?: number | null }
+export interface CaseRef { key: string; scr_page?: number | null; paragraph?: string | null; quote?: string | null; proposition?: string | null }
+export interface JudgmentSummary {
+  key: string; title: string; citation: string | null; neutral_citation: string | null; court: string; decision_date: string
+  bench: string[]; bench_strength: number | null; verification_status: string; pages?: number; seed_topic?: string
+}
+export interface Constitutional {
+  nature: string; note: string
+  articles: { article: string; relevance: string; why: string; requires_review: boolean }[]
+}
+export interface Coverage { material_assertions: number; with_validated_support: number; share: number | null; unsupported_refs: string[]; definition: string }
+export interface Report { source_coverage?: Coverage; repairs?: null | { points_without_support: number; given_support: number; marked_unsupported: number }; recovered_evidence_mentions?: number }
 export interface Support { level: 'lexical_support' | 'partial' | 'not_shown' | 'no_evidence_cited'; overlap: number; flags: string[]; kinds: string[] }
 export interface Refs { support?: Support; evidence_ids?: number[]; opposing_evidence_ids?: number[]; statutes?: StatuteRef[]; judgments?: CaseRef[] }
 export interface Argument {
@@ -62,5 +72,6 @@ export interface Proceeding extends Summary {
     }
     review: null | { outcome: string; reasons: string[]; note: string }
     rejected: null | { agent: string; problems: string[] }[]
+    constitutional: null | Constitutional
   }
 }

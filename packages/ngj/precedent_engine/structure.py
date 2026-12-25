@@ -6,8 +6,9 @@ with no recognisable paragraph numbering simply has none, and is cited by page a
 import re
 from dataclasses import dataclass
 
-# "12. The ..." and sub-paragraphs "3.6. The ..." / "3.8    The ..." as printed; never dates such as 23.10.2018.
-_PARA_START = re.compile(r"(?m)^[ \t]*(\d{1,3})(?:\.(\d{1,2}))?\.?[ \t]+(?=[A-Z\"“(\[])")
+# "12. The ..." and sub-paragraphs "3.6. The ..." / "3.8    The ..." as printed. A bare number needs its full stop
+# ("1 SCC 243" is a citation, not paragraph 1); dates such as 23.10.2018 never match.
+_PARA_START = re.compile(r"(?m)^[ \t]*(\d{1,3})(?:\.(\d{1,2})\.?|\.)[ \t]+(?=[A-Z\"“(\[])")
 _JURISDICTION = re.compile(r"(CIVIL|CRIMINAL|ORIGINAL|EXTRAORDINARY|INHERENT|ADVISORY)?\s*(APPELLATE|ORIGINAL|CIVIL)\s+JURISDICTION", re.IGNORECASE)
 _HELD = re.compile(r"\b(HELD|Held)\s*:")
 TREATMENTS = {
@@ -39,9 +40,20 @@ def paragraphs(pages: list[tuple[int, str]]) -> list[Para]:
     judgment's numbering; fewer than five in a row means 'not numbered'."""
     marks = []
     for pi, (_, text) in enumerate(pages):
+        # paragraph 1 often follows the judge's name on the same line: "INDU MALHOTRA, J. 1. The present ..."
+        for m in re.finditer(r"\bJ{1,2}\.\s+(1)\.[ \t]+(?=[A-Z])", text):
+            marks.append((1, 0, "1", pi, m.start(1)))
         for m in _PARA_START.finditer(text):
             label = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
             marks.append((int(m.group(1)), int(m.group(2)) if m.group(2) else 0, label, pi, m.start()))
+    # The reporter's headnote has its own numbering ("Held: 1. ... 2. ..."). The judgment's paragraphs
+    # start after the line naming the jurisdiction ("CIVIL APPELLATE JURISDICTION: Civil Appeal No. ...").
+    for pi, (_, text) in enumerate(pages[:12]):
+        cut = _JURISDICTION.search(text)
+        if cut:
+            marks = [m for m in marks if (m[3], m[4]) > (pi, cut.start())]
+            break
+    marks.sort(key=lambda m: (m[3], m[4]))
     best: list[tuple] = []
     for i, first in enumerate(marks):
         if first[0] != 1 or first[1] > 1:

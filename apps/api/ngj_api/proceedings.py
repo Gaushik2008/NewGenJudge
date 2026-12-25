@@ -271,8 +271,9 @@ def report(proceeding_id: str, format: str = Query("json", pattern="^(json|md|ht
     r = (p.state or {}).get("report")
     if r is None:
         raise HTTPException(409, "No report yet: the proceeding has not completed")
-    audit.record(session, "report.exported", case_id=p.case_id, actor_id=user.id, proceeding_id=p.id, format=format)
-    session.commit()
+    if format != "json":  # reading the report on screen is not an export; downloading a file is
+        audit.record(session, "report.exported", case_id=p.case_id, actor_id=user.id, proceeding_id=p.id, format=format)
+        session.commit()
     name = f"newgenjudge-{p.id[:8]}"
     if format == "md":
         return PlainTextResponse(reports.to_markdown(r), media_type="text/markdown",

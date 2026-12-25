@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { api } from '../api'
 import { CaseCite, Cites, EvidenceCite, StatuteCite } from '../inspector'
-import type { Argument, Case, Evidence, Proceeding, ProceedingEvent, Side, Summary } from '../types'
-import { Act, Check, Empty, ErrorText, Exports, Field, Form, Load, Notice, ProceedingLink, STATE_TEXT, Skeleton, Table, Tabs, instant, isLive, isParty, sideOf, useGet, usePerCase, when, words } from '../ui'
+import type { Argument, Case, Evidence, Proceeding, ProceedingEvent, Report, Side, Summary } from '../types'
+import { Act, Check, Empty, ErrorText, Exports, Field, Form, Load, Notice, ProceedingLink, RELEVANCE, STATE_TEXT, Skeleton, Table, Tabs, instant, isLive, isParty, sideOf, useGet, usePerCase, when, words } from '../ui'
 
 export function CourtroomList() {
   const cases = useGet<Case[]>('/cases')
@@ -40,6 +40,13 @@ const COLUMNS = ['Advocate A', 'Bench', 'Advocate B']
 function Room({ p, args, argsError }: { p: Proceeding; args: Argument[] | undefined; argsError: Error | null }) {
   const c = useGet<Case>(`/cases/${p.case_id}`)
   const [tab, setTab] = useState('Bench')
+  const [focus, setFocus] = useState<{ ref: string } | null>(null)
+  useEffect(() => { if (focus) document.getElementById(focus.ref)?.scrollIntoView({ block: 'center' }) }, [focus])
+  const show = (ref: string) => {
+    const side = args?.find((a) => a.ref === ref)?.side
+    if (side) setTab(`Advocate ${side}`)
+    setFocus({ ref })
+  }
   const column = (name: string, body: React.ReactNode) => (
     <section key={name} aria-label={name} tabIndex={0}
       className={`min-w-0 px-3 pb-8 lg:block lg:min-h-0 lg:overflow-y-auto ${tab === name ? '' : 'hidden'}`}>
@@ -47,7 +54,7 @@ function Room({ p, args, argsError }: { p: Proceeding; args: Argument[] | undefi
       {body}
     </section>
   )
-  const advocate = (side: Side) => <Advocate p={p} side={side} args={args?.filter((a) => a.side === side)} error={argsError} />
+  const advocate = (side: Side) => <Advocate p={p} side={side} args={args?.filter((a) => a.side === side)} error={argsError} focus={focus?.ref} />
   return (
     <div className="flex flex-col lg:h-full">
       <h1 className="mb-1">{c.data?.title ?? 'Courtroom'}</h1>
@@ -60,7 +67,7 @@ function Room({ p, args, argsError }: { p: Proceeding; args: Argument[] | undefi
       <div className="lg:hidden"><Tabs tabs={COLUMNS} value={tab} onChange={setTab} /></div>
       <div className="grid min-h-0 flex-1 divide-rule border-t border-rule lg:grid-cols-3 lg:grid-rows-1 lg:divide-x">
         {column('Advocate A', advocate('A'))}
-        {column('Bench', <Bench p={p} c={c.data} />)}
+        {column('Bench', <Bench p={p} c={c.data} show={show} />)}
         {column('Advocate B', advocate('B'))}
       </div>
     </div>
@@ -104,10 +111,11 @@ function eventText({ type, payload: x }: ProceedingEvent) {
 function Stopped({ p, party }: { p: Proceeding; party: boolean }) {
   const caseLink = <Link to={`/cases/${p.case_id}`}>case</Link>
   const stage = words(p.stage)
+  const minBudget = Math.max(1000, p.tokens_used + 1)
   const text: Record<string, React.ReactNode> = {
     failed: <>Failed at the {stage} stage. Nothing was invented for the failed stage, and earlier stages are kept. Resume tries that stage again.</>,
     halted: <>Halted at the {stage} stage. This is final. Put right what is described on the {caseLink}, then start a new proceeding.</>,
-    halted_budget: <>The token budget ran out at the {stage} stage. Earlier stages are kept. Start a new proceeding from the {caseLink}.</>,
+    halted_budget: <>The token budget ran out at the {stage} stage, after {p.tokens_used.toLocaleString('en-IN')} tokens. Earlier stages are kept. Resume with a larger budget.</>,
     waiting_consent: <>Waiting for consent. Every party must give it on the {caseLink}, then resume.</>,
     waiting_submission: <>Waiting for Party A's submission. Add it on the {caseLink}, then resume.</>,
     waiting_human: <>Paused for answers to cross-examination questions, under Cross-examination in the Bench column.</>,
@@ -120,6 +128,11 @@ function Stopped({ p, party }: { p: Proceeding; party: boolean }) {
       {p.error && <p role="alert">{p.error}</p>}
       {party && ['failed', 'waiting_consent', 'waiting_submission'].includes(p.status) && (
         <p className="mt-1"><Act run={() => api(`/proceedings/${p.id}/resume`, 'POST', {})}>Resume</Act></p>
+      )}
+      {party && p.status === 'halted_budget' && (
+        <Form submit="Resume" reset={false} className="mt-2 max-w-60" onSubmit={(d) => api(`/proceedings/${p.id}/resume`, 'POST', { token_budget: Number(d.get('budget')) })}>
+          <Field label="New token budget"><input type="number" name="budget" required min={minBudget} max={5000000} defaultValue={Math.min(5000000, Math.max(250000, p.tokens_used * 2))} /></Field>
+        </Form>
       )}
     </Notice>
   )
@@ -138,13 +151,14 @@ const basisLabel = (a: Argument) => {
 const Bullets = ({ title, items }: { title: string; items: string[] | undefined }) =>
   items?.length ? <><h3>{title}</h3><ul className="ruled">{items.map((x, i) => <li key={i}>{x}</li>)}</ul></> : null
 
-function Advocate({ p, side, args, error }: { p: Proceeding; side: Side; args: Argument[] | undefined; error: Error | null }) {
+function Advocate({ p, side, args, error, focus }: { p: Proceeding; side: Side; args: Argument[] | undefined; error: Error | null; focus?: string }) {
   const o = p.state.openings?.[side]
   const closing = p.state.closings?.[side]
   if (!args) return error ? <ErrorText error={error} /> : <Skeleton />
   if (!o && !args.length) return <Empty>{isLive(p.status) ? 'The advocate has not spoken yet. Arguments appear here as they are made.' : 'This proceeding has no arguments from this advocate.'}</Empty>
   return (
     <>
+      {p.status !== 'completed' && <p className="muted">Part of an unfinished proceeding ({words(p.status)}). What is shown here may change or stay incomplete.</p>}
       {o && (
         <>
           <h3>Position</h3><p>{o.position}</p>
@@ -161,7 +175,7 @@ function Advocate({ p, side, args, error }: { p: Proceeding; side: Side; args: A
             <h3>{title}</h3>
             <ul className="ruled">
               {rows.map((a) => (
-                <li key={a.ref} id={a.ref}>
+                <li key={a.ref} id={a.ref} aria-current={focus === a.ref || undefined} className={focus === a.ref ? 'bg-navy-tint' : ''}>
                   <p className="muted">{a.ref}, issue {a.issue_id}{a.responds_to && `, answers ${a.responds_to}`}{a.ground && ` (${words(a.ground)})`}</p>
                   <p className={`font-semibold ${a.basis === 'evidence' || a.basis === 'law' ? '' : 'text-burgundy'}`}>{basisLabel(a)}</p>
                   {a.verification === 'downgraded' && <p className="font-semibold text-burgundy">Downgraded by reference checks <span className="muted font-normal">(reasons: References the system refused, in Bench)</span></p>}
@@ -188,7 +202,7 @@ function Advocate({ p, side, args, error }: { p: Proceeding; side: Side; args: A
   )
 }
 
-function Bench({ p, c }: { p: Proceeding; c: Case | undefined }) {
+function Bench({ p, c, show }: { p: Proceeding; c: Case | undefined; show: (ref: string) => void }) {
   const s = p.state
   const path = `/proceedings/${p.id}`
   const side = c ? sideOf(c.my_role) : null
@@ -257,6 +271,19 @@ function Bench({ p, c }: { p: Proceeding; c: Case | undefined }) {
         </>
       )}
 
+      {s.constitutional && (
+        <>
+          <h3>Constitution</h3>
+          <p>Nature of the dispute: {words(s.constitutional.nature)}.</p>
+          <ul className="ruled">
+            {s.constitutional.articles.filter((a) => a.relevance !== 'not_applicable').map((a) => (
+              <li key={a.article}><strong>Article {a.article}: {RELEVANCE[a.relevance] ?? words(a.relevance)}.</strong> {a.why}</li>
+            ))}
+          </ul>
+          <p className="muted">{s.constitutional.note}</p>
+        </>
+      )}
+
       {s.reverse_trial && (
         <>
           <h3>ReverseTrial</h3>
@@ -277,13 +304,13 @@ function Bench({ p, c }: { p: Proceeding; c: Case | undefined }) {
       )}
 
       {s.assessment && (
-        <>
-          <h3>Findings (version {s.assessment.version}, {s.assessment.by})</h3>
+        <section aria-label="Assessment by issue">
+          <h3>Assessment by issue (version {s.assessment.version}, {s.assessment.by})</h3>
           <ul className="ruled">
             {s.assessment.findings.map((f) => (
               <li key={f.issue_id}>
-                <p><strong>{f.issue_id}: {STATE_TEXT[f.state] ?? words(f.state)}</strong></p>
-                {ABSTAIN.includes(f.state) && <p className="font-semibold text-burgundy">No view taken on this issue.</p>}
+                <h4 className="font-semibold">Assessment of issue {f.issue_id} (non-binding)</h4>
+                <p className={ABSTAIN.includes(f.state) ? 'font-semibold text-burgundy' : 'font-semibold'}>{STATE_TEXT[f.state] ?? words(f.state)}</p>
                 {f.support?.level === 'not_shown' && <p className="error">Evidence cited, support not shown</p>}
                 <p>{f.reasoning}</p>
                 {f.burden && <p className="text-sm">Burden: {f.burden}</p>}
@@ -295,8 +322,10 @@ function Bench({ p, c }: { p: Proceeding; c: Case | undefined }) {
           </ul>
           <h3>Non-binding recommendation</h3>
           <p>{s.assessment.recommendation || 'None.'}</p>
-        </>
+        </section>
       )}
+
+      {p.status === 'completed' && p.has_report && <SourceCoverage id={p.id} show={show} />}
 
       {s.stress_test && (
         <>
@@ -358,6 +387,28 @@ function Bench({ p, c }: { p: Proceeding; c: Case | undefined }) {
   )
 }
 
+function SourceCoverage({ id, show }: { id: string; show: (ref: string) => void }) {
+  // shortcut: coverage exists only inside the report, and reading the report writes an audit entry; cached to read it once.
+  const q = useQuery({ queryKey: [`/proceedings/${id}/report`], queryFn: () => api<Report>(`/proceedings/${id}/report`), staleTime: Infinity })
+  return (
+    <Load q={q}>{({ source_coverage: c, repairs, recovered_evidence_mentions }) => (!c ? null : (
+      <section aria-label="Source coverage">
+        <h3>Source coverage</h3>
+        <p><strong>Supported material assertions: {c.with_validated_support} of {c.material_assertions}{c.share !== null && ` (${Math.round(c.share * 100)}%)`}</strong></p>
+        <p className="muted">{c.definition}</p>
+        {!!c.unsupported_refs.length && (
+          <>
+            <p className="mt-2">Arguments without validated support:</p>
+            <p className="flex flex-wrap gap-x-3">{c.unsupported_refs.map((r) => <button type="button" key={r} className="linkish" onClick={() => show(r)}>{r}</button>)}</p>
+          </>
+        )}
+        {repairs && <p className="muted">Repair pass: {repairs.points_without_support} points arrived without support, {repairs.given_support} were given a reference, {repairs.marked_unsupported} stayed unsupported.</p>}
+        {!!recovered_evidence_mentions && <p className="muted">{recovered_evidence_mentions} evidence numbers named only in the text were recorded as citations.</p>}
+      </section>
+    ))}</Load>
+  )
+}
+
 function Verify({ id }: { id: string }) {
   const [r, setR] = useState<{ intact: boolean; recorded: string } | null>(null)
   return (
@@ -395,7 +446,7 @@ function Actions({ p, c, party, final }: { p: Proceeding; c: Case | undefined; p
   return (
     <>
       <h3>Actions</h3>
-      {p.has_report && <><p className="muted">Export report</p><Exports p={p.id} /><Verify id={p.id} /></>}
+      {p.has_report && p.status === 'completed' && <><p className="muted">Export report</p><Exports p={p.id} /><Verify id={p.id} /></>}
       {p.kind === 'replay' && p.status === 'completed' && <p><Link to={`/replay?p=${p.id}`}>Compare with the actual judgment</Link></p>}
       {party && p.status === 'queued' && <Act run={() => api(`${path}/resume`, 'POST', {})}>Resume</Act>}{' '}
       {party && !final && <Act variant="btn-danger" confirm="Stop this proceeding?" run={() => api(`${path}/cancel`, 'POST')}>Cancel proceeding</Act>}

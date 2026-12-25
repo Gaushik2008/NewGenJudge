@@ -22,7 +22,7 @@ def status_on(act: Act, on: date) -> dict:
                 "reason": f"Commenced on {act.commencement_date.isoformat()}, after the date asked about."}
     return {**base, "status": "in_force", "requires_review": False,
             "reason": f"Commenced on {act.commencement_date.isoformat()}; not marked repealed at source. "
-                      "Amendments to individual sections are not date-tracked yet."}
+                      "Whether a particular section was amended after that date is answered by the section's as-of query."}
 
 
 def evidence_law_for(session: Session, proceeding_started: date) -> dict:

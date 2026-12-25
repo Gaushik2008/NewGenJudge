@@ -18,12 +18,13 @@ import { EvidenceAll } from './screens/Evidence'
 import { Library } from './screens/Library'
 import { Overview } from './screens/Overview'
 import { Replay } from './screens/Replay'
+import { Review } from './screens/Review'
 import { Settings } from './screens/Settings'
 import { Empty } from './ui'
 
 const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 5000 } } })
 const NAV = [['/', 'Overview'], ['/cases', 'Cases'], ['/courtroom', 'Courtroom'], ['/evidence', 'Evidence'], ['/library', 'Legal Library'],
-  ['/replay', 'Historical Replay'], ['/assessments', 'Assessments'], ['/settings', 'Settings']]
+  ['/replay', 'Historical Replay'], ['/assessments', 'Assessments'], ['/review', 'Review'], ['/settings', 'Settings']]
 
 function Shell() {
   const [signedIn, setSignedIn] = useState(() => !!token.get())
@@ -65,6 +66,7 @@ function Shell() {
               <Route path="/library" element={<Library />} />
               <Route path="/replay" element={<Replay />} />
               <Route path="/assessments" element={<Assessments />} />
+              <Route path="/review" element={<Review />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="*" element={<Empty>There is no page at this address. Choose a section from the menu.</Empty>} />
             </Routes>

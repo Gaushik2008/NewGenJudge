@@ -48,7 +48,7 @@ async function parties(request: APIRequestContext, docs: string[] = [INVOICE]) {
 async function seed(request: APIRequestContext, docs?: string[]) {
   const s = await parties(request, docs)
   const p = await (await request.post(`${API}/cases/${s.caseId}/proceedings`, { headers: s.a.headers, data: { skip_human: true } })).json()
-  await expect.poll(async () => (await get(request, s.a, `/proceedings/${p.id}`)).status).toBe('completed')
+  await expect.poll(async () => (await get(request, s.a, `/proceedings/${p.id}`)).status, { timeout: 30_000 }).toBe('completed')
   return { ...s, proceedingId: p.id as string }
 }
 
@@ -91,11 +91,11 @@ test('overview, case workspace and courtroom show the real case', async ({ page,
   await page.screenshot({ path: `${SHOTS}/inspector.png` })
 })
 
-test('nine screens never scroll the page sideways; courtroom is tabs on a phone, columns on a laptop', async ({ page, request }) => {
+test('ten screens never scroll the page sideways; courtroom is tabs on a phone, columns on a laptop', async ({ page, request }) => {
   test.setTimeout(120_000)
   const s = await seed(request)
   await as(page, s.b, '/')
-  const paths = ['/', '/cases', `/cases/${s.caseId}`, `/proceedings/${s.proceedingId}`, '/evidence', '/library', '/replay', '/assessments', '/settings']
+  const paths = ['/', '/cases', `/cases/${s.caseId}`, `/proceedings/${s.proceedingId}`, '/evidence', '/library', '/replay', '/assessments', '/review', '/settings']
   for (const width of [375, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 })
     for (const path of paths) {
@@ -271,8 +271,8 @@ test('citations open the statute text, the report page and the document', async 
   await expect(source.getByRole('heading', { name: /, s\. \d+:/ })).toBeVisible()
   await expect(source.getByRole('link', { name: /indiacode\.gov\.in/ })).toBeVisible()
   await source.getByRole('link', { name: 'Close' }).click()
-  await page.getByRole('link', { name: /SCR p\.\d+/ }).first().click()
-  await expect(source.getByRole('heading', { name: /^SCR page \d+/ })).toBeVisible()
+  await page.getByRole('link', { name: /, (p\. \d+|para [\d.]+)$/ }).first().click()
+  await expect(source.getByRole('heading', { name: /^(SCR page|Page|Paragraph) [\d.]+/ })).toBeVisible()
   await source.getByRole('link', { name: 'Close' }).click()
   await page.getByRole('link', { name: `#${s.evidenceId}`, exact: true }).first().click()
   await expect(source).toContainText('INVOICE 17 dated 1 March 2026')
@@ -325,7 +325,7 @@ test('what-if without the only document is hypothetical and takes no view', asyn
   await page.getByRole('button', { name: 'Run what-if' }).click()
   await expect(page.getByText(/HYPOTHETICAL/)).toBeVisible()
   await completed(page)
-  await expect(page.getByText('No view taken on this issue.').first()).toBeVisible()
+  await expect(page.getByText(/^No view taken: /).first()).toBeVisible()
   await expect(page.getByText(/better supported|partly supported/)).toHaveCount(0)
 })
 
@@ -386,6 +386,235 @@ test('historical replay runs, then reveals the actual outcome and its limitation
   await expect(page.getByText(/Appeal allowed/i)).toBeVisible()
   await expect(page.getByText('Limitations', { exact: true })).toBeVisible()
   await expect(page.locator('.notice li').first()).toBeVisible()
+})
+
+// ---- interrupted runs ---------------------------------------------------------------------------
+/** The mock finishes in about a second, so an unfinished run is served to the browser from a real
+ * completed one with its status changed. Call the returned function to hand back to the real API. */
+async function pretend(page: Page, request: APIRequestContext, u: User, id: string, patch: Record<string, unknown>) {
+  const real = await get(request, u, `/proceedings/${id}`)
+  const one = `**/api/proceedings/${id}`, events = `**/api/proceedings/${id}/events*`
+  await page.route(one, (r) => r.fulfill({ json: { ...real, ...patch } }))
+  await page.route(events, (r) => r.fulfill({ json: r.request().url().endsWith('after=0') ? [
+    { id: 1, type: 'stage.started', payload: { stage: 'debate' }, at: '2026-01-01T00:00:00' },
+    { id: 2, type: 'agent.completed', payload: { agent: 'AdvocateA', seconds: 3, tokens: 1234 }, at: '2026-01-01T00:00:03' },
+  ] : [] }))
+  return async () => { await page.unroute(one); await page.unroute(events) }
+}
+
+test('a run in progress shows its stage, time, tokens and events, and no export (intercepted)', async ({ page, request }) => {
+  const s = await seed(request)
+  const real = await pretend(page, request, s.a, s.proceedingId, { status: 'running', stage: 'debate' })
+  await as(page, s.a, `/proceedings/${s.proceedingId}`)
+  const live = page.getByRole('region', { name: 'Live status' })
+  await expect(live.getByRole('status')).toHaveText('Now at the debate stage')
+  await expect(live).toContainText(/Elapsed \d+ min \d+ s\. [\d,]+ tokens used\./)
+  await expect(live).toContainText('AdvocateA finished in 3 s, 1,234 tokens')
+  await expect(live).toContainText('stage started: debate')
+  await expect(page.getByText('Export report')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'PDF', exact: true })).toHaveCount(0)
+  await real()
+  await completed(page)
+  await expect(live).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'PDF', exact: true })).toBeVisible()
+})
+
+for (const [status, says, action] of [
+  ['failed', /Failed at the debate stage/, 'Resume'],
+  ['halted', /Halted at the debate stage\. This is final/, null],
+  ['halted_budget', /token budget ran out at the debate stage/, 'budget'],
+  ['cancelled', /Cancelled\. This is final/, null],
+  ['waiting_consent', /Waiting for consent/, 'Resume'],
+] as const) {
+  test(`a ${status} run says what happened and offers the right action (intercepted)`, async ({ page, request }) => {
+    const s = await seed(request)
+    await pretend(page, request, s.a, s.proceedingId, { status, stage: 'debate', error: `Recorded reason for ${status}`, tokens_used: 4000 })
+    let sent: unknown
+    await page.route(`**/api/proceedings/${s.proceedingId}/resume`, (r) => { sent = r.request().postDataJSON(); return r.fulfill({ status: 202, json: {} }) })
+    await as(page, s.a, `/proceedings/${s.proceedingId}`)
+    await expect(page.getByText(says)).toBeVisible()
+    await expect(page.getByRole('alert')).toHaveText(`Recorded reason for ${status}`)
+    await expect(page.getByRole('button', { name: 'Resume' })).toHaveCount(action ? 1 : 0)
+    if (status === 'cancelled') await expect(page.getByRole('button', { name: 'Cancel proceeding' })).toHaveCount(0)
+    if (!action) return
+    if (action === 'budget') {
+      await expect(page.getByLabel('New token budget')).toHaveAttribute('min', '4001')
+      await page.getByLabel('New token budget').fill('90000')
+    }
+    await page.getByRole('button', { name: 'Resume' }).click()
+    await expect.poll(() => sent).toEqual(action === 'budget' ? { token_budget: 90000 } : {})
+  })
+}
+
+test('a paused run shows the openings so far, can be cancelled, and another can go on without answers', async ({ page, request }) => {
+  const s = await parties(request, ['The website agreement was signed on 03/04/2026 for Rs. 30,000.'])
+  const start = async () => {
+    await page.goto(`/cases/${s.caseId}?tab=Proceedings`)
+    await page.getByRole('button', { name: 'Start proceeding' }).click()
+    await expect(page.getByText(/Paused for answers/)).toBeVisible({ timeout: 30_000 })
+  }
+  await as(page, s.a, '/')
+  await start()
+  const own = page.getByRole('region', { name: 'Advocate A', exact: true })
+  await expect(own.getByText(/Part of an unfinished proceeding \(waiting human\)/)).toBeVisible()
+  await expect(own.getByRole('heading', { name: 'Opening' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'PDF', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Cancel proceeding' }).click()
+  await page.getByRole('button', { name: 'Yes, Cancel proceeding' }).click()
+  await expect(page.getByText(/Cancelled\. This is final/)).toBeVisible()
+  await expect(page.getByText(/, cancelled, round/)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Resume' })).toHaveCount(0)
+  await start()
+  await page.getByRole('button', { name: 'Continue without the remaining answers' }).click()
+  await page.getByRole('button', { name: /^Yes, Continue/ }).click()
+  await completed(page)
+})
+
+test('a completed run shows refused references, downgrades, source coverage and constitutional triage', async ({ page, request }) => {
+  const s = await seed(request)
+  await as(page, s.a, `/proceedings/${s.proceedingId}`)
+  await expect(page.getByRole('heading', { name: 'References the system refused' })).toBeVisible()
+  await expect(page.getByText('Downgraded by reference checks').first()).toBeVisible()
+  await expect(page.getByText(/^Article 141: Relevant\./)).toBeVisible()
+  await expect(page.getByText(/^Article 14: /)).toHaveCount(0)
+  const report = await get(request, s.a, `/proceedings/${s.proceedingId}/report`)
+  const c = report.source_coverage
+  const coverage = page.getByRole('region', { name: 'Source coverage' })
+  await expect(coverage).toContainText(`Supported material assertions: ${c.with_validated_support} of ${c.material_assertions}`)
+  await expect(coverage).toContainText(c.definition)
+  await expect(coverage.getByRole('button')).toHaveCount(c.unsupported_refs.length)
+  if (c.unsupported_refs.length) {
+    await coverage.getByRole('button').first().click()
+    await expect(page.locator(`[id="${c.unsupported_refs[0]}"]`)).toHaveAttribute('aria-current', 'true')
+    await expect(page.locator(`[id="${c.unsupported_refs[0]}"]`)).toBeInViewport()
+  }
+})
+
+// ---- legal library -------------------------------------------------------------------------------
+test('paragraph citations open the paragraph; a quotation is found or reported missing', async ({ page, request }) => {
+  const u = await user(request, 'Kavi')
+  const para = await get(request, u, '/legal/judgments/pioneer-urban-2019/paragraphs/3.7')
+  const quote = (para.text as string).split(/\s+/).slice(4, 18).join(' ')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await as(page, u, '/library?tab=Judgments&j=pioneer-urban-2019&view=Paragraphs')
+  const source = page.getByRole('complementary', { name: 'Citation inspector' })
+  await page.getByRole('link', { name: 'Paragraph 3.7', exact: true }).click()
+  await expect(source.getByRole('heading', { name: 'Paragraph 3.7, p. 1174' })).toBeVisible()
+  await expect(source).toContainText('Official report (e-SCR) obtained from a public mirror')
+  const box = page.getByLabel(/Check a quotation/)
+  await box.fill(quote)
+  await page.getByRole('button', { name: 'Check quotation' }).click()
+  await expect(page.getByRole('tabpanel').getByRole('status')).toHaveText('Quotation found (exact) at para 3.7, p. 1174')
+  await box.fill('The purple giraffe solemnly agreed to repaint every lighthouse before breakfast.')
+  await page.getByRole('button', { name: 'Check quotation' }).click()
+  await expect(page.getByRole('tabpanel').getByRole('status')).toHaveText('Quotation NOT found in this judgment')
+  // a citation that carries a quotation checks it in the inspector
+  await page.goto(`/library?cite=${encodeURIComponent(`c~pioneer-urban-2019~1174~3.7~${quote}`)}`)
+  await expect(source.getByRole('status').filter({ hasText: 'Quotation' })).toHaveText('Quotation found (exact) at para 3.7, p. 1174')
+  await page.goto('/library?tab=Judgments&j=maula-bux-1969&view=Paragraphs')
+  await expect(page.getByText('This judgment has no numbered paragraphs; it is cited by page.')).toBeVisible()
+})
+
+test('a judgment shows the headnote holdings and what later cases did with it', async ({ page, request }) => {
+  const u = await user(request, 'Latha')
+  // no headnote was read for fateh-chand, so holdings are shown on maula-bux
+  await as(page, u, '/library?tab=Judgments&j=maula-bux-1969&view=What+the+Court+held')
+  await expect(page.getByText(/Official reporter's headnote, not a lawyer-confirmed ratio/).first()).toBeVisible()
+  await expect(page.getByText(/Party submissions, obiter dicta/)).toBeVisible()
+  await page.goto('/library?tab=Judgments&j=fateh-chand-1963')
+  await page.getByRole('tab', { name: 'What the Court held' }).click()
+  await expect(page.getByText('No headnote was read for this judgment. Read the report itself.')).toBeVisible()
+  await page.getByRole('tab', { name: 'Later treatment' }).click()
+  await expect(page.getByText('Treated without adverse note')).toBeVisible()
+  await expect(page.getByText(/later judgment\(s\) in this corpus only/)).toBeVisible()
+  const note = page.getByRole('listitem').filter({ hasText: 'relied on' }).filter({ hasText: /maula bux/i })
+  await expect(note.first()).toBeVisible()
+  await expect(note.first()).toContainText('Review status:')
+})
+
+test('a provision is checked as of a date', async ({ page, request }) => {
+  const u = await user(request, 'Mani')
+  await as(page, u, '/library?tab=Acts&act=specific-relief-act-1963&prov=10')
+  await expect(page.getByRole('cell', { name: 'substituted' })).toBeVisible()
+  const check = async (date: string) => {
+    await page.getByLabel('Dispute date').fill(date)
+    await page.getByRole('button', { name: 'Check the date' }).click()
+  }
+  const asOf = page.getByRole('region', { name: 'As of a date' })
+  await check('2017-05-01')
+  await expect(asOf.locator('.notice')).toContainText('Warning: the text shown was amended after that date.')
+  await expect(asOf.locator('.notice')).toContainText('2018-10-01')
+  await check('2019-01-01')
+  await expect(asOf.getByText('The text shown applied on that date.')).toBeVisible()
+  await expect(asOf.locator('.notice')).toHaveCount(0)
+})
+
+test('the Constitution tab separates a private dispute from action by a public body', async ({ page, request }) => {
+  const u = await user(request, 'Nila')
+  await as(page, u, '/library?tab=Constitution')
+  const assess = async (text: string) => {
+    await page.getByLabel(/Describe the dispute/).fill(text)
+    await page.getByRole('button', { name: 'Check applicability' }).click()
+  }
+  const row = (article: string) => page.getByRole('row').filter({ has: page.getByRole('cell', { name: `Article ${article}`, exact: true }) })
+  await assess('My neighbour took an advance for painting work under our contract and has not returned it.')
+  for (const a of ['14', '19', '21']) await expect(row(a).getByRole('cell', { name: 'Not applicable' })).toBeVisible()
+  await expect(row('141').getByRole('cell', { name: 'Relevant', exact: true })).toBeVisible()
+  await assess('The Municipal Corporation demolished my shop without notice; I seek a writ of mandamus')
+  for (const a of ['14', '226', '300A']) await expect(row(a).getByRole('cell', { name: 'Relevant', exact: true })).toBeVisible()
+})
+
+// ---- reviewer workspace ----------------------------------------------------------------------------
+test('a reviewer declares, approves a holding, then disputes it, and exports both', async ({ page, request }) => {
+  const u = await user(request, 'Oviya')
+  await as(page, u, '/review')
+  await page.getByLabel(/^Judgment key/).fill('maula-bux-1969')
+  await page.getByRole('button', { name: 'Filter' }).click()
+  await expect(page.getByRole('tabpanel').getByRole('link', { name: /maula bux/i }).first()).toBeVisible()
+  const first = page.getByRole('tabpanel').getByRole('listitem').first()
+  const name = (await first.getAttribute('aria-label'))!
+  const item = page.getByRole('listitem', { name, exact: true })
+  await item.getByRole('button', { name: 'Approve' }).click()
+  await expect(item.getByRole('alert')).toContainText('Record your declaration first')
+  await page.getByLabel(/^Your qualification/).fill('Synthetic test reviewer, not a lawyer')
+  await page.getByRole('button', { name: 'Record declaration' }).click()
+  await expect(page.getByText(/self-declared by the reviewer and has not been verified/)).toBeVisible()
+  await item.getByRole('button', { name: 'Approve' }).click()
+  await expect(page.getByText(/^Recorded: approved, holding/)).toBeVisible()
+  await expect(item).toHaveCount(0)
+  await page.getByLabel('Review status').selectOption('reviewer_approved')
+  await item.getByRole('button', { name: 'History' }).click()
+  await expect(item.getByRole('list', { name: 'History' }).getByRole('listitem')).toHaveCount(1)
+  await item.getByLabel('Note (optional)').fill('On reflection this is not the ratio.')
+  await item.getByRole('button', { name: 'Dispute' }).click()
+  await expect(item).toHaveCount(0)
+  await page.getByLabel('Review status').selectOption('reviewer_disputed')
+  const open = item.getByRole('button', { name: 'History' })
+  if (await open.getAttribute('aria-expanded') !== 'true') await open.click()
+  await expect(item.getByRole('list', { name: 'History' })).toContainText('replaces their earlier review')
+  await page.reload()
+  await expect(page.getByText('Declared:')).toBeVisible()
+  const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export all reviews' }).click()])
+  const packet = JSON.parse(readFileSync(await d.path()).toString())
+  const mine = packet.reviews.filter((r: { reviewer: string }) => r.reviewer === 'Oviya')
+  expect(mine.map((r: { verdict: string }) => r.verdict)).toEqual(['approved', 'disputed'])
+  expect(mine[1].supersedes_id).toBe(mine[0].id)
+})
+
+test('the system never calls its own output a verdict, ruling, decree or judgment', async ({ page, request }) => {
+  const s = await seed(request)
+  await as(page, s.a, `/proceedings/${s.proceedingId}`)
+  const block = page.getByRole('region', { name: 'Assessment by issue' })
+  await expect(block.getByRole('heading', { name: /^Assessment of issue I\d+ \(non-binding\)/ }).first()).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Source coverage' })).toBeVisible()
+  expect(await page.locator('#main').innerText()).not.toMatch(/\b(verdict|ruling|decree)\b/i)
+  // cited court cases are links; their names are not the system's words
+  expect(await block.evaluate((el) => { const c = el.cloneNode(true) as HTMLElement; c.querySelectorAll('a').forEach((a) => a.remove()); return c.textContent }))
+    .not.toMatch(/\bjudgment\b/i)
+  await page.goto('/assessments')
+  await expect(page.getByRole('cell', { name: TITLE }).first()).toBeVisible()
+  await expect(page.locator('#main li').first()).toBeVisible()
+  expect(await page.locator('#main').innerText()).not.toMatch(/\b(verdict|ruling|decree|judgment)\b/i)
 })
 
 test.describe('provider failure', () => {

@@ -31,6 +31,11 @@ def declare(body: Declaration, user: User = Depends(current_user), session: Sess
     return {"declaration": user.reviewer_declaration, "note": UNVERIFIED}
 
 
+@router.get("/declaration")
+def read_declaration(user: User = Depends(current_user)):
+    return {"declaration": user.reviewer_declaration, "note": UNVERIFIED}
+
+
 def _item(session: Session, kind: str, row) -> dict:
     if kind == "holding":
         j = session.get(Judgment, row.judgment_id)

@@ -80,6 +80,9 @@ def load_judgments(session: Session, root: Path = LEGAL_DATA) -> int:
         page_list = [(pg["scr_page"], pg["text"]) for pg in p["pages"]]
         head = structure.headnote(page_list) if "Supreme Court" in p["court"] else {"summary": "", "holdings": [], "treatments": []}
         pending_treatments[key] = head["treatments"]
+        if not p.get("petitioner") and re.search(r"\s+V[Ss]\.?\s+", p["title"]):  # court copies give only "A Vs B (case no.)"
+            left, right = re.split(r"\s+V[Ss]\.?\s+", re.sub(r"\s*\([^()]*\)\s*$", "", p["title"]), maxsplit=1)
+            p["petitioner"], p["respondent"] = left.strip() or None, right.strip() or None
         session.add(Judgment(
             key=key, title=p["title"], petitioner=p["petitioner"], respondent=p["respondent"],
             citation=normalize_scr(p["citation"] or "") or p["citation"],
