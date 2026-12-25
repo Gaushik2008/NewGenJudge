@@ -32,13 +32,13 @@ Result: **no critical or high-severity defect found**; all 15 tests pass, along 
 
 This is a self-assessment by the authors with automated tests. It is not an independent penetration test.
 
-## Scanner results (25 December 2026, `secscan`)
+## Scanner results (final tree, 25 December 2026, `secscan`)
 
-- gitleaks: clean after allow-listing public legal data and tests, whose `"key": "<case-id>"` fields were false positives.
-- semgrep: no findings in application code. Advisory left open: no dependency cooldown configured for uv.
-- osv-scanner: one medium advisory with no fixed version, in `pillow` (pulled in by the PDF library): GHSA-rr9w-vmjp-9cg9. Front-end dependencies were scanned while the front end was still being built and need a rescan.
-- trivy (Docker and compose files): no medium or higher findings.
-- ruff security rules: two `subprocess` calls (ClamAV, Tesseract) flagged for review; both use a fixed argument list with no shell and no user-controlled arguments.
+- gitleaks: clean (public legal data and tests are allow-listed; their `"key": "<case-id>"` fields were false positives).
+- trivy (Docker and Compose files): clean.
+- osv-scanner (Python and front-end lockfiles): one medium advisory with no fixed version, in `pillow` (pulled in by the PDF library): GHSA-rr9w-vmjp-9cg9. No front-end advisories.
+- semgrep: no findings in application code. Open advisories: no dependency cooldown configured for uv; three style warnings in `benchmarks/run.py`.
+- ruff security rules: seeded `random` and `git` subprocess calls in `benchmarks/run.py` (not security-relevant), and the two fixed-argument `subprocess` calls for ClamAV and Tesseract.
 
 ## Not done
 
