@@ -46,9 +46,9 @@ def parse_json_object(text: str) -> dict:
 class OpenAICompatible:
     is_mock = False
 
-    def __init__(self, base_url: str, model: str, api_key: str = "", timeout: float = 600,
-                 client: httpx.Client | None = None):
-        self.base_url, self.model = base_url.rstrip("/"), model
+    def __init__(self, base_url: str, model: str, api_key: str = "", timeout: float = 900,
+                 client: httpx.Client | None = None, reasoning_effort: str = ""):
+        self.base_url, self.model, self.reasoning_effort = base_url.rstrip("/"), model, reasoning_effort
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self.client = client or httpx.Client(timeout=timeout, headers=headers)
         self._failures, self._open_until = 0, 0.0
@@ -91,11 +91,14 @@ class OpenAICompatible:
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         usage, started = Usage(), time.monotonic()
         for _ in range(3):  # initial try + two repairs
-            body = self._post({
+            payload = {
                 "model": self.model, "messages": messages, "temperature": 0.2, "max_tokens": max_tokens,
                 "response_format": {"type": "json_schema", "json_schema": {
                     "name": schema.__name__, "schema": schema.model_json_schema()}},
-            })
+            }
+            if self.reasoning_effort:
+                payload["reasoning_effort"] = self.reasoning_effort
+            body = self._post(payload)
             u = body.get("usage") or {}
             usage.prompt_tokens += u.get("prompt_tokens", 0)
             usage.completion_tokens += u.get("completion_tokens", 0)
@@ -133,7 +136,8 @@ def get_provider():
     if s.llm_provider == "mock":
         return MockProvider()
     if s.llm_provider in ("ollama", "openai_compatible"):
-        provider = OpenAICompatible(s.llm_base_url, s.llm_model, s.llm_api_key)
+        effort = s.llm_reasoning_effort or ("none" if s.llm_provider == "ollama" else "")
+        provider = OpenAICompatible(s.llm_base_url, s.llm_model, s.llm_api_key, reasoning_effort=effort)
         available = provider.models()
         if not available:
             raise LLMError("the configured provider lists no models")

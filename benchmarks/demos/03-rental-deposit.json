@@ -1,0 +1,53 @@
+{
+ "label": "SYNTHETIC DEMONSTRATION: invented parties, facts and documents. Not a real dispute.",
+ "case": {
+  "title": "Deductions from a rental security deposit",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-08-31",
+  "amount_claimed": "60000.00",
+  "summary": "A tenant vacated a flat and the landlord returned only part of the security deposit under the rental agreement, deducting for painting and an alleged unpaid month of rent."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I paid a security deposit of Rs 60,000 under the rental agreement and vacated on 31 August 2026 with all rent paid. The landlord returned only Rs 25,000 and kept Rs 35,000 for painting and one month's rent.",
+   "relief_sought": "Return of Rs 35,000."
+  },
+  "B": {
+   "statement": "The rental agreement allows deduction of painting charges and unpaid rent from the deposit. The August rent was not paid and the flat needed repainting.",
+   "relief_sought": "Keep the Rs 35,000 deducted."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Rental agreement",
+   "stance": "admitted",
+   "text": "RENTAL AGREEMENT dated 01/09/2025. Monthly rent Rs. 20,000. Security deposit Rs. 60,000, refundable within 15 days of vacating, less unpaid rent and the cost of repairing damage beyond normal wear and tear. Painting charges of one month's rent may be deducted only if the tenant vacates within 11 months."
+  },
+  {
+   "side": "A",
+   "kind": "payment_record",
+   "title": "Bank transfer for August rent",
+   "stance": "disputed",
+   "text": "Bank statement extract: 03/08/2026 transfer of Rs. 20,000 to the landlord's account, reference AUG RENT."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Painter's receipt",
+   "stance": "disputed",
+   "text": "Receipt dated 05/09/2026: repainting of two-bedroom flat, Rs. 15,000."
+  }
+ ],
+ "calculations": [
+  {
+   "kind": "deposit_refund",
+   "amount": "60000",
+   "deductions": {
+    "painting (claimed)": "15000",
+    "August rent (claimed)": "20000"
+   }
+  }
+ ]
+}

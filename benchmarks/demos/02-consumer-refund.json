@@ -1,0 +1,43 @@
+{
+ "label": "SYNTHETIC DEMONSTRATION: invented parties, facts and documents. Not a real dispute.",
+ "case": {
+  "title": "Refund refused for a defective washing machine",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-06-10",
+  "amount_claimed": "32000.00",
+  "summary": "A consumer bought a washing machine that stopped working within a month. The seller refuses a refund and says the warranty only covers repair."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I bought the washing machine on 12 May 2026 for Rs 32,000. The drum stopped spinning on 10 June 2026. A technician visited twice and could not fix it. The seller refuses to refund or replace it.",
+   "relief_sought": "Refund of Rs 32,000."
+  },
+  "B": {
+   "statement": "The warranty card offers repair of manufacturing defects only. Our technician found the machine had been overloaded. We offered a paid repair.",
+   "relief_sought": "No refund; repair at the customer's cost."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Purchase invoice",
+   "stance": "admitted",
+   "text": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Service visit reports",
+   "stance": "admitted",
+   "text": "Service report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected. No finding of misuse recorded."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Warranty card terms",
+   "stance": "admitted",
+   "text": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase. Damage caused by overloading or misuse is not covered."
+  }
+ ]
+}

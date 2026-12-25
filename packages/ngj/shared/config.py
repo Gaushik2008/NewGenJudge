@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     llm_base_url: str = "http://localhost:11434/v1"
     llm_model: str = ""
     llm_api_key: str = ""
+    # Sent as `reasoning_effort` when set. "none" stops thinking models spending the whole output
+    # budget on hidden reasoning; defaults to "none" for the ollama provider.
+    llm_reasoning_effort: str = ""
 
 
 @lru_cache

@@ -1,0 +1,21 @@
+{
+ "label": "SYNTHETIC DEMONSTRATION: invented parties, facts and documents. Not a real dispute.",
+ "case": {
+  "title": "Disputed cash loan between acquaintances",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-02-01",
+  "amount_claimed": "75000.00",
+  "summary": "One person says they lent Rs 75,000 in cash to an acquaintance to be repaid in a month; the other says no loan was ever given. There is no written agreement."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I lent Rs 75,000 in cash on 1 January 2026, to be repaid by 1 February 2026. Nothing was written down. The loan has not been repaid.",
+   "relief_sought": "Repayment of Rs 75,000."
+  },
+  "B": {
+   "statement": "I never borrowed any money. No loan was given and nothing is owed.",
+   "relief_sought": "Nothing is payable."
+  }
+ },
+ "evidence": []
+}

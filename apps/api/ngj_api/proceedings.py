@@ -277,3 +277,39 @@ def verify_report(proceeding_id: str, user: User = Depends(current_user), sessio
         raise HTTPException(409, "No report yet")
     return {"recorded": r["integrity"]["sha256"], "recomputed": reports.report_hash(r),
             "intact": r["integrity"]["sha256"] == reports.report_hash(r)}
+
+
+@router.get("/replay")
+def replay_list(_: User = Depends(current_user), session: Session = Depends(get_session)):
+    from ngj.precedent_engine.models import Judgment
+    from ngj.replay.engine import packets
+    out = []
+    for key, pk in packets().items():
+        j = session.scalar(select(Judgment).where(Judgment.key == key))
+        if j:
+            out.append({"key": key, "title": j.title, "citation": j.citation, "decision_date": j.decision_date,
+                        "packet_title": pk["title"], "issues": len(pk["issues"]), "documents": len(pk["documents"])})
+    return out
+
+
+@router.post("/replay/{key}", status_code=202)
+def replay_start(key: str, tasks: BackgroundTasks, user: User = Depends(current_user),
+                 session: Session = Depends(get_session)):
+    from ngj.replay.engine import packets, start
+    if key not in packets():
+        raise HTTPException(404, "No replay packet for that judgment")
+    p = start(session, user, key)
+    tasks.add_task(run, p.id)
+    return summary(p)
+
+
+@router.get("/proceedings/{proceeding_id}/replay")
+def replay_comparison(proceeding_id: str, user: User = Depends(current_user), session: Session = Depends(get_session)):
+    """The reveal. Available only once the replay has finished."""
+    from ngj.replay.engine import compare
+    p, _ = _load(session, proceeding_id, user)
+    if p.kind != "replay":
+        raise HTTPException(404, "Not a replay")
+    if p.status != "completed":
+        raise HTTPException(409, "The actual judgment is revealed only after the replay has finished")
+    return compare(session, p)

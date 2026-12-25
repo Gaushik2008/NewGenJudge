@@ -1,0 +1,74 @@
+{
+ "scenario": "01-freelance-payment",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "mock",
+ "model": "mock-extractive-v1",
+ "tokens_used": 60127,
+ "wall_seconds": 0.9,
+ "labels": [
+  "MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything."
+ ],
+ "rejected_references": [],
+ "findings": {
+  "I1": "a_better_supported",
+  "I2": "a_better_supported"
+ },
+ "arguments_stored": 20,
+ "rounds": 2,
+ "debate_ended": {
+  "after_round": 2,
+  "reason": "round limit of 2 reached"
+ },
+ "review": "maintained",
+ "label_swap_inconsistent": [],
+ "usage_by_agent": {
+  "Investigator": {
+   "calls": 1,
+   "tokens": 770,
+   "seconds": 0.0
+  },
+  "LegalResearcher": {
+   "calls": 1,
+   "tokens": 683,
+   "seconds": 0.0
+  },
+  "AdvocateA": {
+   "calls": 7,
+   "tokens": 21711,
+   "seconds": 0.0
+  },
+  "AdvocateB": {
+   "calls": 7,
+   "tokens": 21526,
+   "seconds": 0.0
+  },
+  "CrossExaminer": {
+   "calls": 1,
+   "tokens": 1073,
+   "seconds": 0.0
+  },
+  "NeutralJudge": {
+   "calls": 1,
+   "tokens": 4042,
+   "seconds": 0.0
+  },
+  "StressTester": {
+   "calls": 1,
+   "tokens": 2273,
+   "seconds": 0.0
+  },
+  "NeutralJudge (label-swap test)": {
+   "calls": 1,
+   "tokens": 4042,
+   "seconds": 0.0
+  },
+  "ReviewJudge": {
+   "calls": 1,
+   "tokens": 4007,
+   "seconds": 0.0
+  }
+ },
+ "report_sha256": "798653eeb0f622cb0334edad63727ae6c87d6f7a3560fbe937247fe5c765d1a6"
+}

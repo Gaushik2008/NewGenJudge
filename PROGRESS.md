@@ -122,7 +122,8 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Settlement proposals, two-party approval, obligation tracking, private overlap check | Implemented, verified by tests |
 | Reports: JSON, Markdown, HTML, PDF with integrity hash | Implemented, verified by tests |
 | Jurisdiction pointers from the corpus; consumer limitation computed; other limitation not guessed | Implemented, verified by tests |
-| Historical Case Replay | **Not implemented yet** |
+| Historical Case Replay (outcome-hidden packet, law frozen before the decision, target hidden, reveal and comparison) | Implemented, verified by tests; **one** packet (Maula Bux), written by hand from the report. Target of 50 scenarios not met |
+| Demo scenarios (5 synthetic, labelled) and runner script | Implemented; run with the mock provider |
 
 ## Phases 11–12
 

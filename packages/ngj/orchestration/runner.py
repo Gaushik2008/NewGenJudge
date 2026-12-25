@@ -165,6 +165,9 @@ def s_intake(c: Ctx):
     if "B" not in sides:
         labels.append("ONE-SIDED PRELIMINARY ASSESSMENT: Party B has not taken part. Their silence proves nothing "
                       "and no liability is inferred from it.")
+    if c.p.kind == "replay":
+        labels.append("HISTORICAL REPLAY: a simulation on a packet written from a reported judgment. Law is frozen "
+                      f"before {c.opt['decided_before']} and the target judgment is hidden.")
     if c.p.kind == "what_if":
         labels.append("HYPOTHETICAL: a what-if scenario. The original case record is unchanged.")
     c.state.update(one_sided="B" not in sides, labels=labels)
@@ -198,6 +201,11 @@ def s_facts(c: Ctx):
 
 
 def s_issues(c: Ctx):
+    if c.p.kind == "replay":  # use the issues the court decided, so the comparison is like for like
+        from ngj.replay.engine import packets
+        c.state["issues"] = [{"id": i["id"], "question": i["question"], "elements": []}
+                             for i in packets()[c.opt["replay_key"]]["issues"]]
+        return
     view = c.view("neutral")
     out = c.ask("LegalResearcher", prompts.RESEARCHER, render(view) + "\n\nTASK: frame the legal issues.",
                 S.Issues, {"view": view.dict()})

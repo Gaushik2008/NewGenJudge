@@ -1,0 +1,43 @@
+{
+ "label": "SYNTHETIC DEMONSTRATION: invented parties, facts and documents. Not a real dispute.",
+ "case": {
+  "title": "Late delivery under a supplier agreement",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-05-20",
+  "amount_claimed": "250000.00",
+  "summary": "A retailer says a supplier delivered goods three weeks late in breach of their supply agreement and purchase order, and claims the agreed sum for delay. The supplier says the delay was caused by a port strike."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The purchase order required delivery by 30 April 2026. The goods arrived on 20 May 2026. The agreement fixes Rs 12,500 a day for delay, so Rs 2,50,000 is due for 20 days.",
+   "relief_sought": "Payment of Rs 2,50,000."
+  },
+  "B": {
+   "statement": "A port strike from 22 April to 12 May 2026 stopped all shipments. The agreement excuses delay caused by strikes. In any case the buyer has shown no loss, and the daily sum is a penalty.",
+   "relief_sought": "No payment, or only proved loss."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Supply agreement",
+   "stance": "admitted",
+   "text": "SUPPLY AGREEMENT dated 10/02/2026. Clause 6: Time of delivery is of the essence. Clause 7: For each day of delay the Supplier shall pay the Buyer Rs. 12,500 as agreed damages. Clause 11: Neither party is liable for delay caused by strikes, lockouts or acts of government beyond its reasonable control, provided it gives written notice within 7 days."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Goods received note",
+   "stance": "admitted",
+   "text": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026."
+  },
+  {
+   "side": "B",
+   "kind": "notice",
+   "title": "Notice of delay",
+   "stance": "disputed",
+   "text": "Letter from Supplier dated 10/05/2026: shipment is held at the port owing to the strike that began on 22/04/2026."
+  }
+ ]
+}

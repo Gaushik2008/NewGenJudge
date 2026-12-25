@@ -1,0 +1,38 @@
+{
+  "key": "maula-bux-1969",
+  "authored": "Written by hand from the report text in legal_data/judgments/maula-bux-1969.json. Every fact carries the SCR page it comes from. Names are replaced by Party A (the supplier, plaintiff) and Party B (the buyer, a government department).",
+  "category": "contract",
+  "title": "Security deposits kept after two supply contracts were ended",
+  "summary": "Party A agreed under two contracts to supply food to Party B and lodged a security deposit under each. Party B ended both contracts for irregular supply and kept both deposits. Party A wants the deposits back under the contract.",
+  "dispute_date": "1947-11-23",
+  "amount_claimed": "18500.00",
+  "statements": {
+    "A": {"statement": "I lodged Rs 10,000 and Rs 8,500 as security for due performance of two contracts to supply food to Party B. Party B ended both contracts, saying my supplies were not regular and full, and kept both deposits under clause 8. Party B has not shown that it lost anything because of my default.", "relief_sought": "Return of Rs 18,500 with interest."},
+    "B": {"statement": "Party A persistently failed to make regular and full supplies, so we rescinded both contracts as clause 8 allows. Clause 8 says the security deposit stands forfeited on rescission. The deposits were in the nature of earnest money and a genuine pre-estimate of our loss, so we may keep them whether or not actual loss is proved. Prices were rising and replacement supplies were hard to get.", "relief_sought": "Keep the forfeited deposits."}
+  },
+  "documents": [
+    {"side": "A", "kind": "contract", "title": "The two supply contracts (as recorded)", "stance": "admitted", "scr_pages": [929],
+     "text": "Contract C/74 dated 20 February 1947: Party A to supply potatoes to Party B; Rs 10,000 deposited as security for due performance. Contract C/120 dated 4 March 1947: Party A to supply poultry, eggs and fish for one year; Rs 8,500 deposited for due performance."},
+    {"side": "B", "kind": "contract", "title": "Clause 8 of the contracts (rescission and forfeiture)", "stance": "admitted", "scr_pages": [929, 930],
+     "text": "The officer sanctioning the contract may rescind the contract by notice in writing if the supplier declines, neglects or delays to comply with any demand or requisition or in any other way fails to perform or observe any condition of the contract. In case of such rescission, the security deposit (or such portion thereof as the officer sanctioning the contract shall consider fit or adequate) shall stand forfeited and be absolutely at the disposal of the buyer, without prejudice to any other remedy. The buyer shall be entitled to recover on demand any extra expense it may be put to in obtaining the supplies from elsewhere for the remainder of the period of the contract."},
+    {"side": "B", "kind": "notice", "title": "Rescission of both contracts", "stance": "admitted", "scr_pages": [930],
+     "text": "Party A made persistent default in making regular and full supplies. Party B rescinded the first contract on 23 November 1947 and the second on 2 December 1947 and forfeited the amounts deposited."},
+    {"side": "A", "kind": "other", "title": "State of the evidence on loss", "stance": "admitted", "scr_pages": [930, 934],
+     "text": "Party B led no evidence of the rates at which it bought potatoes, poultry, eggs and fish elsewhere after Party A's default, or of any incidental charges it incurred in doing so."}
+  ],
+  "issues": [
+    {"id": "I1", "question": "Were the deposits earnest money that may be forfeited as such?",
+     "court_held": "No. A deposit as security for due performance is not earnest money, which is a part-payment showing an intention to buy.", "favoured": "A", "scr_pages": [931]},
+    {"id": "I2", "question": "Does the law on sums named for breach and penalties apply where money already deposited is forfeited?",
+     "court_held": "Yes. Section 74 of the Contract Act applies to forfeiture of an amount already paid; the court may award only reasonable compensation, not exceeding the amount.", "favoured": "A", "scr_pages": [932, 933]},
+    {"id": "I3", "question": "May the buyer keep the deposits as compensation without proving its loss?",
+     "court_held": "Not here. Where loss can be worked out in money, the party claiming compensation must prove it; the buyer could have proved its replacement costs and did not attempt to.", "favoured": "A", "scr_pages": [934, 935]}
+  ],
+  "outcome": {
+    "disposition": "Appeal allowed",
+    "summary": "The Supreme Court set aside the High Court's decree and ordered Party B to pay Party A Rs 18,500 with interest at 3% a year from the date of the suit. It also recorded that Party A was in breach and had caused considerable inconvenience, and ordered each side to bear its own costs.",
+    "scr_pages": [935]
+  },
+  "statutes_applied_by_court": [{"act_key": "contract-act-1872", "number": "74"}],
+  "authorities_relied_on": [{"key": "fateh-chand-1963", "scr_pages": [932]}]
+}

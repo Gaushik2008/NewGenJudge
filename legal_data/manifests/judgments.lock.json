@@ -30,6 +30,16 @@
    "sha256": "7690e5762eaef982df2e6233a4be9d301c428b439dca0ef91c9e1db7054458b1",
    "title": "CENTRAL BOARD OF DAWOODI BOHRA COMMUNITY AND ANR. v. STATE OF MAHARASHTRA AND ANR."
   },
+  "dawoodi-bohra-2023": {
+   "chars": 50146,
+   "citation": "[2023] 1 S.C.R. 293",
+   "neutral_citation": "2023 INSC 115",
+   "pages": 24,
+   "pdf_sha256": "f4f4d5abc12867a9d79d08e5ebd0ea15ec5ac2f35635d9d1199bdedf71e0ff59",
+   "retrieved_at": "2026-12-25T06:25:53+00:00",
+   "sha256": "9b86cf1525ebb6d951dcf630cec11351e30e9d5979a155200946de1daed916c2",
+   "title": "CENTRAL BOARD OF DAWOODI BOHRA COMMUNITY & ANR. v. THE STATE OF MAHARASHTRA &ANR."
+  },
   "emaar-mgf-2018": {
    "chars": 85246,
    "citation": "[2018] 14 S.C.R. 791",
@@ -129,6 +139,16 @@
    "retrieved_at": "2026-12-25T06:13:09+00:00",
    "sha256": "eae4d374f668919bf30e89f1cbaafb265e41f203f6a03738336630be6bd5dfae",
    "title": "PIONEER URBAN LAND & INFRASTRUCTURE LTD. v. GOVINDAN RAGHAVAN"
+  },
+  "rutu-mihir-panchal-2025": {
+   "chars": 49403,
+   "citation": "[2025] 4 S.C.R. 1983",
+   "neutral_citation": "2025 INSC 593",
+   "pages": 23,
+   "pdf_sha256": "0dfabd660bc2736d902fe772da9f225d58b6b6fecc0ff33d60aad50571b89d58",
+   "retrieved_at": "2026-12-25T06:27:12+00:00",
+   "sha256": "ce87d260d3b9062652dc075845cefbad22b64005f2644520c87ef32dfad2b03f",
+   "title": "RUTU MIHIR PANCHAL & ORS. v. UNION OF INDIA & ORS."
   },
   "satyadhyan-ghosal-1960": {
    "chars": 33200,

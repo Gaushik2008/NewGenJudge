@@ -1,0 +1,60 @@
+{
+ "label": "SYNTHETIC DEMONSTRATION: invented parties, facts and documents. Not a real dispute.",
+ "case": {
+  "title": "Unpaid final milestone for a website build",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-03-15",
+  "amount_claimed": "30000.00",
+  "summary": "A freelance developer built an online shop under a written contract for Rs 50,000 in two milestones. The client paid the first Rs 20,000 and has not paid the final invoice of Rs 30,000, saying a feature is incomplete."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I delivered the complete website on 1 March 2026 as the contract required. The client confirmed by email that the site was live and working. The final invoice of Rs 30,000 has been unpaid since 15 March 2026.",
+   "relief_sought": "Payment of Rs 30,000 with interest at the contract rate."
+  },
+  "B": {
+   "statement": "The contract required a discount-coupon feature at checkout. It was never delivered, so the final milestone has not fallen due. I told the developer this before the invoice date.",
+   "relief_sought": "No payment until the coupon feature is delivered, or a reduced payment."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Website development contract",
+   "stance": "admitted",
+   "text": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client. Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site. Late payment carries simple interest at 12% per annum. Any feature not listed in the Scope is a change request to be agreed in writing."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Final invoice no. 17",
+   "stance": "admitted",
+   "text": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Client email after launch",
+   "stance": "admitted",
+   "text": "From: Client. Date: 02/03/2026. The site is live and orders are coming through, thanks. One thing: we still need the discount coupon option at checkout before the sale on the 20th."
+  },
+  {
+   "side": "B",
+   "kind": "message",
+   "title": "Chat message about coupons",
+   "stance": "disputed",
+   "text": "Message from Client to Developer on 20/01/2026: Don't forget coupons at checkout, we discussed it on the call. Reply from Developer on 20/01/2026: Noted, will look at it."
+  }
+ ],
+ "calculations": [
+  {
+   "kind": "simple_interest",
+   "amount": "30000",
+   "annual_rate_percent": "12",
+   "start": "2026-03-15",
+   "end": "2026-12-25",
+   "basis": "Late-payment clause of the contract"
+  }
+ ]
+}
