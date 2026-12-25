@@ -38,7 +38,7 @@ from ngj_api.auth import _limit
 from ngj_api.main import app
 
 
-COMMIT = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()  # noqa: S607
+COMMIT = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
 
 
 def score(expected: str, states: list[str]) -> str:

@@ -38,7 +38,7 @@ from ngj_api.main import app
 TAKES_A_SIDE = ("a_better_supported", "b_better_supported", "both_partially_supported")
 
 
-COMMIT = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()  # noqa: S607
+COMMIT = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
 
 
 def measure(session, p: Proceeding, wall: float) -> dict:
