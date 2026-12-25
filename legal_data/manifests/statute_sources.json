@@ -1,0 +1,31 @@
+{
+  "source": "India Code (https://indiacode.gov.in), public DSpace REST API",
+  "note": "act_id pins the exact CENTRAL (or named State) record. Titles are for readers; act_id is what is fetched.",
+  "acts": [
+    {"key": "cpc-1908", "act_id": "AC_CEN_3_20_00051_190805_1523340333624"},
+    {"key": "contract-act-1872", "act_id": "AC_CEN_3_20_00035_187209_1523268996428"},
+    {"key": "specific-relief-act-1963", "act_id": "AC_CEN_3_20_00009_196347_1517807320084"},
+    {"key": "limitation-act-1963", "act_id": "AC_CEN_3_20_00005_196336_1517807319297"},
+    {"key": "bsa-2023", "act_id": "AC_CEN_5_23_00049_2023-47_1719292804654"},
+    {"key": "consumer-protection-act-2019", "act_id": "AC_CEN_21_44_00007_201935_1596441164903"},
+    {"key": "arbitration-act-1996", "act_id": "AC_CEN_3_46_00004_199626_1517807323919"},
+    {"key": "mediation-act-2023", "act_id": "AC_CEN_3_46_00011_A2023-32_1697800640677"},
+    {"key": "legal-services-authorities-act-1987", "act_id": "AC_CEN_3_46_00003_198739_1517807322718"},
+    {"key": "commercial-courts-act-2015", "act_id": "AC_CEN_3_46_00008_201604_1517807328347"},
+    {"key": "interest-act-1978", "act_id": "AC_CEN_2_11_00041_197814_1517807325128"},
+    {"key": "transfer-of-property-act-1882", "act_id": "AC_CEN_3_20_00042_188204_1523272233671"},
+    {"key": "registration-act-1908", "act_id": "AC_CEN_18_43_00004_190816_1523340837338"},
+    {"key": "stamp-act-1899", "act_id": "AC_CEN_2_2_00036_189902_1523339055436"},
+    {"key": "sale-of-goods-act-1930", "act_id": "AC_CEN_3_20_00059_193003_1523350185738"},
+    {"key": "partnership-act-1932", "act_id": "AC_CEN_22_0_00012_193209_1523350631460"},
+    {"key": "msmed-act-2006", "act_id": "AC_CEN_46_77_00002_200627_1517807324919"},
+    {"key": "rera-2016", "act_id": "AC_CEN_17_19_00033_201616_1517807328405"},
+    {"key": "it-act-2000", "act_id": "AC_CEN_45_76_00001_200021_1517807324077"},
+    {"key": "dpdp-act-2023", "act_id": "AC_CEN_45_0_00003_2023-22_1763464807080"}
+  ],
+  "not_available_from_this_source": [
+    {"title": "Constitution of India", "reason": "India Code has no CENTRAL record; needs a manual verified import from the Legislative Department text."},
+    {"title": "Indian Evidence Act, 1872", "reason": "No CENTRAL record found on India Code (repealed by the Bharatiya Sakshya Adhiniyam, 2023); needs a manual verified import."},
+    {"title": "Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017", "reason": "Two Tamil Nadu records exist; which is authoritative has not been checked yet."}
+  ]
+}

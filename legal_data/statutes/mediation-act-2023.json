@@ -1,0 +1,1262 @@
+{
+ "act_id": "AC_CEN_3_46_00011_A2023-32_1697800640677",
+ "act_number": "32",
+ "act_year": "2023",
+ "commencement_source_text": "9-10-2023",
+ "enactment_date": "2023-09-14",
+ "key": "mediation-act-2023",
+ "legislative_history_html": "Legislative History: \nThe Mediation Act, 2023 \n\nSource: Official Record of Parliament, India Code, and Ministry of Law and Justice \n\nAct Title- The Mediation Act, 2023 \nAct Number - Act No. 32 of 2023 \nAct ID (India Code) - 202332 \n Presidential Assent date - September 14, 2023.\n Enforcement Date - October 09, 2023 \nNodal Ministry - Ministry of Law and Justice \n\nPrecedent & Historical Rationale\n\n●\tFirst Standalone Mediation Framework: Replaces fragmented provisions scattered across statutes like Section 89 of the Code of Civil Procedure, 1908, establishing India's first comprehensive standalone law to encourage, govern, and enforce civil and commercial mediation.\n●\tEstablishment of MCI & Statutory Enforceability: Creates the Mediation Council of India (MCI) to regulate mediation service providers and institutes, while granting Mediated Settlement Agreements (MSAs) the same legal status and enforceability as a civil court decree.\n \nParliamentary Trajectory & Enactment\n●\tFormulation: Introduced by the Ministry of Law and Justice to promote institutional mediation, reduce judicial pendency across Indian courts, and strengthen India's position as a hub for international and domestic alternative dispute resolution.\n●\tParliamentary Passage: Introduced in the Rajya Sabha on December 20, 2021; referred to the Parliamentary Standing Committee on Personnel, Public Grievances, Law and Justice; passed by the Rajya Sabha on August 1, 2023; and passed by the Lok Sabha on August 7, 2023.\n●\tPresidential Assent: Received the assent of the President of India on September 14, 2023.\n●\tEnforcement: Enforced on October 09, 2023.",
+ "ministry": "Ministry of Law and Justice",
+ "provisions": [
+  {
+   "number": "1",
+   "order": 1,
+   "repealed_flag": "false",
+   "sha256": "0707e46c2231deca3df3b06d8c8292b90fb7d3f4aefec190d868ef879b55bd1e",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. 9th day of October, 2023, <i>vide</i> notification No. S.O. 4384(E), for Ss.1, 3, 26, Ss.31 to 38 (both inclusive), Ss. 45 to 47 (both inclusive), Ss. 50 to 54 (both inclusive), and Ss.56 to 57 (both inclusive), dated 9th October, 2023 <i>see</i> Gazette of India, Extraordinary, Part II, sec. 3(ii).<br/>"
+    ],
+    "dc.identifier.section_id": [
+     "80942"
+    ],
+    "dc.identifier.section_number": [
+     "1"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) This Act may be called the Mediation Act, 2023.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) It shall extend to the whole of India.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) It shall come into force on such date<sup>1</sup> as the Central Government may, by notification, appoint and different dates may be appointed for different provisions of this Act and any reference in any such provision to the commencement of this Act shall be construed as a reference to the coming into force of that provision.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544330",
+   "source_uuid": "d05c90e6-fce5-4bbd-9f3a-282c5ead86f4",
+   "text": "(1) This Act may be called the Mediation Act, 2023.\n(2) It shall extend to the whole of India.\n(3) It shall come into force on such date1 as the Central Government may, by notification, appoint and different dates may be appointed for different provisions of this Act and any reference in any such provision to the commencement of this Act shall be construed as a reference to the coming into force of that provision.",
+   "title": "Short title, extent and commencement."
+  },
+  {
+   "number": "2",
+   "order": 2,
+   "repealed_flag": "false",
+   "sha256": "19a4c9fc310f6304ce6aac1ef79e8ccf8a3f0be552b70fa9cf9cf44146a87a1c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80943"
+    ],
+    "dc.identifier.section_number": [
+     "2"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>This Act shall apply where mediation is conducted in India, and--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) all or both parties habitually reside in or are incorporated in or have their place of business in India; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) the mediation agreement provides that any dispute shall be resolved in accordance with the provisions of this Act; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) there is an international mediation; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iv) wherein one of the parties to the dispute is the Central Government or a State Government or agencies, public bodies, corporations and local bodies, including entities controlled or owned by such Government and where the matter pertains to a commercial dispute; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (v) to any other kind of dispute if deemed appropriate and notified by the Central Government or a State Government from time to time, for resolution through mediation under this Act, wherein such Governments, or agencies, public bodies, corporations and local bodies including entities controlled or owned by them, is a party.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544331",
+   "source_uuid": "2bb0b874-e708-4b90-b285-adc0dd8720fa",
+   "text": "This Act shall apply where mediation is conducted in India, and--\n(i) all or both parties habitually reside in or are incorporated in or have their place of business in India; or\n(ii) the mediation agreement provides that any dispute shall be resolved in accordance with the provisions of this Act; or\n(iii) there is an international mediation; or\n(iv) wherein one of the parties to the dispute is the Central Government or a State Government or agencies, public bodies, corporations and local bodies, including entities controlled or owned by such Government and where the matter pertains to a commercial dispute; or\n(v) to any other kind of dispute if deemed appropriate and notified by the Central Government or a State Government from time to time, for resolution through mediation under this Act, wherein such Governments, or agencies, public bodies, corporations and local bodies including entities controlled or owned by them, is a party.",
+   "title": "Application."
+  },
+  {
+   "number": "3",
+   "order": 3,
+   "repealed_flag": "false",
+   "sha256": "3d87334427aded6fe3f6fec7cf629b03699b63b5e251b66f715ecaa6852ebcfa",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80944"
+    ],
+    "dc.identifier.section_number": [
+     "3"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>In this Act, unless the context otherwise requires, --<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) &quot;commercial dispute&quot; means a dispute defined in clause (c) of sub-section (1) of section 2 of the Commercial Courts Act, 2015 (4 of 2016);<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) &quot;community mediator&quot; means a mediator for the purposes of conduct of community mediation under Chapter X;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) &quot;Council&quot; means the Mediation Council of India established under section 31;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) &quot;court&quot; means the competent court in India having pecuniary and territorial jurisdiction and having jurisdiction to decide the disputes forming the subject matter of mediation, if the same had been the subject matter of a suit or proceeding;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) &quot;court-annexed mediation&quot; means mediation including pre-litigation mediation conducted at the mediation centres established by any court or tribunal;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) &quot;institutional mediation&quot; means mediation conducted under the aegis of a mediation service provider;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (g) &quot;international mediation&quot; means mediation undertaken under this Act and relates to a commercial dispute arising out of a legal relationship, contractual or otherwise, under any law for the time being in force in India, and where at least one of the parties, is.--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) an individual who is a national of, or habitually resides in, any country other than India; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) a body corporate including a Limited Liability Partnership of any nature, with its place of business outside India; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) an association or body of individuals whose place of business is outside India; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iv) the Government of a foreign country;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (h) &quot;mediation&quot; includes a process, whether referred to by the expression mediation, pre-litigation mediation, online mediation, community mediation, conciliation or an expression of similar import, whereby parties attempt to reach an amicable settlement of their dispute with the assistance of a third person referred to as mediator, who does not have the authority to impose a settlement upon the parties to the dispute;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) &quot;mediator&quot; means a person who is appointed to be a mediator, by the parties or by a mediation service provider, to undertake mediation, and includes a person registered as mediator with the Council.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <i>Explanation.--</i>Where more than one mediator is appointed for a mediation, reference to a mediator under this Act shall be a reference to all the mediators;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (j) &quot;mediation agreement&quot; means a mediation agreement referred to in sub-section (1) of section 4;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (k) &quot;mediation communication&quot; means communication made, whether in electronic form or otherwise, through--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) anything said or done;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) any document; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) any information provided,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> for the purposes of, or in relation to, or in the course of mediation, and includes a mediation agreement or a mediated settlement agreement;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (l) &quot;mediation institute&quot; means a body or organisation that provides training, continuous education and certification of mediators and carries out such other functions under this Act;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (m) &quot;mediation service provider&quot; means a mediation service provider referred to in sub-section (1) of section 40;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (n) &quot;mediated settlement agreement&quot; means mediated settlement agreement referred to in sub-section (1) of section 19;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (o) &quot;Member&quot; means a Full-Time or Part-Time Member of the Council and includes the Chairperson;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (p) &quot;notification&quot; means notification published in the Official Gazette and the expression &quot;notified&quot; with its cognate meanings and grammatical variations shall be construed accordingly;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (q) &quot;online mediation&quot; means online mediation referred to in section 30;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (r) &quot;participants&quot; means persons other than the parties who participate in the mediation and includes advisers, advocates, consultants and any technical experts and observers;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (s) &quot;party&quot; means a party to a mediation agreement or mediation proceeding whose agreement or consent is necessary to resolve the dispute and includes their successors;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (t) &quot;place of business&quot; includes--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) a place from where the business is ordinarily carried on, and includes a warehouse, a godown or any other place where a party stores it's goods, supplies or receives goods or services or both; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) a place where a party maintains its books of account; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) a place where a party is engaged in business through an agent, by whatever name called;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (u) &quot;pre-litigation mediation&quot; means a process of undertaking mediation, as provided under section 5, for settlement of disputes prior to the filing of a suit or proceeding of civil or commercial nature in respect thereof, before a court or notified tribunal under sub-section (2) of section 5;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (v) &quot;prescribed&quot; means prescribed by rules made by the Central Government under this Act;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (w) &quot;Schedule&quot; means the Schedule annexed to this Act;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (x) &quot;secure electronic signature&quot; with reference to online mediation means, electronic signatures referred to in section 15 of the Information Technology Act, 2000 (21 of 2000); and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (y) &quot;specified&quot; means specified by regulations made by the Council under this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544332",
+   "source_uuid": "c43b2511-2c7e-4d36-9c51-afee948335cc",
+   "text": "In this Act, unless the context otherwise requires, --\n(a) \"commercial dispute\" means a dispute defined in clause (c) of sub-section (1) of section 2 of the Commercial Courts Act, 2015 (4 of 2016);\n(b) \"community mediator\" means a mediator for the purposes of conduct of community mediation under Chapter X;\n(c) \"Council\" means the Mediation Council of India established under section 31;\n(d) \"court\" means the competent court in India having pecuniary and territorial jurisdiction and having jurisdiction to decide the disputes forming the subject matter of mediation, if the same had been the subject matter of a suit or proceeding;\n(e) \"court-annexed mediation\" means mediation including pre-litigation mediation conducted at the mediation centres established by any court or tribunal;\n(f) \"institutional mediation\" means mediation conducted under the aegis of a mediation service provider;\n(g) \"international mediation\" means mediation undertaken under this Act and relates to a commercial dispute arising out of a legal relationship, contractual or otherwise, under any law for the time being in force in India, and where at least one of the parties, is.--\n(i) an individual who is a national of, or habitually resides in, any country other than India; or\n(ii) a body corporate including a Limited Liability Partnership of any nature, with its place of business outside India; or\n(iii) an association or body of individuals whose place of business is outside India; or\n(iv) the Government of a foreign country;\n(h) \"mediation\" includes a process, whether referred to by the expression mediation, pre-litigation mediation, online mediation, community mediation, conciliation or an expression of similar import, whereby parties attempt to reach an amicable settlement of their dispute with the assistance of a third person referred to as mediator, who does not have the authority to impose a settlement upon the parties to the dispute;\n(i) \"mediator\" means a person who is appointed to be a mediator, by the parties or by a mediation service provider, to undertake mediation, and includes a person registered as mediator with the Council.\nExplanation.--Where more than one mediator is appointed for a mediation, reference to a mediator under this Act shall be a reference to all the mediators;\n(j) \"mediation agreement\" means a mediation agreement referred to in sub-section (1) of section 4;\n(k) \"mediation communication\" means communication made, whether in electronic form or otherwise, through--\n(i) anything said or done;\n(ii) any document; or\n(iii) any information provided,\nfor the purposes of, or in relation to, or in the course of mediation, and includes a mediation agreement or a mediated settlement agreement;\n(l) \"mediation institute\" means a body or organisation that provides training, continuous education and certification of mediators and carries out such other functions under this Act;\n(m) \"mediation service provider\" means a mediation service provider referred to in sub-section (1) of section 40;\n(n) \"mediated settlement agreement\" means mediated settlement agreement referred to in sub-section (1) of section 19;\n(o) \"Member\" means a Full-Time or Part-Time Member of the Council and includes the Chairperson;\n(p) \"notification\" means notification published in the Official Gazette and the expression \"notified\" with its cognate meanings and grammatical variations shall be construed accordingly;\n(q) \"online mediation\" means online mediation referred to in section 30;\n(r) \"participants\" means persons other than the parties who participate in the mediation and includes advisers, advocates, consultants and any technical experts and observers;\n(s) \"party\" means a party to a mediation agreement or mediation proceeding whose agreement or consent is necessary to resolve the dispute and includes their successors;\n(t) \"place of business\" includes--\n(a) a place from where the business is ordinarily carried on, and includes a warehouse, a godown or any other place where a party stores it's goods, supplies or receives goods or services or both; or\n(b) a place where a party maintains its books of account; or\n(c) a place where a party is engaged in business through an agent, by whatever name called;\n(u) \"pre-litigation mediation\" means a process of undertaking mediation, as provided under section 5, for settlement of disputes prior to the filing of a suit or proceeding of civil or commercial nature in respect thereof, before a court or notified tribunal under sub-section (2) of section 5;\n(v) \"prescribed\" means prescribed by rules made by the Central Government under this Act;\n(w) \"Schedule\" means the Schedule annexed to this Act;\n(x) \"secure electronic signature\" with reference to online mediation means, electronic signatures referred to in section 15 of the Information Technology Act, 2000 (21 of 2000); and\n(y) \"specified\" means specified by regulations made by the Council under this Act.",
+   "title": "Definitions."
+  },
+  {
+   "number": "4",
+   "order": 4,
+   "repealed_flag": "false",
+   "sha256": "27acc3bd1679773a854b7ef84d4f899c6bb9b3518be1205c2fcb1757004a12fd",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80945"
+    ],
+    "dc.identifier.section_number": [
+     "4"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) A mediation agreement shall be in writing, by or between parties and anyone claiming through them, to submit to mediation all or certain disputes which have arisen or which may arise between the parties.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) A mediation agreement may be in the form of a mediation clause in a contract or in the form of a separate agreement.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) A mediation agreement is in writing, if it is contained in or recorded as--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) any document signed by the parties;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) an exchange of communications or letters including through electronic form as provided under the Information Technology Act, 2000 (21 of 2000);<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) any pleadings in a suit or any other proceedings in which existence of mediation agreement is alleged by one party and not denied by the other.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) A reference in any agreement containing a mediation clause shall constitute a mediation agreement if the agreement is in writing and the reference is such as to make the mediation clause as part of the agreement.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (5) The parties may agree to submit to mediation any dispute arising between them under an agreement, whether entered prior to arising of the dispute or subsequent thereto.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (6) A mediation agreement in case of international mediation shall refer to an agreement for resolution in matters of commercial disputes referred to in clause (a) of section 3.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544333",
+   "source_uuid": "17b2b480-f8b5-4b3e-94dd-036a90645432",
+   "text": "(1) A mediation agreement shall be in writing, by or between parties and anyone claiming through them, to submit to mediation all or certain disputes which have arisen or which may arise between the parties.\n(2) A mediation agreement may be in the form of a mediation clause in a contract or in the form of a separate agreement.\n(3) A mediation agreement is in writing, if it is contained in or recorded as--\n(a) any document signed by the parties;\n(b) an exchange of communications or letters including through electronic form as provided under the Information Technology Act, 2000 (21 of 2000);\n(c) any pleadings in a suit or any other proceedings in which existence of mediation agreement is alleged by one party and not denied by the other.\n(4) A reference in any agreement containing a mediation clause shall constitute a mediation agreement if the agreement is in writing and the reference is such as to make the mediation clause as part of the agreement.\n(5) The parties may agree to submit to mediation any dispute arising between them under an agreement, whether entered prior to arising of the dispute or subsequent thereto.\n(6) A mediation agreement in case of international mediation shall refer to an agreement for resolution in matters of commercial disputes referred to in clause (a) of section 3.",
+   "title": "Mediation agreement."
+  },
+  {
+   "number": "5",
+   "order": 5,
+   "repealed_flag": "false",
+   "sha256": "2a72a5bb4c42f057a1f5d5edfe7e98b458621308be73b7ddb890126db7dd7635",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80946"
+    ],
+    "dc.identifier.section_number": [
+     "5"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Subject to other provisions of this Act, whether any mediation agreement exists or not, the parties before filing any suit or proceedings of civil or commercial nature in any court, may voluntarily and with mutual consent take steps to settle the disputes by pre-litigation mediation in accordance with the provisions of this Act:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that pre-litigation mediation in matters of commercial disputes of Specified Value shall be undertaken in accordance with the provisions of section 12A of the Commercial Courts Act, 2015 (4 of 2016), and the rules made thereunder.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The provisions of sub-section (1) shall be applicable to the tribunals notified by the Central Government or a State Government, as the case may be.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) For the purposes of sub-sections (1) and (2), unless otherwise agreed upon by the parties, a mediator,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) registered with the Council; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) empanelled by a court-annexed mediation centre; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) empanelled by an Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987); or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iv) empanelled by a mediation service provider recognised under this Act, shall conduct pre-litigation mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) For conducting pre-litigation mediation under clauses (ii) and (iii) of sub-section (3), a party may request any person designated for this purpose by the High Courts, or an Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987), as the case may be.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (5) The court-annexed mediation centre and an Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987), shall maintain a panel of mediators for the purposes of pre-litigation mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (6) Notwithstanding anything contained in sub-sections (1) and (2) and the Motor Vehicles Act, 1988 (59 of 1988), when an application for compensation arising out of an accident is made before the Claims Tribunal, if the settlement as provided for in section 149 of that Act is not arrived at between the parties, the Claims Tribunal shall refer the parties for mediation to a mediator or mediation service provider under this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (7) Where the parties arrive at a settlement agreement under sub-section (6), it shall be placed before the Claims Tribunal for its consideration.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (8) If the parties do not reach to settlement agreement under sub-section (6), a non-settlement report prepared by the mediator shall be forwarded to the Claims Tribunal, which has referred the matter for mediation, for adjudication.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544334",
+   "source_uuid": "e2059e5c-33b1-4fc2-b67a-0683c447cce9",
+   "text": "(1) Subject to other provisions of this Act, whether any mediation agreement exists or not, the parties before filing any suit or proceedings of civil or commercial nature in any court, may voluntarily and with mutual consent take steps to settle the disputes by pre-litigation mediation in accordance with the provisions of this Act:\nProvided that pre-litigation mediation in matters of commercial disputes of Specified Value shall be undertaken in accordance with the provisions of section 12A of the Commercial Courts Act, 2015 (4 of 2016), and the rules made thereunder.\n(2) The provisions of sub-section (1) shall be applicable to the tribunals notified by the Central Government or a State Government, as the case may be.\n(3) For the purposes of sub-sections (1) and (2), unless otherwise agreed upon by the parties, a mediator,--\n(i) registered with the Council; or\n(ii) empanelled by a court-annexed mediation centre; or\n(iii) empanelled by an Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987); or\n(iv) empanelled by a mediation service provider recognised under this Act, shall conduct pre-litigation mediation.\n(4) For conducting pre-litigation mediation under clauses (ii) and (iii) of sub-section (3), a party may request any person designated for this purpose by the High Courts, or an Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987), as the case may be.\n(5) The court-annexed mediation centre and an Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987), shall maintain a panel of mediators for the purposes of pre-litigation mediation.\n(6) Notwithstanding anything contained in sub-sections (1) and (2) and the Motor Vehicles Act, 1988 (59 of 1988), when an application for compensation arising out of an accident is made before the Claims Tribunal, if the settlement as provided for in section 149 of that Act is not arrived at between the parties, the Claims Tribunal shall refer the parties for mediation to a mediator or mediation service provider under this Act.\n(7) Where the parties arrive at a settlement agreement under sub-section (6), it shall be placed before the Claims Tribunal for its consideration.\n(8) If the parties do not reach to settlement agreement under sub-section (6), a non-settlement report prepared by the mediator shall be forwarded to the Claims Tribunal, which has referred the matter for mediation, for adjudication.",
+   "title": "Pre-litigation mediation."
+  },
+  {
+   "number": "6",
+   "order": 6,
+   "repealed_flag": "false",
+   "sha256": "a8bdcfd6a0c10ce5dcf4709a60940cf14da9cd61029340430dad52c1da5d5e60",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80947"
+    ],
+    "dc.identifier.section_number": [
+     "6"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) A mediation under this Act shall not be conducted for resolution of any dispute or matter contained in the indicative list under the First Schedule:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that nothing contained herein shall prevent any court, if deemed appropriate, from referring any dispute relating to compoundable offences including the matrimonial offences which are compoundable and pending between the parties, to mediation:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided further that the outcome of such mediation shall not be deemed to be a judgment or decree of court referred to in sub-section (2) of section 27, and shall be further considered by the court in accordance with the law for the time being in force.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) If the Central Government is satisfied that it is necessary or expedient so to do, it may, by notification, amend the First Schedule.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544335",
+   "source_uuid": "dcf52786-c6b3-4e9d-9c50-d14aad3645eb",
+   "text": "(1) A mediation under this Act shall not be conducted for resolution of any dispute or matter contained in the indicative list under the First Schedule:\nProvided that nothing contained herein shall prevent any court, if deemed appropriate, from referring any dispute relating to compoundable offences including the matrimonial offences which are compoundable and pending between the parties, to mediation:\nProvided further that the outcome of such mediation shall not be deemed to be a judgment or decree of court referred to in sub-section (2) of section 27, and shall be further considered by the court in accordance with the law for the time being in force.\n(2) If the Central Government is satisfied that it is necessary or expedient so to do, it may, by notification, amend the First Schedule.",
+   "title": "Disputes or matters not fit for mediation."
+  },
+  {
+   "number": "7",
+   "order": 7,
+   "repealed_flag": "false",
+   "sha256": "f6a704800c3b7ae194c147f0efcb01f4431e040862d58f8bc735b2ff4c33c3ca",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80948"
+    ],
+    "dc.identifier.section_number": [
+     "7"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Notwithstanding the nonsettlement of dispute under sub-section (1) of section 5, the court or tribunal may, at any stage of proceeding, refer the parties to undertake mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) If the court or tribunal refers the parties to undertake mediation, it may pass suitable interim order to protect the interest of any party if deemed appropriate.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The parties shall not be under obligation to come to a settlement in the mediation pursuant to a reference under sub-section (1).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544336",
+   "source_uuid": "362dacb4-241d-40e4-acd1-efff2423692a",
+   "text": "(1) Notwithstanding the nonsettlement of dispute under sub-section (1) of section 5, the court or tribunal may, at any stage of proceeding, refer the parties to undertake mediation.\n(2) If the court or tribunal refers the parties to undertake mediation, it may pass suitable interim order to protect the interest of any party if deemed appropriate.\n(3) The parties shall not be under obligation to come to a settlement in the mediation pursuant to a reference under sub-section (1).",
+   "title": "Power of court or tribunal to refer parties to mediation."
+  },
+  {
+   "number": "8",
+   "order": 8,
+   "repealed_flag": "false",
+   "sha256": "538738e453f376c234e119539f1e091c568870553df5f5b59890b73c28ad21c7",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80949"
+    ],
+    "dc.identifier.section_number": [
+     "8"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Unless otherwise agreed upon by the parties, a person of any nationality may be appointed as a mediator:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that mediator of any foreign nationality shall possess such qualification, experience and accreditation as may be specified.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The parties shall be free to agree upon the name of mediator and the procedure for their appointment.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) If the parties do not reach any agreement on a matter referred to in sub-section (2), then the party seeking initiation of mediation shall make an application to a mediation service provider for the appointment of a mediator.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) Upon receiving an application under sub-section (3), the mediation service provider shall, within a period of seven days, appoint, --<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) the mediator as agreed by the parties; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) in case the parties are unable to reach agreement as to the appointment of mediator or mediator agreed by them refuses to act as mediator, a mediator from the panel maintained by it, with his consent.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (5) The person appointed under clause (i) of sub-section (4) shall communicate his willingness or otherwise within a period of seven days from the date of receipt of communication of such appointment.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544337",
+   "source_uuid": "198df8ca-76b0-4294-a93c-162544ecdafd",
+   "text": "(1) Unless otherwise agreed upon by the parties, a person of any nationality may be appointed as a mediator:\nProvided that mediator of any foreign nationality shall possess such qualification, experience and accreditation as may be specified.\n(2) The parties shall be free to agree upon the name of mediator and the procedure for their appointment.\n(3) If the parties do not reach any agreement on a matter referred to in sub-section (2), then the party seeking initiation of mediation shall make an application to a mediation service provider for the appointment of a mediator.\n(4) Upon receiving an application under sub-section (3), the mediation service provider shall, within a period of seven days, appoint, --\n(i) the mediator as agreed by the parties; or\n(ii) in case the parties are unable to reach agreement as to the appointment of mediator or mediator agreed by them refuses to act as mediator, a mediator from the panel maintained by it, with his consent.\n(5) The person appointed under clause (i) of sub-section (4) shall communicate his willingness or otherwise within a period of seven days from the date of receipt of communication of such appointment.",
+   "title": "Appointment of mediators."
+  },
+  {
+   "number": "9",
+   "order": 9,
+   "repealed_flag": "false",
+   "sha256": "0340e91985315412c5e74c2045e53b369b563e90443a5dc86801f81fd3efcb2b",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80950"
+    ],
+    "dc.identifier.section_number": [
+     "9"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The mediation service provider shall, while appointing any person from the panel of mediators maintained by it, consider his suitability and the preference of the parties for resolving the dispute.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544339",
+   "source_uuid": "542ddb1f-d475-4122-9b3b-087056dca464",
+   "text": "The mediation service provider shall, while appointing any person from the panel of mediators maintained by it, consider his suitability and the preference of the parties for resolving the dispute.",
+   "title": "Preference of parties."
+  },
+  {
+   "number": "10",
+   "order": 10,
+   "repealed_flag": "false",
+   "sha256": "649af3c14501b0349633f83d96478a66585a796f21ee8bdac77ae9545f3be1f0",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80951"
+    ],
+    "dc.identifier.section_number": [
+     "10"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The person appointed as a mediator shall, prior to the conduct of mediation, disclose in writing to the parties regarding any circumstance or potential circumstance, personal, professional, financial, or otherwise, that may constitute any conflict of interest or that is likely to give rise to justifiable doubts as to his independence or impartiality as a mediator.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) During the mediation, the mediator shall, without delay, disclose to the parties in writing any conflict of interest, referred to in sub-section (1), that has newly arisen or has come to his knowledge.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) Upon disclosure under sub-section (1) or sub-section (2), the parties shall have the option to waive any objection if all of them express in writing, which shall be construed as the consent of parties.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) Upon disclosure under sub-section (1) or sub-section (2), if either party desires to replace the mediator, then, in case of--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) institutional mediation, such party shall apply to the mediation service provider for termination of the mandate of mediator;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) mediation other than institutional mediation, such party shall terminate the mandate of mediator.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544340",
+   "source_uuid": "e975bb0e-0732-4320-851e-6af957cbd993",
+   "text": "(1) The person appointed as a mediator shall, prior to the conduct of mediation, disclose in writing to the parties regarding any circumstance or potential circumstance, personal, professional, financial, or otherwise, that may constitute any conflict of interest or that is likely to give rise to justifiable doubts as to his independence or impartiality as a mediator.\n(2) During the mediation, the mediator shall, without delay, disclose to the parties in writing any conflict of interest, referred to in sub-section (1), that has newly arisen or has come to his knowledge.\n(3) Upon disclosure under sub-section (1) or sub-section (2), the parties shall have the option to waive any objection if all of them express in writing, which shall be construed as the consent of parties.\n(4) Upon disclosure under sub-section (1) or sub-section (2), if either party desires to replace the mediator, then, in case of--\n(i) institutional mediation, such party shall apply to the mediation service provider for termination of the mandate of mediator;\n(ii) mediation other than institutional mediation, such party shall terminate the mandate of mediator.",
+   "title": "Conflict of interest and disclosure."
+  },
+  {
+   "number": "11",
+   "order": 11,
+   "repealed_flag": "false",
+   "sha256": "fd438bf1116699fb315bcac1eebfb5172bbb44f7493df7eba42392f397843752",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80952"
+    ],
+    "dc.identifier.section_number": [
+     "11"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A mediation service provider may terminate the mandate of a mediator upon--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) the receipt of application from a party under clause (i) of sub-section (4) of section 10; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) the receipt of information about the mediator being involved in a matter of conflict of interest from participants or any other person; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) his withdrawal from mediation for any reason:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that termination under clause (ii) shall be effected if, after giving a hearing to the mediator, mediation service provider finds that there is justifiable doubt as to the independence or impartiality of the mediator and that the same has been brought to the notice of parties and that either party desires to replace the mediator.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544341",
+   "source_uuid": "ce3d4183-4442-4689-a541-4d2a29d4658b",
+   "text": "A mediation service provider may terminate the mandate of a mediator upon--\n(i) the receipt of application from a party under clause (i) of sub-section (4) of section 10; or\n(ii) the receipt of information about the mediator being involved in a matter of conflict of interest from participants or any other person; or\n(iii) his withdrawal from mediation for any reason:\nProvided that termination under clause (ii) shall be effected if, after giving a hearing to the mediator, mediation service provider finds that there is justifiable doubt as to the independence or impartiality of the mediator and that the same has been brought to the notice of parties and that either party desires to replace the mediator.",
+   "title": "Termination of mandate of mediator."
+  },
+  {
+   "number": "12",
+   "order": 12,
+   "repealed_flag": "false",
+   "sha256": "7317b007b2aa5c78b76356b338ac1b9a33da0c9409f208a276716093a41cc5ef",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80953"
+    ],
+    "dc.identifier.section_number": [
+     "12"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Upon termination of the mandate of mediator--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) in case of mediation other than institutional mediation under clause (ii) of sub-section (4) of section 10, the parties may, appoint another mediator within a period of seven days from such termination; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) under section 11, the mediation service provider shall appoint another mediator from the panel maintained by it within a period of seven days from such termination.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544342",
+   "source_uuid": "a529ea17-56ae-41ad-8d1a-443f9cbfca13",
+   "text": "Upon termination of the mandate of mediator--\n(i) in case of mediation other than institutional mediation under clause (ii) of sub-section (4) of section 10, the parties may, appoint another mediator within a period of seven days from such termination; and\n(ii) under section 11, the mediation service provider shall appoint another mediator from the panel maintained by it within a period of seven days from such termination.",
+   "title": "Replacement of mediator."
+  },
+  {
+   "number": "13",
+   "order": 13,
+   "repealed_flag": "false",
+   "sha256": "b592323792e95a8a8939a8a42bada1c912367b7330db52bae6f1f8b9865cc027",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80954"
+    ],
+    "dc.identifier.section_number": [
+     "13"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Every mediation under this Act shall be undertaken within the territorial jurisdiction of the court or tribunal of competent jurisdiction to decide the subject matter of dispute:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that on the mutual consent of the parties, mediation may be conducted at any place outside the territorial jurisdiction of the court or tribunal, or by way of online mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <i>Explanation.--</i> For the removal of doubts, it is clarified that where the parties agree to conduct the mediation at any place outside the territorial jurisdiction or online, for the purpose of enforcement, challenge and registration of the mediated settlement agreement, the same shall be deemed to have been undertaken within the territorial jurisdiction of the court or tribunal of competent jurisdiction.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544343",
+   "source_uuid": "5d7eedb7-3058-465f-9c55-bc37a051a405",
+   "text": "Every mediation under this Act shall be undertaken within the territorial jurisdiction of the court or tribunal of competent jurisdiction to decide the subject matter of dispute:\nProvided that on the mutual consent of the parties, mediation may be conducted at any place outside the territorial jurisdiction of the court or tribunal, or by way of online mediation.\nExplanation.-- For the removal of doubts, it is clarified that where the parties agree to conduct the mediation at any place outside the territorial jurisdiction or online, for the purpose of enforcement, challenge and registration of the mediated settlement agreement, the same shall be deemed to have been undertaken within the territorial jurisdiction of the court or tribunal of competent jurisdiction.",
+   "title": "Territorial jurisdiction to undertake mediation."
+  },
+  {
+   "number": "14",
+   "order": 14,
+   "repealed_flag": "false",
+   "sha256": "3ad7ff163acd102245993fd0f5b02260e56dd3bb22981925227dac6cab9c31e5",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80955"
+    ],
+    "dc.identifier.section_number": [
+     "14"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The mediation proceedings with respect to a particular dispute shall be deemed to have commenced--- <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) where there is an existing agreement between the parties to settle the dispute through mediation, the date on which a party or parties receives notice from the party initiating the mediation, to refer such dispute to mediation; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) in other cases--- <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) where the parties have agreed to appoint a mediator of their choice for mediation and settlement of disputes between them on the date the mediator provides his consent to appointment; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) where one of the parties applies to a mediation service provider for settlement of disputes through mediation, the date of appointment of a mediator.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544344",
+   "source_uuid": "f398d250-45d2-480a-8e94-868e8d04b78d",
+   "text": "The mediation proceedings with respect to a particular dispute shall be deemed to have commenced---\n(a) where there is an existing agreement between the parties to settle the dispute through mediation, the date on which a party or parties receives notice from the party initiating the mediation, to refer such dispute to mediation; or\n(b) in other cases---\n(i) where the parties have agreed to appoint a mediator of their choice for mediation and settlement of disputes between them on the date the mediator provides his consent to appointment; or\n(ii) where one of the parties applies to a mediation service provider for settlement of disputes through mediation, the date of appointment of a mediator.",
+   "title": "Commencement of mediation."
+  },
+  {
+   "number": "15",
+   "order": 15,
+   "repealed_flag": "false",
+   "sha256": "7de629d112fdb7079decff168b4373c38311982d782dd34bf93f1955ccad2394",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80956"
+    ],
+    "dc.identifier.section_number": [
+     "15"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The mediation process shall be conducted in the manner as may be specified.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The mediator shall assist the parties in an independent, neutral and impartial manner in their attempt to reach an amicable settlement of their dispute.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The mediator shall at all times be guided by the principles of objectivity and fairness and protect the voluntariness, confidentiality and self-determination of the parties, and the standards for professional and ethical conduct as may be specified.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) The mediation process may include the mediator taking such measures as may be considered appropriate, taking into account the circumstances of the case, including meeting with parties or participants, jointly or separately, as frequently as deemed fit by the mediator, both in order to convene the mediation, and during the mediation for the orderly and timely conduct of the process and to maintain its integrity.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (5) The mediator shall not be bound by the Code of Civil Procedure, 1908 (5 of 1908), or the Indian Evidence Act, 1872 (1 of 1872).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (6) The mediator with the consent of the parties shall determine the language or languages to be used in the mediation process <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544345",
+   "source_uuid": "6d946124-856d-4eac-b554-c07d114ec5c1",
+   "text": "(1) The mediation process shall be conducted in the manner as may be specified.\n(2) The mediator shall assist the parties in an independent, neutral and impartial manner in their attempt to reach an amicable settlement of their dispute.\n(3) The mediator shall at all times be guided by the principles of objectivity and fairness and protect the voluntariness, confidentiality and self-determination of the parties, and the standards for professional and ethical conduct as may be specified.\n(4) The mediation process may include the mediator taking such measures as may be considered appropriate, taking into account the circumstances of the case, including meeting with parties or participants, jointly or separately, as frequently as deemed fit by the mediator, both in order to convene the mediation, and during the mediation for the orderly and timely conduct of the process and to maintain its integrity.\n(5) The mediator shall not be bound by the Code of Civil Procedure, 1908 (5 of 1908), or the Indian Evidence Act, 1872 (1 of 1872).\n(6) The mediator with the consent of the parties shall determine the language or languages to be used in the mediation process",
+   "title": "Conduct of mediation."
+  },
+  {
+   "number": "16",
+   "order": 16,
+   "repealed_flag": "false",
+   "sha256": "7b6ac9d350e0de1ffd70f65b04f5a0f4d4cd722238bed2e617e48a43c012120e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80957"
+    ],
+    "dc.identifier.section_number": [
+     "16"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The mediator shall attempt to facilitate voluntary resolution of the dispute by the parties and communicate the view of each party to the other to the extent agreed to by them, assist them in identifying issues, advancing better understanding, clarifying priorities, exploring areas of the responsibility of the parties to take decision regarding their claims.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The parties shall be informed expressly by the mediator that he only facilitates in arriving at a decision to resolve a dispute and that he shall not impose any settlement nor give any assurance that the mediation may result in a settlement.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544346",
+   "source_uuid": "cc99ffdc-827a-4379-8958-d9b116cdfa1c",
+   "text": "(1) The mediator shall attempt to facilitate voluntary resolution of the dispute by the parties and communicate the view of each party to the other to the extent agreed to by them, assist them in identifying issues, advancing better understanding, clarifying priorities, exploring areas of the responsibility of the parties to take decision regarding their claims.\n(2) The parties shall be informed expressly by the mediator that he only facilitates in arriving at a decision to resolve a dispute and that he shall not impose any settlement nor give any assurance that the mediation may result in a settlement.",
+   "title": "Role of mediator."
+  },
+  {
+   "number": "17",
+   "order": 17,
+   "repealed_flag": "false",
+   "sha256": "858b729235457cb4bf8bd7e616ffd1f455d20bb2cd53ceeb81c69c01731c6c3e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80958"
+    ],
+    "dc.identifier.section_number": [
+     "17"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The mediator shall not--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) act as an arbitrator or as a representative or counsel of a party in any arbitral or judicial proceeding in respect of a dispute that is the subject matter of the mediation proceedings;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) be presented by the parties as a witness in any arbitral or judicial proceeding.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544347",
+   "source_uuid": "f6e7a4b0-e460-4011-8ad3-7f20f9ca97f9",
+   "text": "The mediator shall not--\n(a) act as an arbitrator or as a representative or counsel of a party in any arbitral or judicial proceeding in respect of a dispute that is the subject matter of the mediation proceedings;\n(b) be presented by the parties as a witness in any arbitral or judicial proceeding.",
+   "title": "Role of mediator in other proceedings."
+  },
+  {
+   "number": "18",
+   "order": 18,
+   "repealed_flag": "false",
+   "sha256": "b5c219ae1385449f72dd66d7b664b32eb049b977b4b98be9d7a29156e8f1b8e8",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80959"
+    ],
+    "dc.identifier.section_number": [
+     "18"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Notwithstanding anything contained in any other law for the time being in force, mediation under this Act shall be completed within a period of one hundred and twenty days from the date fixed for the first appearance before the mediator.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The period for mediation mentioned under sub-section (1) may be extended for a further period as agreed by the parties, but not exceeding sixty days.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544348",
+   "source_uuid": "ca0fdfbb-e65d-4efb-a873-21728d965d2c",
+   "text": "(1) Notwithstanding anything contained in any other law for the time being in force, mediation under this Act shall be completed within a period of one hundred and twenty days from the date fixed for the first appearance before the mediator.\n(2) The period for mediation mentioned under sub-section (1) may be extended for a further period as agreed by the parties, but not exceeding sixty days.",
+   "title": "Time-limit for completion of mediation."
+  },
+  {
+   "number": "19",
+   "order": 19,
+   "repealed_flag": "false",
+   "sha256": "4e8befcbb333a6862aba66d6183909448a95bedd987bf88702563c278a6e2824",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80960"
+    ],
+    "dc.identifier.section_number": [
+     "19"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) A mediated settlement agreement includes an agreement in writing between some or all of the parties resulting from mediation, settling some or all of the disputes between such parties, and authenticated by the mediator:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that the terms of the mediated settlement agreement may extend beyond the disputes referred to mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <i>Explanation.--</i> A mediated settlement agreement which is void under the Indian Contract Act, 1872 (9 of 1872), shall not be deemed to be lawful settlement agreement within the meaning of mediated settlement agreement.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Where a mediated settlement agreement is reached between the parties with regard to all or some of the disputes, the same shall be reduced in to writing and signed by the parties.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) Subject to the provisions of section 26, the mediated settlement agreement signed,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) in case of institutional mediation, shall be submitted to the mediator, who shall, after authenticating the same, forward it with a covering letter signed by him, to the mediation service provider and also provide a copy to the parties;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) in all other cases, shall be submitted to the mediator who shall, after authenticating the mediated settlement agreement, provide a copy to all the parties.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) The parties, may, at any time during the mediation process, make an agreement with respect to any of the disputes which is the subject matter of mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (5) Any mediated settlement agreement under this section includes a settlement agreement resulting from online mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544350",
+   "source_uuid": "9a64c656-5164-492f-96e2-c95a49db7f0a",
+   "text": "(1) A mediated settlement agreement includes an agreement in writing between some or all of the parties resulting from mediation, settling some or all of the disputes between such parties, and authenticated by the mediator:\nProvided that the terms of the mediated settlement agreement may extend beyond the disputes referred to mediation.\nExplanation.-- A mediated settlement agreement which is void under the Indian Contract Act, 1872 (9 of 1872), shall not be deemed to be lawful settlement agreement within the meaning of mediated settlement agreement.\n(2) Where a mediated settlement agreement is reached between the parties with regard to all or some of the disputes, the same shall be reduced in to writing and signed by the parties.\n(3) Subject to the provisions of section 26, the mediated settlement agreement signed,--\n(i) in case of institutional mediation, shall be submitted to the mediator, who shall, after authenticating the same, forward it with a covering letter signed by him, to the mediation service provider and also provide a copy to the parties;\n(ii) in all other cases, shall be submitted to the mediator who shall, after authenticating the mediated settlement agreement, provide a copy to all the parties.\n(4) The parties, may, at any time during the mediation process, make an agreement with respect to any of the disputes which is the subject matter of mediation.\n(5) Any mediated settlement agreement under this section includes a settlement agreement resulting from online mediation.",
+   "title": "Mediated settlement agreement."
+  },
+  {
+   "number": "20",
+   "order": 20,
+   "repealed_flag": "false",
+   "sha256": "611271861dfb15f544b9aa6f33d210a7d3b5516caf65449101e1bedead0112e4",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80962"
+    ],
+    "dc.identifier.section_number": [
+     "20"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) For the purposes of record, mediated settlement agreement arrived at between the parties, other than those arrived in a court or tribunal referred mediation or award of Lok Adalat or final award of the Permanent Lok Adalat under section 21 or section 22E of the Legal Services Authorities Act, 1987 (39 of 1987), may, at the option of parties, be registered with an Authority constituted under the said Act, or any other body as may be notified by the Central Government, in such manner as may be specified and such Authority or body shall issue a unique registration number to such settlement agreements:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that the mediated settlement agreement under this section may be registered with such Authority or the body situated within the territorial jurisdiction of the court or tribunal of competent jurisdiction to decide the subject matter of dispute.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <i>Explanation.--</i>For the removal of doubts, it is clarified that nothing contained in this sub-section shall affect the rights of parties to enforce the mediated settlement agreement under section 27 or challenge the same under section 28.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The registration referred to in sub-section (1) may be made by the parties or mediation service provider within a period of one hundred and eighty days from the date of receipt of authenticated copy of mediated settlement agreement:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that mediated settlement agreement may be allowed to be registered after the expiry of period of one hundred and eighty days on payment of such fee as may be specified in consultation with the Authority or any other body referred to in sub-section (1).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544351",
+   "source_uuid": "7cc3d257-e4f3-44a2-85a1-3b57837efb37",
+   "text": "(1) For the purposes of record, mediated settlement agreement arrived at between the parties, other than those arrived in a court or tribunal referred mediation or award of Lok Adalat or final award of the Permanent Lok Adalat under section 21 or section 22E of the Legal Services Authorities Act, 1987 (39 of 1987), may, at the option of parties, be registered with an Authority constituted under the said Act, or any other body as may be notified by the Central Government, in such manner as may be specified and such Authority or body shall issue a unique registration number to such settlement agreements:\nProvided that the mediated settlement agreement under this section may be registered with such Authority or the body situated within the territorial jurisdiction of the court or tribunal of competent jurisdiction to decide the subject matter of dispute.\nExplanation.--For the removal of doubts, it is clarified that nothing contained in this sub-section shall affect the rights of parties to enforce the mediated settlement agreement under section 27 or challenge the same under section 28.\n(2) The registration referred to in sub-section (1) may be made by the parties or mediation service provider within a period of one hundred and eighty days from the date of receipt of authenticated copy of mediated settlement agreement:\nProvided that mediated settlement agreement may be allowed to be registered after the expiry of period of one hundred and eighty days on payment of such fee as may be specified in consultation with the Authority or any other body referred to in sub-section (1).",
+   "title": "Registration of mediated settlement agreement."
+  },
+  {
+   "number": "21",
+   "order": 21,
+   "repealed_flag": "false",
+   "sha256": "66b93ebd70aad43d3a6d90b41d0982d5a117e7c6686133c0d5e78924cf48f28e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80963"
+    ],
+    "dc.identifier.section_number": [
+     "21"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to the provisions of section 26, where no agreement is arrived at between the parties, within the time period as provided under section 18, or where, the mediator is of the view that no settlement is possible, he shall, --<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) in the case of institutional mediation, submit a non-settlement report to the mediation service provider in writing;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) in all other cases, prepare a non-settlement report and provide a signed copy to all the parties:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that the report referred to in this section shall not disclose the cause of non- settlement, or any other matter or thing referring to their conduct, during mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544352",
+   "source_uuid": "74faca1a-5a13-4a40-8ce8-99ff4534a40f",
+   "text": "Subject to the provisions of section 26, where no agreement is arrived at between the parties, within the time period as provided under section 18, or where, the mediator is of the view that no settlement is possible, he shall, --\n(i) in the case of institutional mediation, submit a non-settlement report to the mediation service provider in writing;\n(ii) in all other cases, prepare a non-settlement report and provide a signed copy to all the parties:\nProvided that the report referred to in this section shall not disclose the cause of non- settlement, or any other matter or thing referring to their conduct, during mediation.",
+   "title": "Non-settlement report."
+  },
+  {
+   "number": "22",
+   "order": 22,
+   "repealed_flag": "false",
+   "sha256": "8deae6c94fd39c56d8f3188c6c0e40088ff7b912e0252ed0a02d39a8851a0f1f",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80964"
+    ],
+    "dc.identifier.section_number": [
+     "22"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Subject to the other provisions of this Act, the mediator, mediation service provider, the parties and participants in the mediation shall keep confidential all the following matters relating to the mediation proceedings, namely: --<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) acknowledgements, opinions, suggestions, promises, proposals, apologies and admissions made during the mediation;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) acceptance of, or willingness to, accept proposals made or exchanged in the mediation;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) documents prepared solely for the conduct of mediation or in relation thereto;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iv) any other mediation communication.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) No audio or video recording of the mediation proceedings shall be made or maintained by the parties or the participants including the mediator and mediation service provider, whether conducted in person or online to ensure confidentiality of the conduct of mediation proceedings.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) No party to the mediation shall in any proceeding before a court or tribunal including arbitral tribunal, rely on or introduce as evidence any information or communication set forth in clauses (i) to (iv) of sub-section (1), including any information in electronic form, or verbal communication and the court or tribunal including arbitral tribunal shall not take cognizance of such information or evidence.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) The provisions of this section shall not prevent the mediator from compiling or disclosing general information concerning matters that have been subject of mediation, for research, reporting or training purposes, if the information does not expressly or indirectly identify a party or participants or the specific disputes in the mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <i>Explanation.---</i>For the removal of doubts, it is hereby clarified that nothing contained in this section shall apply to the mediated settlement agreement where its disclosure is necessary for the purpose of registration, enforcement and challenge.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544353",
+   "source_uuid": "e3e1db04-2295-4fc4-a1e1-f59dbed690f5",
+   "text": "(1) Subject to the other provisions of this Act, the mediator, mediation service provider, the parties and participants in the mediation shall keep confidential all the following matters relating to the mediation proceedings, namely: --\n(i) acknowledgements, opinions, suggestions, promises, proposals, apologies and admissions made during the mediation;\n(ii) acceptance of, or willingness to, accept proposals made or exchanged in the mediation;\n(iii) documents prepared solely for the conduct of mediation or in relation thereto;\n(iv) any other mediation communication.\n(2) No audio or video recording of the mediation proceedings shall be made or maintained by the parties or the participants including the mediator and mediation service provider, whether conducted in person or online to ensure confidentiality of the conduct of mediation proceedings.\n(3) No party to the mediation shall in any proceeding before a court or tribunal including arbitral tribunal, rely on or introduce as evidence any information or communication set forth in clauses (i) to (iv) of sub-section (1), including any information in electronic form, or verbal communication and the court or tribunal including arbitral tribunal shall not take cognizance of such information or evidence.\n(4) The provisions of this section shall not prevent the mediator from compiling or disclosing general information concerning matters that have been subject of mediation, for research, reporting or training purposes, if the information does not expressly or indirectly identify a party or participants or the specific disputes in the mediation.\nExplanation.---For the removal of doubts, it is hereby clarified that nothing contained in this section shall apply to the mediated settlement agreement where its disclosure is necessary for the purpose of registration, enforcement and challenge.",
+   "title": "Confidentiality."
+  },
+  {
+   "number": "23",
+   "order": 23,
+   "repealed_flag": "false",
+   "sha256": "799f2eaa9b42b043dddb6438bec00752a42b74e89e0da08510a74a054d5e4f31",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80965"
+    ],
+    "dc.identifier.section_number": [
+     "23"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) No mediator or participant in the mediation, including experts and advisers engaged for the purpose of the mediation and persons involved in the administration of the mediation, shall at any time be permitted, or compelled to disclose to any court or tribunal, or in any adjudicatory proceedings, by whatever description, any communication in mediation, or to state the contents or conditions of any document or nature or conduct of parties during mediation including the content of negotiations or offers or counter offers with which they have become acquainted during the mediation:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that nothing in this section and section 22 shall protect from disclosure, information sought or provided to prove or dispute a claim or complaint of professional misconduct of mediator or malpractice based on conduct occurring during the mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) There shall be no privilege or confidentiality that will attach to--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) a threat or statement of a plan to commit an offence punishable under any law for the time being in force;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) information relating to domestic violence or child abuse; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) statements made during a mediation showing a significant imminent threat to public health or safety.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544354",
+   "source_uuid": "e611999f-29bb-4a8f-bf71-36b356905746",
+   "text": "(1) No mediator or participant in the mediation, including experts and advisers engaged for the purpose of the mediation and persons involved in the administration of the mediation, shall at any time be permitted, or compelled to disclose to any court or tribunal, or in any adjudicatory proceedings, by whatever description, any communication in mediation, or to state the contents or conditions of any document or nature or conduct of parties during mediation including the content of negotiations or offers or counter offers with which they have become acquainted during the mediation:\nProvided that nothing in this section and section 22 shall protect from disclosure, information sought or provided to prove or dispute a claim or complaint of professional misconduct of mediator or malpractice based on conduct occurring during the mediation.\n(2) There shall be no privilege or confidentiality that will attach to--\n(a) a threat or statement of a plan to commit an offence punishable under any law for the time being in force;\n(b) information relating to domestic violence or child abuse; and\n(c) statements made during a mediation showing a significant imminent threat to public health or safety.",
+   "title": "Admissibility and privilege against disclosure."
+  },
+  {
+   "number": "24",
+   "order": 24,
+   "repealed_flag": "false",
+   "sha256": "27f67cb2d63b999d9239e400e93d8dd1066b65c9b338f784defae308d4e7004c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80966"
+    ],
+    "dc.identifier.section_number": [
+     "24"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The mediation proceedings under this Act shall be deemed to terminate---<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) on the date of signing and authentication of the mediated settlement agreement; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) on the date of the written declaration of the mediator, after consultation with the parties or otherwise, to the effect that further efforts at mediation are no longer justified; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) on the date of the communication by a party or parties in writing, addressed to the mediator and the other parties to the effect that the party wishes to opt out of mediation;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) on the expiry of time limit under section 18.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544355",
+   "source_uuid": "d8734b1c-d36d-470b-acc0-042065a7c7cb",
+   "text": "The mediation proceedings under this Act shall be deemed to terminate---\n(a) on the date of signing and authentication of the mediated settlement agreement; or\n(b) on the date of the written declaration of the mediator, after consultation with the parties or otherwise, to the effect that further efforts at mediation are no longer justified; or\n(c) on the date of the communication by a party or parties in writing, addressed to the mediator and the other parties to the effect that the party wishes to opt out of mediation;\n(d) on the expiry of time limit under section 18.",
+   "title": "Termination of mediation."
+  },
+  {
+   "number": "25",
+   "order": 25,
+   "repealed_flag": "false",
+   "sha256": "231dc7ff485c7e6e4d53dcdf77f2b5306403e45ac50d273e6b037243ad637de2",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80967"
+    ],
+    "dc.identifier.section_number": [
+     "25"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The cost of mediation, other than community mediation shall be such as may be specified.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Unless otherwise agreed by the parties, all costs of mediation, including the fees of the mediator and the charges of the mediation service provider shall be borne equally by the parties.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544356",
+   "source_uuid": "7f5ae08e-17c2-48d4-98ad-b53b40e6a0f2",
+   "text": "(1) The cost of mediation, other than community mediation shall be such as may be specified.\n(2) Unless otherwise agreed by the parties, all costs of mediation, including the fees of the mediator and the charges of the mediation service provider shall be borne equally by the parties.",
+   "title": "Cost of mediation."
+  },
+  {
+   "number": "26",
+   "order": 26,
+   "repealed_flag": "false",
+   "sha256": "2dfb6385dc0c905cc9b9671dbfe08bd19865c2a41bb6407053730f70afdfa960",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80968"
+    ],
+    "dc.identifier.section_number": [
+     "26"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The provisions of this Act shall not apply to the proceedings conducted by Lok Adalat and Permanent Lok Adalat under the Legal Services Authorities Act, 1987 (39 of 1987).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544357",
+   "source_uuid": "0e502dab-d86e-40f0-a5e2-7f8789316429",
+   "text": "The provisions of this Act shall not apply to the proceedings conducted by Lok Adalat and Permanent Lok Adalat under the Legal Services Authorities Act, 1987 (39 of 1987).",
+   "title": "Proceedings of Lok Adalat and Permanent Lok Adalat not to be affected."
+  },
+  {
+   "number": "27",
+   "order": 27,
+   "repealed_flag": "false",
+   "sha256": "6fc73fa83909d86312bee72089decec2d6630ea69f510abebaec68ce77361f65",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80969"
+    ],
+    "dc.identifier.section_number": [
+     "27"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) A mediated settlement agreement resulting from a mediation signed by the parties and authenticated by the mediator shall be final and binding on the parties and persons claiming under them respectively and enforceable as per the provisions of sub-section (2).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Subject to the provisions of section 28, the mediated settlement agreement shall be enforced in accordance with the provisions of the Code of Civil Procedure, 1908 (5 of 1908), in the same manner as if it were a judgment or decree passed by a court, and may, accordingly, be relied on by any of the parties or persons claiming through them, by way of defence, set off or otherwise in any legal proceeding.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544358",
+   "source_uuid": "8f2e2edd-caca-4e93-a0d3-0bffb5dd406b",
+   "text": "(1) A mediated settlement agreement resulting from a mediation signed by the parties and authenticated by the mediator shall be final and binding on the parties and persons claiming under them respectively and enforceable as per the provisions of sub-section (2).\n(2) Subject to the provisions of section 28, the mediated settlement agreement shall be enforced in accordance with the provisions of the Code of Civil Procedure, 1908 (5 of 1908), in the same manner as if it were a judgment or decree passed by a court, and may, accordingly, be relied on by any of the parties or persons claiming through them, by way of defence, set off or otherwise in any legal proceeding.",
+   "title": "Enforcement of mediated settlement agreement."
+  },
+  {
+   "number": "28",
+   "order": 28,
+   "repealed_flag": "false",
+   "sha256": "73b4a54ef07028beda375290647df759e1651e4779945c5bd12f39e29e176945",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80970"
+    ],
+    "dc.identifier.section_number": [
+     "28"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Notwithstanding anything contained in any other law for the time being in force, in any case in which the mediated settlement agreement is arrived at between the parties and is sought to be challenged by either of the parties, such party may file an application before the court or tribunal of competent jurisdiction.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) A mediated settlement agreement may be challenged only on all or any of the following grounds, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) fraud;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) corruption;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) impersonation;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iv) where the mediation was conducted in disputes or matters not fit for mediation under section 6.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) An application for challenging the mediated settlement agreement shall not be made after ninety days have elapsed from the date on which the party making that application has received the copy of mediated settlement agreement under sub-section (3) of section 19:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that if the court or tribunal, as the case may be, is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of ninety days, it may entertain the application within a further period of ninety days.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544360",
+   "source_uuid": "cd10464f-01b0-4b54-a6e1-87ba858602de",
+   "text": "(1) Notwithstanding anything contained in any other law for the time being in force, in any case in which the mediated settlement agreement is arrived at between the parties and is sought to be challenged by either of the parties, such party may file an application before the court or tribunal of competent jurisdiction.\n(2) A mediated settlement agreement may be challenged only on all or any of the following grounds, namely:--\n(i) fraud;\n(ii) corruption;\n(iii) impersonation;\n(iv) where the mediation was conducted in disputes or matters not fit for mediation under section 6.\n(3) An application for challenging the mediated settlement agreement shall not be made after ninety days have elapsed from the date on which the party making that application has received the copy of mediated settlement agreement under sub-section (3) of section 19:\nProvided that if the court or tribunal, as the case may be, is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of ninety days, it may entertain the application within a further period of ninety days.",
+   "title": "Challenge to mediated settlement agreement."
+  },
+  {
+   "number": "29",
+   "order": 29,
+   "repealed_flag": "false",
+   "sha256": "50e3220710d9a3860abbdcde034af535d43d14ac279964175376557ef31cc657",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80971"
+    ],
+    "dc.identifier.section_number": [
+     "29"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Notwithstanding anything contained in the Limitation Act, 1963 (36 of 1963) or in any other law for the time being in force, in computing the period of limitation fixed for any proceeding relating to disputes in respect of which a mediation has been undertaken under this Act, the period from the date of commencement of mediation under section 14, and up to,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) submission of report under section 21; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) termination of mediation under section 24, shall be excluded.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544361",
+   "source_uuid": "9e53470d-10bf-4a2a-96f5-ec0524829be0",
+   "text": "Notwithstanding anything contained in the Limitation Act, 1963 (36 of 1963) or in any other law for the time being in force, in computing the period of limitation fixed for any proceeding relating to disputes in respect of which a mediation has been undertaken under this Act, the period from the date of commencement of mediation under section 14, and up to,--\n(i) submission of report under section 21; or\n(ii) termination of mediation under section 24, shall be excluded.",
+   "title": "Limitation."
+  },
+  {
+   "number": "30",
+   "order": 30,
+   "repealed_flag": "false",
+   "sha256": "843c5a708f00408c256bb529cf2fc22adb1d63b673e20758f33e7b0a386ab31f",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80972"
+    ],
+    "dc.identifier.section_number": [
+     "30"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Online mediation including pre-litigation mediation may be conducted at any stage of mediation under this Act, with the written consent of the parties including by the use of electronic form or computer networks but not limited to an encrypted electronic mail service, secure chat rooms or conferencing by video or audio mode or both.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The process of online mediation shall be in such manner as may be specified.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The conduct of online mediation shall be in the circumstances, which ensure that the essential elements of integrity of proceedings and confidentiality are maintained at all times and the mediator may take such appropriate steps in this regard as he deems fit.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) Subject to the other provisions of this Act, the mediation communications in the case of online mediation shall, ensure confidentiality of mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544362",
+   "source_uuid": "a539bb5d-55d2-4abd-8958-e025195debc6",
+   "text": "(1) Online mediation including pre-litigation mediation may be conducted at any stage of mediation under this Act, with the written consent of the parties including by the use of electronic form or computer networks but not limited to an encrypted electronic mail service, secure chat rooms or conferencing by video or audio mode or both.\n(2) The process of online mediation shall be in such manner as may be specified.\n(3) The conduct of online mediation shall be in the circumstances, which ensure that the essential elements of integrity of proceedings and confidentiality are maintained at all times and the mediator may take such appropriate steps in this regard as he deems fit.\n(4) Subject to the other provisions of this Act, the mediation communications in the case of online mediation shall, ensure confidentiality of mediation.",
+   "title": "Online mediation."
+  },
+  {
+   "number": "31",
+   "order": 31,
+   "repealed_flag": "false",
+   "sha256": "6eacd5c6d86425d8fd551365c0669f77b7931de81fbd0cb430b22b807417330f",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80973"
+    ],
+    "dc.identifier.section_number": [
+     "31"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The Central Government shall, by notification, establish for the purposes of this Act, a Council to be known as the Mediation Council of India to perform the duties and discharge the functions under this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The Council shall be a body corporate by the name aforesaid, having perpetual succession and a common seal, with power, subject to the provisions of this Act, to acquire, hold and dispose of property, both movable and immovable, and to enter into contract, and shall, by the said name, sue or be sued.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The head office of the Council shall be at Delhi or at such other place as may be notified by the Central Government.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) The Council may, in consultation with the Central Government, establish offices at other places in India and abroad.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544363",
+   "source_uuid": "0d2d6895-82ab-4d23-b3d6-3c402ed3f66d",
+   "text": "(1) The Central Government shall, by notification, establish for the purposes of this Act, a Council to be known as the Mediation Council of India to perform the duties and discharge the functions under this Act.\n(2) The Council shall be a body corporate by the name aforesaid, having perpetual succession and a common seal, with power, subject to the provisions of this Act, to acquire, hold and dispose of property, both movable and immovable, and to enter into contract, and shall, by the said name, sue or be sued.\n(3) The head office of the Council shall be at Delhi or at such other place as may be notified by the Central Government.\n(4) The Council may, in consultation with the Central Government, establish offices at other places in India and abroad.",
+   "title": "Establishment and incorporation of Mediation Council."
+  },
+  {
+   "number": "32",
+   "order": 32,
+   "repealed_flag": "false",
+   "sha256": "45dad94e06e4be1fbdd9acbeb383fe99ad80a266717fe60f482755cfbdf2f8d1",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "1. Subs. by Notification No. S.O. 4506(E), for &quot;Member&quot; (w.e.f. 13-10-2023).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "80974"
+    ],
+    "dc.identifier.section_number": [
+     "32"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The Council shall consist of the following members, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) a person of ability, integrity and standing having adequate knowledge and professional experience or shown capacity in dealing with problems relating to law, alternative dispute resolution preferably mediation, public affairs or administration to be appointed by the Central Government---Chairperson;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) a person having knowledge and experience in law related to mediation or alternative dispute resolution mechanisms, to be appointed by the Central Government---Member;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) an eminent person having experience in research or teaching in the field of mediation and alternative dispute resolution laws, to be appointed by the Central Government---Member;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) Secretary to the Government of India in the Department of Legal Affairs, Ministry of Law and Justice or his representative not below the rank of Joint Secretary---Member, <i>ex officio</i>;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) Secretary to the Government of India in the Department of Expenditure, Ministry of Finance or his representative not below the rank of Joint Secretary---Member, <i>ex officio</i>;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) Chief Executive Officer---Member-Secretary, <i>ex officio</i>; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (g) one representative of a recognised body of commerce and industry, chosen by the Central Government--Part-Time Member.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The Members of the Council, other than ex officio members, shall hold office as such, for a term of four years from the date on which they enter upon their office and shall be eligible for re-appointment:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that no Member other than <i>ex officio</i> Member shall hold office after he has attained the age of seventy years, in the case of Chairperson, and sixty-seven years, in the case of other Members:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided further that if the Chairperson is appointed on Part-Time basis, then, at least one of the Members appointed under clauses (b) or (c) shall be a Full---Time Member.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The salaries, allowances and other terms and conditions of Members other than <i>ex officio</i> Members shall be such as may be prescribed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) The <sup>1</sup>[Part-Time Member] shall be entitled to such travelling and other allowances as may be prescribed. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544364",
+   "source_uuid": "e2f4fa9a-dbc5-4a62-8c33-d3450c2612a3",
+   "text": "(1) The Council shall consist of the following members, namely:--\n(a) a person of ability, integrity and standing having adequate knowledge and professional experience or shown capacity in dealing with problems relating to law, alternative dispute resolution preferably mediation, public affairs or administration to be appointed by the Central Government---Chairperson;\n(b) a person having knowledge and experience in law related to mediation or alternative dispute resolution mechanisms, to be appointed by the Central Government---Member;\n(c) an eminent person having experience in research or teaching in the field of mediation and alternative dispute resolution laws, to be appointed by the Central Government---Member;\n(d) Secretary to the Government of India in the Department of Legal Affairs, Ministry of Law and Justice or his representative not below the rank of Joint Secretary---Member, ex officio;\n(e) Secretary to the Government of India in the Department of Expenditure, Ministry of Finance or his representative not below the rank of Joint Secretary---Member, ex officio;\n(f) Chief Executive Officer---Member-Secretary, ex officio; and\n(g) one representative of a recognised body of commerce and industry, chosen by the Central Government--Part-Time Member.\n(2) The Members of the Council, other than ex officio members, shall hold office as such, for a term of four years from the date on which they enter upon their office and shall be eligible for re-appointment:\nProvided that no Member other than ex officio Member shall hold office after he has attained the age of seventy years, in the case of Chairperson, and sixty-seven years, in the case of other Members:\nProvided further that if the Chairperson is appointed on Part-Time basis, then, at least one of the Members appointed under clauses (b) or (c) shall be a Full---Time Member.\n(3) The salaries, allowances and other terms and conditions of Members other than ex officio Members shall be such as may be prescribed.\n(4) The 1[Part-Time Member] shall be entitled to such travelling and other allowances as may be prescribed.",
+   "title": "Composition of Council."
+  },
+  {
+   "number": "33",
+   "order": 33,
+   "repealed_flag": "false",
+   "sha256": "1d65ea17a997fdda7716aa5e47a7bd7843080c3c9280be29d96fadf2e15d5b72",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80975"
+    ],
+    "dc.identifier.section_number": [
+     "33"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>No act or proceeding of the Council shall be invalid merely by reason of--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) any vacancy or any defect, in the constitution of the Council;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) any defect in the appointment of a person as a Member of the Council; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) any irregularity in the procedure of the Council not affecting the merits of the case.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544365",
+   "source_uuid": "20300e85-cd78-4862-99c8-32a7d547cab4",
+   "text": "No act or proceeding of the Council shall be invalid merely by reason of--\n(a) any vacancy or any defect, in the constitution of the Council;\n(b) any defect in the appointment of a person as a Member of the Council; or\n(c) any irregularity in the procedure of the Council not affecting the merits of the case.",
+   "title": "Vacancies, etc., not to invalidate proceedings of Council."
+  },
+  {
+   "number": "34",
+   "order": 34,
+   "repealed_flag": "false",
+   "sha256": "ed2d565423744c644f204cd4db92a5e4b3df750d97a29fa0422506de1200c75c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80976"
+    ],
+    "dc.identifier.section_number": [
+     "34"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Member may, by notice in writing, under his hand addressed to the Central Government, resign his office:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that the Member shall, unless he is permitted by the Central Government to relinquish his office sooner, continue to hold office until the expiry of three months from the date of receipt of such notice or until a person duly appointed as his successor enters upon his office or until the expiry of his term of office, whichever is earlier.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544366",
+   "source_uuid": "8447aaf9-af1b-4378-814f-09114168f567",
+   "text": "The Member may, by notice in writing, under his hand addressed to the Central Government, resign his office:\nProvided that the Member shall, unless he is permitted by the Central Government to relinquish his office sooner, continue to hold office until the expiry of three months from the date of receipt of such notice or until a person duly appointed as his successor enters upon his office or until the expiry of his term of office, whichever is earlier.",
+   "title": "Resignation."
+  },
+  {
+   "number": "35",
+   "order": 35,
+   "repealed_flag": "false",
+   "sha256": "6885c072de27c69936e76aa10a043d4cded7e14987cc16bbaacd777d19c07f69",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80977"
+    ],
+    "dc.identifier.section_number": [
+     "35"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Central Government may, remove any Member from his office, if he--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) is an undischarged insolvent; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) has engaged at any time, during his term of office, in any paid employment without the permission of the Central Government; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) has been convicted of an offence which, in the opinion of the Central Government, involves moral turpitude; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) has acquired such financial or other interest as is likely to affect prejudicially his functions as a Member; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) has so abused his position as to render his continuance in office prejudicial to the public interest; or <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) has become physically or mentally incapable of acting as a Member:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that where a Member is proposed to be removed on any ground, he shall be informed of charges against him and given an opportunity of being heard in respect of those charges.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544367",
+   "source_uuid": "d2352e86-c676-4606-9a3c-54d36fb95fc5",
+   "text": "The Central Government may, remove any Member from his office, if he--\n(a) is an undischarged insolvent; or\n(b) has engaged at any time, during his term of office, in any paid employment without the permission of the Central Government; or\n(c) has been convicted of an offence which, in the opinion of the Central Government, involves moral turpitude; or\n(d) has acquired such financial or other interest as is likely to affect prejudicially his functions as a Member; or\n(e) has so abused his position as to render his continuance in office prejudicial to the public interest; or\n(f) has become physically or mentally incapable of acting as a Member:\nProvided that where a Member is proposed to be removed on any ground, he shall be informed of charges against him and given an opportunity of being heard in respect of those charges.",
+   "title": "Removal."
+  },
+  {
+   "number": "36",
+   "order": 36,
+   "repealed_flag": "false",
+   "sha256": "a7199927a6dfa4105f1073cc932ebfbf09f62ae2cc75368174488a890c7aae3c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80978"
+    ],
+    "dc.identifier.section_number": [
+     "36"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Council may, appoint such experts and constitute such committees of experts as it may consider necessary to discharge its functions on such terms and conditions as may be specified.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544368",
+   "source_uuid": "17dbfd98-1dda-424b-aae8-7ae6da6b9184",
+   "text": "The Council may, appoint such experts and constitute such committees of experts as it may consider necessary to discharge its functions on such terms and conditions as may be specified.",
+   "title": "Appointment of experts and constitution of Committees."
+  },
+  {
+   "number": "37",
+   "order": 37,
+   "repealed_flag": "false",
+   "sha256": "2cf906583d8b9b62ec68a9963d1b542a7ba99d62f8ac8d6f07250fe4cff80ccd",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80979"
+    ],
+    "dc.identifier.section_number": [
+     "37"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) There shall be a Chief Executive Officer of the Council, who shall be responsible for the day to day administration and implementation of the decisions of the Council.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The qualification, appointment and other terms and conditions of service of the Chief Executive Officer shall be such as may be specified.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) There shall be a Secretariat to the Council consisting of such number of officers and employees as may be specified.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) The qualification, appointment and other terms and conditions of the service of the employees and other officers of the Council shall be such as may be specified.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (5) The Central Government shall provide such number of officers and employees as may be necessary for the functioning of the Council till regulations are made under this section.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544369",
+   "source_uuid": "e95b59d2-1a24-413a-ae68-cbbe8dc2ad70",
+   "text": "(1) There shall be a Chief Executive Officer of the Council, who shall be responsible for the day to day administration and implementation of the decisions of the Council.\n(2) The qualification, appointment and other terms and conditions of service of the Chief Executive Officer shall be such as may be specified.\n(3) There shall be a Secretariat to the Council consisting of such number of officers and employees as may be specified.\n(4) The qualification, appointment and other terms and conditions of the service of the employees and other officers of the Council shall be such as may be specified.\n(5) The Central Government shall provide such number of officers and employees as may be necessary for the functioning of the Council till regulations are made under this section.",
+   "title": "Secretariat and Chief Executive Officer of Council."
+  },
+  {
+   "number": "38",
+   "order": 38,
+   "repealed_flag": "false",
+   "sha256": "352aafe49d58ca6d1a4ed008745a535b16bac5d0892b2987a38afc97bf1793fc",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80980"
+    ],
+    "dc.identifier.section_number": [
+     "38"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Council shall--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) endeavour to promote domestic and international mediation in India through appropriate guidelines;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) endeavour to develop India to be a robust centre for domestic and international mediation;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) lay down the guidelines for the continuous education, certification and assessment of mediators by the recognised mediation institutes;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) provide for the manner of conduct of mediation proceedings, under sub-section (1) of section 15;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) provide for manner of registration of mediators and renew, withdraw, suspend or cancel registration on the basis of conditions as may be specified;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) lay down standards for professional and ethical conduct of mediators under sub-section (3) of section 15;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (g) hold trainings, workshops and courses in the area of mediation in collaboration with mediation service providers, law firms and universities and other stakeholders, both Indian and international, and any other mediation institutes;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (h) enter into memoranda of understanding or agreements with domestic and international bodies or organisations or institutions;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) recognise mediation institutes and mediation service providers and renew, withdraw, suspend or cancel such recognition;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (j) specify the criteria for recognition of mediation institutes and mediation service providers;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (k) call for any information or record of mediation institutes and mediation service providers;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (l) lay down standards for professional and ethical conduct of the mediation institutes and mediation service providers;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (m) publish such information, data, research studies and such other information as may be required;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (n) maintain an electronic depository of the mediated settlement agreements made in India and for such other records related thereto in such manner as may be specified; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (o) perform any other function as may be assigned to it by the Central Government.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544371",
+   "source_uuid": "ee7652d9-610d-4cb1-892c-9e58133c30a8",
+   "text": "The Council shall--\n(a) endeavour to promote domestic and international mediation in India through appropriate guidelines;\n(b) endeavour to develop India to be a robust centre for domestic and international mediation;\n(c) lay down the guidelines for the continuous education, certification and assessment of mediators by the recognised mediation institutes;\n(d) provide for the manner of conduct of mediation proceedings, under sub-section (1) of section 15;\n(e) provide for manner of registration of mediators and renew, withdraw, suspend or cancel registration on the basis of conditions as may be specified;\n(f) lay down standards for professional and ethical conduct of mediators under sub-section (3) of section 15;\n(g) hold trainings, workshops and courses in the area of mediation in collaboration with mediation service providers, law firms and universities and other stakeholders, both Indian and international, and any other mediation institutes;\n(h) enter into memoranda of understanding or agreements with domestic and international bodies or organisations or institutions;\n(i) recognise mediation institutes and mediation service providers and renew, withdraw, suspend or cancel such recognition;\n(j) specify the criteria for recognition of mediation institutes and mediation service providers;\n(k) call for any information or record of mediation institutes and mediation service providers;\n(l) lay down standards for professional and ethical conduct of the mediation institutes and mediation service providers;\n(m) publish such information, data, research studies and such other information as may be required;\n(n) maintain an electronic depository of the mediated settlement agreements made in India and for such other records related thereto in such manner as may be specified; and\n(o) perform any other function as may be assigned to it by the Central Government.",
+   "title": "Duties and functions of Council."
+  },
+  {
+   "number": "39",
+   "order": 39,
+   "repealed_flag": "false",
+   "sha256": "fa824d0aa8d4e3d612a7f9cf90046553b8465c148f9895be2ed2ce3dfb158c5a",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80981"
+    ],
+    "dc.identifier.section_number": [
+     "39"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The Council shall, as soon as practicable after the end of each year or at such other intervals as directed by the Central Government, prepare a report on the implementation of the provisions of this Act during the year or such interval and forward a copy thereof to the Central Government.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The Central Government may take such additional measures as it deems necessary to supplement the functioning of the Council and for the effective implementation of the provisions of the Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544372",
+   "source_uuid": "ba8056b8-961e-4e94-b535-c4aa309f7892",
+   "text": "(1) The Council shall, as soon as practicable after the end of each year or at such other intervals as directed by the Central Government, prepare a report on the implementation of the provisions of this Act during the year or such interval and forward a copy thereof to the Central Government.\n(2) The Central Government may take such additional measures as it deems necessary to supplement the functioning of the Council and for the effective implementation of the provisions of the Act.",
+   "title": "Monitoring and reporting."
+  },
+  {
+   "number": "40",
+   "order": 40,
+   "repealed_flag": "false",
+   "sha256": "1df626ec3db45bbc9723160adf1e53439c453516090b9770b8eb9c1d29115f00",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80982"
+    ],
+    "dc.identifier.section_number": [
+     "40"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) &quot;mediation service provider&quot; includes--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) a body or an organisation that provides for the conduct of mediation under this Act and the rules and regulations made thereunder and is recognised by the Council; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) an Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987); or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) a court-annexed mediation centre; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) any other body as may be notified by the Central Government:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that the bodies referred to in clauses (b), (c) and (d) shall be deemed to be mediation service providers recognised by the Council.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The mediation service provider shall be recognised by the Council in the manner as may be specified.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544373",
+   "source_uuid": "e202d3bd-b486-4c2b-a177-09dcdecf121e",
+   "text": "(1) \"mediation service provider\" includes--\n(a) a body or an organisation that provides for the conduct of mediation under this Act and the rules and regulations made thereunder and is recognised by the Council; or\n(b) an Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987); or\n(c) a court-annexed mediation centre; or\n(d) any other body as may be notified by the Central Government:\nProvided that the bodies referred to in clauses (b), (c) and (d) shall be deemed to be mediation service providers recognised by the Council.\n(2) The mediation service provider shall be recognised by the Council in the manner as may be specified.",
+   "title": "Mediation service provider."
+  },
+  {
+   "number": "41",
+   "order": 41,
+   "repealed_flag": "false",
+   "sha256": "3b6111ddf9dc7e8b0919e7da82ae21de67b68cec84d9091f3e2259ce19080eaf",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80983"
+    ],
+    "dc.identifier.section_number": [
+     "41"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The mediation service providers shall perform the following functions, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) accredit mediators and maintain panel of mediators;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) provide the services of mediator for conduct of mediation;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) provide all facilities, secretarial assistance and infrastructure for the efficient conduct of mediation;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) promote professional and ethical conduct amongst mediators;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) facilitate registration of mediated settlement agreements in accordance with the provisions of section 20; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) such other functions as may be specified.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544374",
+   "source_uuid": "5cffc7a2-f6ef-4674-b531-7d2b7089e95a",
+   "text": "The mediation service providers shall perform the following functions, namely:--\n(a) accredit mediators and maintain panel of mediators;\n(b) provide the services of mediator for conduct of mediation;\n(c) provide all facilities, secretarial assistance and infrastructure for the efficient conduct of mediation;\n(d) promote professional and ethical conduct amongst mediators;\n(e) facilitate registration of mediated settlement agreements in accordance with the provisions of section 20; and\n(f) such other functions as may be specified.",
+   "title": "Functions of mediation service providers."
+  },
+  {
+   "number": "42",
+   "order": 42,
+   "repealed_flag": "false",
+   "sha256": "2ddfefcd011a7f5cb9ff642892cde2301ee1085c4e3a3b5782cb54678c717e86",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80984"
+    ],
+    "dc.identifier.section_number": [
+     "42"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Council shall recognize mediation institutes to perform such duties and exercise such functions as may be specified. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544375",
+   "source_uuid": "5d7ab763-6304-4ca2-9acb-8c351c9561fc",
+   "text": "The Council shall recognize mediation institutes to perform such duties and exercise such functions as may be specified.",
+   "title": "Mediation institutes."
+  },
+  {
+   "number": "43",
+   "order": 43,
+   "repealed_flag": "false",
+   "sha256": "acf18c2d693c560a3371cb51e2351dd1115a05ad4a51a34a724c9b7d6ba66d1b",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80985"
+    ],
+    "dc.identifier.section_number": [
+     "43"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Any dispute likely to affect peace, harmony and tranquillity amongst the residents or families of any area or locality may be settled through community mediation with prior mutual consent of the parties to the dispute.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) For the purposes of sub-section (1), any of the parties shall make an application before the concerned Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987) or District Magistrate or Sub-Divisional Magistrate in areas where no such Authority has been constituted, for referring the dispute to mediation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) In order to facilitate settlement of a dispute for which an application has been received under sub-section (2), the concerned Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987) or the District Magistrate or Sub-Divisional Magistrate, as the case may be, shall constitute panel of three community mediators.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) For the purposes of this section, the Authority or District Magistrate or the Sub-Divisional Magistrate, as the case may be, shall notify a permanent panel of community mediators, which may be revised from time to time..<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (5) The following persons may be included in the panel referred to in sub-section (4)--- <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) person of standing and integrity who are respectable in the community;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) any local person whose contribution to the society has been recognised;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) representative of area or resident welfare associations;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) person having experience in the field of mediation; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) any other person deemed appropriate.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (6) While making panel referred to in sub-section (4) the representation of women or any other class or category of persons may be considered.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544376",
+   "source_uuid": "d063e849-5983-4461-ac8d-3d316edbf94b",
+   "text": "(1) Any dispute likely to affect peace, harmony and tranquillity amongst the residents or families of any area or locality may be settled through community mediation with prior mutual consent of the parties to the dispute.\n(2) For the purposes of sub-section (1), any of the parties shall make an application before the concerned Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987) or District Magistrate or Sub-Divisional Magistrate in areas where no such Authority has been constituted, for referring the dispute to mediation.\n(3) In order to facilitate settlement of a dispute for which an application has been received under sub-section (2), the concerned Authority constituted under the Legal Services Authorities Act, 1987 (39 of 1987) or the District Magistrate or Sub-Divisional Magistrate, as the case may be, shall constitute panel of three community mediators.\n(4) For the purposes of this section, the Authority or District Magistrate or the Sub-Divisional Magistrate, as the case may be, shall notify a permanent panel of community mediators, which may be revised from time to time..\n(5) The following persons may be included in the panel referred to in sub-section (4)---\n(a) person of standing and integrity who are respectable in the community;\n(b) any local person whose contribution to the society has been recognised;\n(c) representative of area or resident welfare associations;\n(d) person having experience in the field of mediation; and\n(e) any other person deemed appropriate.\n(6) While making panel referred to in sub-section (4) the representation of women or any other class or category of persons may be considered.",
+   "title": "Community mediation."
+  },
+  {
+   "number": "44",
+   "order": 44,
+   "repealed_flag": "false",
+   "sha256": "412248078e3a96ce35c4ecd2d80e9143a5acf12c525fa559852b138722644e6b",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80986"
+    ],
+    "dc.identifier.section_number": [
+     "44"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Any community mediation shall be conducted by the panel of three community mediators referred to in sub-section (3) of section 43 who shall devise suitable procedure for the purpose of resolving the dispute.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The community mediators shall endeavour to resolve disputes through community mediation and provide assistance to parties for resolving disputes amicably.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) In every case where a settlement agreement is arrived at through community mediation under this Act, the same may be reduced into writing with the signature of the parties and authenticated by the community mediators, a copy of which be provided to the parties and in cases where no settlement agreement is arrived at, a non-settlement report may be submitted by the community mediators to the Authority or the District Magistrate or the Sub-Divisional Magistrate, as the case may be, and to the parties.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) Any settlement agreement arrived at under this Chapter shall be for the purpose of maintaining the peace, harmony and tranquillity amongst the residents or families of any area or locality but shall not be enforceable as a judgment or decree of a civil court.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (5) The provisions of section 20 shall, <i>mutatis mutandis</i> apply, in relation to the registration of mediated settlement agreement under this section.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544377",
+   "source_uuid": "796b0858-f233-4f11-9892-0adbfd29a897",
+   "text": "(1) Any community mediation shall be conducted by the panel of three community mediators referred to in sub-section (3) of section 43 who shall devise suitable procedure for the purpose of resolving the dispute.\n(2) The community mediators shall endeavour to resolve disputes through community mediation and provide assistance to parties for resolving disputes amicably.\n(3) In every case where a settlement agreement is arrived at through community mediation under this Act, the same may be reduced into writing with the signature of the parties and authenticated by the community mediators, a copy of which be provided to the parties and in cases where no settlement agreement is arrived at, a non-settlement report may be submitted by the community mediators to the Authority or the District Magistrate or the Sub-Divisional Magistrate, as the case may be, and to the parties.\n(4) Any settlement agreement arrived at under this Chapter shall be for the purpose of maintaining the peace, harmony and tranquillity amongst the residents or families of any area or locality but shall not be enforceable as a judgment or decree of a civil court.\n(5) The provisions of section 20 shall, mutatis mutandis apply, in relation to the registration of mediated settlement agreement under this section.",
+   "title": "Procedure for community mediation."
+  },
+  {
+   "number": "45",
+   "order": 45,
+   "repealed_flag": "false",
+   "sha256": "1bb22cb14aa4467161b58c4f1123cab8c60ad44296f331ad33a7d68108dbe77a",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80988"
+    ],
+    "dc.identifier.section_number": [
+     "45"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) There shall be a fund to be called “Mediation Fund” (hereinafter referred to as the “Fund”) for the purposes of promotion, facilitation and encouragement of mediation under this Act, which shall be administered by the Council.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) There shall be credited to the Fund the following, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) all monies provided by the Central Government;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) all fees and other charges received from mediation service provider, mediation institutes or bodies or persons;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) all monies received by the Council in the form of donations, grants, contributions and income from other sources;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) grants made by the Central Government or the State Government for the purposes of the Fund;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) amounts deposited by persons as contributions to the Fund;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) amounts received in the Fund from any other source; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (g) interest on the above or other income received out of the investment made from the Fund.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The Fund shall be applied towards meeting the salaries and other allowances of Member, Chief Executive Officer, Officers and employees and the expenses of the Council including expenses incurred in the exercise of its powers and discharge of its duties under this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544378",
+   "source_uuid": "40dda8ac-92fd-4932-86f2-5382faf10603",
+   "text": "(1) There shall be a fund to be called “Mediation Fund” (hereinafter referred to as the “Fund”) for the purposes of promotion, facilitation and encouragement of mediation under this Act, which shall be administered by the Council.\n(2) There shall be credited to the Fund the following, namely:--\n(a) all monies provided by the Central Government;\n(b) all fees and other charges received from mediation service provider, mediation institutes or bodies or persons;\n(c) all monies received by the Council in the form of donations, grants, contributions and income from other sources;\n(d) grants made by the Central Government or the State Government for the purposes of the Fund;\n(e) amounts deposited by persons as contributions to the Fund;\n(f) amounts received in the Fund from any other source; and\n(g) interest on the above or other income received out of the investment made from the Fund.\n(3) The Fund shall be applied towards meeting the salaries and other allowances of Member, Chief Executive Officer, Officers and employees and the expenses of the Council including expenses incurred in the exercise of its powers and discharge of its duties under this Act.",
+   "title": "Mediation Fund."
+  },
+  {
+   "number": "46",
+   "order": 46,
+   "repealed_flag": "false",
+   "sha256": "c60b9d7d2c4fe2fa67bea63eb82a68cf9e20a630c2b5629e4bca9ab8d306b314",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80989"
+    ],
+    "dc.identifier.section_number": [
+     "46"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The Council shall maintain proper accounts and other relevant records and prepare an annual statement of accounts, including the balance sheet, in such form and manner as may be prescribed in consultation with the Comptroller and Auditor-General of India.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The accounts of the Council shall be audited by the Comptroller and Auditor-General of India and any expenditure incurred by him in connection with such audit shall be payable by the Council to the Comptroller and Auditor-General of India.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The Comptroller and Auditor-General of India and any person appointed by him in connection with the audit of the accounts of the Council shall have the same rights, privileges and authority in connection with such audit as the Comptroller and Auditor-General of India has in connection with the audit of the Government accounts, and, in particular, shall have the right to demand the production of books, accounts, connected vouchers and other documents and papers and to inspect the offices of the Council.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) The accounts of the Council as certified by the Comptroller and Auditor-General of India or any other person appointed by him in this behalf together with the audit report thereon shall be forwarded annually to the Central Government and that Government shall cause the same to be laid before each House of Parliament.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544379",
+   "source_uuid": "7a4368db-4852-4002-950b-7a68cb279dfe",
+   "text": "(1) The Council shall maintain proper accounts and other relevant records and prepare an annual statement of accounts, including the balance sheet, in such form and manner as may be prescribed in consultation with the Comptroller and Auditor-General of India.\n(2) The accounts of the Council shall be audited by the Comptroller and Auditor-General of India and any expenditure incurred by him in connection with such audit shall be payable by the Council to the Comptroller and Auditor-General of India.\n(3) The Comptroller and Auditor-General of India and any person appointed by him in connection with the audit of the accounts of the Council shall have the same rights, privileges and authority in connection with such audit as the Comptroller and Auditor-General of India has in connection with the audit of the Government accounts, and, in particular, shall have the right to demand the production of books, accounts, connected vouchers and other documents and papers and to inspect the offices of the Council.\n(4) The accounts of the Council as certified by the Comptroller and Auditor-General of India or any other person appointed by him in this behalf together with the audit report thereon shall be forwarded annually to the Central Government and that Government shall cause the same to be laid before each House of Parliament.",
+   "title": "Accounts and audit."
+  },
+  {
+   "number": "47",
+   "order": 47,
+   "repealed_flag": "false",
+   "sha256": "9913da8e6fde60d97be444115371ee6e709a6323a252685b1f7ab87efb18ee8d",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80990"
+    ],
+    "dc.identifier.section_number": [
+     "47"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Without prejudice to the foregoing provisions of this Act, the Council shall, in exercise of its powers or the performance of its functions under this Act, be bound by such directions on questions of policy as the Central Government may give in writing to it from time to time:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that the views of the Council shall be taken into consideration before any direction is given under this sub-section.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The decision of the Central Government whether a question is one of policy or not shall be final.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544381",
+   "source_uuid": "2ae3bba4-e0d9-49ec-bf3d-e99e07b34e02",
+   "text": "(1) Without prejudice to the foregoing provisions of this Act, the Council shall, in exercise of its powers or the performance of its functions under this Act, be bound by such directions on questions of policy as the Central Government may give in writing to it from time to time:\nProvided that the views of the Council shall be taken into consideration before any direction is given under this sub-section.\n(2) The decision of the Central Government whether a question is one of policy or not shall be final.",
+   "title": "Power of Central Government to issue directions."
+  },
+  {
+   "number": "48",
+   "order": 48,
+   "repealed_flag": "false",
+   "sha256": "99e7ca95a2a99fb696fb13a41a69fffc928e092b11aff218bdb2109c57244bd5",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80991"
+    ],
+    "dc.identifier.section_number": [
+     "48"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to the provisions of this Act, the Central Government or the State Government or any of its entity or agency, as the case may be, may frame any schemes or guidelines, for resolution of any dispute through mediation or conciliation in cases where the Central Government or the State Government or any of its entity or agency is one of the parties and in such cases mediation or conciliation may be conducted in accordance with such schemes or guidelines.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544382",
+   "source_uuid": "b9d896e0-2ea3-49e9-be59-5ad380cf6f8e",
+   "text": "Subject to the provisions of this Act, the Central Government or the State Government or any of its entity or agency, as the case may be, may frame any schemes or guidelines, for resolution of any dispute through mediation or conciliation in cases where the Central Government or the State Government or any of its entity or agency is one of the parties and in such cases mediation or conciliation may be conducted in accordance with such schemes or guidelines.",
+   "title": "Power to frame schemes or guidelines."
+  },
+  {
+   "number": "49",
+   "order": 49,
+   "repealed_flag": "false",
+   "sha256": "a6871846708dce905dd121343551b31279acb5bedf29098be504869c8ed621af",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80992"
+    ],
+    "dc.identifier.section_number": [
+     "49"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Notwithstanding anything contained in this Act, no dispute including a commercial dispute, wherein the Central Government or State Government or any of its agencies, public bodies, corporations and local bodies including entities controlled or owned by them is a party, the settlement agreement arrived at shall be signed only after obtaining the prior written consent of the competent authority of such Government or any of its entity or agencies, public bodies, corporations and local bodies, as the case may be. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544383",
+   "source_uuid": "ef6acd86-8dd1-497c-a830-c27c6e4d7f4a",
+   "text": "Notwithstanding anything contained in this Act, no dispute including a commercial dispute, wherein the Central Government or State Government or any of its agencies, public bodies, corporations and local bodies including entities controlled or owned by them is a party, the settlement agreement arrived at shall be signed only after obtaining the prior written consent of the competent authority of such Government or any of its entity or agencies, public bodies, corporations and local bodies, as the case may be.",
+   "title": "Mediated settlement agreement where Government or its, agency, etc., is a party."
+  },
+  {
+   "number": "50",
+   "order": 50,
+   "repealed_flag": "false",
+   "sha256": "f8a2a291f0f2d8d19da31c3e97fc3492eccccd7f687a587643cf904e770ad695",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80993"
+    ],
+    "dc.identifier.section_number": [
+     "50"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>No suit, prosecution or other legal proceeding shall lie against the Central Government or a State Government or any officer of such Government, or the Member or Officer or employee of the Council or a mediator, mediation institutes, mediation service providers, which is done or is intended to be done in good faith under this Act or the rules or regulations made thereunder. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544384",
+   "source_uuid": "bce6c3c0-8be5-4c5e-88a5-a1f7c519eba8",
+   "text": "No suit, prosecution or other legal proceeding shall lie against the Central Government or a State Government or any officer of such Government, or the Member or Officer or employee of the Council or a mediator, mediation institutes, mediation service providers, which is done or is intended to be done in good faith under this Act or the rules or regulations made thereunder.",
+   "title": "Protection of action taken in good faith."
+  },
+  {
+   "number": "51",
+   "order": 51,
+   "repealed_flag": "false",
+   "sha256": "a967e43d6dadeaae696784eaaec46784f57f8a8be6e9039c6e958c8d12d89b93",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by Notification No. S.O. 4506(E), for &quot;Member&quot; (w.e.f. 13-10-2023).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "80994"
+    ],
+    "dc.identifier.section_number": [
+     "51"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The Central Government may, by notification, make rules for carrying out the provisions of this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) In particular, and without prejudice to the generality of the foregoing power, such rules may make provision for--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) the salaries and allowances and the terms and conditions of the Members under sub-section (3) of section 32;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) the travelling and other allowances payable to the <sup>1</sup>[Part-Time Member] under sub-section (4) of section 32;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) the form and manner of annual statement of accounts, including the balance sheet under sub-section (1) of section 46; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) any other matter which is to be, or may be prescribed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544385",
+   "source_uuid": "04a65bca-a05e-4987-b81f-96d9dad44dcb",
+   "text": "(1) The Central Government may, by notification, make rules for carrying out the provisions of this Act.\n(2) In particular, and without prejudice to the generality of the foregoing power, such rules may make provision for--\n(a) the salaries and allowances and the terms and conditions of the Members under sub-section (3) of section 32;\n(b) the travelling and other allowances payable to the 1[Part-Time Member] under sub-section (4) of section 32;\n(c) the form and manner of annual statement of accounts, including the balance sheet under sub-section (1) of section 46; and\n(d) any other matter which is to be, or may be prescribed.",
+   "title": "Power to make rules."
+  },
+  {
+   "number": "52",
+   "order": 52,
+   "repealed_flag": "false",
+   "sha256": "346d84d54d449bd79c1839ec3d7305bba5b7ffb8bbc6c01417a9dd311e13f77b",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80995"
+    ],
+    "dc.identifier.section_number": [
+     "52"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The Council may, with the previous approval of the Central Government, by notification, make regulations consistent with this Act and the rules made thereunder to carry out the provisions of this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) In particular, and without prejudice to the generality of the foregoing power, such regulations may make provision for--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) qualification, experience and accreditation for mediators of foreign nationality under the proviso to sub-section (1) of section 8;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) manner of conducting mediation proceeding under sub-section (1) of section15;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) standards for professional and ethical conduct of mediators under sub-section (3) of section 15;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) manner of registration of mediated settlement agreement under sub-section (1) of section 20;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) fees for registration of mediated settlement agreement under the proviso to sub-section (2) of section 20;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) cost of mediation under sub-section (1) of section 25;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (g) manner of process of conducting online mediation under sub-section (2) of section 30;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (h) the terms and conditions of experts and committees of experts under section 36;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) qualifications, appointment and other terms and conditions of service of the Chief Executive Officer under sub-section (2) of section 37;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (j) the number of officers and employees of the Secretariat of the Council under sub-section (3) of section 37;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (k) the qualification, appointment and other terms and conditions of the employees and other officers of the Council under sub-section (4) of section 37;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (l) conditions for registration of mediators and renewal, withdrawal, suspension or cancellations of such registrations under clause (e) of section 38;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (m) criteria for recognition of mediation institutes and mediation service providers under clause (j) of section 38;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (n) manner of maintenance of electronic depository of mediated settlement agreement under clause (n) of section 38;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (o) manner for recognition of mediation service provider under sub-section (2) of section 40;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (p) such other functions of mediation service provider under clause (f) of section 41;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (q) duties and functions to be performed by mediation institutes under section 42; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (r) any other matter in respect of which provision is necessary for the performance of functions of the Council under this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544386",
+   "source_uuid": "333b178d-02a3-41bc-a221-4137ae5f1f30",
+   "text": "(1) The Council may, with the previous approval of the Central Government, by notification, make regulations consistent with this Act and the rules made thereunder to carry out the provisions of this Act.\n(2) In particular, and without prejudice to the generality of the foregoing power, such regulations may make provision for--\n(a) qualification, experience and accreditation for mediators of foreign nationality under the proviso to sub-section (1) of section 8;\n(b) manner of conducting mediation proceeding under sub-section (1) of section15;\n(c) standards for professional and ethical conduct of mediators under sub-section (3) of section 15;\n(d) manner of registration of mediated settlement agreement under sub-section (1) of section 20;\n(e) fees for registration of mediated settlement agreement under the proviso to sub-section (2) of section 20;\n(f) cost of mediation under sub-section (1) of section 25;\n(g) manner of process of conducting online mediation under sub-section (2) of section 30;\n(h) the terms and conditions of experts and committees of experts under section 36;\n(i) qualifications, appointment and other terms and conditions of service of the Chief Executive Officer under sub-section (2) of section 37;\n(j) the number of officers and employees of the Secretariat of the Council under sub-section (3) of section 37;\n(k) the qualification, appointment and other terms and conditions of the employees and other officers of the Council under sub-section (4) of section 37;\n(l) conditions for registration of mediators and renewal, withdrawal, suspension or cancellations of such registrations under clause (e) of section 38;\n(m) criteria for recognition of mediation institutes and mediation service providers under clause (j) of section 38;\n(n) manner of maintenance of electronic depository of mediated settlement agreement under clause (n) of section 38;\n(o) manner for recognition of mediation service provider under sub-section (2) of section 40;\n(p) such other functions of mediation service provider under clause (f) of section 41;\n(q) duties and functions to be performed by mediation institutes under section 42; and\n(r) any other matter in respect of which provision is necessary for the performance of functions of the Council under this Act.",
+   "title": "Power to make regulations."
+  },
+  {
+   "number": "53",
+   "order": 53,
+   "repealed_flag": "false",
+   "sha256": "15a0e45a7ffe6db36dfb3e6538b39bb10e35fd0e13af176bd6af9a1c87807d0e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80996"
+    ],
+    "dc.identifier.section_number": [
+     "53"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Every notification issued under sub-section (2) of section 6, sub-section (2) of section 55, rule and regulation made under this Act shall be laid, as soon as may be after it is issued or made, before each House of Parliament, while it is in session, for a total period of thirty days which may be comprised in one session or in two or more successive sessions, and if, before the expiry of the session immediately following the session or the successive sessions aforesaid, both Houses agree in making any modification in the notification, rule or regulation or both Houses agree that the notification, rule or regulation should not be issued or made, the notification, rule or regulation shall thereafter have effect only in such modified form or be of no effect, as the case may be; so, however, that any such modification or annulment shall be without prejudice to the validity of anything previously done under that notification, rule or regulation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544387",
+   "source_uuid": "1b8c1268-1411-48e2-a02f-4c12a257799f",
+   "text": "Every notification issued under sub-section (2) of section 6, sub-section (2) of section 55, rule and regulation made under this Act shall be laid, as soon as may be after it is issued or made, before each House of Parliament, while it is in session, for a total period of thirty days which may be comprised in one session or in two or more successive sessions, and if, before the expiry of the session immediately following the session or the successive sessions aforesaid, both Houses agree in making any modification in the notification, rule or regulation or both Houses agree that the notification, rule or regulation should not be issued or made, the notification, rule or regulation shall thereafter have effect only in such modified form or be of no effect, as the case may be; so, however, that any such modification or annulment shall be without prejudice to the validity of anything previously done under that notification, rule or regulation.",
+   "title": "Laying."
+  },
+  {
+   "number": "54",
+   "order": 54,
+   "repealed_flag": "false",
+   "sha256": "2ae44e484f1e08228f06a658cd164b606d67d73449a1a020cc54979d599a691c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80997"
+    ],
+    "dc.identifier.section_number": [
+     "54"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) If any difficulty arises in giving effect to the provisions of this Act, the Central Government may, by order published in the Official Gazette, make such provisions, not inconsistent with the provisions of this Act, as may appear to it to be necessary for removing the difficulty:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that no such order shall be made under this section after the expiry of a period of five years from the date of commencement of this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Every order made under sub-section (1) shall be laid, as soon as may be after it is made, before each House of Parliament.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544388",
+   "source_uuid": "91acbbec-ba2f-4064-a52b-adf4458a9923",
+   "text": "(1) If any difficulty arises in giving effect to the provisions of this Act, the Central Government may, by order published in the Official Gazette, make such provisions, not inconsistent with the provisions of this Act, as may appear to it to be necessary for removing the difficulty:\nProvided that no such order shall be made under this section after the expiry of a period of five years from the date of commencement of this Act.\n(2) Every order made under sub-section (1) shall be laid, as soon as may be after it is made, before each House of Parliament.",
+   "title": "Power to remove difficulties."
+  },
+  {
+   "number": "55",
+   "order": 55,
+   "repealed_flag": "false",
+   "sha256": "76a0ffcfddfd797177197c4b4d685c61e91bc16bfc895396b014fff44cb59c72",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "81001"
+    ],
+    "dc.identifier.section_number": [
+     "55"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Subject to the enactments mentioned in the Second Schedule, the provisions of this Act shall have overriding effect for conduct of mediation or conciliation notwithstanding anything inconsistent therewith contained in any other law for the time being in force, and any instrument having force of law.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) If the Central Government is satisfied that it is necessary or expedient so to do, it may, by notification, amend the Second Schedule and thereupon it shall be deemed to have been amended accordingly.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544393",
+   "source_uuid": "8c2c168d-af88-493f-87e2-a056a9273053",
+   "text": "(1) Subject to the enactments mentioned in the Second Schedule, the provisions of this Act shall have overriding effect for conduct of mediation or conciliation notwithstanding anything inconsistent therewith contained in any other law for the time being in force, and any instrument having force of law.\n(2) If the Central Government is satisfied that it is necessary or expedient so to do, it may, by notification, amend the Second Schedule and thereupon it shall be deemed to have been amended accordingly.",
+   "title": "Provisions of Act to have overriding effect on mediation or conciliation contained in other laws."
+  },
+  {
+   "number": "56",
+   "order": 56,
+   "repealed_flag": "false",
+   "sha256": "49e46a3044215defd58e0aa4b5cca56a1bae86fc33864bcc7f06fe3ee6fc1b31",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "80999"
+    ],
+    "dc.identifier.section_number": [
+     "56"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>This Act shall not apply to, or in relation to, any mediation or conciliation commenced before the coming into force of this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544389",
+   "source_uuid": "e3910c4a-6463-4686-96cf-32065d876455",
+   "text": "This Act shall not apply to, or in relation to, any mediation or conciliation commenced before the coming into force of this Act.",
+   "title": "Act not to apply to pending proceedings."
+  },
+  {
+   "number": "57",
+   "order": 57,
+   "repealed_flag": "false",
+   "sha256": "2bb130f06215694812814cbed3b74e0a5a6e1971e5872e5751283012266aa314",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "81000"
+    ],
+    "dc.identifier.section_number": [
+     "57"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The rules in force governing the conduct of court-annexed mediation shall continue to apply until regulations are made under sub-section (1) of section 15:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that the rules shall continue to apply in all court-annexed mediation pending as on the date of coming into force of the regulations.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544392",
+   "source_uuid": "9b171e68-c885-4c71-90e9-5e999c9886e2",
+   "text": "The rules in force governing the conduct of court-annexed mediation shall continue to apply until regulations are made under sub-section (1) of section 15:\nProvided that the rules shall continue to apply in all court-annexed mediation pending as on the date of coming into force of the regulations.",
+   "title": "Transitory provision."
+  },
+  {
+   "number": "58",
+   "order": 58,
+   "repealed_flag": "false",
+   "sha256": "d2051c7e719f06e3e5f8b8413586988eaa2c2812b784c6731edc1924165dc244",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "81697"
+    ],
+    "dc.identifier.section_number": [
+     "58"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Indian Contract Act, 1872, shall be amended in the manner specified in the Third Schedule.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544707",
+   "source_uuid": "6f5e3e50-9dc0-459d-b114-3aef3753cbb9",
+   "text": "The Indian Contract Act, 1872, shall be amended in the manner specified in the Third Schedule.",
+   "title": "Amendment of Act 9 of 1872."
+  },
+  {
+   "number": "59",
+   "order": 59,
+   "repealed_flag": "false",
+   "sha256": "698a7b1d9545c329ffeab448a5f8d2ba8f38423f6a7105905b6e8ad645e127a7",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "81698"
+    ],
+    "dc.identifier.section_number": [
+     "59"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Code of Civil Procedure, 1908, shall be amended in the manner specified in the Fourth Schedule. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544708",
+   "source_uuid": "8183231c-0868-4350-8215-b42356245060",
+   "text": "The Code of Civil Procedure, 1908, shall be amended in the manner specified in the Fourth Schedule.",
+   "title": "Amendment of Act 5 of 1908."
+  },
+  {
+   "number": "60",
+   "order": 60,
+   "repealed_flag": "false",
+   "sha256": "b5a337e8daa5e40b6fe1db318c78620d0d54e46a8fb9e31e13d87b378c807912",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "81700"
+    ],
+    "dc.identifier.section_number": [
+     "60"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Legal Services Authorities Act, 1987,shall be amended in the manner specified in the Fifth Schedule.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544711",
+   "source_uuid": "b7573886-aac7-4eac-a07f-068898a2bd05",
+   "text": "The Legal Services Authorities Act, 1987,shall be amended in the manner specified in the Fifth Schedule.",
+   "title": "Amendment of 39 of 1987."
+  },
+  {
+   "number": "61",
+   "order": 61,
+   "repealed_flag": "false",
+   "sha256": "f56ea9aee78bfab51c65b811189795122c081aca20b03bcc629eb57fb3a4bbe6",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "81701"
+    ],
+    "dc.identifier.section_number": [
+     "61"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Arbitration and Conciliation Act, 1996, shall be amended in the manner specified in the Sixth Schedule. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544712",
+   "source_uuid": "b7e3b603-8659-479d-b5cb-04461c46d396",
+   "text": "The Arbitration and Conciliation Act, 1996, shall be amended in the manner specified in the Sixth Schedule.",
+   "title": "Amendment of 26 of 1996."
+  },
+  {
+   "number": "62",
+   "order": 62,
+   "repealed_flag": "false",
+   "sha256": "74c321c3a9fe2b4f2f0a03094b3986fba3e74dac3fada192bd46a7df0f5f1494",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "81702"
+    ],
+    "dc.identifier.section_number": [
+     "62"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Micro, Small and Medium Enterprises Development Act, 2006, shall be amended in the manner specified in the Seventh Schedule. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544713",
+   "source_uuid": "fb93a6b0-d604-49e0-91dc-893b934a8f74",
+   "text": "The Micro, Small and Medium Enterprises Development Act, 2006, shall be amended in the manner specified in the Seventh Schedule.",
+   "title": "Amendment of 27 of 2006."
+  },
+  {
+   "number": "63",
+   "order": 63,
+   "repealed_flag": "false",
+   "sha256": "b048d8b7a006d5e5331c47784580ade9cd9b2295b32c68ddee57b9accaae43f5",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "81703"
+    ],
+    "dc.identifier.section_number": [
+     "63"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Companies Act, 2013, shall be amended in the manner specified in the Eighth Schedule. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544714",
+   "source_uuid": "f77e5eab-c438-4da0-9729-7f66eef3125b",
+   "text": "The Companies Act, 2013, shall be amended in the manner specified in the Eighth Schedule.",
+   "title": "Amendment of 18 of 2013."
+  },
+  {
+   "number": "64",
+   "order": 64,
+   "repealed_flag": "false",
+   "sha256": "7f76be30a97189bd25a7cb87bb96be94f821a7e8f6ce8fde63d0c6bcda3c69f5",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "81705"
+    ],
+    "dc.identifier.section_number": [
+     "64"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Commercial Courts Act, 2015, shall be amended in the manner specified in the Ninth Schedule.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544715",
+   "source_uuid": "1e54d576-87e0-4652-95d3-b3a84380f549",
+   "text": "The Commercial Courts Act, 2015, shall be amended in the manner specified in the Ninth Schedule.",
+   "title": "Amendment of 4 of 2016."
+  },
+  {
+   "number": "65",
+   "order": 65,
+   "repealed_flag": "false",
+   "sha256": "fdc318009cf02be84f93d44f16fd2d7b70c0b0991bfa32627140230f85906157",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "81706"
+    ],
+    "dc.identifier.section_number": [
+     "65"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span> The Consumer Protection Act, 2019, shall be amended in the manner specified in the Tenth Schedule.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/544716",
+   "source_uuid": "dfe6f448-1815-4bfc-b3b7-c6fec69abe90",
+   "text": "The Consumer Protection Act, 2019, shall be amended in the manner specified in the Tenth Schedule.",
+   "title": "Amendment of 35 of 2019."
+  }
+ ],
+ "repealed_flag": "false",
+ "retrieved_at": "2026-12-25T05:53:08+00:00",
+ "source_url": "https://indiacode.gov.in/handle/123456789/496500",
+ "source_uuid": "f3810ecc-2e1f-44f7-b246-b374e098ccb6",
+ "territory": "CENTRAL",
+ "title": "The Mediation Act, 2023"
+}

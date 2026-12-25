@@ -1,0 +1,1306 @@
+{
+ "act_id": "AC_CEN_3_20_00059_193003_1523350185738",
+ "act_number": "3",
+ "act_year": "1930",
+ "commencement_source_text": "1930-07-01",
+ "enactment_date": "1930-03-15",
+ "key": "sale-of-goods-act-1930",
+ "legislative_history_html": "<p>Legislative History:</p><p>The Sale of Goods Act, 1930</p><p>●\tAct Title - The Sale of Goods Act, 1930</p><p>●\tAct Number / Year - 3 of 1930</p><p>●\tAct ID (India Code) - 193003</p><p>●\tAssent Date - March 15, 1930</p><p>●\tEnforcement Date - July 1, 1930</p><p>●\tNodal Ministry - Ministry of Law and Justice</p><p>Precedent &amp; Historical Rationale</p><p>●\tDeficiencies and Inadequacy of Chapter VII of the Indian Contract Act, 1872 - Commercial transactions relating to the sale of movable property in British India were originally governed by Chapter VII (Sections 76 to 123) of the Indian Contract Act, 1872. Over five decades of rapid industrial and international commercial expansion, these concise provisions proved overly rigid and incomplete. In contrast, English commercial jurisprudence had been modernized comprehensively under the English Sale of Goods Act, 1893 (56 &amp; 57 Vict. c. 71) drafted by Sir Mackenzie Chalmers. The 1872 provisions lacked clear statutory rules regarding the passing of property in unascertained goods, statutory implied conditions and warranties, the doctrine of caveat emptor and its exceptions, rights and remedies of unpaid sellers, and performance standards in mercantile contracts.</p><p>●\tCodification of a Dedicated, Self-Contained Mercantile Code - Formulated to define and amend the law relating to the sale of goods by carving it out of the general contract law framework. The Act established a dedicated statutory code governing the formation and subject matter of contracts of sale, codified the critical distinction between conditions and warranties (and implied statutory undertakings as to title, description, and quality), framed precise default rules regarding the transfer of property and risk between buyer and seller, defined the rights of an unpaid seller (including lien, stoppage in transit, and resale), and prescribed remedies and measures of damages for breach of contract.</p><p>Parliamentary Trajectory &amp; Enactment</p><p>●\tFormulation - Drafted by the Special Committee appointed by the Government of India under the chairmanship of Law Member Sir Brojendra Lal Mitter, adapting the proven framework of the English Sale of Goods Act, 1893 to Indian commercial conditions and merchant customs.</p><p>●\tParliamentary Passage - Introduced as The Indian Sale of Goods Bill, 1929 in the Central Legislative Assembly in September 1929, referred to a Select Committee for detailed clause-by-clause mercantile examination, debated and passed by the Legislative Assembly, and agreed to by the Council of State during the Budget Session in February 1930 at Delhi.</p><p>●\tGovernor-General&#39;s Assent - Received the assent of the Governor-General of India (Lord Irwin) on March 15, 1930.</p><p>●\tEnforcement - Enforced on July 1, 1930.</p><p>Sources - Debates of the Indian Legislative Assembly and Council of State, India Code, and Ministry of Law and Justice.</p>",
+ "ministry": "Ministry of Law and Justice",
+ "provisions": [
+  {
+   "number": "1",
+   "order": 1,
+   "repealed_flag": "false",
+   "sha256": "6cf8a5e56f185f9369cb31e21d61acd270edea2087edd48565ca41cf5538bf33",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. The word \"Indian\" omitted by Act 33 of 1963, s. 2 (w.e.f. 22-9-1963).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>2</sup>. Subs. by the A.O. 1950, for sub-section (2).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>3</sup>. The words \"except the State of Jammu and Kashmir\" omitted by Act 34 of 2019, s. 95 and the Fifth Schedule (w.e.f. 31-10-2019).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30092"
+    ],
+    "dc.identifier.section_number": [
+     "1"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) This Act may be called the <sup>1</sup>*** Sale of Goods Act, 1930.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <sup>2</sup>[(2) It extends to the whole of India <sup>3</sup>***.]<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) It shall come into force on the 1st day of July, 1930.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524685",
+   "source_uuid": "33a08b2b-efa0-4b58-beca-bac4c074ffd4",
+   "text": "(1) This Act may be called the 1*** Sale of Goods Act, 1930.\n2[(2) It extends to the whole of India 3***.]\n(3) It shall come into force on the 1st day of July, 1930.",
+   "title": "Short title, extent and commencement."
+  },
+  {
+   "number": "2",
+   "order": 2,
+   "repealed_flag": "false",
+   "sha256": "a60d0aea1e0103f7f6c44f1853ae6b91091897d2abb4b2047cd9c101816169c6",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Ins. by Act 28 of 1993, s. 31 and the Schedule, Part III."
+    ],
+    "dc.identifier.section_id": [
+     "30093"
+    ],
+    "dc.identifier.section_number": [
+     "2"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span> <span style=\"margin-left: 15px;\"></span>In this Act, unless there is anything repugnant in the subject or context,—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (1) \"buyer\" means a person who buys or agrees to buy goods;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) \"delivery\" means voluntary transfer of possession from one person to another;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) goods are said to be in a \"deliverable state\" when they are in such state that the buyer would under the contract be bound to take delivery of them;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (4) \"document of title to goods\" includes a bill of lading, dockwarrant, warehouse keeper's certificate, wharfingers' certificate, railway receipt, <sup>1</sup>[multimodal transport document, ] warrant or order for the delivery of goods and any other document used in the ordinary course of business as proof of the possession or control of goods, or authorising or purporting to authorise, either by endorsement or by delivery, the possessor of the document to transfer or receive goods thereby represented;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (5) \"fault\" means wrongful act or default;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (6) \"future goods\" means goods to be manufactured or produced or acquired by the seller after the making of the contract of sale;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (7) \"goods\" means every kind of moveable property other than actionable claims and money; and includes stock and shares, growing crops, grass, and things attached to or forming part of the land which are agreed to be severed before sale or under the contract of sale;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (8) a person is said to be \"insolvent\" who has ceased to pay his debts in the ordinary course of business, or cannot pay his debts as they become due, whether he has committed an act of insolvency or not;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (9) \"mercantile agent\" means a mercantile agent having in the customary course of business as such agent authority either to sell goods, or to consign goods for the purposes of sale, or to buy goods, or to raise money on the security of goods;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (10) \"price\" means the money consideration for a sale of goods;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (11) \"property\" means the general property in goods, and not merely a special property;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (12) \"quality of goods\" includes their state or condition;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (13) \"seller\" means a person who sells or agrees to sell goods;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (14) \"specific goods\" means goods identified and agreed upon at the time a contract of sale is made; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (15) expressions used but not defined in this Act and defined in the Indian Contract Act, 1872 (9 of 1872), have the meaning assigned to them in that Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524686",
+   "source_uuid": "e7f2ed2d-42e4-4031-853a-085693ea2da7",
+   "text": "In this Act, unless there is anything repugnant in the subject or context,—\n(1) \"buyer\" means a person who buys or agrees to buy goods;\n(2) \"delivery\" means voluntary transfer of possession from one person to another;\n(3) goods are said to be in a \"deliverable state\" when they are in such state that the buyer would under the contract be bound to take delivery of them;\n(4) \"document of title to goods\" includes a bill of lading, dockwarrant, warehouse keeper's certificate, wharfingers' certificate, railway receipt, 1[multimodal transport document, ] warrant or order for the delivery of goods and any other document used in the ordinary course of business as proof of the possession or control of goods, or authorising or purporting to authorise, either by endorsement or by delivery, the possessor of the document to transfer or receive goods thereby represented;\n(5) \"fault\" means wrongful act or default;\n(6) \"future goods\" means goods to be manufactured or produced or acquired by the seller after the making of the contract of sale;\n(7) \"goods\" means every kind of moveable property other than actionable claims and money; and includes stock and shares, growing crops, grass, and things attached to or forming part of the land which are agreed to be severed before sale or under the contract of sale;\n(8) a person is said to be \"insolvent\" who has ceased to pay his debts in the ordinary course of business, or cannot pay his debts as they become due, whether he has committed an act of insolvency or not;\n(9) \"mercantile agent\" means a mercantile agent having in the customary course of business as such agent authority either to sell goods, or to consign goods for the purposes of sale, or to buy goods, or to raise money on the security of goods;\n(10) \"price\" means the money consideration for a sale of goods;\n(11) \"property\" means the general property in goods, and not merely a special property;\n(12) \"quality of goods\" includes their state or condition;\n(13) \"seller\" means a person who sells or agrees to sell goods;\n(14) \"specific goods\" means goods identified and agreed upon at the time a contract of sale is made; and\n(15) expressions used but not defined in this Act and defined in the Indian Contract Act, 1872 (9 of 1872), have the meaning assigned to them in that Act.",
+   "title": "Definitions."
+  },
+  {
+   "number": "3",
+   "order": 3,
+   "repealed_flag": "false",
+   "sha256": "5a3f86bd89bf2a257d90adfb9417f8543ef951bb1b5476d5e8a3e8d977706343",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30094"
+    ],
+    "dc.identifier.section_number": [
+     "3"
+    ]
+   },
+   "source_html": "The unrepealed provisions of the Indian Contract Act, 1872, save in so far as they are inconsistent with the express provisions of this Act, shall continue to apply to contracts for the sale of goods.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524687",
+   "source_uuid": "658da4c4-1690-497a-ac06-e71f0cd965fb",
+   "text": "The unrepealed provisions of the Indian Contract Act, 1872, save in so far as they are inconsistent with the express provisions of this Act, shall continue to apply to contracts for the sale of goods.",
+   "title": "Application of provisions of Act 9 of 1872."
+  },
+  {
+   "number": "4",
+   "order": 4,
+   "repealed_flag": "false",
+   "sha256": "d7efe156e0ced6cbbb019970c76ed5f9c336de44303ce6c0067832bfa1e6686d",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30095"
+    ],
+    "dc.identifier.section_number": [
+     "4"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) A contract of sale of goods is a contract whereby the seller transfers or agrees to transfer the property in goods to the buyer for a price. There may be a contract of sale between one part-owner and another.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) A contract of sale may be absolute or conditional.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) Where under a contract of sale the property in the goods is transferred from the seller to the buyer, the contract is called a sale, but where the transfer of the property in the goods is to take place at a future time or subject to some condition thereafter to be fulfilled, the contract is called an agreement to sell.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (4) An agreement to, sell becomes a sale when the time elapses or the conditions are fulfilled subject to which the property in the goods is to be transferred.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524688",
+   "source_uuid": "f36ce71f-3619-415d-a178-6166152cd213",
+   "text": "(1) A contract of sale of goods is a contract whereby the seller transfers or agrees to transfer the property in goods to the buyer for a price. There may be a contract of sale between one part-owner and another.\n(2) A contract of sale may be absolute or conditional.\n(3) Where under a contract of sale the property in the goods is transferred from the seller to the buyer, the contract is called a sale, but where the transfer of the property in the goods is to take place at a future time or subject to some condition thereafter to be fulfilled, the contract is called an agreement to sell.\n(4) An agreement to, sell becomes a sale when the time elapses or the conditions are fulfilled subject to which the property in the goods is to be transferred.",
+   "title": "Sale and agreement to sell."
+  },
+  {
+   "number": "5",
+   "order": 5,
+   "repealed_flag": "false",
+   "sha256": "fca5324293bddc7e6212460bf0a7b30a853d3009d06520c793efb545442cc208",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30096"
+    ],
+    "dc.identifier.section_number": [
+     "5"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) A contract of sale is made by an offer to buy or sell goods for a price and the acceptance of such offer. The contract may provide for the immediate delivery of the goods or immediate payment of the price or both, or for the delivery or payment by instalments, or that the delivery or payment or both shall be postponed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Subject to the provisions of any law for the time being in force, a contract of sale may be made in writing or by word of mouth, or partly in writing and partly by word of mouth or may be implied from the conduct of the parties. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524689",
+   "source_uuid": "5139ade2-0e91-4454-8e49-77d2f6359fbc",
+   "text": "(1) A contract of sale is made by an offer to buy or sell goods for a price and the acceptance of such offer. The contract may provide for the immediate delivery of the goods or immediate payment of the price or both, or for the delivery or payment by instalments, or that the delivery or payment or both shall be postponed.\n(2) Subject to the provisions of any law for the time being in force, a contract of sale may be made in writing or by word of mouth, or partly in writing and partly by word of mouth or may be implied from the conduct of the parties.",
+   "title": "Contract of sale how made."
+  },
+  {
+   "number": "6",
+   "order": 6,
+   "repealed_flag": "false",
+   "sha256": "94920a50d42583ae754a6247356b1b9fb2fb946f56df77cabd409e34e927d9f1",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30097"
+    ],
+    "dc.identifier.section_number": [
+     "6"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) The goods which form the subject of a contract of sale may be either existing goods, owned or possessed by the seller, or future goods.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) There may be a contract for the sale of goods the acquisition of which by the seller depends upon a contingency which may or may not happen.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) Where by a contract of sale the seller purports to effect a present sale of future goods, the contract operates as an agreement to sell the goods.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524690",
+   "source_uuid": "5f30d5ac-600d-41d5-852b-aa2892832769",
+   "text": "(1) The goods which form the subject of a contract of sale may be either existing goods, owned or possessed by the seller, or future goods.\n(2) There may be a contract for the sale of goods the acquisition of which by the seller depends upon a contingency which may or may not happen.\n(3) Where by a contract of sale the seller purports to effect a present sale of future goods, the contract operates as an agreement to sell the goods.",
+   "title": "Existing or future goods."
+  },
+  {
+   "number": "7",
+   "order": 7,
+   "repealed_flag": "false",
+   "sha256": "85924133b2616e7c578ad53b584f51c159829afc748b80ea4c62021b2ef01803",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30098"
+    ],
+    "dc.identifier.section_number": [
+     "7"
+    ]
+   },
+   "source_html": "Where there is a contract for the sale of specific goods, the contract is void if the goods without the knowledge of the seller have, at the time when the contract was made, perished or become so damaged as no longer to answer to their description in the contract.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524691",
+   "source_uuid": "9ec89aea-b797-4c83-b777-8e6d5a0a4fa3",
+   "text": "Where there is a contract for the sale of specific goods, the contract is void if the goods without the knowledge of the seller have, at the time when the contract was made, perished or become so damaged as no longer to answer to their description in the contract.",
+   "title": "Goods perishing before making of contract."
+  },
+  {
+   "number": "8",
+   "order": 8,
+   "repealed_flag": "false",
+   "sha256": "a60fd2b26ec894d28a934394aa676fa5a5294270c75b868662d0f6967ed4643b",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30099"
+    ],
+    "dc.identifier.section_number": [
+     "8"
+    ]
+   },
+   "source_html": "Where there is an agreement to sell specific goods, and subsequently the goods without any fault on the part of the seller or buyer perish or become so damaged as no longer to answer to their description in the agreement before the risk passes to the buyer, the agreement is thereby avoided.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524692",
+   "source_uuid": "5bc0271a-2fa4-4ccc-9bce-15239072f8b4",
+   "text": "Where there is an agreement to sell specific goods, and subsequently the goods without any fault on the part of the seller or buyer perish or become so damaged as no longer to answer to their description in the agreement before the risk passes to the buyer, the agreement is thereby avoided.",
+   "title": "Goods perishing before sale but after agreement to sell."
+  },
+  {
+   "number": "9",
+   "order": 9,
+   "repealed_flag": "false",
+   "sha256": "fccaa9e26b4ecbea5e39f408433be4465eff25c143a345529b9c35b44da935f1",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30100"
+    ],
+    "dc.identifier.section_number": [
+     "9"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) The price in a contract of sale may be fixed by the contract or may be left to be fixed in manner thereby agreed or may be determined by the course of dealing between the parties.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where the price is not determined in accordance with the foregoing provisions, the buyer shall pay the seller a reasonable price. What is a reasonable price is a question of fact dependent on the circumstances of each particular case.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524694",
+   "source_uuid": "e81dc1e6-4f94-41ad-8701-9294041ecf7d",
+   "text": "(1) The price in a contract of sale may be fixed by the contract or may be left to be fixed in manner thereby agreed or may be determined by the course of dealing between the parties.\n(2) Where the price is not determined in accordance with the foregoing provisions, the buyer shall pay the seller a reasonable price. What is a reasonable price is a question of fact dependent on the circumstances of each particular case.",
+   "title": "Ascertainment of price."
+  },
+  {
+   "number": "10",
+   "order": 10,
+   "repealed_flag": "false",
+   "sha256": "a26dcac4812dd4a6668b13c8714dd844b1137cd0e2427dd5351059019664c6fc",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30101"
+    ],
+    "dc.identifier.section_number": [
+     "10"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Where there is an agreement to sell goods on the terms that the price is to be fixed by the valuation of a third party and such third party cannot or does not make such valuation, the agreement is thereby avoided:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that, if the goods or any part thereof have been delivered to, and appropriated by, the buyer, he shall pay a reasonable price therefor.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where such third party is prevented from making the valuation by the fault of the seller or buyer, the party not in fault may maintain a suit for damages against the party in fault<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524695",
+   "source_uuid": "2c5be600-93c1-4f42-9fb5-73fd98b45945",
+   "text": "(1) Where there is an agreement to sell goods on the terms that the price is to be fixed by the valuation of a third party and such third party cannot or does not make such valuation, the agreement is thereby avoided:\nProvided that, if the goods or any part thereof have been delivered to, and appropriated by, the buyer, he shall pay a reasonable price therefor.\n(2) Where such third party is prevented from making the valuation by the fault of the seller or buyer, the party not in fault may maintain a suit for damages against the party in fault",
+   "title": "Agreement to sell at valuation."
+  },
+  {
+   "number": "11",
+   "order": 11,
+   "repealed_flag": "false",
+   "sha256": "6263cdabadf7de28864bd537dfb6ffaf7e69737e16a2bf4867bb5c327da4c23e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30102"
+    ],
+    "dc.identifier.section_number": [
+     "11"
+    ]
+   },
+   "source_html": "Unless a different intention appears from the terms of the contract, stipulations as to time of payment arc not deemed to be of the essence of a contract of sale. Whether any other Stipulation as to time is of the essence of the contract or not depends on the terms of the contract.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524696",
+   "source_uuid": "75eabaf5-3f8b-416d-828b-6bc2ae4e72bb",
+   "text": "Unless a different intention appears from the terms of the contract, stipulations as to time of payment arc not deemed to be of the essence of a contract of sale. Whether any other Stipulation as to time is of the essence of the contract or not depends on the terms of the contract.",
+   "title": "Stipulations as to time."
+  },
+  {
+   "number": "12",
+   "order": 12,
+   "repealed_flag": "false",
+   "sha256": "783febedefd0e337171326d83c299e4b25c6f488ed4b1405819f66bf3863ccc2",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30103"
+    ],
+    "dc.identifier.section_number": [
+     "12"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) A stipulation in a contract of sale with reference to goods which are the subject thereof may be a condition or a warranty.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) A condition is a stipulation essential to the main purpose of the contract, the breach of which<span style=\"margin-left: 15px;\"></span> gives rise to a right to treat the contract as repudiated.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) A warranty is a stipulation collateral to the main purpose of the contract, the breach of which gives rise to a claim for damages but not to a right to reject the goods and treat the contract as repudiated.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (4) Whether a stipulation in a contract of sale is a condition or a warranty depends in each case on the construction of the contract. A stipulation may be a condition, though called a warranty in the contract.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524697",
+   "source_uuid": "20d64528-0231-46d2-9838-203ca42db110",
+   "text": "(1) A stipulation in a contract of sale with reference to goods which are the subject thereof may be a condition or a warranty.\n(2) A condition is a stipulation essential to the main purpose of the contract, the breach of which gives rise to a right to treat the contract as repudiated.\n(3) A warranty is a stipulation collateral to the main purpose of the contract, the breach of which gives rise to a claim for damages but not to a right to reject the goods and treat the contract as repudiated.\n(4) Whether a stipulation in a contract of sale is a condition or a warranty depends in each case on the construction of the contract. A stipulation may be a condition, though called a warranty in the contract.",
+   "title": "Condition and warranty."
+  },
+  {
+   "number": "13",
+   "order": 13,
+   "repealed_flag": "false",
+   "sha256": "dadccb4fe7eeeab85a57c2963e623879bc636096fc4210ca3822d01231ff5594",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. The words \"or where the contract is for specific goods the property in which has passed to the buyer,\" omitted by Act 33 of 1963, s. 3 (w.e.f. 22-9-1963)."
+    ],
+    "dc.identifier.section_id": [
+     "30104"
+    ],
+    "dc.identifier.section_number": [
+     "13"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Where a contract of sale is subject to any condition to be fulfilled by the seller, the buyer may waive the condition or elect to treat the breach of the condition as a breach of warranty and not as a ground for treating the contract as repudiated.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where a contract of sale is not severable and the buyer has accepted the goods or part thereof, <sup>1</sup>*** the breach of any condition to be fulfilled by the seller can only be treated as a breach of warranty and not as a ground for rejecting the goods and treating the contract as .repudiated, unless there is a term of the contract, express or implied, to that effect.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) Nothing in this section shall affect the case of any condition or warranty fulfilment of which is excused by law by reason of impossibility or otherwise.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524698",
+   "source_uuid": "20b04dc7-5e10-487c-a587-2eb6360f7f40",
+   "text": "(1) Where a contract of sale is subject to any condition to be fulfilled by the seller, the buyer may waive the condition or elect to treat the breach of the condition as a breach of warranty and not as a ground for treating the contract as repudiated.\n(2) Where a contract of sale is not severable and the buyer has accepted the goods or part thereof, 1*** the breach of any condition to be fulfilled by the seller can only be treated as a breach of warranty and not as a ground for rejecting the goods and treating the contract as .repudiated, unless there is a term of the contract, express or implied, to that effect.\n(3) Nothing in this section shall affect the case of any condition or warranty fulfilment of which is excused by law by reason of impossibility or otherwise.",
+   "title": "When condition to be treated as warranty."
+  },
+  {
+   "number": "14",
+   "order": 14,
+   "repealed_flag": "false",
+   "sha256": "7d9adb2e32157938023d9fc204bc187b9bcf4d09804008bf69fbe2ef31d6d0ba",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30105"
+    ],
+    "dc.identifier.section_number": [
+     "14"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>In a contract of sale, unless the circumstances of the contract are such as to show a different intention, there is—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) an implied condition on the part of the seller that, in the case of a sale, he has a right to sell the goods and that, in the case of an agreement to sell, he will have a right to sell the goods at the time when the property is to pass;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) an implied warranty that the buyer shall have and enjoy quiet possession of the goods;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) an implied warranty that the goods shall be free from any charge or encumbrance in favour of any third party not declared or known to the buyer before or at the time when the contract is made.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524699",
+   "source_uuid": "54048dda-8587-4d61-a954-62b4948b22bb",
+   "text": "In a contract of sale, unless the circumstances of the contract are such as to show a different intention, there is—\n(a) an implied condition on the part of the seller that, in the case of a sale, he has a right to sell the goods and that, in the case of an agreement to sell, he will have a right to sell the goods at the time when the property is to pass;\n(b) an implied warranty that the buyer shall have and enjoy quiet possession of the goods;\n(c) an implied warranty that the goods shall be free from any charge or encumbrance in favour of any third party not declared or known to the buyer before or at the time when the contract is made.",
+   "title": "Implied undertaking as to title, etc."
+  },
+  {
+   "number": "15",
+   "order": 15,
+   "repealed_flag": "false",
+   "sha256": "a69277c24ce1b7fa8c0eb401d14d0f08b962c955862c98108ba160319df2be8f",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30106"
+    ],
+    "dc.identifier.section_number": [
+     "15"
+    ]
+   },
+   "source_html": "Where there is a contract for the sale of goods by description, there is an implied condition that the goods shall correspond with the description; and, if the sale is by sample as well as by description, it is not sufficient that the bulk of the goods corresponds with the sample if the goods do not also correspond with the description.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524700",
+   "source_uuid": "3504114b-ef3f-4724-8010-13900db4e4c9",
+   "text": "Where there is a contract for the sale of goods by description, there is an implied condition that the goods shall correspond with the description; and, if the sale is by sample as well as by description, it is not sufficient that the bulk of the goods corresponds with the sample if the goods do not also correspond with the description.",
+   "title": "Sale by description."
+  },
+  {
+   "number": "16",
+   "order": 16,
+   "repealed_flag": "false",
+   "sha256": "d54a5166276424122c77a9b28a0395f85573acf43eaf926a2dade6da08e76d73",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30107"
+    ],
+    "dc.identifier.section_number": [
+     "16"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to the provisions of this Act and of any other law for the time being in force, there is no implied warranty or condition as to the quality or fitness for any particular purpose of goods supplied under a contract of sale, except as follows:—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (1) Where the buyer, expressly or by implication, makes known to the seller the particular purpose for which the goods are required, so as to show that the buyer relies on the seller's skill or judgment, and the goods are of a description which it is in the course of the sellers business to supply (whether he is the manufacturer or producer or not), there is an implied condition that the goods shall be reasonably fit for such purpose:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that, in the case of a contract for the sale of a specified article under its patent or other trade name, there is no implied condition as to its fitness for any particular purpose.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where goods are bought by description from a seller who deals in goods of that description (whether he is the manufacturer or producer or not), there is an implied condition that the goods shall be of merchantable quality:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that, if the buyer has examined the goods, there shall be no implied condition as regards defects which such examination ought to have revealed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) An implied warranty or condition as to quality or fitness for a particular purpose may be annexed by the usage of trade.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (4) An express warranty or condition does not negative a warranty or condition implied by this Act unless inconsistent therewith.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524701",
+   "source_uuid": "3d8939d1-b31e-4feb-bb43-1083c82953c1",
+   "text": "Subject to the provisions of this Act and of any other law for the time being in force, there is no implied warranty or condition as to the quality or fitness for any particular purpose of goods supplied under a contract of sale, except as follows:—\n(1) Where the buyer, expressly or by implication, makes known to the seller the particular purpose for which the goods are required, so as to show that the buyer relies on the seller's skill or judgment, and the goods are of a description which it is in the course of the sellers business to supply (whether he is the manufacturer or producer or not), there is an implied condition that the goods shall be reasonably fit for such purpose:\nProvided that, in the case of a contract for the sale of a specified article under its patent or other trade name, there is no implied condition as to its fitness for any particular purpose.\n(2) Where goods are bought by description from a seller who deals in goods of that description (whether he is the manufacturer or producer or not), there is an implied condition that the goods shall be of merchantable quality:\nProvided that, if the buyer has examined the goods, there shall be no implied condition as regards defects which such examination ought to have revealed.\n(3) An implied warranty or condition as to quality or fitness for a particular purpose may be annexed by the usage of trade.\n(4) An express warranty or condition does not negative a warranty or condition implied by this Act unless inconsistent therewith.",
+   "title": "Implied conditions as to quality or fitness."
+  },
+  {
+   "number": "17",
+   "order": 17,
+   "repealed_flag": "false",
+   "sha256": "5a6ea2f13941a7d7a98cc39295fd1458f2dae654e9e966869527dd1fb3720862",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30108"
+    ],
+    "dc.identifier.section_number": [
+     "17"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) A contract of sale is a contract for sale by sample where there is a term in the contract, express or implied, to that effect.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) In the case of a contract for sale by sample there is an implied condition—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) that the bulk shall correspond with the sample in quality;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) that the buyer shall have a reasonable opportunity of comparing the bulk with the sample;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) that the goods shall be free from any defect, rendering them unmerchantable, which would not be apparent on reasonable examination of the sample.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524702",
+   "source_uuid": "f972ecf8-f1c2-4d3b-ac3b-d05fe06ac9a1",
+   "text": "(1) A contract of sale is a contract for sale by sample where there is a term in the contract, express or implied, to that effect.\n(2) In the case of a contract for sale by sample there is an implied condition—\n(a) that the bulk shall correspond with the sample in quality;\n(b) that the buyer shall have a reasonable opportunity of comparing the bulk with the sample;\n(c) that the goods shall be free from any defect, rendering them unmerchantable, which would not be apparent on reasonable examination of the sample.",
+   "title": "Sale by sample."
+  },
+  {
+   "number": "18",
+   "order": 18,
+   "repealed_flag": "false",
+   "sha256": "f22863d11b1e8e269aef2653e35d298b19810d3fc2376762a6e149dc6c249b0c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30109"
+    ],
+    "dc.identifier.section_number": [
+     "18"
+    ]
+   },
+   "source_html": "Where there is a contract for the sale of unascertained goods, no property in the goods is transferred to the buyer unless and until the goods are ascertained.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524703",
+   "source_uuid": "f5743cd1-1a73-41ef-90c8-c92869299e26",
+   "text": "Where there is a contract for the sale of unascertained goods, no property in the goods is transferred to the buyer unless and until the goods are ascertained.",
+   "title": "Goods must be ascertained."
+  },
+  {
+   "number": "19",
+   "order": 19,
+   "repealed_flag": "false",
+   "sha256": "73d69af0d97009289fbf78aefaa03a7ae66dedb977274a9ce580d4eb033c81e8",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30110"
+    ],
+    "dc.identifier.section_number": [
+     "19"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Where there is a contract for the sale of specific or ascertained goods the property in them is transferred to the buyer at such time as the parties to the contract intend it to he transferred.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) For the purpose of ascertaining the intention of the parties regard shall be had to the terms of the contract, the conduct of the parties and the circumstances of the case.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) Unless a different intention appears, the rules contained in sections 20 to 24 are rules for ascertaining the intention of the parties as to the time at which the property in the goods is to pass to the buyer.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524705",
+   "source_uuid": "8c934dd9-c5b4-405a-825c-75c9e072db25",
+   "text": "(1) Where there is a contract for the sale of specific or ascertained goods the property in them is transferred to the buyer at such time as the parties to the contract intend it to he transferred.\n(2) For the purpose of ascertaining the intention of the parties regard shall be had to the terms of the contract, the conduct of the parties and the circumstances of the case.\n(3) Unless a different intention appears, the rules contained in sections 20 to 24 are rules for ascertaining the intention of the parties as to the time at which the property in the goods is to pass to the buyer.",
+   "title": "Property passes when intended to pass."
+  },
+  {
+   "number": "20",
+   "order": 20,
+   "repealed_flag": "false",
+   "sha256": "69403e531b614e7b0a11cd908e7a60c9226c50e032382b2792f0dbdd5f479d3c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30111"
+    ],
+    "dc.identifier.section_number": [
+     "20"
+    ]
+   },
+   "source_html": "Where there is an unconditional contract for the sale of specific goods in a deliverable state, the property in the goods passes to the buyer when the contract is made, and it is immaterial whether the time of payment of the price or the time of delivery of the goods, or both, is postponed.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524706",
+   "source_uuid": "3b52bdd1-a481-43d5-9636-56ad467aa0e0",
+   "text": "Where there is an unconditional contract for the sale of specific goods in a deliverable state, the property in the goods passes to the buyer when the contract is made, and it is immaterial whether the time of payment of the price or the time of delivery of the goods, or both, is postponed.",
+   "title": "Specific goods in a deliverable state."
+  },
+  {
+   "number": "21",
+   "order": 21,
+   "repealed_flag": "false",
+   "sha256": "2ebd3a0a89451b69b1b64b321a6170308ff419aee8de89d4750112b398e3f31c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30112"
+    ],
+    "dc.identifier.section_number": [
+     "21"
+    ]
+   },
+   "source_html": "Where there is a contract for the sale of specific goods and the seller is bound to do something to the goods for the purpose of putting them into a deliverable state, the property does not pass until such thing is done and the buyer has notice thereof.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524707",
+   "source_uuid": "2e3bfa3f-a7dd-40fa-8f6d-d5fd598c0b7e",
+   "text": "Where there is a contract for the sale of specific goods and the seller is bound to do something to the goods for the purpose of putting them into a deliverable state, the property does not pass until such thing is done and the buyer has notice thereof.",
+   "title": "Specific goods to be put into a deliverable state."
+  },
+  {
+   "number": "22",
+   "order": 22,
+   "repealed_flag": "false",
+   "sha256": "32f03830a737ba3a23e86ae21c0bf08c8978660debac85d10f33327fe4739784",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30113"
+    ],
+    "dc.identifier.section_number": [
+     "22"
+    ]
+   },
+   "source_html": "Where there is a contract for the sale of specific goods in a deliverable state, but the seller is bound to weigh, measure, test or do some other act or thing with reference to the goods for the purpose of ascertaining the price, the property does not pass until such act or thing is done and the buyer has notice thereof.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524708",
+   "source_uuid": "f05ded76-3733-4e18-9ebd-94dba84ecc39",
+   "text": "Where there is a contract for the sale of specific goods in a deliverable state, but the seller is bound to weigh, measure, test or do some other act or thing with reference to the goods for the purpose of ascertaining the price, the property does not pass until such act or thing is done and the buyer has notice thereof.",
+   "title": "Specific goods in a deliverable state, when the seller has to do anything thereto in order to ascertain price."
+  },
+  {
+   "number": "23",
+   "order": 23,
+   "repealed_flag": "false",
+   "sha256": "2c90503495f89f11cf18ea5ce68ab19482ba20a5bb8b3f7a6427e4ecf2453103",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30114"
+    ],
+    "dc.identifier.section_number": [
+     "23"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Where there is a contract for the sale of unascertained or future goods by description and goods of that description and in a deliverable state are unconditionally appropriated to the contract, either by the seller with the assent of the buyer or by the buyer with the assent of the seller, the property in the goods thereupon passes to the buyer. Such assent may be express or implied, and may by given either before or after the appropriation is made.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><b>Delivery to carrier.</b>—(2) Where, in pursuance of the contract, the seller delivers the goods to the buyer or to a carrier or other bailee (whether named by the buyer or not) for the purpose of transmission to the buyer, and does not reserve the right of disposal, he is deemed to have unconditionally appropriated the goods to the contract. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524709",
+   "source_uuid": "e84d36d7-aa60-4bf9-9baf-06e78bea4ce2",
+   "text": "(1) Where there is a contract for the sale of unascertained or future goods by description and goods of that description and in a deliverable state are unconditionally appropriated to the contract, either by the seller with the assent of the buyer or by the buyer with the assent of the seller, the property in the goods thereupon passes to the buyer. Such assent may be express or implied, and may by given either before or after the appropriation is made.\nDelivery to carrier.—(2) Where, in pursuance of the contract, the seller delivers the goods to the buyer or to a carrier or other bailee (whether named by the buyer or not) for the purpose of transmission to the buyer, and does not reserve the right of disposal, he is deemed to have unconditionally appropriated the goods to the contract.",
+   "title": "Sale of unascertained goods and appropriation."
+  },
+  {
+   "number": "24",
+   "order": 24,
+   "repealed_flag": "false",
+   "sha256": "9a2def99d0dfba9e4d2f9891162cdbf8e33bca05c0ef4517351d4fa390692dce",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30115"
+    ],
+    "dc.identifier.section_number": [
+     "24"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>When goods are delivered to the buyer on approval or \"on sale or return\" or other similar terms, the property therein passes to the buyer<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) when he signifies his approval or acceptance to the seller or does any other act adopting the transaction;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) if he does not signify his approval or acceptance to the seller but retains the goods without giving notice of rejection, then, if a time has been fixed for the return of the goods, on the expiration of such time, and, if no time has been fixed, on the expiration of a reasonable time.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524710",
+   "source_uuid": "75a9a8bb-86a6-41e8-b9cf-006edd43727e",
+   "text": "When goods are delivered to the buyer on approval or \"on sale or return\" or other similar terms, the property therein passes to the buyer\n(a) when he signifies his approval or acceptance to the seller or does any other act adopting the transaction;\n(b) if he does not signify his approval or acceptance to the seller but retains the goods without giving notice of rejection, then, if a time has been fixed for the return of the goods, on the expiration of such time, and, if no time has been fixed, on the expiration of a reasonable time.",
+   "title": "Goods sent on approval or “on sale or return”."
+  },
+  {
+   "number": "25",
+   "order": 25,
+   "repealed_flag": "false",
+   "sha256": "38a0aafbbf3eba2374bc225918162e753a2d5cddad51402e1efd62d64c875170",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs by Act 33 of 1963, s. 4, for sub-sections (2) and (3) (w.e.f. 22-9-1963)."
+    ],
+    "dc.identifier.section_id": [
+     "30116"
+    ],
+    "dc.identifier.section_number": [
+     "25"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Where there is a contract for the sale of specific goods or where goods are subsequently appropriated to the contract, the seller may, by the terms of the contract or appropriation, reserve the right of disposal of the goods until certain conditions are fulfilled. In such case, notwithstanding the delivery of the goods to a buyer or to a carrier or other bailee for the purpose of transmission to the buyer, the property in the goods does not pass to the buyer until the conditions imposed by the seller are fulfilled.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><sup>1</sup>[(2) Where goods are shipped or delivered to a railway administration for carriage by railway and by the bill of lading or railway receipt, as the case may be, the goods are deliverable to the order of the seller or his agent, the seller is <i>prima facie</i> deemed to reserve the right of disposal.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) Where the seller of goods draws on the buyer for the price and transmits to the buyer the bill of exchange together with the bill of lading or, as the case may be, the railway receipt, to secure acceptance or payment of the bill of exchange, the buyer is bound to return the bill of lading or the railway receipt if he does not honour the bill of exchange; and, if he wrongfully retains the bill of lading or the railway receipt, the property in the goods does not pass to him.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><i>Explanation.</i>-- In this section, the expressions \"railway\" and \"railway administration\" shall have the meanings respectively assigned to them under the Indian Railways Act, 1890 (9 of 1890).] <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524711",
+   "source_uuid": "2708cfe6-f77e-4c11-abbf-c587f7a84d93",
+   "text": "(1) Where there is a contract for the sale of specific goods or where goods are subsequently appropriated to the contract, the seller may, by the terms of the contract or appropriation, reserve the right of disposal of the goods until certain conditions are fulfilled. In such case, notwithstanding the delivery of the goods to a buyer or to a carrier or other bailee for the purpose of transmission to the buyer, the property in the goods does not pass to the buyer until the conditions imposed by the seller are fulfilled.\n1[(2) Where goods are shipped or delivered to a railway administration for carriage by railway and by the bill of lading or railway receipt, as the case may be, the goods are deliverable to the order of the seller or his agent, the seller is prima facie deemed to reserve the right of disposal.\n(3) Where the seller of goods draws on the buyer for the price and transmits to the buyer the bill of exchange together with the bill of lading or, as the case may be, the railway receipt, to secure acceptance or payment of the bill of exchange, the buyer is bound to return the bill of lading or the railway receipt if he does not honour the bill of exchange; and, if he wrongfully retains the bill of lading or the railway receipt, the property in the goods does not pass to him.\nExplanation.-- In this section, the expressions \"railway\" and \"railway administration\" shall have the meanings respectively assigned to them under the Indian Railways Act, 1890 (9 of 1890).]",
+   "title": "Reservation of right of disposal."
+  },
+  {
+   "number": "26",
+   "order": 26,
+   "repealed_flag": "false",
+   "sha256": "0c2df13902db0b170c77e35666a7785a1bf7928e04f4d3eb6f4198181e062c80",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30117"
+    ],
+    "dc.identifier.section_number": [
+     "26"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>Unless otherwise agreed, the goods remain at the seller's risk until the property therein is transferred to the buyer, but when the property therein is transferred to the buyer, the goods are at the buyer's risk whether delivery has been made or not:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that, where delivery has been delayed through the fault of either buyer or seller, the goods are at the risk of the party in fault as regards any loss which might not have occurred but for such fault:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided also that nothing in this section shall affect the duties or liabilities of either seller or buyer as a bailee of the goods of the other party. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524712",
+   "source_uuid": "c61569ed-309f-45fd-a2f6-a04e2404220b",
+   "text": "Unless otherwise agreed, the goods remain at the seller's risk until the property therein is transferred to the buyer, but when the property therein is transferred to the buyer, the goods are at the buyer's risk whether delivery has been made or not:\nProvided that, where delivery has been delayed through the fault of either buyer or seller, the goods are at the risk of the party in fault as regards any loss which might not have occurred but for such fault:\nProvided also that nothing in this section shall affect the duties or liabilities of either seller or buyer as a bailee of the goods of the other party.",
+   "title": "Risk prima facie passes with property."
+  },
+  {
+   "number": "27",
+   "order": 27,
+   "repealed_flag": "false",
+   "sha256": "9d756d29ff1240bfd8cdf2fd3539a1382fe77958720bbdcae330b8c42cbe6932",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30118"
+    ],
+    "dc.identifier.section_number": [
+     "27"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>Subject to the provisions of this Act and of any other law for the time being in force, where goods are sold by a person who is not the owner thereof and who does not sell them under the authority or with the consent of the owner, the buyer acquires no better title to the goods than the seller had, unless the owner of the goods is by his conduct precluded from denying the seller's authority to sell:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that, where a mercantile agent is, with the consent of the owner, in possession of the goods or of a document of title to the goods, any sale made by him, when acting in the ordinary course of business of a mercantile agent, shall be as valid as if he were expressly authorised by the owner of the goods to make the same; provided that the buyer acts in good faith and has not at the time of the contract of sale notice that the seller has not authority to sell.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524713",
+   "source_uuid": "ba94c6eb-e1d8-45ff-9356-fdf76d6c27d2",
+   "text": "Subject to the provisions of this Act and of any other law for the time being in force, where goods are sold by a person who is not the owner thereof and who does not sell them under the authority or with the consent of the owner, the buyer acquires no better title to the goods than the seller had, unless the owner of the goods is by his conduct precluded from denying the seller's authority to sell:\nProvided that, where a mercantile agent is, with the consent of the owner, in possession of the goods or of a document of title to the goods, any sale made by him, when acting in the ordinary course of business of a mercantile agent, shall be as valid as if he were expressly authorised by the owner of the goods to make the same; provided that the buyer acts in good faith and has not at the time of the contract of sale notice that the seller has not authority to sell.",
+   "title": "Sale by person not the owner."
+  },
+  {
+   "number": "28",
+   "order": 28,
+   "repealed_flag": "false",
+   "sha256": "10404d5142e831967723124006255ff6c49c5d4888c9d95b72143f78a1ac3a37",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30119"
+    ],
+    "dc.identifier.section_number": [
+     "28"
+    ]
+   },
+   "source_html": "If one of several joint owners of goods has the sole possession of them by permission of the co-owners, the property in the goods is transferred to any person who buys them of such joint owner in good faith and has not at the time of the contract of sale notice that the seller has not authority to sell.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524714",
+   "source_uuid": "dcd29a75-493f-4e25-82c4-014cf5596a2c",
+   "text": "If one of several joint owners of goods has the sole possession of them by permission of the co-owners, the property in the goods is transferred to any person who buys them of such joint owner in good faith and has not at the time of the contract of sale notice that the seller has not authority to sell.",
+   "title": "Sale by one of joint owners."
+  },
+  {
+   "number": "29",
+   "order": 29,
+   "repealed_flag": "false",
+   "sha256": "6d9e3ae3dc8d43a0c6dae29cc3d8bbb852000af0914374a89b0c20130e2d05dd",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30120"
+    ],
+    "dc.identifier.section_number": [
+     "29"
+    ]
+   },
+   "source_html": "When the seller of goods has obtained possession thereof under a contract voidable under section 19 or section 19A of the Indian Contract Act, 1872 (9 of 1872), but the contract has not been rescinded at the time of the sale, the buyer acquires a good title to the goods, provided he buys them in good faith and without notice of the seller’s defect of title.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524716",
+   "source_uuid": "b3c4b055-e244-4109-bacf-88bb6b33a7da",
+   "text": "When the seller of goods has obtained possession thereof under a contract voidable under section 19 or section 19A of the Indian Contract Act, 1872 (9 of 1872), but the contract has not been rescinded at the time of the sale, the buyer acquires a good title to the goods, provided he buys them in good faith and without notice of the seller’s defect of title.",
+   "title": "Sale by person in possession under voidable contract."
+  },
+  {
+   "number": "30",
+   "order": 30,
+   "repealed_flag": "false",
+   "sha256": "0fae18a37f540b9f44ef8b5ba5929a40c00c268bbe2802108d2b8d0bb96057b0",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30121"
+    ],
+    "dc.identifier.section_number": [
+     "30"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Where a person, having sold goods, continues or is in possession of the goods or of the documents of title to the goods, the delivery or transfer by that person or by a mercantile agent acting for him, of the goods or documents of title under any sale, pledge or other disposition thereof to any person receiving the same in good faith and without notice of the previous sale shall have the same effect as if the person making the delivery or transfer were expressly authorised by the owner of the goods to make the same.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where a person, having bought or agreed to buy goods, obtains, with the consent of the seller, possession of the goods or the documents of title to the goods, the delivery or transfer by that person or by a mercantile agent acting for him, of the goods or documents of title under any sale, pledge or other disposition thereof to any person receiving the same in good faith and without notice of any lien or other right of the original seller in respect of the goods shall have effect as if such lien or right did not exist.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524717",
+   "source_uuid": "40c5d43f-58f6-4416-8ceb-86d943f70e21",
+   "text": "(1) Where a person, having sold goods, continues or is in possession of the goods or of the documents of title to the goods, the delivery or transfer by that person or by a mercantile agent acting for him, of the goods or documents of title under any sale, pledge or other disposition thereof to any person receiving the same in good faith and without notice of the previous sale shall have the same effect as if the person making the delivery or transfer were expressly authorised by the owner of the goods to make the same.\n(2) Where a person, having bought or agreed to buy goods, obtains, with the consent of the seller, possession of the goods or the documents of title to the goods, the delivery or transfer by that person or by a mercantile agent acting for him, of the goods or documents of title under any sale, pledge or other disposition thereof to any person receiving the same in good faith and without notice of any lien or other right of the original seller in respect of the goods shall have effect as if such lien or right did not exist.",
+   "title": "Seller or buyer in possession after sale."
+  },
+  {
+   "number": "31",
+   "order": 31,
+   "repealed_flag": "false",
+   "sha256": "5bf843b00db95512be00054876725bf0acaaaaa4b47f906d99b18d0c4e889a4e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30122"
+    ],
+    "dc.identifier.section_number": [
+     "31"
+    ]
+   },
+   "source_html": "It is the duty to the seller to deliver the goods and of the buyer to accept and pay for them, in accordance with the terms of the contract of sale.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524718",
+   "source_uuid": "06417f95-7981-412a-86c1-2502b2bf2e5a",
+   "text": "It is the duty to the seller to deliver the goods and of the buyer to accept and pay for them, in accordance with the terms of the contract of sale.",
+   "title": "Duties of seller and buyer."
+  },
+  {
+   "number": "32",
+   "order": 32,
+   "repealed_flag": "false",
+   "sha256": "4db7c2eeda021a0cbb00211cea049548a5c41f18007b53d7e6e53433c95a0fff",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30123"
+    ],
+    "dc.identifier.section_number": [
+     "32"
+    ]
+   },
+   "source_html": "Unless otherwise agreed, delivery of the goods and payment of the price are concurrent conditions, that is to say, the seller shall be ready and willing to give possession of the goods to the buyer in exchange for the price, and the buyer shall be ready and willing to pay the price in exchange for possession of the goods.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524719",
+   "source_uuid": "c14855a7-81ec-4aa0-bf8b-8da95117a452",
+   "text": "Unless otherwise agreed, delivery of the goods and payment of the price are concurrent conditions, that is to say, the seller shall be ready and willing to give possession of the goods to the buyer in exchange for the price, and the buyer shall be ready and willing to pay the price in exchange for possession of the goods.",
+   "title": "Payment and delivery are concurrent conditions."
+  },
+  {
+   "number": "33",
+   "order": 33,
+   "repealed_flag": "false",
+   "sha256": "f9bfd2522375718abd94fb4e505ea2ba80e162bb60e1d864c3d69fc41c46d893",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30124"
+    ],
+    "dc.identifier.section_number": [
+     "33"
+    ]
+   },
+   "source_html": "Delivery of goods sold may be made by doing anything which the parties agree shall be treated as delivery or which has the effect of putting the goods in the possession of the buyer or of any person authorised to hold them on his behalf.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524720",
+   "source_uuid": "8310141b-a5c6-4112-98d3-876cbd917798",
+   "text": "Delivery of goods sold may be made by doing anything which the parties agree shall be treated as delivery or which has the effect of putting the goods in the possession of the buyer or of any person authorised to hold them on his behalf.",
+   "title": "Delivery."
+  },
+  {
+   "number": "34",
+   "order": 34,
+   "repealed_flag": "false",
+   "sha256": "c0319eec5ebe0944fc6c7400fde66dd5aab32ff408ad7a2ab6f278fcd4310d51",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30125"
+    ],
+    "dc.identifier.section_number": [
+     "34"
+    ]
+   },
+   "source_html": "A delivery of part of goods, in progress of the delivery of the whole, has the same effect, for the purpose of passing the property in such goods, as a delivery of the whole; but a delivery of part of the goods, with an intention of severing it from the whole, does not operate as a delivery of the remainder.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524721",
+   "source_uuid": "13fc7a7a-fe33-4fb0-9d64-47ba84660318",
+   "text": "A delivery of part of goods, in progress of the delivery of the whole, has the same effect, for the purpose of passing the property in such goods, as a delivery of the whole; but a delivery of part of the goods, with an intention of severing it from the whole, does not operate as a delivery of the remainder.",
+   "title": "Effect of part delivery."
+  },
+  {
+   "number": "35",
+   "order": 35,
+   "repealed_flag": "false",
+   "sha256": "81702f3465188cc1e74dbe9db7c7634b55b5968e088bcb33969907510702991c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30126"
+    ],
+    "dc.identifier.section_number": [
+     "35"
+    ]
+   },
+   "source_html": "Apart from any express contract, the seller of goods is not bound to delivery them until the buyer applies for delivery.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524722",
+   "source_uuid": "6e4683fa-8017-49b0-9ef8-fc33390b683e",
+   "text": "Apart from any express contract, the seller of goods is not bound to delivery them until the buyer applies for delivery.",
+   "title": "Buyer to apply for delivery."
+  },
+  {
+   "number": "36",
+   "order": 36,
+   "repealed_flag": "false",
+   "sha256": "5d55dc69bddf019b611d212bbcf9bb42b3e8cebd5939cd921f71864b23396425",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30127"
+    ],
+    "dc.identifier.section_number": [
+     "36"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Whether it is for the buyer to take possession of the goods or for the seller to send them to the buyer is a question depending in each case on the contract, express or implied, between the parties. Apart from any such contract, goods sold are to be delivered at the place at which they are at the time of the sale, and goods agreed to be sold are to be delivered at the place at which they are at the time of the agreement to sell, or, if not then in existence, at the place at which they are manufactured or produced.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where under the contract of sale the seller is bound to send the goods to the buyer, but no time for sending them is fixed, the seller is bound to send them within a reasonable time.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) Where the goods at the time of sale are in the possession of a third person, there is no delivery by seller to buyer unless and until such third person acknowledges to the buyer that he holds the goods on his behalf:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that nothing in this section shall affect the operation of the issue or transfer of any document of title to goods.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (4) Demand or tender of delivery may be treated as ineffectual unless made at a reasonable hour. What is a reasonable hour is a question of fact.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (5) Unless otherwise agreed, the expenses of and incidental to putting the goods into a deliverable state shall be borne by the seller.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524723",
+   "source_uuid": "b6ee557f-33a4-4865-9b34-5ae29c89d7e6",
+   "text": "(1) Whether it is for the buyer to take possession of the goods or for the seller to send them to the buyer is a question depending in each case on the contract, express or implied, between the parties. Apart from any such contract, goods sold are to be delivered at the place at which they are at the time of the sale, and goods agreed to be sold are to be delivered at the place at which they are at the time of the agreement to sell, or, if not then in existence, at the place at which they are manufactured or produced.\n(2) Where under the contract of sale the seller is bound to send the goods to the buyer, but no time for sending them is fixed, the seller is bound to send them within a reasonable time.\n(3) Where the goods at the time of sale are in the possession of a third person, there is no delivery by seller to buyer unless and until such third person acknowledges to the buyer that he holds the goods on his behalf:\nProvided that nothing in this section shall affect the operation of the issue or transfer of any document of title to goods.\n(4) Demand or tender of delivery may be treated as ineffectual unless made at a reasonable hour. What is a reasonable hour is a question of fact.\n(5) Unless otherwise agreed, the expenses of and incidental to putting the goods into a deliverable state shall be borne by the seller.",
+   "title": "Rules as to delivery."
+  },
+  {
+   "number": "37",
+   "order": 37,
+   "repealed_flag": "false",
+   "sha256": "68def073c6b5429225fd99172c8b9a6c3cf529de54226459afed2f878958adef",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30128"
+    ],
+    "dc.identifier.section_number": [
+     "37"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Where the seller delivers to the buyer a quantity of goods less than he contracted to sell, the buyer may reject them, but it the buyer accepts the goods so delivered he shall pay for them at the contract rate.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where the seller delivers to the buyer a quantity of goods larger than he contracted to sell, the buyer may accept the goods included in the contract and reject the rest, or he may reject the whole. If the buyer accepts the whole of the goods so delivered, he shall pay for them at the contract rate.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) Where the seller delivers to the buyer the goods he contracted to sell mixed with goods of a different description not included in the contract, the buyer may accept the goods which are in accordance with the contract and reject the rest, or may reject the whole.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (4) The provisions of this section are subject to any usage of trade, special agreement or course of dealing between the parties.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524724",
+   "source_uuid": "ab19ca90-38f2-4fc0-98d3-70046c83034b",
+   "text": "(1) Where the seller delivers to the buyer a quantity of goods less than he contracted to sell, the buyer may reject them, but it the buyer accepts the goods so delivered he shall pay for them at the contract rate.\n(2) Where the seller delivers to the buyer a quantity of goods larger than he contracted to sell, the buyer may accept the goods included in the contract and reject the rest, or he may reject the whole. If the buyer accepts the whole of the goods so delivered, he shall pay for them at the contract rate.\n(3) Where the seller delivers to the buyer the goods he contracted to sell mixed with goods of a different description not included in the contract, the buyer may accept the goods which are in accordance with the contract and reject the rest, or may reject the whole.\n(4) The provisions of this section are subject to any usage of trade, special agreement or course of dealing between the parties.",
+   "title": "Delivery of wrong quantity."
+  },
+  {
+   "number": "38",
+   "order": 38,
+   "repealed_flag": "false",
+   "sha256": "2154a9c27f272ba62fe90ef2c5540d5908b039405987c7dd67caa0978fbcf2a7",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30129"
+    ],
+    "dc.identifier.section_number": [
+     "38"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Unless otherwise agreed, the buyer of goods is not bound to accept delivery thereof by instalments.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where there is a contract for the sale of goods to be delivered by stated instalments which are to be separately paid for, and the seller makes no delivery or defective delivery in respect of one or more instalments, or the buyer neglects or refuses to take delivery of or pay for one or more instalments, it is a question in each case depending on the terms of the contract and the circumstances of the case, whether the breach of contract is a repudiation of the whole contract, or whether it is a severable breach giving rise to a claim for compensation, but not to a right to treat the whole contract as repudiated.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524725",
+   "source_uuid": "47726d3a-392d-4309-879b-64ba65955b56",
+   "text": "(1) Unless otherwise agreed, the buyer of goods is not bound to accept delivery thereof by instalments.\n(2) Where there is a contract for the sale of goods to be delivered by stated instalments which are to be separately paid for, and the seller makes no delivery or defective delivery in respect of one or more instalments, or the buyer neglects or refuses to take delivery of or pay for one or more instalments, it is a question in each case depending on the terms of the contract and the circumstances of the case, whether the breach of contract is a repudiation of the whole contract, or whether it is a severable breach giving rise to a claim for compensation, but not to a right to treat the whole contract as repudiated.",
+   "title": "Instalment deliveries."
+  },
+  {
+   "number": "39",
+   "order": 39,
+   "repealed_flag": "false",
+   "sha256": "e77d8e6e7a1716402e496e68e0dc3e386d0755c79f7a10fcddeeca368835aac3",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30130"
+    ],
+    "dc.identifier.section_number": [
+     "39"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Where, in pursuance of a contract of sale, the seller is authorised or required to send the goods to the buyer, delivery of the goods to a carrier, whether named by the buyer or not, for the purpose of transmission to the buyer, or delivery of the goods to a wharfinger for safe custody, is <i>prima facie</i> deemed to be a delivery of the goods to the buyer.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Unless otherwise authorised by the buyer, the seller shall make such contract with the carrier or wharfinger on behalf of the buyer as may be reasonable having regard to the nature of the goods and the other circumstances of the case. If the seller omits so to do, and the goods are lost or damaged in course of transit or whilst in the custody of the wharfinger, the buyer may decline to treat the delivery to the carrier or wharfinger as a delivery to himself, or may hold the seller responsible in damages.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) Unless otherwise agreed, where goods are sent by the seller to the buyer by a route involving sea transit, in curcumstances in which it is usual to insure, the seller shall give such notice to the buyer as may enable him to insure them during their sea transit, and if the seller fails so to do, the goods shall be deemed to be at his risk during such sea transit. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524727",
+   "source_uuid": "dcb7ad52-c779-425c-bc97-e49b6ded855d",
+   "text": "(1) Where, in pursuance of a contract of sale, the seller is authorised or required to send the goods to the buyer, delivery of the goods to a carrier, whether named by the buyer or not, for the purpose of transmission to the buyer, or delivery of the goods to a wharfinger for safe custody, is prima facie deemed to be a delivery of the goods to the buyer.\n(2) Unless otherwise authorised by the buyer, the seller shall make such contract with the carrier or wharfinger on behalf of the buyer as may be reasonable having regard to the nature of the goods and the other circumstances of the case. If the seller omits so to do, and the goods are lost or damaged in course of transit or whilst in the custody of the wharfinger, the buyer may decline to treat the delivery to the carrier or wharfinger as a delivery to himself, or may hold the seller responsible in damages.\n(3) Unless otherwise agreed, where goods are sent by the seller to the buyer by a route involving sea transit, in curcumstances in which it is usual to insure, the seller shall give such notice to the buyer as may enable him to insure them during their sea transit, and if the seller fails so to do, the goods shall be deemed to be at his risk during such sea transit.",
+   "title": "Delivery to carrier or wharfinger."
+  },
+  {
+   "number": "40",
+   "order": 40,
+   "repealed_flag": "false",
+   "sha256": "b6611ca20c653952f8306545b722fd0539421dfac7d489c7af7272b992435263",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30131"
+    ],
+    "dc.identifier.section_number": [
+     "40"
+    ]
+   },
+   "source_html": "Where the seller of goods agrees to deliver them at his own risk at a place other than that where they are when sold, the buyer shall, nevertheless, unless otherwise agreed, take any risk of deterioration in the goods necessarily incident to the course of transit.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524728",
+   "source_uuid": "e3064e5e-f596-43c7-ab76-94ddf00e229f",
+   "text": "Where the seller of goods agrees to deliver them at his own risk at a place other than that where they are when sold, the buyer shall, nevertheless, unless otherwise agreed, take any risk of deterioration in the goods necessarily incident to the course of transit.",
+   "title": "Risk where goods are delivered at distant place."
+  },
+  {
+   "number": "41",
+   "order": 41,
+   "repealed_flag": "false",
+   "sha256": "7a9ffe486ed6b61e8eba1d1b8665cc79dcfc96781291b0305632316e6e43c99b",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30132"
+    ],
+    "dc.identifier.section_number": [
+     "41"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Where goods are delivered to the buyer which he has not previously examined, he is not deemed to have accepted them unless and until he has had a reasonable opportunity of examining them for the purpose of ascertaining whether they are in conformity with the contract.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Unless otherwise agreed, when the seller tenders delivery of goods to the buyer, he is bound, on request, to afford the buyer a reasonable opportunity of examining the goods for the purpose of ascertaining whether they are in conformity with the contract.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524729",
+   "source_uuid": "aa06a5a8-38da-431e-8600-d88fa3718a88",
+   "text": "(1) Where goods are delivered to the buyer which he has not previously examined, he is not deemed to have accepted them unless and until he has had a reasonable opportunity of examining them for the purpose of ascertaining whether they are in conformity with the contract.\n(2) Unless otherwise agreed, when the seller tenders delivery of goods to the buyer, he is bound, on request, to afford the buyer a reasonable opportunity of examining the goods for the purpose of ascertaining whether they are in conformity with the contract.",
+   "title": "Buyer’s right of examining the goods."
+  },
+  {
+   "number": "42",
+   "order": 42,
+   "repealed_flag": "false",
+   "sha256": "878795f872df2b4660bfba3109e7942ab9887804887afd9fcafebfab90f087ea",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30133"
+    ],
+    "dc.identifier.section_number": [
+     "42"
+    ]
+   },
+   "source_html": "The buyer is deemed to have accepted the goods when he intimates to the seller that he has accepted them, or when the goods have been delivered to him and he does any act in relation to them which is inconsistent with the ownership of the seller, or when, after the lapse of a reasonable time, he retains the goods without intimating to the seller that he has rejected them.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524730",
+   "source_uuid": "16646029-f0eb-443f-8159-db491dcd42cd",
+   "text": "The buyer is deemed to have accepted the goods when he intimates to the seller that he has accepted them, or when the goods have been delivered to him and he does any act in relation to them which is inconsistent with the ownership of the seller, or when, after the lapse of a reasonable time, he retains the goods without intimating to the seller that he has rejected them.",
+   "title": "Acceptance."
+  },
+  {
+   "number": "43",
+   "order": 43,
+   "repealed_flag": "false",
+   "sha256": "c40aa83d3e8df883a7627c96299ea88e6b5f776db1b6963d16f989ff3149cad0",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30134"
+    ],
+    "dc.identifier.section_number": [
+     "43"
+    ]
+   },
+   "source_html": "Unless otherwise agreed, where goods are delivered to the buyer and he refuses to accept them, having the right so to do, he is not bound to return them to the seller, but it is sufficient if he intimates to the seller that he refuses to accept them.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524731",
+   "source_uuid": "f1dfd2dc-deae-4c59-98bd-f4a1bce5ebb9",
+   "text": "Unless otherwise agreed, where goods are delivered to the buyer and he refuses to accept them, having the right so to do, he is not bound to return them to the seller, but it is sufficient if he intimates to the seller that he refuses to accept them.",
+   "title": "Buyer not bound to return rejected goods."
+  },
+  {
+   "number": "44",
+   "order": 44,
+   "repealed_flag": "false",
+   "sha256": "9a13df971fbb34545e2645714711ba8f4f273cd6e53c127a3a57e12bb2f6f77d",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30135"
+    ],
+    "dc.identifier.section_number": [
+     "44"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>When the seller is ready and willing to deliver the goods and requests the buyer to take delivery, and the buyer does not within a reasonable time after such request take delivery of the goods, he is liable to the seller for any loss occasioned by his neglect or refusal to take delivery, and also for a reasonable charge for the care and custody of the goods:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that nothing in this section shall affect the rights of the seller where the neglect or refusal of the buyer to take delivery amounts to a repudiation of the contract.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524732",
+   "source_uuid": "c7239837-da4a-4adc-baf9-2449204b442f",
+   "text": "When the seller is ready and willing to deliver the goods and requests the buyer to take delivery, and the buyer does not within a reasonable time after such request take delivery of the goods, he is liable to the seller for any loss occasioned by his neglect or refusal to take delivery, and also for a reasonable charge for the care and custody of the goods:\nProvided that nothing in this section shall affect the rights of the seller where the neglect or refusal of the buyer to take delivery amounts to a repudiation of the contract.",
+   "title": "Liability of buyer for neglecting or refusing delivery of goods."
+  },
+  {
+   "number": "45",
+   "order": 45,
+   "repealed_flag": "false",
+   "sha256": "781bc92cdfaf367b6e9d85b2a9ed047511d5331a3ba4532a8121db82e16289b9",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30136"
+    ],
+    "dc.identifier.section_number": [
+     "45"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) The seller of goods is deemed to be an \"unpaid seller\" within the meaning of this Act—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) when the whole of the price has not been paid or tendered;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) when a bill of exchange or other negotiable instrument has been received as conditional payment, and the condition on which it was received has not been fulfilled by reason of the dishonour of the instrument or otherwise.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) In this Chapter, the term \"seller\" includes any person who is in the position of a seller, as, for instance, an agent of the seller to whom the bill of lading has been endorsed, or a consignor or agent who has himself paid, or is directly responsible for, the price.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524733",
+   "source_uuid": "e02ec665-f4a1-45da-87f8-248795273197",
+   "text": "(1) The seller of goods is deemed to be an \"unpaid seller\" within the meaning of this Act—\n(a) when the whole of the price has not been paid or tendered;\n(b) when a bill of exchange or other negotiable instrument has been received as conditional payment, and the condition on which it was received has not been fulfilled by reason of the dishonour of the instrument or otherwise.\n(2) In this Chapter, the term \"seller\" includes any person who is in the position of a seller, as, for instance, an agent of the seller to whom the bill of lading has been endorsed, or a consignor or agent who has himself paid, or is directly responsible for, the price.",
+   "title": "“Unpaid seller” defined."
+  },
+  {
+   "number": "46",
+   "order": 46,
+   "repealed_flag": "false",
+   "sha256": "64fc2fa7b8ed46ec448eb939a6714e1b88e37e65f9c4f27a98d9e28749b85d3e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30137"
+    ],
+    "dc.identifier.section_number": [
+     "46"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Subject to the provisions of this Act and of any law for the time being in force, notwithstanding that the property in the goods may have passed to the buyer, the unpaid seller of goods, as such, has by implication of law—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) a lien on the goods for the price while he is in possession of them;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) in case of the insolvency of the buyer a right of stopping the goods in transit after he has parted with the possession of them;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) a right of re-sale as limited by this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where the property in goods has not passed to the buyer, the unpaid seller has, in addition to his other remedies, a right of withholding delivery similar to and co-extensive with his rights of lien and stoppage in transit where the property has passed to the buyer.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524734",
+   "source_uuid": "4cfd474b-2cbc-4ff0-83df-eec4aa7c7da8",
+   "text": "(1) Subject to the provisions of this Act and of any law for the time being in force, notwithstanding that the property in the goods may have passed to the buyer, the unpaid seller of goods, as such, has by implication of law—\n(a) a lien on the goods for the price while he is in possession of them;\n(b) in case of the insolvency of the buyer a right of stopping the goods in transit after he has parted with the possession of them;\n(c) a right of re-sale as limited by this Act.\n(2) Where the property in goods has not passed to the buyer, the unpaid seller has, in addition to his other remedies, a right of withholding delivery similar to and co-extensive with his rights of lien and stoppage in transit where the property has passed to the buyer.",
+   "title": "Unpaid seller’s rights."
+  },
+  {
+   "number": "47",
+   "order": 47,
+   "repealed_flag": "false",
+   "sha256": "a74e89fb62b6f9f81f6fd79d48a733047db0122506dcb2a7275a62f1ac5b0b1a",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30138"
+    ],
+    "dc.identifier.section_number": [
+     "47"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Subject to the provisions of this Act, the unpaid seller of goods who is in possession of them is entitled to retain possession of them until payment or tender of the price in the following cases, namely:—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) where the goods have been sold without any stipulation as to credit;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) where the goods have been sold on credit, but the term of credit has expired;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) where the buyer becomes insolvent.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) The seller may exercise his right of lien notwithstanding that he is in possession of the goods as agent or bailee for the buyer.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524735",
+   "source_uuid": "98f03dec-2740-41d8-953e-d8e51010188f",
+   "text": "(1) Subject to the provisions of this Act, the unpaid seller of goods who is in possession of them is entitled to retain possession of them until payment or tender of the price in the following cases, namely:—\n(a) where the goods have been sold without any stipulation as to credit;\n(b) where the goods have been sold on credit, but the term of credit has expired;\n(c) where the buyer becomes insolvent.\n(2) The seller may exercise his right of lien notwithstanding that he is in possession of the goods as agent or bailee for the buyer.",
+   "title": "Seller’s lien."
+  },
+  {
+   "number": "48",
+   "order": 48,
+   "repealed_flag": "false",
+   "sha256": "e9b743c4609fc11a682c56fe4c37bedd84b4063c2634a9dd2b300ffe77f36e78",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30139"
+    ],
+    "dc.identifier.section_number": [
+     "48"
+    ]
+   },
+   "source_html": "Where an unpaid seller has made part delivery of the goods, he may exercise his right of lien on the remainder, unless such part delivery has been made under such circumstances as to show an agreement to waive the lien.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524736",
+   "source_uuid": "8d5a0aa6-0403-497b-8bc8-722efacf070d",
+   "text": "Where an unpaid seller has made part delivery of the goods, he may exercise his right of lien on the remainder, unless such part delivery has been made under such circumstances as to show an agreement to waive the lien.",
+   "title": "Part delivery."
+  },
+  {
+   "number": "49",
+   "order": 49,
+   "repealed_flag": "false",
+   "sha256": "2d0168005946d73933b51d54553979d386aa537b66158d91b60f95ad5768c3f9",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30140"
+    ],
+    "dc.identifier.section_number": [
+     "49"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) The unpaid seller of goods loses his lien thereon—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) when he delivers the goods to a carrier or other bailee for the purpose of transmission to the buyer without reserving the right of disposal of the goods;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) when the buyer or his agent lawfully obtains possession of the goods;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) by waiver thereof.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) The unpaid seller of goods, having a lien thereon, does not lose his lien by reason only that he has obtained a decree for the price of the goods.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524738",
+   "source_uuid": "7fc1b05c-3ff7-4cef-8b51-b8119b4fd835",
+   "text": "(1) The unpaid seller of goods loses his lien thereon—\n(a) when he delivers the goods to a carrier or other bailee for the purpose of transmission to the buyer without reserving the right of disposal of the goods;\n(b) when the buyer or his agent lawfully obtains possession of the goods;\n(c) by waiver thereof.\n(2) The unpaid seller of goods, having a lien thereon, does not lose his lien by reason only that he has obtained a decree for the price of the goods.",
+   "title": "Termination of lien."
+  },
+  {
+   "number": "50",
+   "order": 50,
+   "repealed_flag": "false",
+   "sha256": "846bc2fbcd15243a39ca61328183e81e498cf4702da2c1264b1f6023fff065f4",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30141"
+    ],
+    "dc.identifier.section_number": [
+     "50"
+    ]
+   },
+   "source_html": "Subject to the provisions of this Act, when the buyer of goods becomes insolvent, the unpaid seller who has parted with the possession of the goods has the right of stopping them in transit, that is to say, he may resume possession of the goods as long as they are in the course of transit, and may retain them until payment or tender of the price.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524739",
+   "source_uuid": "a49f2d3d-b66e-43e0-b606-361f07d8ba9d",
+   "text": "Subject to the provisions of this Act, when the buyer of goods becomes insolvent, the unpaid seller who has parted with the possession of the goods has the right of stopping them in transit, that is to say, he may resume possession of the goods as long as they are in the course of transit, and may retain them until payment or tender of the price.",
+   "title": "Right of stoppage in transit."
+  },
+  {
+   "number": "51",
+   "order": 51,
+   "repealed_flag": "false",
+   "sha256": "1b328ba9b6ed5167cf305e7cf6c033566ce24871d05b440066c97c2dfedc67c9",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30142"
+    ],
+    "dc.identifier.section_number": [
+     "51"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Goods are deemed to be in course of transit from the time when they are delivered to a carrier or other bailee for the purpose of transmission to the buyer, until the buyer or his agent in that behalf takes delivery of them from such carrier or other bailee.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) If the buyer or his agent in that behalf obtains delivery of the goods before their arrival at the appointed destination, the transit is at an end.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) If, after the arrival of the goods at the appointed destination, the carrier or other bailee acknowledges to the buyer or his agent that he holds the goods on his behalf and continues in possession of them as bailee for the buyer or his agent, the transit is at an end and it is immaterial that a further destination for the goods may have been indicated by the buyer.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (4) If the goods are rejected by the buyer and the carrier or other bailee continues in possession of them, the transit is not deemed to be at an end, even if the seller has refused to receive them back.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (5) When goods are delivered to a ship chartered by the buyer, it is a question depending on the circumstances of the particular case, whether they are in the possession of the master as a carrier or as agent of the buyer.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (6) Where the carrier or other bailee wrongfully refuses to deliver the goods to the buyer or his agent in that behalf, the transit is deemed to be at an end.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (7) Where part delivery of the goods has been made to the buyer or his agent in that behalf, the remainder of the goods may be stopped in transit, unless such part delivery has been given in such circumstances as to show an agreement to give up possession of the whole of the goods.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524740",
+   "source_uuid": "92afb04a-9471-457c-ae11-c8680d7e8207",
+   "text": "(1) Goods are deemed to be in course of transit from the time when they are delivered to a carrier or other bailee for the purpose of transmission to the buyer, until the buyer or his agent in that behalf takes delivery of them from such carrier or other bailee.\n(2) If the buyer or his agent in that behalf obtains delivery of the goods before their arrival at the appointed destination, the transit is at an end.\n(3) If, after the arrival of the goods at the appointed destination, the carrier or other bailee acknowledges to the buyer or his agent that he holds the goods on his behalf and continues in possession of them as bailee for the buyer or his agent, the transit is at an end and it is immaterial that a further destination for the goods may have been indicated by the buyer.\n(4) If the goods are rejected by the buyer and the carrier or other bailee continues in possession of them, the transit is not deemed to be at an end, even if the seller has refused to receive them back.\n(5) When goods are delivered to a ship chartered by the buyer, it is a question depending on the circumstances of the particular case, whether they are in the possession of the master as a carrier or as agent of the buyer.\n(6) Where the carrier or other bailee wrongfully refuses to deliver the goods to the buyer or his agent in that behalf, the transit is deemed to be at an end.\n(7) Where part delivery of the goods has been made to the buyer or his agent in that behalf, the remainder of the goods may be stopped in transit, unless such part delivery has been given in such circumstances as to show an agreement to give up possession of the whole of the goods.",
+   "title": "Duration of transit."
+  },
+  {
+   "number": "52",
+   "order": 52,
+   "repealed_flag": "false",
+   "sha256": "65c6d055951c0396546aaaf7a960688ddd1f1fdf86efb4cfb5b2202384a279ec",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30143"
+    ],
+    "dc.identifier.section_number": [
+     "52"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) The unpaid sellermay exercise his right of stoppage in transit either by taking actual possession of the goods, or by giving notice of his claim to the carrier or other bailee in whose possession the goods are. Such notice may be given either to the person in actual possession of the goods or to his principal. In the latter case the notice, to be effectual, shall be given at such time and in such circumstances that the principal, by the exercise of reasonable diligence, may communicate it to his servant or agent in time to prevent a delivery to the buyer.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) When notice of stoppage in transit is given by the seller to the carrier or other bailee in possession of the goods, he shall re-deliver the goods to, or according to the directions of, the seller. The expenses of such re-delivery shall be borne by the seller.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524741",
+   "source_uuid": "3dcc7500-2da0-42c3-b344-bbdbdee8d9c2",
+   "text": "(1) The unpaid sellermay exercise his right of stoppage in transit either by taking actual possession of the goods, or by giving notice of his claim to the carrier or other bailee in whose possession the goods are. Such notice may be given either to the person in actual possession of the goods or to his principal. In the latter case the notice, to be effectual, shall be given at such time and in such circumstances that the principal, by the exercise of reasonable diligence, may communicate it to his servant or agent in time to prevent a delivery to the buyer.\n(2) When notice of stoppage in transit is given by the seller to the carrier or other bailee in possession of the goods, he shall re-deliver the goods to, or according to the directions of, the seller. The expenses of such re-delivery shall be borne by the seller.",
+   "title": "How stoppage in transit is effected."
+  },
+  {
+   "number": "53",
+   "order": 53,
+   "repealed_flag": "false",
+   "sha256": "ad1d9f03b16ad98040a171d8d85891366bb240abbb53c1a8e1a4fd38a0628566",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30144"
+    ],
+    "dc.identifier.section_number": [
+     "53"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Subject to the provisions of this Act, the unpaid seller's right of lien or stoppage in transit is not affected by any sale or other disposition of the goods which the buyer may have made, unless the seller has assented thereto:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that where a document of title to goods has been issued or lawfully transferred to any person as buyer or owner of the goods, and that person transfers the document to a person who takes the document in good faith and for consideration, then, if such last mentioned transfer was by way a sale, the unpaid sellers right of lien or stoppage in transit is defeated, and, if such last mentioned transfer was by way of pledge or other disposition for value, the unpaid sellers right of lien or stoppage is transit can only be exercised subject to the rights of the transferee.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where the transfer is by way of pledge, the unpaid seller may require the pledgee to have the amount secured by the pledge satisfied in the first instance, as far as possible, out of any other goods or securities of the buyer in the hands of the pledgee and available against the buyer.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524742",
+   "source_uuid": "0ea882a8-8cb3-4330-9cba-603edbaf61c1",
+   "text": "(1) Subject to the provisions of this Act, the unpaid seller's right of lien or stoppage in transit is not affected by any sale or other disposition of the goods which the buyer may have made, unless the seller has assented thereto:\nProvided that where a document of title to goods has been issued or lawfully transferred to any person as buyer or owner of the goods, and that person transfers the document to a person who takes the document in good faith and for consideration, then, if such last mentioned transfer was by way a sale, the unpaid sellers right of lien or stoppage in transit is defeated, and, if such last mentioned transfer was by way of pledge or other disposition for value, the unpaid sellers right of lien or stoppage is transit can only be exercised subject to the rights of the transferee.\n(2) Where the transfer is by way of pledge, the unpaid seller may require the pledgee to have the amount secured by the pledge satisfied in the first instance, as far as possible, out of any other goods or securities of the buyer in the hands of the pledgee and available against the buyer.",
+   "title": "Effect of sub-sale or pledge by buyer."
+  },
+  {
+   "number": "54",
+   "order": 54,
+   "repealed_flag": "false",
+   "sha256": "e5b8b87f060749db2987eec2102d3b7edd416fae57cf8cc6bb9ede522acf99a6",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30145"
+    ],
+    "dc.identifier.section_number": [
+     "54"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Subject to the provisions of this section, a contract of sale is not rescinded by the mere exercise by an unpaid seller of his right of lien or stoppage in transit.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where the goods are of a perishable nature, or where the unpaid seller who has exercised his right of lien or stoppage in transit gives notice to the buyer of his intention to re-sell, the unpaid seller may, if the buyer does not within a reasonable time pay or tender the price, re-sell the goods within a reasonable time and recover from the original buyer damages for any loss occasioned by his breach of contract, but the buyer shall not be entitled to any profit which may occur on the re-sale. If such notice is not given, the unpaid seller shall not be entitled to recover such damages and the buyer shall be entitled to the profit, if any, on the re-sale.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) Where an unpaid seller who has exercised his right of lien or stoppage in transit re-sells the goods, the buyer acquires a good title thereto as against the original buyer, notwithstanding that no notice of the re-sale has been given to the original buyer.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (4) Where the seller expressly reserves a right of re-sale in case the buyer should make default, and, on the buyer making default, re-sells the goods, the original contract of sale is thereby rescinded, but without prejudice to any claim which the seller may have for damages.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524743",
+   "source_uuid": "e22e002c-b3a7-4058-95e9-02362f1a5e2a",
+   "text": "(1) Subject to the provisions of this section, a contract of sale is not rescinded by the mere exercise by an unpaid seller of his right of lien or stoppage in transit.\n(2) Where the goods are of a perishable nature, or where the unpaid seller who has exercised his right of lien or stoppage in transit gives notice to the buyer of his intention to re-sell, the unpaid seller may, if the buyer does not within a reasonable time pay or tender the price, re-sell the goods within a reasonable time and recover from the original buyer damages for any loss occasioned by his breach of contract, but the buyer shall not be entitled to any profit which may occur on the re-sale. If such notice is not given, the unpaid seller shall not be entitled to recover such damages and the buyer shall be entitled to the profit, if any, on the re-sale.\n(3) Where an unpaid seller who has exercised his right of lien or stoppage in transit re-sells the goods, the buyer acquires a good title thereto as against the original buyer, notwithstanding that no notice of the re-sale has been given to the original buyer.\n(4) Where the seller expressly reserves a right of re-sale in case the buyer should make default, and, on the buyer making default, re-sells the goods, the original contract of sale is thereby rescinded, but without prejudice to any claim which the seller may have for damages.",
+   "title": "Sale not generally rescinded by lien or stoppage in transit."
+  },
+  {
+   "number": "55",
+   "order": 55,
+   "repealed_flag": "false",
+   "sha256": "f83022782b2a370a26877ee66da18d845b984873c505825d8d51fd8fbfbc75b9",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30146"
+    ],
+    "dc.identifier.section_number": [
+     "55"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Where under a contract of sale the property in the goods has passed to the buyer and the buyer wrongfully neglects or refuses to pay for the goods according to the terms of the contract, the seller may sue him for the price of the goods.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) Where under a contract of sale the price is payable on a day certain irrespective of delivery and the buyer wrongfully neglects or refuses to pay such pirce, the seller may sue him for the price although the property in the goods has not passed and the goods have not been appropriated to the contract.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524744",
+   "source_uuid": "5c0cd4ba-c898-4156-96a4-a1dd6cf36618",
+   "text": "(1) Where under a contract of sale the property in the goods has passed to the buyer and the buyer wrongfully neglects or refuses to pay for the goods according to the terms of the contract, the seller may sue him for the price of the goods.\n(2) Where under a contract of sale the price is payable on a day certain irrespective of delivery and the buyer wrongfully neglects or refuses to pay such pirce, the seller may sue him for the price although the property in the goods has not passed and the goods have not been appropriated to the contract.",
+   "title": "Suit for price."
+  },
+  {
+   "number": "56",
+   "order": 56,
+   "repealed_flag": "false",
+   "sha256": "15c4cdc748dac826e9ccf3fa24be1c089fb345e096fb3ba309f58b4d8c0f454c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30147"
+    ],
+    "dc.identifier.section_number": [
+     "56"
+    ]
+   },
+   "source_html": "Where the buyer wrongfully neglects or refuses to accept and pay for the goods, the seller may sue him for damages for non-acceptance.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524745",
+   "source_uuid": "6066b5b5-bd43-4f18-bf3c-04f40a89e4c0",
+   "text": "Where the buyer wrongfully neglects or refuses to accept and pay for the goods, the seller may sue him for damages for non-acceptance.",
+   "title": "Damages for non-acceptance."
+  },
+  {
+   "number": "57",
+   "order": 57,
+   "repealed_flag": "false",
+   "sha256": "7bf2b91a96002d6bde91d16c322d5e5a6bb93024a256124d8b491d55cab5bd0e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30148"
+    ],
+    "dc.identifier.section_number": [
+     "57"
+    ]
+   },
+   "source_html": "Where the seller wrongfully neglects or refuses to deliver the goods to the buyer, the buyer may sue the seller for damages for non-delivery.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524746",
+   "source_uuid": "83aaa757-7094-450e-a712-48eb72858582",
+   "text": "Where the seller wrongfully neglects or refuses to deliver the goods to the buyer, the buyer may sue the seller for damages for non-delivery.",
+   "title": "Damages for non-delivery."
+  },
+  {
+   "number": "58",
+   "order": 58,
+   "repealed_flag": "false",
+   "sha256": "cb9589130e984a5293ae979ddaf8432d962ee23fdbefd36bba056330baeb61d3",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30149"
+    ],
+    "dc.identifier.section_number": [
+     "58"
+    ]
+   },
+   "source_html": "Subject to the provisions of Chapter II of the Specific Relief Act, 1877 (1 of 1877), in any suit for breach of contract to deliver specific or ascertained goods, the Court may, if it thinks fit, on the application of the plaintiff, by its decree direct that the contract shall be performed specifically, without giving the defendant the option of retaining the goods on payment of damages. The decree may be unconditional, or upon such terms and conditions as to damages, payment of the price or otherwise, as the Court may deem just, and the application of the plaintiff may be made at any time before the decree.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524747",
+   "source_uuid": "3ee65f83-3095-424c-af41-89c14f6123d2",
+   "text": "Subject to the provisions of Chapter II of the Specific Relief Act, 1877 (1 of 1877), in any suit for breach of contract to deliver specific or ascertained goods, the Court may, if it thinks fit, on the application of the plaintiff, by its decree direct that the contract shall be performed specifically, without giving the defendant the option of retaining the goods on payment of damages. The decree may be unconditional, or upon such terms and conditions as to damages, payment of the price or otherwise, as the Court may deem just, and the application of the plaintiff may be made at any time before the decree.",
+   "title": "Specific performance."
+  },
+  {
+   "number": "59",
+   "order": 59,
+   "repealed_flag": "false",
+   "sha256": "c52d0a440180813cca24f1ccfb08348ae225a622e64cb9966b5b1f33a3af5d97",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30150"
+    ],
+    "dc.identifier.section_number": [
+     "59"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Where there is a breach of warranty by file seller, or where the buyer elects or is compelled to treat any breach of a condition on the part of the seller as a breach of warranty, the buyer is not by reason only of such breach of warranty entitled to reject the goods; but he may—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) set up against the seller the breach of warranty in diminution or extinction of the price; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) sue the seller for damages for breach of warranty.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) The fact that a buyer has set up a breach of warranty in diminution or extinction of the price does not prevent him from suing for the same breach of warranty if he has suffered further damage. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524749",
+   "source_uuid": "dc3fed55-6b43-4bb7-af34-3bf7396e3f07",
+   "text": "(1) Where there is a breach of warranty by file seller, or where the buyer elects or is compelled to treat any breach of a condition on the part of the seller as a breach of warranty, the buyer is not by reason only of such breach of warranty entitled to reject the goods; but he may—\n(a) set up against the seller the breach of warranty in diminution or extinction of the price; or\n(b) sue the seller for damages for breach of warranty.\n(2) The fact that a buyer has set up a breach of warranty in diminution or extinction of the price does not prevent him from suing for the same breach of warranty if he has suffered further damage.",
+   "title": "Remedy for breach of warranty."
+  },
+  {
+   "number": "60",
+   "order": 60,
+   "repealed_flag": "false",
+   "sha256": "f197522f79bac6159263b65d7bd342adced48866f48b60e636c4a6f3a7595c22",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30151"
+    ],
+    "dc.identifier.section_number": [
+     "60"
+    ]
+   },
+   "source_html": "Where either party to a contract of sale repudiates the contract before the date of delivery, the other may either treat the contract as subsisting and wait till the date of delivery, or he may treat the contract as rescinded and sue for damages for the breach.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524750",
+   "source_uuid": "1999b422-1da9-42de-a266-ed8bf4efe5e6",
+   "text": "Where either party to a contract of sale repudiates the contract before the date of delivery, the other may either treat the contract as subsisting and wait till the date of delivery, or he may treat the contract as rescinded and sue for damages for the breach.",
+   "title": "Repudiation of contract before due date."
+  },
+  {
+   "number": "61",
+   "order": 61,
+   "repealed_flag": "false",
+   "sha256": "eff0370faf147434c537be92446cbb1552258e0b6109f49418a9677fe930f5a3",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30152"
+    ],
+    "dc.identifier.section_number": [
+     "61"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Nothing in this Act shall affect the right of the seller or the buyer to recover interest or special damages in any case where by law interest or special damages may be recoverable, or to recover the money paid where the consideration for the payment of it has failed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) In the absence of a contract to the contrary, the Court may award interest at such rate as it thinks fit on the amount of the price—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) to the seller in a suit by him for the amount of the price— from the date of the tender of the goods or from the date on which the price was payable;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) to the buyer in a suit by him for the refund of the price in a case of a breach of the contract on the part of the seller—from the date on which the payment was made.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524751",
+   "source_uuid": "aae9e4cc-2d38-425f-a2ca-70d8cf59c976",
+   "text": "(1) Nothing in this Act shall affect the right of the seller or the buyer to recover interest or special damages in any case where by law interest or special damages may be recoverable, or to recover the money paid where the consideration for the payment of it has failed.\n(2) In the absence of a contract to the contrary, the Court may award interest at such rate as it thinks fit on the amount of the price—\n(a) to the seller in a suit by him for the amount of the price— from the date of the tender of the goods or from the date on which the price was payable;\n(b) to the buyer in a suit by him for the refund of the price in a case of a breach of the contract on the part of the seller—from the date on which the payment was made.",
+   "title": "Interest by way of damages and special damages."
+  },
+  {
+   "number": "62",
+   "order": 62,
+   "repealed_flag": "false",
+   "sha256": "17ad46029266ad318e6dddb32791714d8b53a159809a00797ae44117607b0db8",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30153"
+    ],
+    "dc.identifier.section_number": [
+     "62"
+    ]
+   },
+   "source_html": "Where any right, duty or liability would arise under a contract of sale by implication of law, it may be negatived or varied by express agreement or by the course of dealing between the parties, or by usage, if the usage is such as to bind both parties to the contract.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524752",
+   "source_uuid": "19f2bbbc-f883-4a73-b389-2e83631201d1",
+   "text": "Where any right, duty or liability would arise under a contract of sale by implication of law, it may be negatived or varied by express agreement or by the course of dealing between the parties, or by usage, if the usage is such as to bind both parties to the contract.",
+   "title": "Exclusion of implied terms and conditions."
+  },
+  {
+   "number": "63",
+   "order": 63,
+   "repealed_flag": "false",
+   "sha256": "eaf6758b0da442c893598c4be095667561be82601d1a4cc29a1c0e80344d6dee",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30154"
+    ],
+    "dc.identifier.section_number": [
+     "63"
+    ]
+   },
+   "source_html": "Where in this Act any reference is made to a reasonable time, the question what is a reasonable time is a question of fact.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524753",
+   "source_uuid": "e93cc86e-e99b-4042-b39e-ecb5ea003dc4",
+   "text": "Where in this Act any reference is made to a reasonable time, the question what is a reasonable time is a question of fact.",
+   "title": "Reasonable time a question of fact."
+  },
+  {
+   "number": "64",
+   "order": 64,
+   "repealed_flag": "false",
+   "sha256": "d0f43442c42b7e5841f2165b460d8393b77e0de8371f02e74bf012e8ed944b18",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30155"
+    ],
+    "dc.identifier.section_number": [
+     "64"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>In the case of a sale by auction<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (1) Where goods are put up for sale in lots, each lot is <i>prima facie</i> deemed to be the subject of a separate contract of sale;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) the sale is complete when the auctioneer announces its completion by the fall of the hammer or in other customary manner; and, until such announcement is made, any bidder may retract his bid;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) a right to bid may be reserved expressely by or on behalf of the seller and, where such right is expressly so reserved, but not otherwise, the seller or any one person on his behalf may, subject to the provisions hereinafter contained, bid at the auction;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (4) where the sale is not notified to be subject to a right to bid on behalf of the seller, it shall not be lawful for the seller to bid himself or to employ any person to bid at such sale, or for the auctioneer knowingly to take any bid from the seller or any such person; and any sale contravening this rule may be treated as fraudulent by the buyer;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (5) the sale may be notified to be subject to a reserved or upset, price;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (6) if the seller makes use of pretended bidding to raise the price, the sale is voidable at the option of the buyer.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524754",
+   "source_uuid": "13355cb6-da2d-4317-855d-9142a20e6b43",
+   "text": "In the case of a sale by auction\n(1) Where goods are put up for sale in lots, each lot is prima facie deemed to be the subject of a separate contract of sale;\n(2) the sale is complete when the auctioneer announces its completion by the fall of the hammer or in other customary manner; and, until such announcement is made, any bidder may retract his bid;\n(3) a right to bid may be reserved expressely by or on behalf of the seller and, where such right is expressly so reserved, but not otherwise, the seller or any one person on his behalf may, subject to the provisions hereinafter contained, bid at the auction;\n(4) where the sale is not notified to be subject to a right to bid on behalf of the seller, it shall not be lawful for the seller to bid himself or to employ any person to bid at such sale, or for the auctioneer knowingly to take any bid from the seller or any such person; and any sale contravening this rule may be treated as fraudulent by the buyer;\n(5) the sale may be notified to be subject to a reserved or upset, price;\n(6) if the seller makes use of pretended bidding to raise the price, the sale is voidable at the option of the buyer.",
+   "title": "Auction sale."
+  },
+  {
+   "number": "64A",
+   "order": 65,
+   "repealed_flag": "false",
+   "sha256": "fe9f64b9f703f2d05edac13d673444f0e5ad7ca7718972899145f878c23bffe9",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by Act 33 of 1963, s. 5, for section 64A (w.e.f. 22-9-1963). Earlier it was inserted by Act 41 of 1940, s 2."
+    ],
+    "dc.identifier.section_id": [
+     "30156"
+    ],
+    "dc.identifier.section_number": [
+     "64A"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><sup>1</sup>[<b>64A. In contracts of sale, amount of increased or decreased taxes to be added or deducted.</b>—(1) Unless a different intention appears from the terms of the contract, in the event of any tax of the nature described in sub-section (2) being imposed, increased, decreased or remitted in respect of any goods after the making of any contract for the sale or purchase of such goods without stipulation as to the payment of tax where tax was not chargeable at the time of the making of the contract, or for the sale or purchase of such goods tax-paid where tax was chargeable at that time,—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) if such imposition or increase so takes effect that the tax or increased tax, as the case may be, or any part of such tax is paid or is payable, the seller may add so much to the contract price as will be equivalent to the amount paid or payable in respect of such tax or increase of tax, and he shall be entitled to be paid and to sue for and recover such addition; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) if such decrease or remission so takes effect that the decreased tax only, or no tax, as the case may be, is paid or is payable, the buyer may deduct so much from the contract price as will be equivalent to the decrease of tax or remitted tax, and he shall not be liable to pay, or be sued for, or in respect of, such deduction.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) The provisions of sub-section (1) apply to the following taxes, namely:—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) any duty of customs or excise on goods;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) any tax on the sale or purchase of goods.] <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524755",
+   "source_uuid": "0d6ef727-04c7-4edc-8205-ae9cd6c94241",
+   "text": "1[64A. In contracts of sale, amount of increased or decreased taxes to be added or deducted.—(1) Unless a different intention appears from the terms of the contract, in the event of any tax of the nature described in sub-section (2) being imposed, increased, decreased or remitted in respect of any goods after the making of any contract for the sale or purchase of such goods without stipulation as to the payment of tax where tax was not chargeable at the time of the making of the contract, or for the sale or purchase of such goods tax-paid where tax was chargeable at that time,—\n(a) if such imposition or increase so takes effect that the tax or increased tax, as the case may be, or any part of such tax is paid or is payable, the seller may add so much to the contract price as will be equivalent to the amount paid or payable in respect of such tax or increase of tax, and he shall be entitled to be paid and to sue for and recover such addition; and\n(b) if such decrease or remission so takes effect that the decreased tax only, or no tax, as the case may be, is paid or is payable, the buyer may deduct so much from the contract price as will be equivalent to the decrease of tax or remitted tax, and he shall not be liable to pay, or be sued for, or in respect of, such deduction.\n(2) The provisions of sub-section (1) apply to the following taxes, namely:—\n(a) any duty of customs or excise on goods;\n(b) any tax on the sale or purchase of goods.]",
+   "title": "In contracts of sale, amount of increased or decreased taxes to be added or deducted."
+  },
+  {
+   "number": "65",
+   "order": 66,
+   "repealed_flag": "false",
+   "sha256": "40c4597707e438fb1e898734cdb1a185a364823b46ccb4a9abdcccd888899753",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30157"
+    ],
+    "dc.identifier.section_number": [
+     "65"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>[<i>Repeal.</i>] --<i>Rep. by the Repealing Act</i>, 1938 (1 <i>of</i> 1938), <i>s</i>. 2 <i>nd Sch</i>.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524756",
+   "source_uuid": "aa7ba360-0e33-4445-8c75-2025166b9dd9",
+   "text": "[Repeal.] --Rep. by the Repealing Act, 1938 (1 of 1938), s. 2 nd Sch.",
+   "title": "[Repealed.]."
+  },
+  {
+   "number": "66",
+   "order": 67,
+   "repealed_flag": "false",
+   "sha256": "18ba62f9295a19fc1a7a9ef290ff3dd3bd5d2fd5f3612793c3c717997c165e8d",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30158"
+    ],
+    "dc.identifier.section_number": [
+     "66"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(1) Nothing in this Act or in any repeal effected thereby shall affect or be deemed to affect—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) any right, title, interest, obligation or liability already acquired, accrued or incurred before the commencement of this Act, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) any legal proceedings or remedy in respect of any such right, title, interest, obligation or liability, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) anything done or suffered before the commencement of this Act, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) any enactment relating to the sale of goods which is not expressly repealed by this Act, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) any rule of law not inconsistent with this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (2) The rules of insolvency relating to contracts for the sale of goods shall continue to apply thereto, notwithstanding anything contained in this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (3) The provisions of this Act relating to contracts of sale do not apply to any transaction in the form of a contract of sale which is intended to operate by way of mortgage, pledge, charge or other security. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524757",
+   "source_uuid": "85fc7357-d2b3-473f-8d4d-e7cf11a6a44f",
+   "text": "(1) Nothing in this Act or in any repeal effected thereby shall affect or be deemed to affect—\n(a) any right, title, interest, obligation or liability already acquired, accrued or incurred before the commencement of this Act, or\n(b) any legal proceedings or remedy in respect of any such right, title, interest, obligation or liability, or\n(c) anything done or suffered before the commencement of this Act, or\n(d) any enactment relating to the sale of goods which is not expressly repealed by this Act, or\n(e) any rule of law not inconsistent with this Act.\n(2) The rules of insolvency relating to contracts for the sale of goods shall continue to apply thereto, notwithstanding anything contained in this Act.\n(3) The provisions of this Act relating to contracts of sale do not apply to any transaction in the form of a contract of sale which is intended to operate by way of mortgage, pledge, charge or other security.",
+   "title": "Savings."
+  }
+ ],
+ "repealed_flag": "false",
+ "retrieved_at": "2026-12-25T05:54:28+00:00",
+ "source_url": "https://indiacode.gov.in/handle/123456789/496436",
+ "source_uuid": "76ce35a9-34b1-4929-8e21-82befadea2f8",
+ "territory": "CENTRAL",
+ "title": "The Sale of Goods Act, 1930"
+}

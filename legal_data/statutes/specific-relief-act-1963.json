@@ -1,0 +1,984 @@
+{
+ "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+ "act_number": "47",
+ "act_year": "1963",
+ "commencement_source_text": "01-03-1964",
+ "enactment_date": "1963-12-13",
+ "key": "specific-relief-act-1963",
+ "legislative_history_html": "<p>Legislative History:</p><p>The Specific Relief Act, 1963</p><p>●\tAct Title - The Specific Relief Act, 1963</p><p>●\tAct Number / Year - 47 of 1963</p><p>●\tAct ID (India Code) - 196347</p><p>●\tPresidential Assent Date - December 13, 1963</p><p>●\tEnforcement Date - March 1, 1964</p><p>●\tNodal Ministry - Ministry of Law and Justice </p><p>Precedent &amp; Historical Rationale</p><p>●\tRestructuring and Codification of Equitable Remedies - Enacted to define and amend the law relating to certain kinds of specific relief, replacing the outdated Specific Relief Act, 1877 based on the recommendations of the Law Commission of India (9th Report).</p><p>●\tEnforcement of Civil and Contractual Rights - Formulated to provide statutory mechanisms for enforcing individual civil rights—rather than penal laws—including specific performance of contracts, recovery of possession of property, rectification/cancellation of instruments, declaratory decrees, and preventive relief through injunctions.</p><p>Parliamentary Trajectory &amp; Enactment</p><p>●\tFormulation - Introduced by the Ministry of Law to simplify procedure, remove judicial ambiguities regarding discretionary remedies, and align equitable relief principles with modern commercial conditions.</p><p>●\tParliamentary Passage - Debated and passed by both Houses of Parliament (Third Lok Sabha and Rajya Sabha) during the November–December 1963 winter session.</p><p>●\tPresidential Assent - Received Presidential Assent on December 13, 1963.</p><p>●\tEnforcement - Enforced on March 1, 1964.</p><p>Source - Official Record of Parliament, India Code, and Ministry of Law and Justice.</p>",
+ "ministry": "Ministry of Law and Justice",
+ "provisions": [
+  {
+   "number": "1",
+   "order": 1,
+   "repealed_flag": "false",
+   "sha256": "4fcc1b2734d0c6c9f89b47524123db199e6b3f570a2e711e997955bad6ca06d3",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. The words except the State of Jammu and Kashmir omitted by Act 34 of 2019, s. 95 and 96 and the Fifth Schedule (w.e.f. 31-10-2019).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>2</sup>. 1st March, 1964, <i>vide</i> notification No. S.O. 189, dated 13th January, 1964, <i>see</i> Gazette of India, Extraordinary, Part II, sec. 3(ii).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30216"
+    ],
+    "dc.identifier.section_number": [
+     "1"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) This Act may be called the Specific Relief Act, 1963.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) It extends to the whole of India <sup>1</sup>***.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) It shall come into force on such date<sup>2</sup>as the Central Government may, by notification in the Official Gazette, appoint. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524821",
+   "source_uuid": "606cf780-442f-45a9-b975-f9375ed941f0",
+   "text": "(1) This Act may be called the Specific Relief Act, 1963.\n(2) It extends to the whole of India 1***.\n(3) It shall come into force on such date2as the Central Government may, by notification in the Official Gazette, appoint.",
+   "title": "Short title, extent and commencement."
+  },
+  {
+   "number": "2",
+   "order": 2,
+   "repealed_flag": "false",
+   "sha256": "e0dbdce15bacb75a161f274ac05d7c1d170deac0c1587a6623ff79cd2b409e15",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30217"
+    ],
+    "dc.identifier.section_number": [
+     "2"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>In this Act, unless the context otherwise requires,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(a) \"obligation\" includes every duty enforceable by law;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(b) \"settlement\" means an instrument (other than a will or codicil as defined by the Indian Succession Act, 1925 (39 of 1925), whereby the destination or devolution of successive interests in movable or immovable property is disposed of or is agreed to be disposed of;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(c) \"trust\" has the same meaning as in section 3 of the Indian Trusts Act, 1882 (2 of 1882), and includes an obligation in the nature of a trust within the meaning of Chapter IX of that Act;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(d) \"trustee\" includes every person holding property in trust;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(e) all other words and expressions used herein but not defined, and defined in the Indian Contract Act, 1872 (9 of 1872), have the meanings respectively assigned to them in that Act.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524822",
+   "source_uuid": "9ae2019d-e903-4a66-94c6-451f7804fcc6",
+   "text": "In this Act, unless the context otherwise requires,--\n(a) \"obligation\" includes every duty enforceable by law;\n(b) \"settlement\" means an instrument (other than a will or codicil as defined by the Indian Succession Act, 1925 (39 of 1925), whereby the destination or devolution of successive interests in movable or immovable property is disposed of or is agreed to be disposed of;\n(c) \"trust\" has the same meaning as in section 3 of the Indian Trusts Act, 1882 (2 of 1882), and includes an obligation in the nature of a trust within the meaning of Chapter IX of that Act;\n(d) \"trustee\" includes every person holding property in trust;\n(e) all other words and expressions used herein but not defined, and defined in the Indian Contract Act, 1872 (9 of 1872), have the meanings respectively assigned to them in that Act.",
+   "title": "Definitions."
+  },
+  {
+   "number": "3",
+   "order": 3,
+   "repealed_flag": "false",
+   "sha256": "c07545861fb09b0774f70c7106fc8e6dcf94f5a9746f5c81980b79cd81c30191",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30218"
+    ],
+    "dc.identifier.section_number": [
+     "3"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Except as otherwise provided herein, nothing in this Act shall be deemed--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(a) to deprive any person of any right to relief, other than specific performance, which he may have under any contract; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(b) to affect the operation of the Indian Registration Act, 1908 (16 of 1908), on documents.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524823",
+   "source_uuid": "8887e978-4c98-461f-bdf7-227dc7c1db17",
+   "text": "Except as otherwise provided herein, nothing in this Act shall be deemed--\n(a) to deprive any person of any right to relief, other than specific performance, which he may have under any contract; or\n(b) to affect the operation of the Indian Registration Act, 1908 (16 of 1908), on documents.",
+   "title": "Savings."
+  },
+  {
+   "number": "4",
+   "order": 4,
+   "repealed_flag": "false",
+   "sha256": "276445ce4ba98117e9695d64c3b34a295f731a5886c838f78d941c9bb67c229a",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30219"
+    ],
+    "dc.identifier.section_number": [
+     "4"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Specific relief can be granted only for the purpose of enforcing individual civil rights and not for the mere purpose of enforcing a penal law.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524824",
+   "source_uuid": "84b1537a-8b22-48f1-b028-b0525b35a3b0",
+   "text": "Specific relief can be granted only for the purpose of enforcing individual civil rights and not for the mere purpose of enforcing a penal law.",
+   "title": "Specific relief to be granted only for enforcing individual civil rights and not for enforcing penal laws."
+  },
+  {
+   "number": "5",
+   "order": 5,
+   "repealed_flag": "false",
+   "sha256": "1754e34882520916ea5b07f4a769380753af024debaa3df651956d2e1a0b3f08",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30220"
+    ],
+    "dc.identifier.section_number": [
+     "5"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A person entitled to the possession of specific immovable property may recover it in the manner provided by the Code of Civil Procedure, 1908 (5 of 1908).<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524826",
+   "source_uuid": "73c104ab-55fe-46e6-8bd8-b0743eb23170",
+   "text": "A person entitled to the possession of specific immovable property may recover it in the manner provided by the Code of Civil Procedure, 1908 (5 of 1908).",
+   "title": "Recovery of specific immovable property."
+  },
+  {
+   "number": "6",
+   "order": 6,
+   "repealed_flag": "false",
+   "sha256": "3b6070b988b1081a21ccd479650a7f00068d75c34a6a2a1a320c6ad9b56bf54a",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Ins. by Act 18 of 2018, s. 2 (w.e.f. 1-10-2018).<hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30221"
+    ],
+    "dc.identifier.section_number": [
+     "6"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) If any person is dispossessed without his consent of immovable property otherwise than in due course of law, he or any person <sup>1</sup>[through whom he has been in possession or any person] claiming through him may, by suit, recover possession thereof, notwithstanding any other title that may be set up in such suit.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) No suit under this section shall be brought--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) after the expiry of six months from the date of dispossession; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) against the Government.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) No appeal shall lie from any order or decree passed in any suit instituted under this section, nor shall any review of any such order or decree be allowed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(4) Nothing in this section shall bar any person from suing to establish his title to such property and to recover possession thereof.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524827",
+   "source_uuid": "4557c098-33a5-4250-89a2-a8f8d91a74de",
+   "text": "(1) If any person is dispossessed without his consent of immovable property otherwise than in due course of law, he or any person 1[through whom he has been in possession or any person] claiming through him may, by suit, recover possession thereof, notwithstanding any other title that may be set up in such suit.\n(2) No suit under this section shall be brought--\n(a) after the expiry of six months from the date of dispossession; or\n(b) against the Government.\n(3) No appeal shall lie from any order or decree passed in any suit instituted under this section, nor shall any review of any such order or decree be allowed.\n(4) Nothing in this section shall bar any person from suing to establish his title to such property and to recover possession thereof.",
+   "title": "Suit by person dispossessed of immovable property."
+  },
+  {
+   "number": "7",
+   "order": 7,
+   "repealed_flag": "false",
+   "sha256": "c34fd8894641393047ceecb34575944414ca2434397470693281ef7e3b0dbbff",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30222"
+    ],
+    "dc.identifier.section_number": [
+     "7"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A person entitled to the possession of specific movable property may recover it in the manner provided by the Code of Civil Procedure, 1908 (5 of 1908).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><i>Explanation</i> 1.--A trustee may sue under this section for the possession of movable property to the beneficial interest in which the person for whom he is trustee is entitled.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><i>Explanation</i> 2.--A special or temporary right to the present possession of movable property is sufficient to support a suit under this section. <hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524828",
+   "source_uuid": "41bb2c15-87e5-4fe1-a86f-14f650f4e2aa",
+   "text": "A person entitled to the possession of specific movable property may recover it in the manner provided by the Code of Civil Procedure, 1908 (5 of 1908).\nExplanation 1.--A trustee may sue under this section for the possession of movable property to the beneficial interest in which the person for whom he is trustee is entitled.\nExplanation 2.--A special or temporary right to the present possession of movable property is sufficient to support a suit under this section.",
+   "title": "Recovery of specific movable property."
+  },
+  {
+   "number": "8",
+   "order": 8,
+   "repealed_flag": "false",
+   "sha256": "bf94eb75405a998468ab4b49f8b001822785881fa717a0419714746d3afff7c8",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30223"
+    ],
+    "dc.identifier.section_number": [
+     "8"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Any person having the possession or control of a particular article of movable property, of which he is not the owner, may be compelled specifically to deliver it to the person entitled to its immediate possession, in any of the following cases:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) when the thing claimed is held by the defendant as the agent or trustee of the plaintiff;<br/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) when compensation in money would not afford the plaintiff adequate relief for the loss of the thing claimed;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(c) when it would be extremely difficult to ascertain the actual damage caused by its loss;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(d) when the possession of the thing claimed has been wrongfully transferred from the plaintiff.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><i>Explanation</i>.--Unless and until the contrary is proved, the court shall, in respect of any article of movable property claimed under clause (b) or clause (c) of this section, presume--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) that compensation in money would not afford the plaintiff adequate relief for the loss of the thing claimed, or, as the case may be;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) that it would be extremely difficult to ascertain the actual damage caused by its loss <hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524829",
+   "source_uuid": "8880f472-b22e-4b2d-95ae-93c3161534a4",
+   "text": "Any person having the possession or control of a particular article of movable property, of which he is not the owner, may be compelled specifically to deliver it to the person entitled to its immediate possession, in any of the following cases:--\n(a) when the thing claimed is held by the defendant as the agent or trustee of the plaintiff;\n(b) when compensation in money would not afford the plaintiff adequate relief for the loss of the thing claimed;\n(c) when it would be extremely difficult to ascertain the actual damage caused by its loss;\n(d) when the possession of the thing claimed has been wrongfully transferred from the plaintiff.\nExplanation.--Unless and until the contrary is proved, the court shall, in respect of any article of movable property claimed under clause (b) or clause (c) of this section, presume--\n(a) that compensation in money would not afford the plaintiff adequate relief for the loss of the thing claimed, or, as the case may be;\n(b) that it would be extremely difficult to ascertain the actual damage caused by its loss",
+   "title": "Liability of person in possession, not as owner, to deliver to persons entitled to immediate possession."
+  },
+  {
+   "number": "9",
+   "order": 9,
+   "repealed_flag": "false",
+   "sha256": "a5dee06f3dbfba15fe2e4e8c0f69a3197ef07d423caf27e1152c12d75c90e00b",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30224"
+    ],
+    "dc.identifier.section_number": [
+     "9"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Except as otherwise provided herein where any relief is claimed under this Chapter in respect of a contract, the person against whom the relief is claimed may plead by way of defence any ground which is available to him under any law relating to contracts.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524830",
+   "source_uuid": "d034cba3-fd51-438e-a55f-f709ebf66a49",
+   "text": "Except as otherwise provided herein where any relief is claimed under this Chapter in respect of a contract, the person against whom the relief is claimed may plead by way of defence any ground which is available to him under any law relating to contracts.",
+   "title": "Defences respecting suits for relief based on contract."
+  },
+  {
+   "number": "10",
+   "order": 10,
+   "repealed_flag": "false",
+   "sha256": "237c34cbfae83fac120b669112557e51cd85dfffb0afa5a3b50082cb1f929b5b",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by Act 18 of 2018, s 3, for section 10 (w.e.f. 1-10-2018).<hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30225"
+    ],
+    "dc.identifier.section_number": [
+     "10"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><sup>1</sup>[The specific performance of a contract shall be enforced by the court subject to the provisions contained in sub-section (2) of section 11, section 14 and section 16.]<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524831",
+   "source_uuid": "7e49946c-61e9-4b33-8306-7833a5b5b37f",
+   "text": "1[The specific performance of a contract shall be enforced by the court subject to the provisions contained in sub-section (2) of section 11, section 14 and section 16.]",
+   "title": "Cases in which specific performance of contract enforceable."
+  },
+  {
+   "number": "11",
+   "order": 11,
+   "repealed_flag": "false",
+   "sha256": "d60d711811a549cffd895c757e145fbb52a589f2255bfcd113049e78cca4cebd",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by Act 18 of 2018, s. 4, for contract may, in the discretion of the court (w.e.f. 1-10-2018).<hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30226"
+    ],
+    "dc.identifier.section_number": [
+     "11"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Except as otherwise provided in this Act, specific performance of a <sup>1</sup>[contract shall], be enforced when the act agreed to be done is in the performance wholly or partly of a trust.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) A contract made by a trustee in excess of his powers or in breach of trust cannot be specifically enforced.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524832",
+   "source_uuid": "cfa5939d-e107-4bba-8999-225917137ef1",
+   "text": "(1) Except as otherwise provided in this Act, specific performance of a 1[contract shall], be enforced when the act agreed to be done is in the performance wholly or partly of a trust.\n(2) A contract made by a trustee in excess of his powers or in breach of trust cannot be specifically enforced.",
+   "title": "Cases in which specific performance of contracts connected with trusts enforceable."
+  },
+  {
+   "number": "12",
+   "order": 12,
+   "repealed_flag": "false",
+   "sha256": "e13d3075a0cc18c5c37d5e22f6582bcdb534239b698eef765a968651e09ec257",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Ins. by Act 52 of 1964, s. 3 and the Second Schedule (w.e.f. 29-12-1964)."
+    ],
+    "dc.identifier.section_id": [
+     "30227"
+    ],
+    "dc.identifier.section_number": [
+     "12"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Except as otherwise hereinafter provided in this section, the court shall not direct the specific performance of a part of a contract.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) Where a party to a contract is unable to perform the whole of his part of it, but the part which must be left unperformed be a only a small proportion to the whole in value and admits of compensation in money, the court may, at the suit of either party, direct the specific performance of so much of the contract as can be performed, and award compensation in money for the deficiency.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> (3) Where a party to a contract is unable to perform the whole of his part of it, and the part which must be left unperformed either--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) forms a considerable part of the whole, though admitting of compensation in money; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) does not admit of compensation in money;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> he is not entitled to obtain a decree for specific performance; but the court may, at the suit of the other party, direct the party in default to perform specifically so much of his part of the contract as <span style=\"margin-left: 15px;\"></span>he can perform, if the other party--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(i) in a case falling under clause (a), [pays or has paid] the agreed consideration for the whole of the contract reduced by the consideration for the part which must be left unperformed and in a case falling under clause (b) <sup>1</sup>pays or has paid the consideration for the whole of the contract without any abatement; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(ii) in either case, relinquishes all claims to the performance of the remaining part of the contract and all right to compensation, either for the deficiency or for the loss or damage sustained by him through the default of the defendant.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(4) When a part of a contract which, taken by itself, can and ought to be specifically performed, stands on a separate and independent footing from another part of the same contract which cannot or ought not to be specifically performed the court may direct specific performance of the former part.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><i>Explanation</i>.--For the purposes of this section, a party to a contract shall be deemed to be unable to perform the whole of his part of it if a portion of its subject-matter existing at the date of the contract has ceased to exist at the time of its performance.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524833",
+   "source_uuid": "37c75ee7-d487-403a-a1ea-8f18a842ae59",
+   "text": "(1) Except as otherwise hereinafter provided in this section, the court shall not direct the specific performance of a part of a contract.\n(2) Where a party to a contract is unable to perform the whole of his part of it, but the part which must be left unperformed be a only a small proportion to the whole in value and admits of compensation in money, the court may, at the suit of either party, direct the specific performance of so much of the contract as can be performed, and award compensation in money for the deficiency.\n(3) Where a party to a contract is unable to perform the whole of his part of it, and the part which must be left unperformed either--\n(a) forms a considerable part of the whole, though admitting of compensation in money; or\n(b) does not admit of compensation in money;\nhe is not entitled to obtain a decree for specific performance; but the court may, at the suit of the other party, direct the party in default to perform specifically so much of his part of the contract as he can perform, if the other party--\n(i) in a case falling under clause (a), [pays or has paid] the agreed consideration for the whole of the contract reduced by the consideration for the part which must be left unperformed and in a case falling under clause (b) 1pays or has paid the consideration for the whole of the contract without any abatement; and\n(ii) in either case, relinquishes all claims to the performance of the remaining part of the contract and all right to compensation, either for the deficiency or for the loss or damage sustained by him through the default of the defendant.\n(4) When a part of a contract which, taken by itself, can and ought to be specifically performed, stands on a separate and independent footing from another part of the same contract which cannot or ought not to be specifically performed the court may direct specific performance of the former part.\nExplanation.--For the purposes of this section, a party to a contract shall be deemed to be unable to perform the whole of his part of it if a portion of its subject-matter existing at the date of the contract has ceased to exist at the time of its performance.",
+   "title": "Specific performance of part of contract."
+  },
+  {
+   "number": "13",
+   "order": 13,
+   "repealed_flag": "false",
+   "sha256": "7d834a705063cf35e35fa9b57f07d418217c3de30997f01de73fb40f30c414c2",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30228"
+    ],
+    "dc.identifier.section_number": [
+     "13"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Where a person contracts to sell or let certain immovable property having no title or only an imperfect title, the purchaser or lessee (subject to the other provisions of this Chapter), has the following rights, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) if the vendor or lessor has subsequently to the contract acquired any interest in the property, the purchaser or lessee may compel him to make good the contract out of such interest;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) where the concurrence of other person is necessary for validating the title, and they are bound to concur at the request of the vendor or lessor, the purchaser or lessee may compel him to procure such concurrence, and when a conveyance by other persons is necessary to validate the title and they are bound to convey at the request of the vendor or lessor, the purchaser or lessee may compel him to procure such conveyance;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(c) where the vendor professes to sell unencumbered property, but the property is mortgaged for an amount not exceeding the purchase money and the vendor has in fact only a right to redeem it, the purchaser may compel him to redeem the mortgage and to obtain a valid discharge, and, where necessary, also a conveyance from the mortgagee;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(d) where the vendor or lessor sues for specific performance of the contract and the suit is dismissed on the ground of his want of title or imperfect title, the defendant has a right to a return of his deposit, if any, with interest thereon, to his costs of the suit, and to a lien for such deposit, interest and costs on the interest, if any, of the vendor or lesser in the property which is the subject-matter of the contract.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) The provisions of sub-section (1) shall also apply, as far as may be, to contracts for the sale or hire of movable property.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524834",
+   "source_uuid": "b9bf482b-20ba-430c-9b7e-6af8d13cd724",
+   "text": "(1) Where a person contracts to sell or let certain immovable property having no title or only an imperfect title, the purchaser or lessee (subject to the other provisions of this Chapter), has the following rights, namely:--\n(a) if the vendor or lessor has subsequently to the contract acquired any interest in the property, the purchaser or lessee may compel him to make good the contract out of such interest;\n(b) where the concurrence of other person is necessary for validating the title, and they are bound to concur at the request of the vendor or lessor, the purchaser or lessee may compel him to procure such concurrence, and when a conveyance by other persons is necessary to validate the title and they are bound to convey at the request of the vendor or lessor, the purchaser or lessee may compel him to procure such conveyance;\n(c) where the vendor professes to sell unencumbered property, but the property is mortgaged for an amount not exceeding the purchase money and the vendor has in fact only a right to redeem it, the purchaser may compel him to redeem the mortgage and to obtain a valid discharge, and, where necessary, also a conveyance from the mortgagee;\n(d) where the vendor or lessor sues for specific performance of the contract and the suit is dismissed on the ground of his want of title or imperfect title, the defendant has a right to a return of his deposit, if any, with interest thereon, to his costs of the suit, and to a lien for such deposit, interest and costs on the interest, if any, of the vendor or lesser in the property which is the subject-matter of the contract.\n(2) The provisions of sub-section (1) shall also apply, as far as may be, to contracts for the sale or hire of movable property.",
+   "title": "Rights of purchaser or lessee against person with no title or imperfect title."
+  },
+  {
+   "number": "14",
+   "order": 14,
+   "repealed_flag": "false",
+   "sha256": "32fb8f48ae917bea82d3473d0ddcc7b4f9c1fcb73e4f4489af50f1194a98f560",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by Act 18 of 2018, s. 5, for section 14 (w.e.f. 1-10-2018).<hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30229"
+    ],
+    "dc.identifier.section_number": [
+     "14"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><sup>1</sup>The following contracts cannot be specifically enforced, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(a) where a party to the contract has obtained substituted performance of contract in accordance with the provisions of section 20;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(b) a contract, the performance of which involves the performance of a continuous duty which the court cannot supervise;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(c) a contract which is so dependent on the personal qualifications of the parties that the court cannot enforce specific performance of its material terms; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(d) a contract which is in its nature determinable.]",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524835",
+   "source_uuid": "c698465a-bf35-442b-bcef-f2eb957cb280",
+   "text": "1The following contracts cannot be specifically enforced, namely:--\n(a) where a party to the contract has obtained substituted performance of contract in accordance with the provisions of section 20;\n(b) a contract, the performance of which involves the performance of a continuous duty which the court cannot supervise;\n(c) a contract which is so dependent on the personal qualifications of the parties that the court cannot enforce specific performance of its material terms; and\n(d) a contract which is in its nature determinable.]",
+   "title": "Contracts not specifically enforceable."
+  },
+  {
+   "number": "14A",
+   "order": 15,
+   "repealed_flag": "false",
+   "sha256": "25c40103b1c5cc7aafc8ee7a7725885f22212ddb24bc486b4edc0e626432aa6c",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by Act 18 of 2018, s. 5, for section 14 (w.e.f. 1-10-2018)<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "42822"
+    ],
+    "dc.identifier.section_number": [
+     "14A"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><sup>1</sup><b>[14A. Power of court to engage experts.</b>-- (1) Without prejudice to the generality of the provisions contained in the Code of Civil Procedure, 1908 (5 of 1908), in any suit under this Act, where the court considers it necessary to get expert opinion to assist it on any specific issue involved in the suit, it may engage one or more experts and direct to report to it on such issue and may secure attendance of the expert for providing evidence, including production of documents on the issue.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) The court may require or direct any person to give relevant information to the expert or to produce, or to provide access to, any relevant documents, goods or other property for his inspection.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) The opinion or report given by the expert shall form part of the record of the suit; and the court, or with the permission of the court any of the parties to the suit, may examine the expert personally in open court on any of the matters referred to him or mentioned in his opinion or report, or as to his opinion or report, or as to the manner in which he has made the inspection.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(4) The expert shall be entitled to such fee, cost or expense as the court may fix, which shall be payable by the parties in such proportion, and at such time, as the court may direct.]<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/534194",
+   "source_uuid": "7c26881f-be92-4fea-ac93-a9d2fc4c8496",
+   "text": "1[14A. Power of court to engage experts.-- (1) Without prejudice to the generality of the provisions contained in the Code of Civil Procedure, 1908 (5 of 1908), in any suit under this Act, where the court considers it necessary to get expert opinion to assist it on any specific issue involved in the suit, it may engage one or more experts and direct to report to it on such issue and may secure attendance of the expert for providing evidence, including production of documents on the issue.\n(2) The court may require or direct any person to give relevant information to the expert or to produce, or to provide access to, any relevant documents, goods or other property for his inspection.\n(3) The opinion or report given by the expert shall form part of the record of the suit; and the court, or with the permission of the court any of the parties to the suit, may examine the expert personally in open court on any of the matters referred to him or mentioned in his opinion or report, or as to his opinion or report, or as to the manner in which he has made the inspection.\n(4) The expert shall be entitled to such fee, cost or expense as the court may fix, which shall be payable by the parties in such proportion, and at such time, as the court may direct.]",
+   "title": "Power of court to engage experts."
+  },
+  {
+   "number": "15",
+   "order": 16,
+   "repealed_flag": "false",
+   "sha256": "0dff5c5423f2b388cca59f41c89a8162e3363b915c8f22e1a9ec78b5bbe285e6",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Ins. by Act 18 of 2018, s. 6 (w.e.f. 1-10-2018).<hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30230"
+    ],
+    "dc.identifier.section_number": [
+     "15"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Except as otherwise provided by this Chapter, the specific performance of a contract may be obtained by--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> (a) any party thereto;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(b) the representative in interest or the principal, of any party thereto:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>Provided that where the learning, skill, solvency or any personal quality of such party is a material ingredient in the contract, or where the contract provides that his interest shall not be assigned, his representative in interest or his principal shall not be entitled to specific performance of the contract, unless such party has already performed his part of the contract, or the performance thereof by his representative in interest, or his principal, has been accepted by the other party;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(c) where the contract is a settlement on marriage, or a compromise of doubtful rights between members of the same family, any person beneficially entitled thereunder; <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(d) where the contract has been entered into by a tenant for life in due exercise of a power, the remainderman;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(e) a reversioner in possession, where the agreement is a covenant entered into with his predecessor in title and the reversioner is entitled to the benefit of such covenant;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(f) a reversioner in remainder, where the agreement is such a covenant, and the reversioner is entitled to the benefit thereof and will sustain material injury by reason of its breach;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <sup>1</sup>[(fa) when a limited liability partnership has entered into a contract and subsequently becomes amalgamated with another limited liability partnership, the new limited liability partnership which arises out of the amalgamation./]br<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(g) when a company has entered into a contract and subsequently becomes amalgamated with another company, the new company which arises out of the amalgamation;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(h) when the promoters of a company have, before its incorporation, entered into a contract for the purposes of the company, and such contract is warranted by the terms of the incorporation, the company:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>Provided that the company has accepted the contract and has communicated such acceptance to the other party to the contract.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524837",
+   "source_uuid": "09cd407a-09fe-4935-a415-1b36cde1d64e",
+   "text": "Except as otherwise provided by this Chapter, the specific performance of a contract may be obtained by--\n(a) any party thereto;\n(b) the representative in interest or the principal, of any party thereto:\nProvided that where the learning, skill, solvency or any personal quality of such party is a material ingredient in the contract, or where the contract provides that his interest shall not be assigned, his representative in interest or his principal shall not be entitled to specific performance of the contract, unless such party has already performed his part of the contract, or the performance thereof by his representative in interest, or his principal, has been accepted by the other party;\n(c) where the contract is a settlement on marriage, or a compromise of doubtful rights between members of the same family, any person beneficially entitled thereunder;\n(d) where the contract has been entered into by a tenant for life in due exercise of a power, the remainderman;\n(e) a reversioner in possession, where the agreement is a covenant entered into with his predecessor in title and the reversioner is entitled to the benefit of such covenant;\n(f) a reversioner in remainder, where the agreement is such a covenant, and the reversioner is entitled to the benefit thereof and will sustain material injury by reason of its breach;\n1[(fa) when a limited liability partnership has entered into a contract and subsequently becomes amalgamated with another limited liability partnership, the new limited liability partnership which arises out of the amalgamation./]br\n(g) when a company has entered into a contract and subsequently becomes amalgamated with another company, the new company which arises out of the amalgamation;\n(h) when the promoters of a company have, before its incorporation, entered into a contract for the purposes of the company, and such contract is warranted by the terms of the incorporation, the company:\nProvided that the company has accepted the contract and has communicated such acceptance to the other party to the contract.",
+   "title": "Who may obtain specific performance."
+  },
+  {
+   "number": "16",
+   "order": 17,
+   "repealed_flag": "false",
+   "sha256": "34d930598aac21013291266371e57b79d248c1eade38907c97cd8a532ddef3e1",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by s. 7, ibid., for clause (a) (w.e.f. 1-10-2018).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>2</sup>.Subs. by s. 7, ibid., for who fails to aver and prove (w.e.f. 1-10-2018).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>3</sup>. Subs by s. 7, ibid., for must aver (w.e.f. 1-10-2018).<hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30231"
+    ],
+    "dc.identifier.section_number": [
+     "16"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Specific performance of a contract cannot be enforced in favour of a person--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <sup>1</sup>[(a) who has obtained substituted performance of contract under section 20; or]<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(b) who has become incapable of performing, or violates any essential term of, the contract that on his part remains to be performed, or acts in fraud of the contract, or wilfully acts at variance with, or in subversion of, the relation intended to be established by the contract; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(c) <sup>2</sup>[who fails to prove] that he has performed or has always been ready and willing to perform the essential terms of the contract which are to be performed by him, other than terms of the performance of which has been prevented or waived by the defendant.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><i>Explanation</i>.--For the purposes of clause (c),--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(i) where a contract involves the payment of money, it is not essential for the plaintiff to actually tender to the defendant or to deposit in court any money except when so directed by the court;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(ii) the plaintiff <sup>3</sup>[must prove] performance of, or readiness and willingness to perform, the contract according to its true construction.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524838",
+   "source_uuid": "fa8970ee-e12e-4efb-8942-c2a2ff9917ad",
+   "text": "Specific performance of a contract cannot be enforced in favour of a person--\n1[(a) who has obtained substituted performance of contract under section 20; or]\n(b) who has become incapable of performing, or violates any essential term of, the contract that on his part remains to be performed, or acts in fraud of the contract, or wilfully acts at variance with, or in subversion of, the relation intended to be established by the contract; or\n(c) 2[who fails to prove] that he has performed or has always been ready and willing to perform the essential terms of the contract which are to be performed by him, other than terms of the performance of which has been prevented or waived by the defendant.\nExplanation.--For the purposes of clause (c),--\n(i) where a contract involves the payment of money, it is not essential for the plaintiff to actually tender to the defendant or to deposit in court any money except when so directed by the court;\n(ii) the plaintiff 3[must prove] performance of, or readiness and willingness to perform, the contract according to its true construction.",
+   "title": "Personal bars to relief."
+  },
+  {
+   "number": "17",
+   "order": 18,
+   "repealed_flag": "false",
+   "sha256": "9acf43eeb529969e6cce2f3da33b3cf55d702ef16807697b35f6c892ce8e8dc2",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30232"
+    ],
+    "dc.identifier.section_number": [
+     "17"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) A contract to sell or let any immovable property cannot be specifically enforced in favour of a vendor or lessor--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) who, knowing himself not to have any title to the property, has contracted to sell or let the property;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) who, though he entered into the contract believing that he had a good title to the property, cannot at the time fixed by the parties or by the court for the completion of the sale or letting, give the purchaser or lessee a title free from reasonable doubt.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) The provisions of sub-section (1) shall also apply, as far as may be, to contracts for the sale or hire of movable property.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524839",
+   "source_uuid": "603c9cf6-c282-4765-b131-0cf54387cc83",
+   "text": "(1) A contract to sell or let any immovable property cannot be specifically enforced in favour of a vendor or lessor--\n(a) who, knowing himself not to have any title to the property, has contracted to sell or let the property;\n(b) who, though he entered into the contract believing that he had a good title to the property, cannot at the time fixed by the parties or by the court for the completion of the sale or letting, give the purchaser or lessee a title free from reasonable doubt.\n(2) The provisions of sub-section (1) shall also apply, as far as may be, to contracts for the sale or hire of movable property.",
+   "title": "Contract to sell or let property by one who has no title, not specifically enforceable."
+  },
+  {
+   "number": "18",
+   "order": 19,
+   "repealed_flag": "false",
+   "sha256": "f99aea4bf69a2a397e9d01cba18f26a8127c4d73aa9688e4c1c79039b79ab86c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30233"
+    ],
+    "dc.identifier.section_number": [
+     "18"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Where a plaintiff seeks specific performance of a contract in writing, to which the defendant sets up a variation, the plaintiff cannot obtain the performance sought, except with the variation so set up, in the following cases, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(a) where by fraud, mistake of fact or mis-representation, the written contract of which performance is sought is in its terms or effect different from what the parties agreed to, or does not contain all the terms agreed to between the parties on the basis of which the defendant entered into the contact;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(b) where the object of the parties was to produce a certain legal result which the contract as framed is not calculated to produce;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(c) where the parties have, subsequently to the execution of the contract, varied its terms.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524840",
+   "source_uuid": "5ba6eaed-1f6c-4df1-8cb1-7ef222505dca",
+   "text": "Where a plaintiff seeks specific performance of a contract in writing, to which the defendant sets up a variation, the plaintiff cannot obtain the performance sought, except with the variation so set up, in the following cases, namely:--\n(a) where by fraud, mistake of fact or mis-representation, the written contract of which performance is sought is in its terms or effect different from what the parties agreed to, or does not contain all the terms agreed to between the parties on the basis of which the defendant entered into the contact;\n(b) where the object of the parties was to produce a certain legal result which the contract as framed is not calculated to produce;\n(c) where the parties have, subsequently to the execution of the contract, varied its terms.",
+   "title": "Non-enforcement except with variation."
+  },
+  {
+   "number": "19",
+   "order": 20,
+   "repealed_flag": "false",
+   "sha256": "f6d35a2ea83ee33e588b94055cf582d038923b1256ef71c5f8cb29ced77cfa2f",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Ins. by Act 18 of 2018, s. 8 (w.e.f. 1-10-2018). <hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30234"
+    ],
+    "dc.identifier.section_number": [
+     "19"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Except as otherwise provided by this Chapter, specific performance of a contract may be enforced against--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) either party thereto;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) any other person claiming under him by a title arising subsequently to the contract, except a transferee for value who has paid his money in good faith and without notice of the original contract;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(c) any person claiming under a title which, though prior to the contract and known to the plaintiff, might have been displaced by the defendant;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <sup>1</sup>[(ca) when a limited liability partnership has entered into a contract and subsequently becomes amalgamated with another limited liability partnership, the new limited liability partnership which arises out of the amalgamation.]<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(d) when a company has entered into a contract and subsequently becomes amalgamated with another company, the new company which arises out of the amalgamation;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(e) when the promoters of a company have, before its incorporation, entered into a contract for the purpose of the company and such contract is warranted by the terms of the incorporation, the company:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>Provided that the company has accepted the contract and communicated such acceptance to the other party to the contract.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524841",
+   "source_uuid": "515ed424-2ff8-45e9-a485-6e6e5a47b06a",
+   "text": "Except as otherwise provided by this Chapter, specific performance of a contract may be enforced against--\n(a) either party thereto;\n(b) any other person claiming under him by a title arising subsequently to the contract, except a transferee for value who has paid his money in good faith and without notice of the original contract;\n(c) any person claiming under a title which, though prior to the contract and known to the plaintiff, might have been displaced by the defendant;\n1[(ca) when a limited liability partnership has entered into a contract and subsequently becomes amalgamated with another limited liability partnership, the new limited liability partnership which arises out of the amalgamation.]\n(d) when a company has entered into a contract and subsequently becomes amalgamated with another company, the new company which arises out of the amalgamation;\n(e) when the promoters of a company have, before its incorporation, entered into a contract for the purpose of the company and such contract is warranted by the terms of the incorporation, the company:\nProvided that the company has accepted the contract and communicated such acceptance to the other party to the contract.",
+   "title": "Relief against parties and persons claiming under them by subsequent title."
+  },
+  {
+   "number": "20",
+   "order": 21,
+   "repealed_flag": "false",
+   "sha256": "6dad35c41ba19623b8038a6bc66f4a30498a2dc3dfe36ea4660e1a0fc900c4ca",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by s. 9, <i>ibid</i>., for \"Discretion and powers of Court\"(w.e.f. 1-10-2018).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>2</sup>. Subs. by s. 10, <i>ibid</i>., for section 20 (w.e.f. 1-10-2018). <hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30235"
+    ],
+    "dc.identifier.section_number": [
+     "20"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><b><sup>1</sup>, <sup>2</sup>[20. Substituted performance of contract.</b>-- (1) Without prejudice to the generality of the provisions contained in the Indian Contract Act, 1872 (9 of 1872), and, except as otherwise agreed upon by the parties, where the contract is broken due to non-performance of promise by any party, the party who suffers by such breach shall have the option of substituted performance through a third party or by his own agency, and, recover the expenses and other costs actually incurred, spent or suffered by him, from the party committing such breach.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) No substituted performance of contract under sub-section (1) shall be undertaken unless the party who suffers such breach has given a notice in writing, of not less than thirty days, to the party in breach calling upon him to perform the contract within such time as specified in the notice, and on his refusal or failure to do so, he may get the same performed by a third party or by his own agency:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>Provided that the party who suffers such breach shall not be entitled to recover the expenses and costs under sub-section (1) unless he has got the contract performed through a third party or by his own agency.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) Where the party suffering breach of contract has got the contract performed through a third party or by his own agency after giving notice under sub-section (1), he shall not be entitled to claim relief of specific performance against the party in breach. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(4) Nothing in this section shall prevent the party who has suffered breach of contract from claiming compensation from the party in breach.]<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524842",
+   "source_uuid": "aec93030-d62b-4644-9e7e-ffe4e831e296",
+   "text": "1, 2[20. Substituted performance of contract.-- (1) Without prejudice to the generality of the provisions contained in the Indian Contract Act, 1872 (9 of 1872), and, except as otherwise agreed upon by the parties, where the contract is broken due to non-performance of promise by any party, the party who suffers by such breach shall have the option of substituted performance through a third party or by his own agency, and, recover the expenses and other costs actually incurred, spent or suffered by him, from the party committing such breach.\n(2) No substituted performance of contract under sub-section (1) shall be undertaken unless the party who suffers such breach has given a notice in writing, of not less than thirty days, to the party in breach calling upon him to perform the contract within such time as specified in the notice, and on his refusal or failure to do so, he may get the same performed by a third party or by his own agency:\nProvided that the party who suffers such breach shall not be entitled to recover the expenses and costs under sub-section (1) unless he has got the contract performed through a third party or by his own agency.\n(3) Where the party suffering breach of contract has got the contract performed through a third party or by his own agency after giving notice under sub-section (1), he shall not be entitled to claim relief of specific performance against the party in breach.\n(4) Nothing in this section shall prevent the party who has suffered breach of contract from claiming compensation from the party in breach.]",
+   "title": "Substituted performance of contract"
+  },
+  {
+   "number": "20A",
+   "order": 22,
+   "repealed_flag": "false",
+   "sha256": "4db4eb4dbe0eb84f51561891ff274b439e0c6469582b253055ba3d5a7cd14f6d",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by s. 10, <i>ibid</i>., for section 20 (w.e.f. 1-10-2018).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "42823"
+    ],
+    "dc.identifier.section_number": [
+     "20A"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><b><sup>1</sup>[20A. Special provisions for contract relating to infrastructure project</b>-- (1) No injunction shall be granted by a court in a suit under this Act involving a contract relating to an infrastructure project specified in the Schedule, where granting injunction would cause impediment or delay in the progress or completion of such infrastructure project.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><i>Explanation</i>.--For the purposes of this section, section 20B and clause (ha) of section 41, the expression \"infrastructure project\" means the category of projects and infrastructure Sub-Sectors specified in the Schedule.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) The Central Government may, depending upon the requirement for development of infrastructure projects, and if it considers necessary or expedient to do so, by notification in the Official Gazette, amend the Schedule relating to any Category of projects or Infrastructure Sub-Sectors.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) Every notification issued under this Act by the Central Government shall be laid, as soon as may be after it is issued, before each House of Parliament, while it is in session, for a total period of thirty days which may be comprised in one session or in two or more successive sessions, and if, before the expiry of the session immediately following the session or the successive sessions aforesaid, both Houses agree in making any modification in the notification or both Houses agree that the notification should not be made, the notification shall thereafter have effect only in such modified form or be of no effect, as the case may be; so, however, that any such modification or annulment shall be without prejudice to the validity of anything previously done under that notification].<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/534195",
+   "source_uuid": "94746fb8-f32a-40d8-8b4a-d227421bbd9c",
+   "text": "1[20A. Special provisions for contract relating to infrastructure project-- (1) No injunction shall be granted by a court in a suit under this Act involving a contract relating to an infrastructure project specified in the Schedule, where granting injunction would cause impediment or delay in the progress or completion of such infrastructure project.\nExplanation.--For the purposes of this section, section 20B and clause (ha) of section 41, the expression \"infrastructure project\" means the category of projects and infrastructure Sub-Sectors specified in the Schedule.\n(2) The Central Government may, depending upon the requirement for development of infrastructure projects, and if it considers necessary or expedient to do so, by notification in the Official Gazette, amend the Schedule relating to any Category of projects or Infrastructure Sub-Sectors.\n(3) Every notification issued under this Act by the Central Government shall be laid, as soon as may be after it is issued, before each House of Parliament, while it is in session, for a total period of thirty days which may be comprised in one session or in two or more successive sessions, and if, before the expiry of the session immediately following the session or the successive sessions aforesaid, both Houses agree in making any modification in the notification or both Houses agree that the notification should not be made, the notification shall thereafter have effect only in such modified form or be of no effect, as the case may be; so, however, that any such modification or annulment shall be without prejudice to the validity of anything previously done under that notification].",
+   "title": "Special provisions for contract relating to infrastructure project."
+  },
+  {
+   "number": "20B",
+   "order": 23,
+   "repealed_flag": "false",
+   "sha256": "4f22d1eda5cce9dac20ca0259374b09e2a9c492acb7af57d27f02c901eeca533",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by s. 10, <i>ibid</i>., for section 20 (w.e.f. 1-10-2018).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "42824"
+    ],
+    "dc.identifier.section_number": [
+     "20B"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><b><sup>1</sup>[20B. Special Courts.</b>-- The State Government, in consultation with the Chief Justice of the High Court, shall designate, by notification published in the Official Gazette, one or more Civil Courts as Special Courts, within the local limits of the area to exercise jurisdiction and to try a suit under this Act in respect of contracts relating to infrastructure projects.]<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/534196",
+   "source_uuid": "2715f170-5b3a-4e57-9fe6-ebbdc3a8a70f",
+   "text": "1[20B. Special Courts.-- The State Government, in consultation with the Chief Justice of the High Court, shall designate, by notification published in the Official Gazette, one or more Civil Courts as Special Courts, within the local limits of the area to exercise jurisdiction and to try a suit under this Act in respect of contracts relating to infrastructure projects.]",
+   "title": "Special Courts."
+  },
+  {
+   "number": "20C",
+   "order": 24,
+   "repealed_flag": "false",
+   "sha256": "ad31753be071f7aa2d5a2b3308f9973498f2549b94f135afe3b4d8f2443f49ce",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by s. 10, <i>ibid</i>., for section 20 (w.e.f. 1-10-2018).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "42825"
+    ],
+    "dc.identifier.section_number": [
+     "20C"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><b><sup>1</sup>[20C. Expeditious disposal of suits.</b>-- Notwithstanding anything contained in the Code of Civil Procedure, 1908 (5 of 1908), a suit filed under the provisions of this Act shall be disposed of by the court within a period of twelve months from the date of service of summons to the defendant:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>Provided that the said period may be extended for a further period not exceeding six months in aggregate after recording reasons in writing for such extension by the court.]<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/534197",
+   "source_uuid": "5ac0c527-1454-4d26-b6e0-ce62cb4c61b5",
+   "text": "1[20C. Expeditious disposal of suits.-- Notwithstanding anything contained in the Code of Civil Procedure, 1908 (5 of 1908), a suit filed under the provisions of this Act shall be disposed of by the court within a period of twelve months from the date of service of summons to the defendant:\nProvided that the said period may be extended for a further period not exceeding six months in aggregate after recording reasons in writing for such extension by the court.]",
+   "title": "Expeditious disposal of suits."
+  },
+  {
+   "number": "21",
+   "order": 25,
+   "repealed_flag": "false",
+   "sha256": "e04659f8643c96c443284b376fe8cabf65a8fd3e6c15d166395419d4437fac7a",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by Act 18 of 2018, s. 11, for , either in addition to, or in substitution of, (w.e.f. 1-10-2018)<hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30236"
+    ],
+    "dc.identifier.section_number": [
+     "21"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) In a suit for specific performance of a contract, the plaintiff may also claim compensation for its breach <sup>1</sup>[in addition to] such performance.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) If, in any such suit, the court decides that specific performance ought not to be granted, but that there is a contract between the parties which has been broken by the defendant, and that the plaintiff is entitled to compensation for that breach, it shall award him such compensation accordingly.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) If, in any such suit, the court decides that specific performance ought to be granted, but that it is not sufficient to satisfy the justice of the case, and that some compensation for breach of the contract should also be made to the plaintiff, it shall award him such compensation accordingly.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(4) In determining the amount of any compensation awarded under this section, the court shall be guided by the principles specified in section 73 of the Indian Contract Act, 1872 (9 of 1872).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(5) No compensation shall be awarded under this section unless the plaintiff has claimed such compensation in his plaint:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>Provided that where the plaintiff has not claimed any such compensation in the plaint, the court shall, at any stage of the proceeding, allow him to amend the plaint on such terms as may be just, for including a claim for such compensation.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><i>Explanation</i>.The circumstances that the contract has become incapable of specific performance does not preclude the court from exercising the jurisdiction conferred by this section.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524843",
+   "source_uuid": "a482e8b6-8e94-43b5-8a6b-fe35b326c3ee",
+   "text": "(1) In a suit for specific performance of a contract, the plaintiff may also claim compensation for its breach 1[in addition to] such performance.\n(2) If, in any such suit, the court decides that specific performance ought not to be granted, but that there is a contract between the parties which has been broken by the defendant, and that the plaintiff is entitled to compensation for that breach, it shall award him such compensation accordingly.\n(3) If, in any such suit, the court decides that specific performance ought to be granted, but that it is not sufficient to satisfy the justice of the case, and that some compensation for breach of the contract should also be made to the plaintiff, it shall award him such compensation accordingly.\n(4) In determining the amount of any compensation awarded under this section, the court shall be guided by the principles specified in section 73 of the Indian Contract Act, 1872 (9 of 1872).\n(5) No compensation shall be awarded under this section unless the plaintiff has claimed such compensation in his plaint:\nProvided that where the plaintiff has not claimed any such compensation in the plaint, the court shall, at any stage of the proceeding, allow him to amend the plaint on such terms as may be just, for including a claim for such compensation.\nExplanation.The circumstances that the contract has become incapable of specific performance does not preclude the court from exercising the jurisdiction conferred by this section.",
+   "title": "Power to award compensation in certain cases."
+  },
+  {
+   "number": "22",
+   "order": 26,
+   "repealed_flag": "false",
+   "sha256": "d7d3c9c3cc7a0d4be0226518837c1d87328fc10571d9298214819bbbd6b9d74d",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by Act 52 of 1964, s. 3, and the Second Schedule, for made to (w.e.f. 29-12-1964). <hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30237"
+    ],
+    "dc.identifier.section_number": [
+     "22"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Notwithstanding anything to the contrary contained in the Code of Civil Procedure,1908 (5 of 1908), any person suing for the specific performance of a contract for the transfer of immovable property may, in an appropriate case, ask for--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) possession, or partition and separate possession, of the property in addition to such performance; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) any other relief to which he may be entitled, including the refund of any earnest money or deposit paid or <sup>1</sup>[made by] him, in case his claim for specific performance is refused.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) No relief under clause (a) or clause (b) of sub-section (1) shall be granted by the court unless it has been specifically claimed:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>Provident that where the plaintiff has not claimed any such relief in the plaint, the court shall, at any stage of the proceeding, allow him to amend the plaint on such terms as may be just for including a claim for such relief.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) The power of the court to grant relief under clause (b) of sub-section (1) shall be without prejudice to its powers to award compensation under section 21.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524844",
+   "source_uuid": "8e12dd85-629a-4550-abd8-3cc4fc48e1d8",
+   "text": "(1) Notwithstanding anything to the contrary contained in the Code of Civil Procedure,1908 (5 of 1908), any person suing for the specific performance of a contract for the transfer of immovable property may, in an appropriate case, ask for--\n(a) possession, or partition and separate possession, of the property in addition to such performance; or\n(b) any other relief to which he may be entitled, including the refund of any earnest money or deposit paid or 1[made by] him, in case his claim for specific performance is refused.\n(2) No relief under clause (a) or clause (b) of sub-section (1) shall be granted by the court unless it has been specifically claimed:\nProvident that where the plaintiff has not claimed any such relief in the plaint, the court shall, at any stage of the proceeding, allow him to amend the plaint on such terms as may be just for including a claim for such relief.\n(3) The power of the court to grant relief under clause (b) of sub-section (1) shall be without prejudice to its powers to award compensation under section 21.",
+   "title": "Power to grant relief for possession, partition, refund of earnest money, etc."
+  },
+  {
+   "number": "23",
+   "order": 27,
+   "repealed_flag": "false",
+   "sha256": "0cc45a485fa208d3fcf1be5ffbc415047a590822b54ca69740df270ec1e6f89b",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30238"
+    ],
+    "dc.identifier.section_number": [
+     "23"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) A contract, otherwise proper to be specifically enforced, may be so enforced, though a sum be named in itas the amount to be paid in case of its breach and the party in default is willing to pay the same, if the court, having regard to the terms of the contract and other attending circumstances, is satisfied that the sum was named only for the purpose of securing performance of the contract and not for the purpose of giving to the party in default an option of paying money in lieu of specific performance.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) When enforcing specific performance under this section, the court shall not also decree payment of the sum so named in the contract.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524845",
+   "source_uuid": "7f9edbba-77ff-445c-9182-fcef24ffc9f5",
+   "text": "(1) A contract, otherwise proper to be specifically enforced, may be so enforced, though a sum be named in itas the amount to be paid in case of its breach and the party in default is willing to pay the same, if the court, having regard to the terms of the contract and other attending circumstances, is satisfied that the sum was named only for the purpose of securing performance of the contract and not for the purpose of giving to the party in default an option of paying money in lieu of specific performance.\n(2) When enforcing specific performance under this section, the court shall not also decree payment of the sum so named in the contract.",
+   "title": "Liquidation of damages not a bar to specific performance."
+  },
+  {
+   "number": "24",
+   "order": 28,
+   "repealed_flag": "false",
+   "sha256": "706578770bb594ed139fd280797b935de8510f7a6c19f26bbb2acd586df4212f",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30239"
+    ],
+    "dc.identifier.section_number": [
+     "24"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The dismissal of a suit for specific performance of a contract or part thereof shall bar the plaintiff's right to sue for compensation for the breach of such contract or part, as the case may be, but shall not bar his right to sue for any other relief to which he may be entitled, by reason of such breach.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524846",
+   "source_uuid": "23c25b6d-f606-4f23-815a-2dfd6eb0affe",
+   "text": "The dismissal of a suit for specific performance of a contract or part thereof shall bar the plaintiff's right to sue for compensation for the breach of such contract or part, as the case may be, but shall not bar his right to sue for any other relief to which he may be entitled, by reason of such breach.",
+   "title": "Bar of suit for compensation for breach after dismissal of suit for specific performance."
+  },
+  {
+   "number": "25",
+   "order": 29,
+   "repealed_flag": "false",
+   "sha256": "cb8e1a687ead43642308951186538195ce4ec54cb9d526a3c1ef2efc809a0847",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by Act 18 of 2018, s. 12, for \"the Arbitration Act\", 1940 (10 of 1940) (w.e.f. 1-10-2018).<hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30240"
+    ],
+    "dc.identifier.section_number": [
+     "25"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The provisions of this Chapter as to contracts shall apply to awards to which <sup>1</sup>[the Arbitration and Conciliation Act, 1996 (26 of 1996)], does not apply and to directions in a will or codicil to execute a particular settlement.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524848",
+   "source_uuid": "3a4a640b-66c4-45a6-ba1a-c8a129d67daf",
+   "text": "The provisions of this Chapter as to contracts shall apply to awards to which 1[the Arbitration and Conciliation Act, 1996 (26 of 1996)], does not apply and to directions in a will or codicil to execute a particular settlement.",
+   "title": "Application of preceding sections to certain awards and testamentary directions to execute settlements."
+  },
+  {
+   "number": "26",
+   "order": 30,
+   "repealed_flag": "false",
+   "sha256": "1a161947861d1cd2cd55113ba8874e984e9eadb3126001a6d622187216485393",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30241"
+    ],
+    "dc.identifier.section_number": [
+     "26"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) When, through fraud or a mutual mistake of the parties a contract or other instrument in writing [not being the articles of association of a company to which the Companies Act, 1956 (1 of 1956), applies] does not express their real intention, then--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) either party or his representative in interest may institute a suit to have the instrument rectified; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) the plaintiff may, in any suit in which any right arising under the instrument is in issue, claim in his pleading that the instrument be rectified; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(c) a defendant in any such suit as is referred to in clause (b), may, in addition to any other defence open to him, ask for rectification of the instrument. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) If, in any suit in which a contract or other instrument is sought to be rectified under sub-section (1), the court finds that the instrument, through fraud or mistake, does not express the real intention of the parties, the court may in its discretion, direct rectification of the instrument so as to express that intention, so far as this can be done without prejudice to rights acquired by third persons in good faith and for value.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) A contract in writing may first be rectified, and then if the party claiming rectification has so prayed in his pleading and the court thinks fit, may be specifically enforced.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(4) No relief for the rectification of an instrument shall be granted to any party under this section unless it has been specifically claimed:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>Provided that where a party has not claimed any such relief in his pleading, the court shall, at any stage of the proceeding, allow him to amend the pleading on such terms as may be just for including such claim.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524849",
+   "source_uuid": "c904edbd-dbde-41e8-82a3-514e3a310d37",
+   "text": "(1) When, through fraud or a mutual mistake of the parties a contract or other instrument in writing [not being the articles of association of a company to which the Companies Act, 1956 (1 of 1956), applies] does not express their real intention, then--\n(a) either party or his representative in interest may institute a suit to have the instrument rectified; or\n(b) the plaintiff may, in any suit in which any right arising under the instrument is in issue, claim in his pleading that the instrument be rectified; or\n(c) a defendant in any such suit as is referred to in clause (b), may, in addition to any other defence open to him, ask for rectification of the instrument.\n(2) If, in any suit in which a contract or other instrument is sought to be rectified under sub-section (1), the court finds that the instrument, through fraud or mistake, does not express the real intention of the parties, the court may in its discretion, direct rectification of the instrument so as to express that intention, so far as this can be done without prejudice to rights acquired by third persons in good faith and for value.\n(3) A contract in writing may first be rectified, and then if the party claiming rectification has so prayed in his pleading and the court thinks fit, may be specifically enforced.\n(4) No relief for the rectification of an instrument shall be granted to any party under this section unless it has been specifically claimed:\nProvided that where a party has not claimed any such relief in his pleading, the court shall, at any stage of the proceeding, allow him to amend the pleading on such terms as may be just for including such claim.",
+   "title": "When instrument may be rectified."
+  },
+  {
+   "number": "27",
+   "order": 31,
+   "repealed_flag": "false",
+   "sha256": "3a1b8fddcc1304dfb06e679ffd966b33f2007be268fad3a3902ef3b4792106a5",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30242"
+    ],
+    "dc.identifier.section_number": [
+     "27"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Any person interested in a contract may sue to have it rescinded, and such rescission may be adjudged by the court in any of the following cases, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) where the contract is voidable or terminable by the plaintiff;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) where the contract is unlawful for causes not apparent on its face and the defendant is more to blame than the plaintiff.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) Notwithstanding anything contained in sub-section (1), the court may refuse to rescind the contract--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) where the plaintiff has expressly or impliedly ratified the contract; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) where, owing to the change of circumstances which has taken place since the making of the contract (not being due to any act of the defendant himself), the parties cannot be substantially restored to the position in which they stood when the contract was made; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(c) where third parties have, during the subsistence of the contract, acquired rights in good faith without notice and for value; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(d) where only a part of the contract is sought to be rescinded and such part is not severable from the rest of the contract.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><i>Explanation</i>.--In this section \"contract\" in relation to the territories to which the Transfer of Property Act, 1882 (4 of 1882), does not extend, means a contract in writing. <hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524850",
+   "source_uuid": "4c5f0d9c-faaa-4e07-9add-e3628997c0a9",
+   "text": "(1) Any person interested in a contract may sue to have it rescinded, and such rescission may be adjudged by the court in any of the following cases, namely:--\n(a) where the contract is voidable or terminable by the plaintiff;\n(b) where the contract is unlawful for causes not apparent on its face and the defendant is more to blame than the plaintiff.\n(2) Notwithstanding anything contained in sub-section (1), the court may refuse to rescind the contract--\n(a) where the plaintiff has expressly or impliedly ratified the contract; or\n(b) where, owing to the change of circumstances which has taken place since the making of the contract (not being due to any act of the defendant himself), the parties cannot be substantially restored to the position in which they stood when the contract was made; or\n(c) where third parties have, during the subsistence of the contract, acquired rights in good faith without notice and for value; or\n(d) where only a part of the contract is sought to be rescinded and such part is not severable from the rest of the contract.\nExplanation.--In this section \"contract\" in relation to the territories to which the Transfer of Property Act, 1882 (4 of 1882), does not extend, means a contract in writing.",
+   "title": "When rescission may be adjudged or refused."
+  },
+  {
+   "number": "28",
+   "order": 32,
+   "repealed_flag": "false",
+   "sha256": "75dc4dacadcebf6b8d943d07adeddb1e47e97a23042fcd48503b8f7234eca1ae",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30243"
+    ],
+    "dc.identifier.section_number": [
+     "28"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Where in any suit a decree for specific performance of a contract for the sale or lease of immovable property has been made and the purchaser or lessee does not, within the period allowed by the decree or such further period as the court may allow, pay the purchase money or other sum which the court has ordered him to pay, the vendor or lessor may apply in the same suit in which the decree is made, to have the contract rescinded and on such application the court may, by order, rescind the contract either so far as regards the party in default or altogether, as the justice of the case may require.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) Where a contract is rescinded under sub-section (1), the court--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) shall direct the purchaser or the lessee, if he has obtained possession of the property under the contract, to restore such possession to the vendor or lessor; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) may direct payment to the vendor or lessor of all the rents and profits which have accrued in respect of the property from the date on which possession was so obtained by the purchaser or lessee until restoration of possession to the vendor or lessor, and, if the justice of the case so requires, the refund of any sum paid by the vendee or the lessee as earnest money or deposit in connection with the contract.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) If the purchase or lessee pays the purchase money or other sum which he is ordered to pay under the decree within the period referred to in sub-section (1), the court may, on application made in the same suit, award the purchaser or lessee such further relief as he may be entitled to, including in appropriate cases all or any of the following reliefs, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) the execution of a proper conveyance or lease by the vendor or lessor;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) the delivery of possession, or partition and separate possession, of the property on the execution of such conveyance or lease.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(4) No separate suit in respect of any relief which may be claimed under this section shall lie at the instance of a vendor, purchaser, lessor or lessee, as the case may be.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(5) The costs of any proceedings under this section shall be in the discretion of the court. <hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524851",
+   "source_uuid": "a7475437-a0f7-4d24-82b7-d922332a3433",
+   "text": "(1) Where in any suit a decree for specific performance of a contract for the sale or lease of immovable property has been made and the purchaser or lessee does not, within the period allowed by the decree or such further period as the court may allow, pay the purchase money or other sum which the court has ordered him to pay, the vendor or lessor may apply in the same suit in which the decree is made, to have the contract rescinded and on such application the court may, by order, rescind the contract either so far as regards the party in default or altogether, as the justice of the case may require.\n(2) Where a contract is rescinded under sub-section (1), the court--\n(a) shall direct the purchaser or the lessee, if he has obtained possession of the property under the contract, to restore such possession to the vendor or lessor; and\n(b) may direct payment to the vendor or lessor of all the rents and profits which have accrued in respect of the property from the date on which possession was so obtained by the purchaser or lessee until restoration of possession to the vendor or lessor, and, if the justice of the case so requires, the refund of any sum paid by the vendee or the lessee as earnest money or deposit in connection with the contract.\n(3) If the purchase or lessee pays the purchase money or other sum which he is ordered to pay under the decree within the period referred to in sub-section (1), the court may, on application made in the same suit, award the purchaser or lessee such further relief as he may be entitled to, including in appropriate cases all or any of the following reliefs, namely:--\n(a) the execution of a proper conveyance or lease by the vendor or lessor;\n(b) the delivery of possession, or partition and separate possession, of the property on the execution of such conveyance or lease.\n(4) No separate suit in respect of any relief which may be claimed under this section shall lie at the instance of a vendor, purchaser, lessor or lessee, as the case may be.\n(5) The costs of any proceedings under this section shall be in the discretion of the court.",
+   "title": "Rescission in certain circumstances of contracts for the sale or lease of immovable property, the specific performance of which has been decreed."
+  },
+  {
+   "number": "29",
+   "order": 33,
+   "repealed_flag": "false",
+   "sha256": "f77e5ea47fb10c179ce4e391215efcee73b59901c37dd39f3cc78c1656cf1559",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30244"
+    ],
+    "dc.identifier.section_number": [
+     "29"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A plaintiff instituting a suit for the specific performance of a contract in writing may pray in the alternative that, if the contract cannot be specifically enforced, it may be rescinded and delivered up to be cancelled; and the court, if it refuses to enforce the contract specifically, may direct it to be rescinded and delivered up accordingly.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524852",
+   "source_uuid": "c69bb7a2-270b-4b29-b63c-5984437fa328",
+   "text": "A plaintiff instituting a suit for the specific performance of a contract in writing may pray in the alternative that, if the contract cannot be specifically enforced, it may be rescinded and delivered up to be cancelled; and the court, if it refuses to enforce the contract specifically, may direct it to be rescinded and delivered up accordingly.",
+   "title": "Alternative prayer for rescission in suit for specific performance."
+  },
+  {
+   "number": "30",
+   "order": 34,
+   "repealed_flag": "false",
+   "sha256": "0871646371110fd07e80f807611698e7e8ebd14026304c7e8b4353808afa520f",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30245"
+    ],
+    "dc.identifier.section_number": [
+     "30"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>On adjudging the rescission of a contract, the court may require the party to whom such relief is granted to restore, so far as may be, any benefit which he may have received from the other party and to make any compensation to him which justice may require. <hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524853",
+   "source_uuid": "230867cc-3289-4822-ad30-f9f5c2aa1c38",
+   "text": "On adjudging the rescission of a contract, the court may require the party to whom such relief is granted to restore, so far as may be, any benefit which he may have received from the other party and to make any compensation to him which justice may require.",
+   "title": "Court may require parties rescinding to do equity."
+  },
+  {
+   "number": "31",
+   "order": 35,
+   "repealed_flag": "false",
+   "sha256": "fe69a1251352cd85c903a38b95ef88662ee87f0b53cacfdf7379d898c7a7dec3",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30246"
+    ],
+    "dc.identifier.section_number": [
+     "31"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Any person against whom a written instrument is void or voidable, and who has reasonable apprehension that such instrument, if left outstanding may cause him serious injury, may sue to have it adjudged void or voidable; and the court may, in its discretion, so adjudge it and order it to be delivered up and cancelled.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) If the instrument has been registered under the Indian Registration Act, 1908 (16 of 1908), the court shall also send a copy of its decree to the officer in whose office the instrument has been so registered; and such officer shall note on the copy of the instrument contained in his books the fact of its cancellation.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524854",
+   "source_uuid": "223abbe0-5b11-4c53-a29e-59ae2e70d33e",
+   "text": "(1) Any person against whom a written instrument is void or voidable, and who has reasonable apprehension that such instrument, if left outstanding may cause him serious injury, may sue to have it adjudged void or voidable; and the court may, in its discretion, so adjudge it and order it to be delivered up and cancelled.\n(2) If the instrument has been registered under the Indian Registration Act, 1908 (16 of 1908), the court shall also send a copy of its decree to the officer in whose office the instrument has been so registered; and such officer shall note on the copy of the instrument contained in his books the fact of its cancellation.",
+   "title": "When cancellation may be ordered."
+  },
+  {
+   "number": "32",
+   "order": 36,
+   "repealed_flag": "false",
+   "sha256": "30c661a773d7eab55cc9d9bba404bb1dde566608a10dd6ada880489596a05504",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30247"
+    ],
+    "dc.identifier.section_number": [
+     "32"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Where an instrument is evidence of different rights or different obligations, the court may, in a proper case, cancel it in part and allow it to stand for the residue. <hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524855",
+   "source_uuid": "2f5d27f5-9f23-4169-a46e-db5a086990a7",
+   "text": "Where an instrument is evidence of different rights or different obligations, the court may, in a proper case, cancel it in part and allow it to stand for the residue.",
+   "title": "What instruments may be partially cancelled."
+  },
+  {
+   "number": "33",
+   "order": 37,
+   "repealed_flag": "false",
+   "sha256": "3dd7baaacb1141e85c217579af29f8d8353aecbcf9d0c82124d35e51a9b57945",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30248"
+    ],
+    "dc.identifier.section_number": [
+     "33"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) On adjudging the cancellation of an instrument, the court may require the party to whom such relief is granted, to restore, so far as may be any benefit which he may have received from the other party and to make any compensation to him which justice may require.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) Where a defendant successfully resists any suit on the ground--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) that the instrument sought to be enforced against him in the suit is voidable, the court may if the defendant has received any benefit under the instrument from the other party, require him to restore, so far as may be, such benefit to that party or to make compensation for it;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) that the agreement sought to be enforced against him in the suit is void by reason of his not having been competent to contract under section 11 of the Indian Contract Act, 1872 (9 of 1872), the court may, if the defendant has received any benefit under the agreement from the other party, require him to restore, so far as may be, such benefit to that party, to the extent to which he or his estate has benefited thereby.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524856",
+   "source_uuid": "b4138520-94c6-495d-96e3-310eeaad17c9",
+   "text": "(1) On adjudging the cancellation of an instrument, the court may require the party to whom such relief is granted, to restore, so far as may be any benefit which he may have received from the other party and to make any compensation to him which justice may require.\n(2) Where a defendant successfully resists any suit on the ground--\n(a) that the instrument sought to be enforced against him in the suit is voidable, the court may if the defendant has received any benefit under the instrument from the other party, require him to restore, so far as may be, such benefit to that party or to make compensation for it;\n(b) that the agreement sought to be enforced against him in the suit is void by reason of his not having been competent to contract under section 11 of the Indian Contract Act, 1872 (9 of 1872), the court may, if the defendant has received any benefit under the agreement from the other party, require him to restore, so far as may be, such benefit to that party, to the extent to which he or his estate has benefited thereby.",
+   "title": "Power to require benefit to be restored or compensation to be made when instrument is cancelled or is successfully resisted as being void or voidable."
+  },
+  {
+   "number": "34",
+   "order": 38,
+   "repealed_flag": "false",
+   "sha256": "b252f3ed7a5500de22c107c1397aa6141d6669cb72a743311a908528b8e42dcc",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30249"
+    ],
+    "dc.identifier.section_number": [
+     "34"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Any person entitled to any legal character, or to any right as to any property, may institute a suit against any person denying, or interested to deny, his title to such character or right, and the court may in its discretion make therein a declaration that he is so entitled, and the plaintiff need not in such suit ask for any further relief:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>Provided that no court shall make any such declaration where the plaintiff, being able to seek further relief than a mere declaration of title, omits to do so.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><i>Explanation</i>.--A trustee of property is a \"person interested to deny\" a title adverse to the title of some one who is not inexistence, and for whom, if in existence, he would be a trustee.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524857",
+   "source_uuid": "e92d9fe8-876c-4856-9d30-9abf7f2fbfc3",
+   "text": "Any person entitled to any legal character, or to any right as to any property, may institute a suit against any person denying, or interested to deny, his title to such character or right, and the court may in its discretion make therein a declaration that he is so entitled, and the plaintiff need not in such suit ask for any further relief:\nProvided that no court shall make any such declaration where the plaintiff, being able to seek further relief than a mere declaration of title, omits to do so.\nExplanation.--A trustee of property is a \"person interested to deny\" a title adverse to the title of some one who is not inexistence, and for whom, if in existence, he would be a trustee.",
+   "title": "Discretion of court as to declaration of status or right."
+  },
+  {
+   "number": "35",
+   "order": 39,
+   "repealed_flag": "false",
+   "sha256": "77effd506d169240a7ad650736d6a6c2bc4c97c9009ba3be661c9f3b5a047aa1",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30250"
+    ],
+    "dc.identifier.section_number": [
+     "35"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A declaration made under this Chapter is binding only on the parties to the suit, persons claiming through them respectively, and, where any of the parties are trustees, on the persons for whom, if in existence at the date of the declaration, such parties would be trustees. <hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524859",
+   "source_uuid": "bf5012b2-7570-48e9-82a8-22319cce9ca1",
+   "text": "A declaration made under this Chapter is binding only on the parties to the suit, persons claiming through them respectively, and, where any of the parties are trustees, on the persons for whom, if in existence at the date of the declaration, such parties would be trustees.",
+   "title": "Effect of declaration."
+  },
+  {
+   "number": "36",
+   "order": 40,
+   "repealed_flag": "false",
+   "sha256": "dcf2436c46819d5ac7993b689d407a95a57912467cbb38723893b9a85aceaf68",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30251"
+    ],
+    "dc.identifier.section_number": [
+     "36"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Preventive relief is granted at the discretion of the court by injunction, temporary or perpetual.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524860",
+   "source_uuid": "9c81c28c-251f-4fe6-870f-d9baac0afd15",
+   "text": "Preventive relief is granted at the discretion of the court by injunction, temporary or perpetual.",
+   "title": "Preventive relief how granted."
+  },
+  {
+   "number": "37",
+   "order": 41,
+   "repealed_flag": "false",
+   "sha256": "2990dfe447048f471bdd5de2be933da4ae4cd54e78895bdf00db95aac35d1c4a",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30252"
+    ],
+    "dc.identifier.section_number": [
+     "37"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Temporary injunctions are such as are to continue until a specific time, or until the further order of the court, and they maybe granted at any stage of a suit, and are regulated by the Code of Civil Procedure, 1908 (5 of 1908).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) A perpetual injunction can only be granted by the decree made at the hearing and upon the merits of the suit; the defendant is thereby perpetually enjoined from the assertion of a right, or from the commission of an act, which would be contrary to the rights of the plaintiff. <hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524861",
+   "source_uuid": "22754cea-86fc-4369-b8d4-6d51b277e2d4",
+   "text": "(1) Temporary injunctions are such as are to continue until a specific time, or until the further order of the court, and they maybe granted at any stage of a suit, and are regulated by the Code of Civil Procedure, 1908 (5 of 1908).\n(2) A perpetual injunction can only be granted by the decree made at the hearing and upon the merits of the suit; the defendant is thereby perpetually enjoined from the assertion of a right, or from the commission of an act, which would be contrary to the rights of the plaintiff.",
+   "title": "Temporary and perpetual injunctions."
+  },
+  {
+   "number": "38",
+   "order": 42,
+   "repealed_flag": "false",
+   "sha256": "49ae052df74e389c5a4065b3144ec2f9d43a0fb5ea6c2a31afa4ed1879a89c5e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30253"
+    ],
+    "dc.identifier.section_number": [
+     "38"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Subject to the other provisions contained in or referred to by this Chapter, a perpetual injunction may be granted to the plaintiff to prevent the breach of an obligation existing in his favour, whether expressly or by implication.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) When any such obligation arises from contract, the court shall be guided by the rules and provisions contained in Chapter II.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) When the defendant invades or threatens to invade the plaintiffs right to, or enjoyment of, property, the court may grant a perpetual injunction in the following cases, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) where the defendant is trustee of the property for the plaintiff;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) where there exists no standard for ascertaining the actual damage caused, or likely to be caused, by the invasion;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(c) where the invasion is such that compensation in money would not afford adequate relief;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(d) where the injunction is necessary to prevent a multiplicity of judicial proceedings.",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524862",
+   "source_uuid": "9219d395-2fda-4fe3-a3ad-99a8db64091e",
+   "text": "(1) Subject to the other provisions contained in or referred to by this Chapter, a perpetual injunction may be granted to the plaintiff to prevent the breach of an obligation existing in his favour, whether expressly or by implication.\n(2) When any such obligation arises from contract, the court shall be guided by the rules and provisions contained in Chapter II.\n(3) When the defendant invades or threatens to invade the plaintiffs right to, or enjoyment of, property, the court may grant a perpetual injunction in the following cases, namely:--\n(a) where the defendant is trustee of the property for the plaintiff;\n(b) where there exists no standard for ascertaining the actual damage caused, or likely to be caused, by the invasion;\n(c) where the invasion is such that compensation in money would not afford adequate relief;\n(d) where the injunction is necessary to prevent a multiplicity of judicial proceedings.",
+   "title": "Perpetual injunction when granted."
+  },
+  {
+   "number": "39",
+   "order": 43,
+   "repealed_flag": "false",
+   "sha256": "4281716dd4361741bcf24c1322a8db0f6fcccb7e962b957f8de8620df1e82445",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30254"
+    ],
+    "dc.identifier.section_number": [
+     "39"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>When, to prevent the breach of an obligation, it is necessary to compel the performance of certain acts which the court is capable of enforcing, the court may in its discretion grant an injunction to prevent the breach complained of, and also to compel performance of the requisite acts.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524863",
+   "source_uuid": "451a21fd-fa59-4869-82d1-2562491f9961",
+   "text": "When, to prevent the breach of an obligation, it is necessary to compel the performance of certain acts which the court is capable of enforcing, the court may in its discretion grant an injunction to prevent the breach complained of, and also to compel performance of the requisite acts.",
+   "title": "Mandatory injunctions."
+  },
+  {
+   "number": "40",
+   "order": 44,
+   "repealed_flag": "false",
+   "sha256": "39b644bd428898ffff93f86e56da6cf3862db82d7b756f944d88be00eda3b1db",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30255"
+    ],
+    "dc.identifier.section_number": [
+     "40"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The plaintiff in a suit for perpetual injunction under section 38, or mandatory injunction under section 39, may claim damages either in addition to, or in substitution for, such injunction and the court may, if it thinks fit, award such damages.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) No relief for damages shall be granted under this section unless the plaintiff has claimed such relief in his plaint:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>Provided that where no such damages have been claimed in the plaint, the court shall, at any stage of the proceedings, allow the plaintiff to amend the plaint on such terms as may be just for including such claim.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) The dismissal of a suit to prevent the breach of an obligation existing in favour of the plaintiff shall bar his right to sue for damages for such breach.<hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524864",
+   "source_uuid": "735828fc-7fc1-4306-96cc-3f798830b515",
+   "text": "(1) The plaintiff in a suit for perpetual injunction under section 38, or mandatory injunction under section 39, may claim damages either in addition to, or in substitution for, such injunction and the court may, if it thinks fit, award such damages.\n(2) No relief for damages shall be granted under this section unless the plaintiff has claimed such relief in his plaint:\nProvided that where no such damages have been claimed in the plaint, the court shall, at any stage of the proceedings, allow the plaintiff to amend the plaint on such terms as may be just for including such claim.\n(3) The dismissal of a suit to prevent the breach of an obligation existing in favour of the plaintiff shall bar his right to sue for damages for such breach.",
+   "title": "Damages in lieu of, or in addition to, injunction."
+  },
+  {
+   "number": "41",
+   "order": 45,
+   "repealed_flag": "false",
+   "sha256": "147c263afcf8d51fe421299f0e06286ee6102526863259cf173fd006fd660df3",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Ins. by Act 18 of 2018, s. 13 (w.e.f. 1-10-2018).<hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "30256"
+    ],
+    "dc.identifier.section_number": [
+     "41"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>An injunction cannot be granted--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(a) to restrain any person from prosecuting a judicial proceeding pending at the institution of the suit in which the injunction is sought, unless such restraint is necessary to prevent a multiplicity of proceedings;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(b) to restrain any person from instituting or prosecuting any proceeding in a court not sub-ordinate to that from which the injunction is sought;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(c) to restrain any person from applying to any legislative body;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(d) to restrain any person from instituting or prosecuting any proceeding in a criminal matter;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(e) to prevent the breach of a contract the performance of which would not be specifically enforced;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(f) to prevent, on the ground of nuisance, an act of which it is not reasonably clear that it will be a nuisance;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(g) to prevent a continuing breach in which the plaintiff has acquiesced;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> (h) when equally efficacious relief can certainly be obtained by any other usual mode of proceeding except in case of breach of trust;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <sup>1</sup>[(ha) if it would impede or delay the progress or completion of any infrastructure project or interfere with the continued provision of relevant facility related thereto or services being the subject]matter of such project.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(i) when the conduct of the plaintiff or his agents has been such as to disentitle him to be the assistance of the court;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(j) when the plaintiff has no personal interest in the matter. <hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524865",
+   "source_uuid": "1c74f2b0-699f-472e-9899-edf9878fe0dd",
+   "text": "An injunction cannot be granted--\n(a) to restrain any person from prosecuting a judicial proceeding pending at the institution of the suit in which the injunction is sought, unless such restraint is necessary to prevent a multiplicity of proceedings;\n(b) to restrain any person from instituting or prosecuting any proceeding in a court not sub-ordinate to that from which the injunction is sought;\n(c) to restrain any person from applying to any legislative body;\n(d) to restrain any person from instituting or prosecuting any proceeding in a criminal matter;\n(e) to prevent the breach of a contract the performance of which would not be specifically enforced;\n(f) to prevent, on the ground of nuisance, an act of which it is not reasonably clear that it will be a nuisance;\n(g) to prevent a continuing breach in which the plaintiff has acquiesced;\n(h) when equally efficacious relief can certainly be obtained by any other usual mode of proceeding except in case of breach of trust;\n1[(ha) if it would impede or delay the progress or completion of any infrastructure project or interfere with the continued provision of relevant facility related thereto or services being the subject]matter of such project.\n(i) when the conduct of the plaintiff or his agents has been such as to disentitle him to be the assistance of the court;\n(j) when the plaintiff has no personal interest in the matter.",
+   "title": "Injunction when refused."
+  },
+  {
+   "number": "42",
+   "order": 46,
+   "repealed_flag": "false",
+   "sha256": "e020610130cd1588dd28bf5bf40d08cd00896140a07f65c004454ac3556bcb29",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30257"
+    ],
+    "dc.identifier.section_number": [
+     "42"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Notwithstanding anything contained in clause (e) of section 41, where a contract comprises an affirmative agreement to do a certain act, coupled with a negative agreement, express or implied, not to do a certain act, the circumstance that the court is unable to compel specific performance of the affirmative agreement shall not preclude it from granting an injunction to perform the negative agreement:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> Provided that the plaintiff has not failed to perform the contract so far as it is binding on him.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524866",
+   "source_uuid": "a040ea03-750d-4914-a726-c157ceeb94f7",
+   "text": "Notwithstanding anything contained in clause (e) of section 41, where a contract comprises an affirmative agreement to do a certain act, coupled with a negative agreement, express or implied, not to do a certain act, the circumstance that the court is unable to compel specific performance of the affirmative agreement shall not preclude it from granting an injunction to perform the negative agreement:\nProvided that the plaintiff has not failed to perform the contract so far as it is binding on him.",
+   "title": "Injunction to perform negative agreement."
+  },
+  {
+   "number": "43",
+   "order": 47,
+   "repealed_flag": "false",
+   "sha256": "ba18ecd95ae0d3a940be98c0c28a99b03eec53f9e1eff581dbf6af62afafda57",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30258"
+    ],
+    "dc.identifier.section_number": [
+     "43"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><i>[Amendment of Act 10 of 1940.] Rep. by the Repealing and Amending Act, 1974 (56 of 1974), s. 2 and the First Schedule (w.e.f. 20-12-1974).</i><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524867",
+   "source_uuid": "c2851e87-2f92-4a2b-a49d-9577741d0606",
+   "text": "[Amendment of Act 10 of 1940.] Rep. by the Repealing and Amending Act, 1974 (56 of 1974), s. 2 and the First Schedule (w.e.f. 20-12-1974).",
+   "title": "Repealed."
+  },
+  {
+   "number": "44",
+   "order": 48,
+   "repealed_flag": "false",
+   "sha256": "d9ed4c452e5465282929f6d203f8c5ff2c5a2a7cbaaba058cb025e71c951861d",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "30259"
+    ],
+    "dc.identifier.section_number": [
+     "44"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><i>[Repeal.] Rep. by s. 2 and the First Schedule, ibid. (w.e.f. 20-12-1974).</i><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/524868",
+   "source_uuid": "c7762fdb-b330-4129-9a98-29513249a1e2",
+   "text": "[Repeal.] Rep. by s. 2 and the First Schedule, ibid. (w.e.f. 20-12-1974).",
+   "title": "Repealed."
+  }
+ ],
+ "repealed_flag": "false",
+ "retrieved_at": "2026-12-25T05:52:27+00:00",
+ "source_url": "https://indiacode.gov.in/handle/123456789/496392",
+ "source_uuid": "e0a1c7bb-8bed-47d7-a0b6-9fd3c8a3944c",
+ "territory": "CENTRAL",
+ "title": "The Specific Relief Act, 1963"
+}

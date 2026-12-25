@@ -1,0 +1,1439 @@
+{
+ "act_id": "AC_CEN_22_0_00012_193209_1523350631460",
+ "act_number": "9",
+ "act_year": "1932",
+ "commencement_source_text": "1932-10-01 (except section 69) 1933-10-01",
+ "enactment_date": "1932-04-08",
+ "key": "partnership-act-1932",
+ "legislative_history_html": "<p>Legislative History:</p><p>The Indian Partnership Act, 1932</p><p>●\tAct Title - The Indian Partnership Act, 1932</p><p>●\tAct Number / Year - 9 of 1932</p><p>●\tAct ID (India Code) - 193209</p><p>●\tAssent Date - April 8, 1932</p><p>●\tEnforcement Date - October 1, 1932</p><p>●\tNodal Ministry - Ministry of Corporate Affairs</p><p>Precedent &amp; Historical Rationale</p><p>●\tDeficiencies of Chapter XI of the Indian Contract Act, 1872 - Partnership relations in British India were originally codified within Chapter XI (Sections 239 to 266) of the Indian Contract Act, 1872. Modeled on early drafts of English common law rules, these concise provisions grew increasingly inadequate for India&#39;s rapidly expanding trade and industrial partnerships. Furthermore, the development of English partnership jurisprudence—culminating in the landmark English Partnership Act, 1890 (53 &amp; 54 Vict. c. 39) drafted by Sir Frederick Pollock—highlighted critical omissions in the 1872 Indian framework, particularly regarding mutual agency, rights of outgoing partners, goodwill valuation, and dissolution mechanics.</p><p>●\tCodification of a Dedicated Mercantile Code with a Unique Registration Scheme - Formulated to define and amend the law relating to partnership by separating it entirely from general contract law into an independent code. The Act clearly defined the nature of partnership based on the fundamental test of mutual agency (Section 4 and Section 6), delineated the rights, duties, and mutual relations of partners inter se and toward third parties, codified comprehensive grounds and procedures for dissolution and winding up, and introduced a distinct, optional system of registration of firms with indirect statutory incentives under Section 69 (barring unregistered firms and their partners from enforcing contractual rights in civil courts).</p><p>Parliamentary Trajectory &amp; Enactment</p><p>●\tFormulation - Drafted by the Special Committee on Partnership appointed by the Government of India under the chairmanship of Law Member Sir Brojendra Lal Mitter (with eminent members including Sir Dinshah Mulla), adapting the English Partnership Act, 1890 to Indian commercial practices while devising a novel system for firm registration suited to Indian business conditions.</p><p>●\tParliamentary Passage - Introduced as The Indian Partnership Bill, 1931 in the Central Legislative Assembly, referred to a Select Committee for detailed mercantile and legal review, debated and passed by the Legislative Assembly, and agreed to by the Council of State during the Budget Session in March 1932 at Delhi.</p><p>●\tGovernor-General&#39;s Assent - Received the assent of the Governor-General of India (Lord Willingdon) on April 8, 1932.</p><p>●\tEnforcement - Enforced on October 1, 1932</p><p>Sources - Debates of the Indian Legislative Assembly and Council of State, India Code, and Ministry of Corporate Affairs.</p>",
+ "ministry": "Ministry of Corporate Affairs",
+ "provisions": [
+  {
+   "number": "1",
+   "order": 1,
+   "repealed_flag": "false",
+   "sha256": "3a0715d8abef28196f9250a640f40e7cad1be5aa6b2b38350fdf513f26274bfc",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by the A. O. 1950, for sub-section <i>(2)</i>.<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>2</sup>. Subs. by Act 3 of 1951, s. 3 and the Schedule, for \"except Part B States\".<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>3</sup>. The words \"except the State of Jammu and Kashmir\" omitted by Act 34 of 2019, s. 95 and the Fifth Schedule (w.e.f. 31-10- 2019).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "34628"
+    ],
+    "dc.identifier.section_number": [
+     "1"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) This Act may be called the Indian Partnership Act, 1932. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <sup>1</sup>[(2) It extends to the whole of India <sup>2</sup>[<sup>3</sup>***].] <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) It shall come into force on the 1st day of October, 1932, except section 69, which shall come into force on the 1st day of October, 1933. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528402",
+   "source_uuid": "0741dd64-cfbe-4d4d-a9f0-6d34b21e9ce6",
+   "text": "(1) This Act may be called the Indian Partnership Act, 1932.\n1[(2) It extends to the whole of India 2[3***].]\n(3) It shall come into force on the 1st day of October, 1932, except section 69, which shall come into force on the 1st day of October, 1933.",
+   "title": "Short title, extent and commencement."
+  },
+  {
+   "number": "2",
+   "order": 2,
+   "repealed_flag": "false",
+   "sha256": "7c63dd5c2ad64cca6cdac90167da45cdbb4ae98945dd57be56c4350dbfe34508",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34629"
+    ],
+    "dc.identifier.section_number": [
+     "2"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>In this Act, unless there is anything repugnant in the subject or context,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) an \"act of a firm\" means any act or omission by all the partners, or by any partner or agent of the firm which gives rise to a right enforceable by or against the firm;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) \"business\" includes every trade, occupation and profession;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) \"prescribed\" means prescribed by rules made under this Act;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) \"third party\", used in relation to a firm or to a partner therein, means any person who is not a partner in the firm; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) expressions used but not defined in this Act and defined in the Indian Contract Act, 1872 (9 of 1872), shall have the meanings assigned to them in that Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528403",
+   "source_uuid": "30713bab-ab49-4865-81a5-9d262a85d9b0",
+   "text": "In this Act, unless there is anything repugnant in the subject or context,--\n(a) an \"act of a firm\" means any act or omission by all the partners, or by any partner or agent of the firm which gives rise to a right enforceable by or against the firm;\n(b) \"business\" includes every trade, occupation and profession;\n(c) \"prescribed\" means prescribed by rules made under this Act;\n(d) \"third party\", used in relation to a firm or to a partner therein, means any person who is not a partner in the firm; and\n(e) expressions used but not defined in this Act and defined in the Indian Contract Act, 1872 (9 of 1872), shall have the meanings assigned to them in that Act.",
+   "title": "Definitions."
+  },
+  {
+   "number": "3",
+   "order": 3,
+   "repealed_flag": "false",
+   "sha256": "2b9358dfabc64ec43ed1640b408c9c28706d1f93d24f6fdb6cc6a6b8c1f5d4d2",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34630"
+    ],
+    "dc.identifier.section_number": [
+     "3"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The unrepealed provisions of the Indian Contract Act, 1872 (9 of 1872), save in so far as they are inconsistent with the express provisions of this Act, shall continue to apply to firms. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528405",
+   "source_uuid": "0a19c57e-a3b3-4a98-bf9b-bfe32179ea88",
+   "text": "The unrepealed provisions of the Indian Contract Act, 1872 (9 of 1872), save in so far as they are inconsistent with the express provisions of this Act, shall continue to apply to firms.",
+   "title": "Application of provisions of Act 9 of 1872."
+  },
+  {
+   "number": "4",
+   "order": 4,
+   "repealed_flag": "false",
+   "sha256": "2b8c3f83ab9c0a06d62dfb97e154ada34e28474d03886d1b9f0695339fd246cd",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34631"
+    ],
+    "dc.identifier.section_number": [
+     "4"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>\"Partnership\" is the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Persons who have entered into partnership with one another are called individually \"partners\" and collectively \"a firm\", and the name under which their business is carried on is called the \"firm name\".<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528406",
+   "source_uuid": "5182e027-6a4e-4fc7-8702-13c76c9a84c0",
+   "text": "\"Partnership\" is the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all.\nPersons who have entered into partnership with one another are called individually \"partners\" and collectively \"a firm\", and the name under which their business is carried on is called the \"firm name\".",
+   "title": "Definition of “partnership”, “partner”, “firm” and “firm name”."
+  },
+  {
+   "number": "5",
+   "order": 5,
+   "repealed_flag": "false",
+   "sha256": "a1634b5bfb98309fdf2eb0e95baf946e1a3f9b44513c328d66737bcacd557784",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34632"
+    ],
+    "dc.identifier.section_number": [
+     "5"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The relation of partnership arises from contract and not from status;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> and, in particular, the members of a Hindu undivided family carrying on a family business as such, or a Burmese Buddhist husband and wife carrying on business as such are not partners in such business. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528407",
+   "source_uuid": "adf61a3b-8815-4b4d-8a75-755c50075e55",
+   "text": "The relation of partnership arises from contract and not from status;\nand, in particular, the members of a Hindu undivided family carrying on a family business as such, or a Burmese Buddhist husband and wife carrying on business as such are not partners in such business.",
+   "title": "Partnership not created by status."
+  },
+  {
+   "number": "6",
+   "order": 6,
+   "repealed_flag": "false",
+   "sha256": "e3a6b8bbc2c9dfe49121c68cfaab52cd67405740630824a576b67f5e81ea0269",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34633"
+    ],
+    "dc.identifier.section_number": [
+     "6"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>In determining whether a group of persons is or is not a firm, or whether a person is or is not a partner in a firm, regard shall be had to the real relation between the parties, as shown by all relevant facts taken together.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <i>Explanation 1</i>.--The sharing of profits or of gross returns arising from property by persons holding a joint or common interest in that property does not of itself make such persons partners.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <i>Explanation 2</i>.--The receipt by a person of a share of the profits of a business, or of a payment contingent upon the earning of profits or varying with the profits earned by a business, does not of itself make him a partner with the persons carrying on the business;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> and, in particular, the receipt of such share or payment--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) by a lender of money to persons engaged or about to engage in any business,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) by a servant or agent as remuneration,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) by the widow or child of a deceased partner, as annuity, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) by a previous owner or part owner of the business, as consideration for the sale of the goodwill or share thereof,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> does not of itself make the receiver a partner with the persons carrying on the business.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528408",
+   "source_uuid": "bf7b68b6-edd1-48bf-a0c4-0d6d73d445d7",
+   "text": "In determining whether a group of persons is or is not a firm, or whether a person is or is not a partner in a firm, regard shall be had to the real relation between the parties, as shown by all relevant facts taken together.\nExplanation 1.--The sharing of profits or of gross returns arising from property by persons holding a joint or common interest in that property does not of itself make such persons partners.\nExplanation 2.--The receipt by a person of a share of the profits of a business, or of a payment contingent upon the earning of profits or varying with the profits earned by a business, does not of itself make him a partner with the persons carrying on the business;\nand, in particular, the receipt of such share or payment--\n(a) by a lender of money to persons engaged or about to engage in any business,\n(b) by a servant or agent as remuneration,\n(c) by the widow or child of a deceased partner, as annuity, or\n(d) by a previous owner or part owner of the business, as consideration for the sale of the goodwill or share thereof,\ndoes not of itself make the receiver a partner with the persons carrying on the business.",
+   "title": "Mode of determining existence of partnership."
+  },
+  {
+   "number": "7",
+   "order": 7,
+   "repealed_flag": "false",
+   "sha256": "72d571de69acd72a9781e401652601a3b508d38bc1d0f4532bc6e0ba77642154",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34634"
+    ],
+    "dc.identifier.section_number": [
+     "7"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Where no provision is made by contract between the partners for the duration of their partnership or for the determination of their partnership, the partnership is \"partnership at will\".<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528409",
+   "source_uuid": "944847a6-da1e-45b6-aa29-569da7f06dee",
+   "text": "Where no provision is made by contract between the partners for the duration of their partnership or for the determination of their partnership, the partnership is \"partnership at will\".",
+   "title": "Partnership at will."
+  },
+  {
+   "number": "8",
+   "order": 8,
+   "repealed_flag": "false",
+   "sha256": "b6e3c4fe6dd15fd426ea7e6e3ffa51857a616b5ef6691b6145f280933c4acbe5",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34635"
+    ],
+    "dc.identifier.section_number": [
+     "8"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A person may become a partner with another person in particular adventures or undertakings. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528410",
+   "source_uuid": "6365b680-d05e-4a92-9e59-3b620c36b56a",
+   "text": "A person may become a partner with another person in particular adventures or undertakings.",
+   "title": "Particular partnership."
+  },
+  {
+   "number": "9",
+   "order": 9,
+   "repealed_flag": "false",
+   "sha256": "7a5e581fef44a89c1e94ba7e6ff6e0d42b0bb680f8c3058167dabccb990e3669",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34636"
+    ],
+    "dc.identifier.section_number": [
+     "9"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Partners are bound to carry on the business of the firm to the greatest common advantage, to be just and faithful to each other, and to render true accounts and full information of all things affecting the firm to any partner or his legal representative. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528411",
+   "source_uuid": "fbeafbd4-1208-4647-84a4-1d87ee3c09a2",
+   "text": "Partners are bound to carry on the business of the firm to the greatest common advantage, to be just and faithful to each other, and to render true accounts and full information of all things affecting the firm to any partner or his legal representative.",
+   "title": "General duties of partners."
+  },
+  {
+   "number": "10",
+   "order": 10,
+   "repealed_flag": "false",
+   "sha256": "7fdbcb4e7792e166fcacbd9c5a3203d191555118919b5a453676312f07c3f79a",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34637"
+    ],
+    "dc.identifier.section_number": [
+     "10"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Every partner shall indemnify the firm for any loss caused to it by his fraud in the conduct of the business of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528412",
+   "source_uuid": "630f5aa8-b684-426f-a452-44effe034096",
+   "text": "Every partner shall indemnify the firm for any loss caused to it by his fraud in the conduct of the business of the firm.",
+   "title": "Duty to indemnify for loss caused by fraud."
+  },
+  {
+   "number": "11",
+   "order": 11,
+   "repealed_flag": "false",
+   "sha256": "fe59ba8d07a0cb266a84ba3471f91b5800cdcc0e4ee5bb58a17b2213e735c526",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34638"
+    ],
+    "dc.identifier.section_number": [
+     "11"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Subject to the provisions of this Act, the mutual rights and duties of the partners of a firm may be determined by contract between the partners, and such contract may be expressed or may be implied by a course of dealing.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Such contract may be varied by consent of all the partners, and such consent may be expressed or may be implied by a course of dealing.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Notwithstanding anything contained in section 27 of the Indian Contract Act, 1872 (9 of 1872), such contracts may provide that a partner shall not carry on any business other than that of the firm while he is a partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528413",
+   "source_uuid": "bcb631a7-0877-4d15-917c-ad645ab425f7",
+   "text": "(1) Subject to the provisions of this Act, the mutual rights and duties of the partners of a firm may be determined by contract between the partners, and such contract may be expressed or may be implied by a course of dealing.\nSuch contract may be varied by consent of all the partners, and such consent may be expressed or may be implied by a course of dealing.\n(2) Notwithstanding anything contained in section 27 of the Indian Contract Act, 1872 (9 of 1872), such contracts may provide that a partner shall not carry on any business other than that of the firm while he is a partner.",
+   "title": "Determination of rights and duties of partners by contract between the partners."
+  },
+  {
+   "number": "12",
+   "order": 12,
+   "repealed_flag": "false",
+   "sha256": "9fccdf807b60474cc4c00c688619ea957dd95cc0b77b0e377e0043b3bfda517e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34639"
+    ],
+    "dc.identifier.section_number": [
+     "12"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to contract between the partners--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) every partner has a right to take part in the conduct of the business;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) every partner is bound to attend diligently to his duties in the conduct of the business;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) any difference arising as to ordinary matters connected with the business may be decided by a majority of the partners, and every partner shall have the right to express his opinion before the matter is decided, but no change may be made in the nature of the business without the consent of all the partners; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) every partner has a right to have access to and to inspect and copy any of the books of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528414",
+   "source_uuid": "038f1e63-7fdb-4c18-89df-a5c517fffd7f",
+   "text": "Subject to contract between the partners--\n(a) every partner has a right to take part in the conduct of the business;\n(b) every partner is bound to attend diligently to his duties in the conduct of the business;\n(c) any difference arising as to ordinary matters connected with the business may be decided by a majority of the partners, and every partner shall have the right to express his opinion before the matter is decided, but no change may be made in the nature of the business without the consent of all the partners; and\n(d) every partner has a right to have access to and to inspect and copy any of the books of the firm.",
+   "title": "The conduct of the business."
+  },
+  {
+   "number": "13",
+   "order": 13,
+   "repealed_flag": "false",
+   "sha256": "c1678a8b317ab2a8227b880c14b428d0b287fc6197d906e6aba335ff66d4658a",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34640"
+    ],
+    "dc.identifier.section_number": [
+     "13"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to contract between the partners--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) a partner is not entitled to receive remuneration for taking part in the conduct of the business;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) the partners are entitled to share equally in the profits earned, and shall contribute equally to the losses sustained by the firm;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) where a partner is entitled to interest on the capital subscribed by him such interest shall be payable only out of profits;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) a partner making, for the purposes of the business, any payment or advance beyond the amount of capital he has agreed to subscribe, is entitled to interest thereon at the rate of six per cent. per annum;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) the firm shall indemnify a partner in respect of payments made and liabilities incurred by him--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) in the ordinary and proper conduct of the business, and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) in doing such act, in an emergency, for the purpose of protecting the firm from loss, as would be done by a person of ordinary prudence, in his own case, under similar circumstances; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) a partner shall indemnify the firm for any loss caused to it by his wilful neglect in the conduct of the business of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528416",
+   "source_uuid": "e92ae1c4-7df2-42f5-aa95-347973756944",
+   "text": "Subject to contract between the partners--\n(a) a partner is not entitled to receive remuneration for taking part in the conduct of the business;\n(b) the partners are entitled to share equally in the profits earned, and shall contribute equally to the losses sustained by the firm;\n(c) where a partner is entitled to interest on the capital subscribed by him such interest shall be payable only out of profits;\n(d) a partner making, for the purposes of the business, any payment or advance beyond the amount of capital he has agreed to subscribe, is entitled to interest thereon at the rate of six per cent. per annum;\n(e) the firm shall indemnify a partner in respect of payments made and liabilities incurred by him--\n(i) in the ordinary and proper conduct of the business, and\n(ii) in doing such act, in an emergency, for the purpose of protecting the firm from loss, as would be done by a person of ordinary prudence, in his own case, under similar circumstances; and\n(f) a partner shall indemnify the firm for any loss caused to it by his wilful neglect in the conduct of the business of the firm.",
+   "title": "Mutual rights and liabilities."
+  },
+  {
+   "number": "14",
+   "order": 14,
+   "repealed_flag": "false",
+   "sha256": "b1fc05380d6deeaa999fbf26ce65d016c92b955b340b001112bcaf2fe40854b6",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34641"
+    ],
+    "dc.identifier.section_number": [
+     "14"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to contract between the partners, the property of the firm includes all property and rights and interests in property originally brought into the stock of the firm, or acquired, by purchase or otherwise, by or for the firm, or for the purposes and in the course of the business of the firm, and includes also the goodwill of the business.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Unless the contrary intention appears, property and rights and interests in property acquired with money belonging to the firm are deemed to have been acquired for the firm. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528417",
+   "source_uuid": "e02dd80b-5374-49d7-8013-ed13ca17e4bd",
+   "text": "Subject to contract between the partners, the property of the firm includes all property and rights and interests in property originally brought into the stock of the firm, or acquired, by purchase or otherwise, by or for the firm, or for the purposes and in the course of the business of the firm, and includes also the goodwill of the business.\nUnless the contrary intention appears, property and rights and interests in property acquired with money belonging to the firm are deemed to have been acquired for the firm.",
+   "title": "The property of the firm."
+  },
+  {
+   "number": "15",
+   "order": 15,
+   "repealed_flag": "false",
+   "sha256": "f8736b29b0f8c4199f7f865edbe60ddd1c176136b0c9066811415e303580443c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34642"
+    ],
+    "dc.identifier.section_number": [
+     "15"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to contract between the partners, the property of the firm shall be held and used by the partners exclusively for the purposes of the business.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528418",
+   "source_uuid": "d8236ad1-8f74-42ab-a216-8c4edf24d6fe",
+   "text": "Subject to contract between the partners, the property of the firm shall be held and used by the partners exclusively for the purposes of the business.",
+   "title": "Application of the property of the firm."
+  },
+  {
+   "number": "16",
+   "order": 16,
+   "repealed_flag": "false",
+   "sha256": "e12ffdbd7332f26315804351352c124a19609494af0ccde7ce577e28578f0360",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34643"
+    ],
+    "dc.identifier.section_number": [
+     "16"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to contract between the partners,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) if a partner derives any profits for himself from any transaction of the firm, or from the use of the property or business connection of the firm or the firm name, he shall account for that profit and pay it to the firm;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) if a partner carries on any business of the same nature as and competing with that of the firm, he shall account for and pay to the firm all profits made by him in that business. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528419",
+   "source_uuid": "af601aad-e1e5-4ec7-b693-43d8e2f85dd7",
+   "text": "Subject to contract between the partners,--\n(a) if a partner derives any profits for himself from any transaction of the firm, or from the use of the property or business connection of the firm or the firm name, he shall account for that profit and pay it to the firm;\n(b) if a partner carries on any business of the same nature as and competing with that of the firm, he shall account for and pay to the firm all profits made by him in that business.",
+   "title": "Personal profits earned by partners."
+  },
+  {
+   "number": "17",
+   "order": 17,
+   "repealed_flag": "false",
+   "sha256": "659919eaa0384c5069255442bfc351d796eabce7adf214837aafd43ea962e16a",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34701"
+    ],
+    "dc.identifier.section_number": [
+     "17"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to contract between the partners,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) where a change occurs in the constitution of a firm, the mutual rights and duties of the partners in the reconstituted firm remain the same as they were immediately before the change, as far as may be;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) where a firm constituted for a fixed term continues to carry on business after the expiry of that term, the mutual rights and duties of the partners remain the same as they were before the expiry, so far as they may be consistent with the incidents of partnership at will; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) where a firm constituted to carry out one or more adventures or undertakings carries out other adventures or undertakings, the mutual rights and duties of the partners in respect of the other adventures or undertakings are the same as those in respect of the original adventures or undertakings.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528481",
+   "source_uuid": "12e2e4c4-90e9-4145-8eb8-fc8a7ba55c6a",
+   "text": "Subject to contract between the partners,--\n(a) where a change occurs in the constitution of a firm, the mutual rights and duties of the partners in the reconstituted firm remain the same as they were immediately before the change, as far as may be;\n(b) where a firm constituted for a fixed term continues to carry on business after the expiry of that term, the mutual rights and duties of the partners remain the same as they were before the expiry, so far as they may be consistent with the incidents of partnership at will; and\n(c) where a firm constituted to carry out one or more adventures or undertakings carries out other adventures or undertakings, the mutual rights and duties of the partners in respect of the other adventures or undertakings are the same as those in respect of the original adventures or undertakings.",
+   "title": "Rights and duties of partners— after a change in the firm, after the expiry of the term of the firm, and where additional undertakings are carried out"
+  },
+  {
+   "number": "18",
+   "order": 18,
+   "repealed_flag": "false",
+   "sha256": "d18a73026ff7d1ebd9aa89f8d4793cfcb095f305bdf95c34002e5ccff3097112",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34645"
+    ],
+    "dc.identifier.section_number": [
+     "18"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to the provisions of this Act, a partner is the agent of the firm for the purposes of the business of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528420",
+   "source_uuid": "b9ec6401-7443-4988-a02d-1de5633c3ef1",
+   "text": "Subject to the provisions of this Act, a partner is the agent of the firm for the purposes of the business of the firm.",
+   "title": "Partner to be agent of the firm."
+  },
+  {
+   "number": "19",
+   "order": 19,
+   "repealed_flag": "false",
+   "sha256": "018ff2e4773c4880c54e1d1cc31236aa74344224f6ed3d4c14f0f13f040706ed",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34646"
+    ],
+    "dc.identifier.section_number": [
+     "19"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Subject to the provisions of section 22, the act of a partner which is done to carry on, in the usual way, business of the kind carried on by the firm, binds the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> The authority of a partner to bind the firm conferred by this section is called his implied authority--.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) In the absence of any usage or custom of trade to the contrary, the implied authority of a partner does not empower him to--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) submit a dispute relating to the business of the firm to arbitration,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) open a banking account on behalf of the firm in his own name,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) compromise or relinquish any claim or portion of a claim by the firm,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) withdraw a suit or proceeding filed on behalf of the firm,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) admit any liability in a suit or proceeding against the firm,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) acquire immovable property on behalf of the firm,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (h) transfer immovable property belonging to the firm, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (g) enter into partnership on behalf of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528421",
+   "source_uuid": "e2349906-11bc-4d52-b292-9bfef655f631",
+   "text": "(1) Subject to the provisions of section 22, the act of a partner which is done to carry on, in the usual way, business of the kind carried on by the firm, binds the firm.\nThe authority of a partner to bind the firm conferred by this section is called his implied authority--.\n(2) In the absence of any usage or custom of trade to the contrary, the implied authority of a partner does not empower him to--\n(a) submit a dispute relating to the business of the firm to arbitration,\n(b) open a banking account on behalf of the firm in his own name,\n(c) compromise or relinquish any claim or portion of a claim by the firm,\n(d) withdraw a suit or proceeding filed on behalf of the firm,\n(e) admit any liability in a suit or proceeding against the firm,\n(f) acquire immovable property on behalf of the firm,\n(h) transfer immovable property belonging to the firm, or\n(g) enter into partnership on behalf of the firm.",
+   "title": "Implied authority of partner as agent of the firm."
+  },
+  {
+   "number": "20",
+   "order": 20,
+   "repealed_flag": "false",
+   "sha256": "89cb506586750a17d34ecc6247f350211dd949c24087c0486ca040801b0bf2e5",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34647"
+    ],
+    "dc.identifier.section_number": [
+     "20"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The partners in a firm may, by contract between the partners, extend or restrict the implied authority of any partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Notwithstanding any such restriction, any act done by a partner on behalf of the firm which falls within his implied authority binds the firm, unless the person with whom he is dealing knows of the restriction or does not know or believe that partner to be a partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528422",
+   "source_uuid": "49a2603c-9a9b-418d-ad3d-8c6cbccb9b60",
+   "text": "The partners in a firm may, by contract between the partners, extend or restrict the implied authority of any partner.\nNotwithstanding any such restriction, any act done by a partner on behalf of the firm which falls within his implied authority binds the firm, unless the person with whom he is dealing knows of the restriction or does not know or believe that partner to be a partner.",
+   "title": "Extension and restriction of partner’s implied authority."
+  },
+  {
+   "number": "21",
+   "order": 21,
+   "repealed_flag": "false",
+   "sha256": "ffe67610c7e02de94ca642cd468ea747d8968b5d82d7446475019acc78ad3fa8",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34648"
+    ],
+    "dc.identifier.section_number": [
+     "21"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A Partner has authority, in an emergency, to do all such acts for the purpose of protecting the firm from loss as would be done by a person of ordinary prudence, in his own case, acting under similar circumstances, and such acts bind the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528423",
+   "source_uuid": "09319576-befc-440a-ba0e-fd51994e93dc",
+   "text": "A Partner has authority, in an emergency, to do all such acts for the purpose of protecting the firm from loss as would be done by a person of ordinary prudence, in his own case, acting under similar circumstances, and such acts bind the firm.",
+   "title": "Partner’s authority in an emergency."
+  },
+  {
+   "number": "22",
+   "order": 22,
+   "repealed_flag": "false",
+   "sha256": "7d7d5d510f5cb65f2cc0c1ff014ab8761db172307175702c1f7c5cb874e6f034",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34649"
+    ],
+    "dc.identifier.section_number": [
+     "22"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>In order to bind a firm, an act or instrument done or executed by a partner or other person on behalf of the firm shall be done or executed in the firm name, or in any other manner expressing or implying an intention to bind the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528424",
+   "source_uuid": "db3292b8-598f-404f-8ef2-852624afe81c",
+   "text": "In order to bind a firm, an act or instrument done or executed by a partner or other person on behalf of the firm shall be done or executed in the firm name, or in any other manner expressing or implying an intention to bind the firm.",
+   "title": "Mode of doing act to bind firm."
+  },
+  {
+   "number": "23",
+   "order": 23,
+   "repealed_flag": "false",
+   "sha256": "b4bc8300f5a5fab4f94283b961d277ac8ca07537cfeeac488884016092cc7c2c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34702"
+    ],
+    "dc.identifier.section_number": [
+     "23"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>An admission or representation made by a partner concerning the affairs of the firm is evidence against the firm, if it is made in the ordinary course of business.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528482",
+   "source_uuid": "8cfe2dfb-0401-4af7-9695-2ea094b84f6d",
+   "text": "An admission or representation made by a partner concerning the affairs of the firm is evidence against the firm, if it is made in the ordinary course of business.",
+   "title": "Effect of admissions by a partner.,"
+  },
+  {
+   "number": "24",
+   "order": 24,
+   "repealed_flag": "false",
+   "sha256": "711f8ee2b88f6f80c1a68e72cc43504c0333fee3a6a2b0c0fffc353496e38725",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34703"
+    ],
+    "dc.identifier.section_number": [
+     "24"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Notice to a partner who habitually acts in the business of the firm of any matter relating to the affairs of the firm operates as notice to the firm, except in the case of a fraud on the firm committed by or with the consent of that partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528483",
+   "source_uuid": "d9fef87b-2357-4415-befd-62b89c92f621",
+   "text": "Notice to a partner who habitually acts in the business of the firm of any matter relating to the affairs of the firm operates as notice to the firm, except in the case of a fraud on the firm committed by or with the consent of that partner.",
+   "title": "Effect of notice to acting partner."
+  },
+  {
+   "number": "25",
+   "order": 25,
+   "repealed_flag": "false",
+   "sha256": "36c8173ef67c256f3e3c3a10cf6fddf46975d9296e21e6065e41a65136f76f33",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34651"
+    ],
+    "dc.identifier.section_number": [
+     "25"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Every partner is liable, jointly with all the other partners and also severally, for all acts of the firm done while he is a partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528426",
+   "source_uuid": "640ff48b-2c72-4945-b88c-1937fd1a0014",
+   "text": "Every partner is liable, jointly with all the other partners and also severally, for all acts of the firm done while he is a partner.",
+   "title": "Liability of a partner for acts of the firm."
+  },
+  {
+   "number": "26",
+   "order": 26,
+   "repealed_flag": "false",
+   "sha256": "7c599a1dc13f6505c727b38fd466bb2deefdd8915d3edfd4d5778870512f261b",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34652"
+    ],
+    "dc.identifier.section_number": [
+     "26"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Where, by the wrongful act or omission of a partner acting in the ordinary course of the business of a firm, or with the authority of his partners, loss or injury is caused to any third party, or any penalty is incurred, the firm is liable therefor to the same extent as the partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528427",
+   "source_uuid": "ef66595c-2abd-401a-8e64-5703f23c38aa",
+   "text": "Where, by the wrongful act or omission of a partner acting in the ordinary course of the business of a firm, or with the authority of his partners, loss or injury is caused to any third party, or any penalty is incurred, the firm is liable therefor to the same extent as the partner.",
+   "title": "Liability of the firm for wrongful acts of a partner."
+  },
+  {
+   "number": "27",
+   "order": 27,
+   "repealed_flag": "false",
+   "sha256": "56871960b1d38da2a15a42e4c329ff32e4dd76a7ab0bcfb1118adb9a6a48b250",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34653"
+    ],
+    "dc.identifier.section_number": [
+     "27"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Where--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) a partner acting within his apparent authority receives money or property from a third party and misapplies it, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) a firm in the course of its business receives money or property from a third party, and the money or property is misapplied by any of the partners while it is in the custody of the firm,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> the firm is liable to make good the loss.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528428",
+   "source_uuid": "1cf7d90d-b1bf-4e7d-85f4-e17dafddfd93",
+   "text": "Where--\n(a) a partner acting within his apparent authority receives money or property from a third party and misapplies it, or\n(b) a firm in the course of its business receives money or property from a third party, and the money or property is misapplied by any of the partners while it is in the custody of the firm,\nthe firm is liable to make good the loss.",
+   "title": "Liability of firm for misapplication by partners."
+  },
+  {
+   "number": "28",
+   "order": 28,
+   "repealed_flag": "false",
+   "sha256": "e00866714b7cd76c858a5b1f806f36cade9458b85c8cecb9be4b907b9363fe60",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34654"
+    ],
+    "dc.identifier.section_number": [
+     "28"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Any one who by words spoken or written or by conduct represents himself, or knowingly permits himself to be represented, to be a partner in a firm, is liable as a partner in that firm to any one who has on the faith of any such representation given credit to the firm, whether the person representing himself or represented to be a partner does or does not know that the representation has reached the person so giving credit.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Where after a partner's death the business is continued in the old firm name, the continued use of that name or of the deceased partner's name as a part thereof shall not itself make his legal representative or his estate liable for any act of the firm done after his death. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528429",
+   "source_uuid": "91bdd668-f639-4737-848f-47559b6d2786",
+   "text": "(1) Any one who by words spoken or written or by conduct represents himself, or knowingly permits himself to be represented, to be a partner in a firm, is liable as a partner in that firm to any one who has on the faith of any such representation given credit to the firm, whether the person representing himself or represented to be a partner does or does not know that the representation has reached the person so giving credit.\n(2) Where after a partner's death the business is continued in the old firm name, the continued use of that name or of the deceased partner's name as a part thereof shall not itself make his legal representative or his estate liable for any act of the firm done after his death.",
+   "title": "Holding out."
+  },
+  {
+   "number": "29",
+   "order": 29,
+   "repealed_flag": "false",
+   "sha256": "c91b01144e63e0412d0ba32fce2ecca6f825eeb5c64632ad67bc261ba5b8e249",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34655"
+    ],
+    "dc.identifier.section_number": [
+     "29"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) A transfer by a partner of his interest in the firm, either absolute or by mortgage, or by the creation by him of a charge on such interest, does not entitle the transferee, during the continuance of the firm, to interfere in the conduct of the business, or to require accounts, or to inspect the books of the firm, but entitles the transferee only to receive the share of profits of the transferring partner, and the transferee shall accept the account of profits agreed to by the partners.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) If the firm is dissolved or if the transferring partner ceases to be a partner, the transferee is entitled as against the remaining partners to receive the share of the assets of the firm to which the transferring partner is entitled, and, for the purpose of ascertaining that share, to an account as from the date of the dissolution.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528430",
+   "source_uuid": "5e040812-f7ad-4663-8277-8895143584a5",
+   "text": "(1) A transfer by a partner of his interest in the firm, either absolute or by mortgage, or by the creation by him of a charge on such interest, does not entitle the transferee, during the continuance of the firm, to interfere in the conduct of the business, or to require accounts, or to inspect the books of the firm, but entitles the transferee only to receive the share of profits of the transferring partner, and the transferee shall accept the account of profits agreed to by the partners.\n(2) If the firm is dissolved or if the transferring partner ceases to be a partner, the transferee is entitled as against the remaining partners to receive the share of the assets of the firm to which the transferring partner is entitled, and, for the purpose of ascertaining that share, to an account as from the date of the dissolution.",
+   "title": "Rights of transferee of a partner ’s interest."
+  },
+  {
+   "number": "30",
+   "order": 30,
+   "repealed_flag": "false",
+   "sha256": "fafd3f1e706d81784d142d26cf328db909bf556f6022a385b9bce945b3675844",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34656"
+    ],
+    "dc.identifier.section_number": [
+     "30"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) A person who is a minor according to the law to which he is subject may not be a partner in a firm, but, with the consent of all the partners for the time being, he may be admitted to the benefits of partnership.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Such minor has a right to such share of the property and of the profits of the firm as may be agreed upon, and he may have access to and inspect and copy any of the accounts of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) Such minor's share is liable for the acts of the firm, but the minor is not personally liable for any such act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) Such minor may not sue the partners for an account or payment of his share of the property or profits of the firm, save when severing his connection with the firm, and in such case the amount of his share shall be determined by a valuation made as far as possible in accordance with the rules contained in section 48:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that all the partners acting together or any partner entitled to dissolve the firm upon notice to other partners may elect in such suit to dissolve the firm, and thereupon the Court shall proceed with the suit as one for dissolution and for settling accounts between the partners, and the amount of the share of the minor shall be determined along with the shares of the partners.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (5) At any time within six months of his attaining majority, or of his obtaining knowledge that he had been admitted to the benefits of partnership, whichever date is later, such person may give public notice that he has elected to become or that he has elected not to become a partner in the firm, and such notice shall determine his position as regards the firm:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that, if he fails to give such notice, he shall become a partner in the firm on the expiry of the said six months.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (6) Where any person has been admitted as a minor to the benefits of partnership in a firm, the burden of proving the fact that such person had no knowledge of such admission until a particular date after the expiry of six months of his attaining majority shall lie on the persons asserting that fact.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (7) Where such person becomes a partner,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) his rights and liabilities as a minor continue up to the date on which he becomes a partner, but he also becomes personally liable to third parties for all acts of the firm done since he was admitted to the benefits of partnership, and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) his share in the property and profits of the firm shall be the share to which he was entitled as a minor.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (8) Where such person elects not to become a partner,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) his rights and liabilities shall continue to be those of a minor under this section up to the date on which he gives public notice,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) his share shall not be liable for any acts of the firm done after the date of the notice, and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) he shall be entitled to sue the partners for his share of the property and profits in accordance with sub-section <i>(4)</i>.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (9) Nothing in sub-sections <i>(7)</i> and <i>(8)</i> shall affect the provisions of section 28.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528431",
+   "source_uuid": "d2fa530c-e335-4279-a209-6cec09fec51f",
+   "text": "(1) A person who is a minor according to the law to which he is subject may not be a partner in a firm, but, with the consent of all the partners for the time being, he may be admitted to the benefits of partnership.\n(2) Such minor has a right to such share of the property and of the profits of the firm as may be agreed upon, and he may have access to and inspect and copy any of the accounts of the firm.\n(3) Such minor's share is liable for the acts of the firm, but the minor is not personally liable for any such act.\n(4) Such minor may not sue the partners for an account or payment of his share of the property or profits of the firm, save when severing his connection with the firm, and in such case the amount of his share shall be determined by a valuation made as far as possible in accordance with the rules contained in section 48:\nProvided that all the partners acting together or any partner entitled to dissolve the firm upon notice to other partners may elect in such suit to dissolve the firm, and thereupon the Court shall proceed with the suit as one for dissolution and for settling accounts between the partners, and the amount of the share of the minor shall be determined along with the shares of the partners.\n(5) At any time within six months of his attaining majority, or of his obtaining knowledge that he had been admitted to the benefits of partnership, whichever date is later, such person may give public notice that he has elected to become or that he has elected not to become a partner in the firm, and such notice shall determine his position as regards the firm:\nProvided that, if he fails to give such notice, he shall become a partner in the firm on the expiry of the said six months.\n(6) Where any person has been admitted as a minor to the benefits of partnership in a firm, the burden of proving the fact that such person had no knowledge of such admission until a particular date after the expiry of six months of his attaining majority shall lie on the persons asserting that fact.\n(7) Where such person becomes a partner,--\n(a) his rights and liabilities as a minor continue up to the date on which he becomes a partner, but he also becomes personally liable to third parties for all acts of the firm done since he was admitted to the benefits of partnership, and\n(b) his share in the property and profits of the firm shall be the share to which he was entitled as a minor.\n(8) Where such person elects not to become a partner,--\n(a) his rights and liabilities shall continue to be those of a minor under this section up to the date on which he gives public notice,\n(b) his share shall not be liable for any acts of the firm done after the date of the notice, and\n(c) he shall be entitled to sue the partners for his share of the property and profits in accordance with sub-section (4).\n(9) Nothing in sub-sections (7) and (8) shall affect the provisions of section 28.",
+   "title": "Minors admitted to the benefits of partnership."
+  },
+  {
+   "number": "31",
+   "order": 31,
+   "repealed_flag": "false",
+   "sha256": "3ed67460bc7165ff3fd8530ae75ce5ae24857a1e3a813100b44cf2316205dcef",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34657"
+    ],
+    "dc.identifier.section_number": [
+     "31"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Subject to contract between the partners and to the provisions of section 30, no person shall be introduced as a partner into a firm without the consent of all the existing partners.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Subject to the provisions of section 30, a person who is introduced as a partner into a firm does not thereby become liable for any act of the firm done before he became a partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528432",
+   "source_uuid": "57393fe0-8e15-4a86-92fa-74872c5e12ad",
+   "text": "(1) Subject to contract between the partners and to the provisions of section 30, no person shall be introduced as a partner into a firm without the consent of all the existing partners.\n(2) Subject to the provisions of section 30, a person who is introduced as a partner into a firm does not thereby become liable for any act of the firm done before he became a partner.",
+   "title": "Introduction of a partner."
+  },
+  {
+   "number": "32",
+   "order": 32,
+   "repealed_flag": "false",
+   "sha256": "ced35c4fe6cc0d6b91ea57101a04ada6985e61ad75da9b99a9e85e0bc1db7923",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34658"
+    ],
+    "dc.identifier.section_number": [
+     "32"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) A partner may retire--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) with the consent of all the other partners,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) in accordance with an express agreement by the partners, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) where the partnership is at will, by giving notice in writing to all the other partners of his intention to retire.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) A retiring partner may be discharged from any liability to any third party for acts of the firm done before his retirement by an agreement made by him with such third party and the partners of the reconstituted firm, and such agreement may be implied by a course of dealing between such third party and the reconstituted firm after he had knowledge of the retirement.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) Notwithstanding the retirement of a partner from a firm, he and the partners continue to be liable as partners to third parties for any act done by any of them which would have been an act of the firm if done before the retirement, until public notice is given of the retirement:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that a retired partner is not liable to any third party who deals with the firm without knowing that he was a partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) Notices under sub-section <i>(3)</i> may be given by the retired partner or by any partner of the reconstituted firm. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528433",
+   "source_uuid": "707d7c54-418b-420d-a066-36fa94a45f9e",
+   "text": "(1) A partner may retire--\n(a) with the consent of all the other partners,\n(b) in accordance with an express agreement by the partners, or\n(c) where the partnership is at will, by giving notice in writing to all the other partners of his intention to retire.\n(2) A retiring partner may be discharged from any liability to any third party for acts of the firm done before his retirement by an agreement made by him with such third party and the partners of the reconstituted firm, and such agreement may be implied by a course of dealing between such third party and the reconstituted firm after he had knowledge of the retirement.\n(3) Notwithstanding the retirement of a partner from a firm, he and the partners continue to be liable as partners to third parties for any act done by any of them which would have been an act of the firm if done before the retirement, until public notice is given of the retirement:\nProvided that a retired partner is not liable to any third party who deals with the firm without knowing that he was a partner.\n(4) Notices under sub-section (3) may be given by the retired partner or by any partner of the reconstituted firm.",
+   "title": "Retirement of a partner."
+  },
+  {
+   "number": "33",
+   "order": 33,
+   "repealed_flag": "false",
+   "sha256": "361c8320b15519f4ef045d5c400ee4bc202a28835c3477a4bc8f95f3af8e6da9",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34659"
+    ],
+    "dc.identifier.section_number": [
+     "33"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) A partner may not be expelled from a firm by any majority of the partners, save in the exercise in good faith of powers conferred by contract between the partners.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The provisions of sub-sections <i>(2), (3)</i> and <i>(4)</i> of section 32 shall apply to an expelled partner as if he were a retired partner. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528434",
+   "source_uuid": "1dfc57e5-d4d0-49bd-8834-2d34a3001b28",
+   "text": "(1) A partner may not be expelled from a firm by any majority of the partners, save in the exercise in good faith of powers conferred by contract between the partners.\n(2) The provisions of sub-sections (2), (3) and (4) of section 32 shall apply to an expelled partner as if he were a retired partner.",
+   "title": "Expulsion of a partner."
+  },
+  {
+   "number": "34",
+   "order": 34,
+   "repealed_flag": "false",
+   "sha256": "7dafbe00e2bc30e670cd1764c4067ac835d6c5e4b319907da66307f0a0f0ae88",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34660"
+    ],
+    "dc.identifier.section_number": [
+     "34"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Where a partner in a firm is adjudicated an insolvent he ceases to be a partner on the date on which the order of adjudication is made, whether or not the firm is thereby dissolved.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Where under a contract between the partners the firm is not dissolved by the adjudication of a partner as an insolvent, the estate of a partner so adjudicated is not liable for any act of the firm and the firm is not liable for any act of the insolvent, done after the date on which the order of adjudication is made.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528436",
+   "source_uuid": "4721d57e-e588-4b9c-8195-26b9d804d522",
+   "text": "(1) Where a partner in a firm is adjudicated an insolvent he ceases to be a partner on the date on which the order of adjudication is made, whether or not the firm is thereby dissolved.\n(2) Where under a contract between the partners the firm is not dissolved by the adjudication of a partner as an insolvent, the estate of a partner so adjudicated is not liable for any act of the firm and the firm is not liable for any act of the insolvent, done after the date on which the order of adjudication is made.",
+   "title": "Insolvency of a partner."
+  },
+  {
+   "number": "35",
+   "order": 35,
+   "repealed_flag": "false",
+   "sha256": "ff5b86e6fa216d2e038a7e8583915079a4e245ed5e30760eed5939f1b1b35d62",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34661"
+    ],
+    "dc.identifier.section_number": [
+     "35"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Where under a contract between the partners the firm is not dissolved by the death of a partner, the estate of a deceased partner is not liable for any act of the firm done after his death. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528437",
+   "source_uuid": "1f3446be-d509-4bb1-912d-8bd5ec38702b",
+   "text": "Where under a contract between the partners the firm is not dissolved by the death of a partner, the estate of a deceased partner is not liable for any act of the firm done after his death.",
+   "title": "Liability of estate of deceased partner."
+  },
+  {
+   "number": "36",
+   "order": 36,
+   "repealed_flag": "false",
+   "sha256": "5409d59f64f0d1e69fc57b36b43b534f13dd5c7746c4d88d4610c0cbaf901f32",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34662"
+    ],
+    "dc.identifier.section_number": [
+     "36"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) An outgoing partner may carry on a business competing with that of the firm and he may advertise such business, but, subject to contract to the contrary, he may not--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) use the firm name,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) represent himself as carrying on the business of the firm, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) solicit the custom of persons who were dealing with the firm before he ceased to be a partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) A partner may make an agreement with his partners that on ceasing to be a partner he will not carry on any business similar to that of the firm within a specified period or within specified local limits; and, notwithstanding anything contained in section 27 of the Indian Contract Act, 1872 (9 of 1872), such agreement shall be valid if the restrictions imposed are reasonable.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528438",
+   "source_uuid": "e3549f9d-987d-4ccd-a5b5-8340dc63d855",
+   "text": "(1) An outgoing partner may carry on a business competing with that of the firm and he may advertise such business, but, subject to contract to the contrary, he may not--\n(a) use the firm name,\n(b) represent himself as carrying on the business of the firm, or\n(c) solicit the custom of persons who were dealing with the firm before he ceased to be a partner.\n(2) A partner may make an agreement with his partners that on ceasing to be a partner he will not carry on any business similar to that of the firm within a specified period or within specified local limits; and, notwithstanding anything contained in section 27 of the Indian Contract Act, 1872 (9 of 1872), such agreement shall be valid if the restrictions imposed are reasonable.",
+   "title": "Rights of outgoing partner to carry on competing business."
+  },
+  {
+   "number": "37",
+   "order": 37,
+   "repealed_flag": "false",
+   "sha256": "1ca00c3c95f08e43668ed6d419939856a218701fd9a6a1d4ad1ed2f61c8a8ffa",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34663"
+    ],
+    "dc.identifier.section_number": [
+     "37"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Where any member of a firm has died or otherwise ceased to be a partner, and the surviving or continuing partners carry on the business of the firm with the property of the firm without any final settlement of accounts as between them and the outgoing partner or his estate, then, in the absence of a contract to the contrary, the outgoing partner or his estate is entitled at the option of himself or his representatives to such share of the profits made since he ceased to be a partner as may be attributable to the use of his share of the property of the firm or to interest at the rate of six per cent. per annum on the amount of his share in the property of the firm:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that where by contract between the partners an option is given to surviving or continuing partners to purchase the interest of a deceased or outgoing partner, and that option is duly exercised, the estate of the deceased partner, or the outgoing partner or his estate, as the case may be, is not entitled to any further or other share of profits; but if any partner assuming to act in exercise of the option does not in all material respects comply with the terms thereof, he is liable to account under the foregoing provisions of this section. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528439",
+   "source_uuid": "aed7f02a-c392-4944-9752-a55df81f29f9",
+   "text": "Where any member of a firm has died or otherwise ceased to be a partner, and the surviving or continuing partners carry on the business of the firm with the property of the firm without any final settlement of accounts as between them and the outgoing partner or his estate, then, in the absence of a contract to the contrary, the outgoing partner or his estate is entitled at the option of himself or his representatives to such share of the profits made since he ceased to be a partner as may be attributable to the use of his share of the property of the firm or to interest at the rate of six per cent. per annum on the amount of his share in the property of the firm:\nProvided that where by contract between the partners an option is given to surviving or continuing partners to purchase the interest of a deceased or outgoing partner, and that option is duly exercised, the estate of the deceased partner, or the outgoing partner or his estate, as the case may be, is not entitled to any further or other share of profits; but if any partner assuming to act in exercise of the option does not in all material respects comply with the terms thereof, he is liable to account under the foregoing provisions of this section.",
+   "title": "Right of outgoing partner in certain cases to share subsequent profits."
+  },
+  {
+   "number": "38",
+   "order": 38,
+   "repealed_flag": "false",
+   "sha256": "878439caf95e4135853ea3388b02e40d172dcf05ecdab2796ce814dec94bad18",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34664"
+    ],
+    "dc.identifier.section_number": [
+     "38"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A continuing guarantee given to a firm, or to a third party in respect of the transactions of a firm, is, in the absence of agreement to the contrary, revoked as to future transactions from the date of any change in the constitution of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528440",
+   "source_uuid": "a16f65aa-ee49-4dff-a342-d5da7713d54c",
+   "text": "A continuing guarantee given to a firm, or to a third party in respect of the transactions of a firm, is, in the absence of agreement to the contrary, revoked as to future transactions from the date of any change in the constitution of the firm.",
+   "title": "Revocation of continuing guarantee by change in firm."
+  },
+  {
+   "number": "39",
+   "order": 39,
+   "repealed_flag": "false",
+   "sha256": "b06d21a423373cff07e4a1895e15492c63822c8e864dbc18e908aab01c4b232a",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34665"
+    ],
+    "dc.identifier.section_number": [
+     "39"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The dissolution of partnership between all the partners of a firm is called the dissolution of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528441",
+   "source_uuid": "90de00f6-4238-441a-9f9b-0df37cbd31fc",
+   "text": "The dissolution of partnership between all the partners of a firm is called the dissolution of the firm.",
+   "title": "Dissolution of a firm."
+  },
+  {
+   "number": "40",
+   "order": 40,
+   "repealed_flag": "false",
+   "sha256": "6e8be8e968749941ab467823d235a08c995b0528a3bca78abdd75a6f7b1b6006",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34666"
+    ],
+    "dc.identifier.section_number": [
+     "40"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A firm may be dissolved with the consent of all the partners or in accordance with a contract between the partners. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528442",
+   "source_uuid": "6a04b70b-ee1b-4eb4-b43d-cda50f821696",
+   "text": "A firm may be dissolved with the consent of all the partners or in accordance with a contract between the partners.",
+   "title": "Dissolution by agreement."
+  },
+  {
+   "number": "41",
+   "order": 41,
+   "repealed_flag": "false",
+   "sha256": "e28fca055ab74cabbeb1b1d86491169d80f765a04edcc8fccda14f6b88f7e95f",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34667"
+    ],
+    "dc.identifier.section_number": [
+     "41"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A firm is dissolved--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) by the adjudication of all the partners or of all the partners but one as insolvent, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) by the happening of any event which makes it unlawful for the business of the firm to be carried on or for the partners to carry it on in partnership :<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that, where more than one separate adventure or undertaking is carried on by the firm, the illegality of one or more shall not of itself cause the dissolution of the firm in respect of its lawful adventures and undertakings.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528443",
+   "source_uuid": "a4ea8d20-1a7c-48a5-9963-f4d9c2bf31e4",
+   "text": "A firm is dissolved--\n(a) by the adjudication of all the partners or of all the partners but one as insolvent, or\n(b) by the happening of any event which makes it unlawful for the business of the firm to be carried on or for the partners to carry it on in partnership :\nProvided that, where more than one separate adventure or undertaking is carried on by the firm, the illegality of one or more shall not of itself cause the dissolution of the firm in respect of its lawful adventures and undertakings.",
+   "title": "Compulsory dissolution."
+  },
+  {
+   "number": "42",
+   "order": 42,
+   "repealed_flag": "false",
+   "sha256": "6a23432b1ca1f64edf538c240e4ab8dcc8168c3bbba9219fba5527d8fa88d09d",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34668"
+    ],
+    "dc.identifier.section_number": [
+     "42"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to contract between the partners a firm is dissolved--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) if constituted for a fixed term, by the expiry of that term;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) if constituted to carry out one or more adventures or undertakings, by the completion thereof;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) by the death of a partner; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) by the adjudication of a partner as an insolvent.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528444",
+   "source_uuid": "e608bf30-ab1a-46bb-b576-0be86640d928",
+   "text": "Subject to contract between the partners a firm is dissolved--\n(a) if constituted for a fixed term, by the expiry of that term;\n(b) if constituted to carry out one or more adventures or undertakings, by the completion thereof;\n(c) by the death of a partner; and\n(d) by the adjudication of a partner as an insolvent.",
+   "title": "Dissolution on the happening of certain contingencies."
+  },
+  {
+   "number": "43",
+   "order": 43,
+   "repealed_flag": "false",
+   "sha256": "8c4154e85e1ff9cf6c92780ca8d3b540ca598f8270653e450885470df25eff5f",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34669"
+    ],
+    "dc.identifier.section_number": [
+     "43"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Where the partnership is at will, the firm may be dissolved by any partner giving notice in writing to all the other partners of his intention to dissolve the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The firm is dissolved as from the date mentioned in the notice as the date of dissolution or, if no date is so mentioned, as from the date of the communication of the notice.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528445",
+   "source_uuid": "27f19b14-5e12-4972-90ea-ffc9c9ead5af",
+   "text": "(1) Where the partnership is at will, the firm may be dissolved by any partner giving notice in writing to all the other partners of his intention to dissolve the firm.\n(2) The firm is dissolved as from the date mentioned in the notice as the date of dissolution or, if no date is so mentioned, as from the date of the communication of the notice.",
+   "title": "Dissolution by notice of partnership at will."
+  },
+  {
+   "number": "44",
+   "order": 44,
+   "repealed_flag": "false",
+   "sha256": "68a733f93f28eaa437744738a89604cb919f6170e99cab7c82a27f4adbc2ed98",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34670"
+    ],
+    "dc.identifier.section_number": [
+     "44"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>At the suit of a partner, the Court may dissolve a firm on any of the following grounds, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) that a partner has become of unsound mind, in which case the suit may be brought as well by the next friend of the partner who has become of unsound mind as by any other partner;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) that a partner, other than the partner suing, has become in any way permanently incapable of performing his duties as partner;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) that a partner, other than the partner suing, is guilty of conduct which is likely to affect prejudicially the carrying on of the business, regard being had to the nature of the business;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) that a partner, other than the partner suing, wilfully or persistently commits breach of agreements relating to the management of the affairs of the firm or the conduct of its business, or otherwise so conducts himself in matters relating to the business that it is not reasonably practicable for the other partners to carry on the business in partnership with hint;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) that a partner, other than the partner suing, has in any way transferred the whole of his interest in the firm to a third party, or has allowed his share to be charged under the provisions of rule 49 of Order XXI of the First Schedule to the Code of Civil Procedure, 1908 (5 of 1908), or has allowed it to be sold in the recovery of arrears of land-revenue or of any dues recoverable as arrears of landrevenue due by the partner;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) that the business of the firm cannot be carried on save at a loss; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (g) on any ground which renders it just and equitable that the firm should be dissolved.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528447",
+   "source_uuid": "b18a1689-21bc-491f-bb29-20b49f2c7341",
+   "text": "At the suit of a partner, the Court may dissolve a firm on any of the following grounds, namely:--\n(a) that a partner has become of unsound mind, in which case the suit may be brought as well by the next friend of the partner who has become of unsound mind as by any other partner;\n(b) that a partner, other than the partner suing, has become in any way permanently incapable of performing his duties as partner;\n(c) that a partner, other than the partner suing, is guilty of conduct which is likely to affect prejudicially the carrying on of the business, regard being had to the nature of the business;\n(d) that a partner, other than the partner suing, wilfully or persistently commits breach of agreements relating to the management of the affairs of the firm or the conduct of its business, or otherwise so conducts himself in matters relating to the business that it is not reasonably practicable for the other partners to carry on the business in partnership with hint;\n(e) that a partner, other than the partner suing, has in any way transferred the whole of his interest in the firm to a third party, or has allowed his share to be charged under the provisions of rule 49 of Order XXI of the First Schedule to the Code of Civil Procedure, 1908 (5 of 1908), or has allowed it to be sold in the recovery of arrears of land-revenue or of any dues recoverable as arrears of landrevenue due by the partner;\n(f) that the business of the firm cannot be carried on save at a loss; or\n(g) on any ground which renders it just and equitable that the firm should be dissolved.",
+   "title": "Dissolution by the Court."
+  },
+  {
+   "number": "45",
+   "order": 45,
+   "repealed_flag": "false",
+   "sha256": "52c76785b6901a1b552054b875cbceb8343abc2c56dee26ff2293d87147d572e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34671"
+    ],
+    "dc.identifier.section_number": [
+     "45"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Notwithstanding the dissolution of a firm, the partners continue to be liable as such to third parties for any act done by any of them which would have been an act of the firm if done before the dissolution, until public notice is given of the dissolution:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that the estate of a partner who dies, or who is adjudicated an insolvent, or of a partner who, not having been known to the person dealing with the firm to be a partner, retires from the firm, is not liable under this section for acts done after the date on which he ceases to be a partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Notices under sub-section <i>(1)</i> may be given by any partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528448",
+   "source_uuid": "33a15522-873b-4793-8cc0-ea012d159e5b",
+   "text": "(1) Notwithstanding the dissolution of a firm, the partners continue to be liable as such to third parties for any act done by any of them which would have been an act of the firm if done before the dissolution, until public notice is given of the dissolution:\nProvided that the estate of a partner who dies, or who is adjudicated an insolvent, or of a partner who, not having been known to the person dealing with the firm to be a partner, retires from the firm, is not liable under this section for acts done after the date on which he ceases to be a partner.\n(2) Notices under sub-section (1) may be given by any partner.",
+   "title": "Liability for acts of partners done after dissolution."
+  },
+  {
+   "number": "46",
+   "order": 46,
+   "repealed_flag": "false",
+   "sha256": "77421f8dbe437f7ebb866b814e8eee0c3617402c118d7265318c8f85ee41d37f",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34672"
+    ],
+    "dc.identifier.section_number": [
+     "46"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>On the dissolution of a firm every partner or his representative is entitled, as against all the other partners or their representatives, to have the property of the firm applied in payment of the debts and liabilities of the firm, and to have the surplus distributed among the partners or their representatives according to their rights.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528449",
+   "source_uuid": "5383b6cd-bb6d-4f86-bdf2-3763f4ae29d8",
+   "text": "On the dissolution of a firm every partner or his representative is entitled, as against all the other partners or their representatives, to have the property of the firm applied in payment of the debts and liabilities of the firm, and to have the surplus distributed among the partners or their representatives according to their rights.",
+   "title": "Right of partners to have business wound up after dissolution."
+  },
+  {
+   "number": "47",
+   "order": 47,
+   "repealed_flag": "false",
+   "sha256": "acc64d268fdfded96faada49820f0b4a67d3ca6ba3d80f0eb14532d5a3e7adb3",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34673"
+    ],
+    "dc.identifier.section_number": [
+     "47"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>After the dissolution of a firm the authority of each partner to bind the firm, and the other mutual rights and obligations of the partners, continue notwithstanding the dissolution, so far as may be necessary to wind up the affairs of the firm and to complete transactions begun but unfinished at the time of the dissolution, but not otherwise:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that the firm is in no case bound by the acts of a partner who has been adjudicated insolvent; but this proviso does not affect the liability of any person who has after the adjudication represented himself or knowingly permitted himself to be represented as a partner of the insolvent.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528450",
+   "source_uuid": "ee265ed1-a534-48b1-86d5-26578594c172",
+   "text": "After the dissolution of a firm the authority of each partner to bind the firm, and the other mutual rights and obligations of the partners, continue notwithstanding the dissolution, so far as may be necessary to wind up the affairs of the firm and to complete transactions begun but unfinished at the time of the dissolution, but not otherwise:\nProvided that the firm is in no case bound by the acts of a partner who has been adjudicated insolvent; but this proviso does not affect the liability of any person who has after the adjudication represented himself or knowingly permitted himself to be represented as a partner of the insolvent.",
+   "title": "Continuing authority of partners for purposes of winding up."
+  },
+  {
+   "number": "48",
+   "order": 48,
+   "repealed_flag": "false",
+   "sha256": "ec29392bd2d259f78c9137adbf570cdbce692c1429f8dec682575a473d79f182",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34674"
+    ],
+    "dc.identifier.section_number": [
+     "48"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>In settling the accounts of a firm after dissolution, the following rules shall, subject to agreement by the partners, be observed: --<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) Losses, including deficiencies of capital, shall be paid first out of profits, next out of capital, and, lastly, if necessary, by the partners individually in the proportions in which they were entitled to share profits.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) The assets of the firm, including any sums contributed by the partners to make up deficiencies of capital, shall be applied in the following manner and order:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) in paying the debts of the firm to third parties;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) in paying to each partner rateably what is due to him from the firm for advances as distinguished from capital;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) in paying to each partner rateably what is due to him on account of capital; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iv) the residue, if any, shall be divided among the partners in the proportions in which they were entitled to share profits.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528451",
+   "source_uuid": "4aa30cd1-6367-49ba-b70b-be9ffd6e1f70",
+   "text": "In settling the accounts of a firm after dissolution, the following rules shall, subject to agreement by the partners, be observed: --\n(a) Losses, including deficiencies of capital, shall be paid first out of profits, next out of capital, and, lastly, if necessary, by the partners individually in the proportions in which they were entitled to share profits.\n(b) The assets of the firm, including any sums contributed by the partners to make up deficiencies of capital, shall be applied in the following manner and order:--\n(i) in paying the debts of the firm to third parties;\n(ii) in paying to each partner rateably what is due to him from the firm for advances as distinguished from capital;\n(iii) in paying to each partner rateably what is due to him on account of capital; and\n(iv) the residue, if any, shall be divided among the partners in the proportions in which they were entitled to share profits.",
+   "title": "Mode of settlement of accounts between partners."
+  },
+  {
+   "number": "49",
+   "order": 49,
+   "repealed_flag": "false",
+   "sha256": "829dc966da9acafb09a13c028fe1a275b88ced4df85f207882411d047b175369",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34675"
+    ],
+    "dc.identifier.section_number": [
+     "49"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Where there are joint debts due from the firm, and also separate debts due from any partner, the property of the firm shall be applied in the first instance in payment of the debts of the firm, and, if there is any surplus, then the share of each partner shall be applied in payment of his separate debts or paid to him. The separate property of any partner shall be applied first, in the payment of his separate debts, and the surplus (if any) in the payment of the debts of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528452",
+   "source_uuid": "cb7dbeec-1186-4939-b33a-5f887da69924",
+   "text": "Where there are joint debts due from the firm, and also separate debts due from any partner, the property of the firm shall be applied in the first instance in payment of the debts of the firm, and, if there is any surplus, then the share of each partner shall be applied in payment of his separate debts or paid to him. The separate property of any partner shall be applied first, in the payment of his separate debts, and the surplus (if any) in the payment of the debts of the firm.",
+   "title": "Payment of firm debts and of separate debts."
+  },
+  {
+   "number": "50",
+   "order": 50,
+   "repealed_flag": "false",
+   "sha256": "a4650ba5c58dcc9e5c014c5bbaddafc937cdfabbeffaeb0a39b14b10bf2ae467",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34676"
+    ],
+    "dc.identifier.section_number": [
+     "50"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Subject to contract between the partners, the provisions of clause <i>(a)</i> of section 16 shall apply to transactions by any surviving partner or by the representatives of a deceased partner, undertaken after the firm is dissolved on account of the death of a partner and before its affairs have been completely wound up:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that where any partner or his representative has bought the goodwill of the firm, nothing in this section shall affect his right to use the firm name.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528453",
+   "source_uuid": "c52623c8-a191-4c88-b190-3fd40a7b6179",
+   "text": "Subject to contract between the partners, the provisions of clause (a) of section 16 shall apply to transactions by any surviving partner or by the representatives of a deceased partner, undertaken after the firm is dissolved on account of the death of a partner and before its affairs have been completely wound up:\nProvided that where any partner or his representative has bought the goodwill of the firm, nothing in this section shall affect his right to use the firm name.",
+   "title": "Personal profits earned after dissolution."
+  },
+  {
+   "number": "51",
+   "order": 51,
+   "repealed_flag": "false",
+   "sha256": "6b0d9e17432d07537178ba192efba3a90b3124e75b2a90ea0f19d409ef83d99c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34677"
+    ],
+    "dc.identifier.section_number": [
+     "51"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Where a partner has paid a premium on entering into partnership for a fixed term, and the firm is dissolved before the expiration of that term otherwise than by the death of a partner, he shall be entitled to repayment of the premium or of such part thereof as may be reasonable, regard being had to the terms upon which he became a partner and to the length of time during which he was a partner, unless--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) the dissolution is mainly due to his own misconduct, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) the dissolution is in pursuance of an agreement containing no provision for the return of the premium or any part of it.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528454",
+   "source_uuid": "5fe283fe-2d76-4f7f-8e4e-223831230f50",
+   "text": "Where a partner has paid a premium on entering into partnership for a fixed term, and the firm is dissolved before the expiration of that term otherwise than by the death of a partner, he shall be entitled to repayment of the premium or of such part thereof as may be reasonable, regard being had to the terms upon which he became a partner and to the length of time during which he was a partner, unless--\n(a) the dissolution is mainly due to his own misconduct, or\n(b) the dissolution is in pursuance of an agreement containing no provision for the return of the premium or any part of it.",
+   "title": "Return of premium on premature dissolution."
+  },
+  {
+   "number": "52",
+   "order": 52,
+   "repealed_flag": "false",
+   "sha256": "1bf09a73c4e6f293bdd3ef2e91746a8ecdd940c66b80be421224af4f0bf3e7fb",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34678"
+    ],
+    "dc.identifier.section_number": [
+     "52"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Where a contract creating partnership is rescinded on the ground of the fraud or misrepresentation of any of the parties thereto, the party entitled to rescind is, without prejudice to any other right, entitled--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) to a lien on, or a right of retention of, the surplus or the assets of the firm remaining after the debts of the firm have been paid, for any sum paid by him for the purchase of a share in the firm and for any capital contributed by him;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) to rank as a creditor of the firm in respect of any payment made by him towards the debts of the firm; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) to be indemnified by the partner or partners guilty of the fraud or misrepresentation against all the debts of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528455",
+   "source_uuid": "8ebe962b-f0ad-4af1-bf0f-bf9f8544e8c9",
+   "text": "Where a contract creating partnership is rescinded on the ground of the fraud or misrepresentation of any of the parties thereto, the party entitled to rescind is, without prejudice to any other right, entitled--\n(a) to a lien on, or a right of retention of, the surplus or the assets of the firm remaining after the debts of the firm have been paid, for any sum paid by him for the purchase of a share in the firm and for any capital contributed by him;\n(b) to rank as a creditor of the firm in respect of any payment made by him towards the debts of the firm; and\n(c) to be indemnified by the partner or partners guilty of the fraud or misrepresentation against all the debts of the firm.",
+   "title": "Rights where partnership contract is rescinded for fraud or misrepresentation."
+  },
+  {
+   "number": "53",
+   "order": 53,
+   "repealed_flag": "false",
+   "sha256": "d7f700eb099c82c4580555995b54a7c7a3c9d5c3947d815306fd82d00e63c78c",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34679"
+    ],
+    "dc.identifier.section_number": [
+     "53"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>After a firm is dissolved, every partner or his representative may, in the absence of a contract between the partners to the contrary, restrain any other partner or his representative from carrying on a similar business in the firm name or from using any of the property of the firm for his own benefit, until the affairs of the firm have been completely wound up:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that where any partner or his representative has bought the goodwill of the firm, nothing in this section shall affect his right to use the firm name.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528456",
+   "source_uuid": "f48354c5-e364-4370-9fe7-ac5475fae9d8",
+   "text": "After a firm is dissolved, every partner or his representative may, in the absence of a contract between the partners to the contrary, restrain any other partner or his representative from carrying on a similar business in the firm name or from using any of the property of the firm for his own benefit, until the affairs of the firm have been completely wound up:\nProvided that where any partner or his representative has bought the goodwill of the firm, nothing in this section shall affect his right to use the firm name.",
+   "title": "Right to restrain from use of firm name or firm property."
+  },
+  {
+   "number": "54",
+   "order": 54,
+   "repealed_flag": "false",
+   "sha256": "6c75041a76af5c1a0028786a2dbf49e442457df10ac11bbf146abd6703d9ad06",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34680"
+    ],
+    "dc.identifier.section_number": [
+     "54"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Partners may, upon or in anticipation of the dissolution of the firm, make an agreement that some or all of them will not carry on a business similar to that of the firm within a specified period or within specified local limits; and notwithstanding anything contained in section 27 of the Indian Contract Act, 1872 (9 of 1872), such agreement shall be valid if the restrictions imposed are reasonable.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528458",
+   "source_uuid": "c502961e-cd83-45d1-adf3-9dfddf54a56e",
+   "text": "Partners may, upon or in anticipation of the dissolution of the firm, make an agreement that some or all of them will not carry on a business similar to that of the firm within a specified period or within specified local limits; and notwithstanding anything contained in section 27 of the Indian Contract Act, 1872 (9 of 1872), such agreement shall be valid if the restrictions imposed are reasonable.",
+   "title": "Agreements in restraint of trade."
+  },
+  {
+   "number": "55",
+   "order": 55,
+   "repealed_flag": "false",
+   "sha256": "8945579f7e15948129e3e3063e563175c316bb83a2960f32a927af36030b61d2",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34681"
+    ],
+    "dc.identifier.section_number": [
+     "55"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) In settling the accounts of a firm after dissolution, the goodwill shall, subject to contract between the partners, be included in the assets, and it may be sold either separately or along with other property of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Where the goodwill of a firm is sold after dissolution, a partner may carry on a business competing with that of the buyer and he may advertise such business, but, subject to agreement between him and the buyer, he may not--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) use the firm name,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) represent himself as carrying on the business of the firm, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) solicit the custom of persons who were dealing with the firm before its dissolution.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) Any partner may, upon the sale of the goodwill of a firm, make an agreement with the buyer that such partner will not carry on any business similar to that of the firm within a specified period or within specified local limits, and, notwithstanding anything contained in section 27 of the Indian Contract Act, 1872 (9 of 1872), such agreement shall be valid if the restrictions imposed are reasonable. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528459",
+   "source_uuid": "347215cb-9430-4375-83e5-2d70627c82d1",
+   "text": "(1) In settling the accounts of a firm after dissolution, the goodwill shall, subject to contract between the partners, be included in the assets, and it may be sold either separately or along with other property of the firm.\n(2) Where the goodwill of a firm is sold after dissolution, a partner may carry on a business competing with that of the buyer and he may advertise such business, but, subject to agreement between him and the buyer, he may not--\n(a) use the firm name,\n(c) represent himself as carrying on the business of the firm, or\n(c) solicit the custom of persons who were dealing with the firm before its dissolution.\n(3) Any partner may, upon the sale of the goodwill of a firm, make an agreement with the buyer that such partner will not carry on any business similar to that of the firm within a specified period or within specified local limits, and, notwithstanding anything contained in section 27 of the Indian Contract Act, 1872 (9 of 1872), such agreement shall be valid if the restrictions imposed are reasonable.",
+   "title": "Sale of goodwill after dissolution."
+  },
+  {
+   "number": "56",
+   "order": 56,
+   "repealed_flag": "false",
+   "sha256": "dc99eff88fd9b35c4adbd38558891291ee989e58d62ecfe28fbe9c7a00403b32",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by the A.O. 1937, for \"G. G. in C.\".<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>2</sup>. Subs., <i>ibid</i>., for \"any province\".<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "34682"
+    ],
+    "dc.identifier.section_number": [
+     "56"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The <sup>1</sup>[State Government of any State] may, by notification in the Official Gazette, direct that the provisions of this Chapter shall not apply to <sup>2</sup>[that State] or to any part thereof specified in the notification.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528460",
+   "source_uuid": "7d97ebf3-8c7f-4fc5-b384-f268bbbdba2c",
+   "text": "The 1[State Government of any State] may, by notification in the Official Gazette, direct that the provisions of this Chapter shall not apply to 2[that State] or to any part thereof specified in the notification.",
+   "title": "Power to exempt from application of this Chapter."
+  },
+  {
+   "number": "57",
+   "order": 57,
+   "repealed_flag": "false",
+   "sha256": "c93914a0ee03ef9df30fa377a12824b83476079b39331d083231a46b70a7a926",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34683"
+    ],
+    "dc.identifier.section_number": [
+     "57"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The State Government may appoint Registrars of Firms for the purposes of this Act, and may define the areas within which they shall exercise their powers and perform their duties.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Every Registrar shall be deemed to be a public servant within the meaning of section 21 of the Indian Penal Code (45 of 1860). <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528461",
+   "source_uuid": "85c05ba7-bdd9-4fe8-b751-1649bc3956b5",
+   "text": "(1) The State Government may appoint Registrars of Firms for the purposes of this Act, and may define the areas within which they shall exercise their powers and perform their duties.\n(2) Every Registrar shall be deemed to be a public servant within the meaning of section 21 of the Indian Penal Code (45 of 1860).",
+   "title": "Appointment of Registrars."
+  },
+  {
+   "number": "58",
+   "order": 58,
+   "repealed_flag": "false",
+   "sha256": "3692e2319bbf6cf6d4b1191464e9fb1803f9eea00f20dd8b8db71f9b4583da25",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. The words &quot;the Crown or the Central Government or any Provincial&quot; omitted by the A. O. 1950. The words &quot;the Central Government or any Provincial Government or the Crown Representative&quot; were subs. by the A. O. 1937 for &quot;the G. of I. or a L. G.&quot;<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>2</sup>. The words &quot;or the Crown Representative&quot; omitted by the A.O. 1948.<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>3</sup>. Subs. by the A.O. 1937, for &quot;when the G.G. in C.&quot;.<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>4</sup>. Subs. <i>ibid</i>. for &quot;his&quot;<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>5</sup>. The words &quot;under the hand of one of the Secretaries to the G. of I.&quot; omitted, <i>ibid</i>. <br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "34684"
+    ],
+    "dc.identifier.section_number": [
+     "58"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The registration of a firm may be effected at any time by sending by post or delivering to the Registrar of the area in which any place of business of the firm is situated or proposed to be situated, a statement in the prescribed form and accompanied by the prescribed fee, stating--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) the firm name,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) the place or principal place of business of the firm,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) the names of any other places where the firm carries on business,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) the date when each partner joined the firm,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) the names in full and permanent addresses of the partners, and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) the duration of the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> The statement shall be signed by all the partners, or by their agents specially authorised in this behalf.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Each person signing the statement shall also verify it in the manner prescribed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) A firm name shall not contain any of the following words, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> &quot;Crown&quot;, &quot;Emperor&quot;, &quot;Empress&quot;, &quot;Empire&quot;, &quot;Imperial&quot;, &quot;King&quot;, &quot;Queen&quot;, &quot;Royal&quot;, or words expressing or implying the sanction, approval or patronage of <sup>1</sup>*** Government <sup>2</sup>***,except <sup>3</sup>[when the State Government] signifies <sup>4</sup>[its] consent to the use of such words as part of the firm name by order in writing <sup>5</sup>*** <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><b>STATE AMENDMENTS</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <b>Goa, Daman and Diu.--</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>The Government of Goa is hereby pleased to levy a non-refundable processing fee of Rs. 1,000/- (Rupees one thousand only) for processing the documents for registration of Partnership Firm under the Indian Partnership Act, 1932 (Central Act 9 of 1932).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>This Order shall come into force with effect from the 1st day of April, 2017.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <b><i>(Published in the Official Gazette Series I No. 52 (Extraordinary-2) dated 31-3-2017) (w.e.f</i></b>. 8-5-2017- LD(Estt.) (C)/407 dated 31-3-2017)<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <b>Uttarakhand.--</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><b>Substitution of section 58.--</b>In the Indian Partnership Act, 1932, (hereinafter referred to as the Principal Act) section 58 shall be substituted as follows, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><b>58. Application for registration.--</b>(1) The registration of a firm may be effected at any time by uploading on the website following statement in the prescribed online form and accompanied with prescribed fees to the Registrar of the area in which any place of business of the firm is situated or proposed to be situated, stating.--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(a) the firm name,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(b) the place or principal place of business of the firm,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(c) the names of any other places where the firm carries on business,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(d) the date when each partner joined the firm,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(e) the names in full and permanent addresses of the partners, and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>(f) the duration of the film.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>The statement shall be digitally signed by all the partners or by their agents specially authorized in this behalf.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(2) The applicant, signing the statement shall also upload to the website, verifying the statement recorded in the online format mentioned in sub-section (1), verifying it in the affidavit certified by the Notary on the non-judicial stamp paper of Rs. 10/.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(3) The desired enclosed shall also be uploaded on website, by the applicant.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(4) A firm name shall not contain the word Union, State, Land Mortgage, Land development, Cooperative, Gandhi, Reserve Bank or any of the words expressing or implying the sanction, approval or patronage of Government, except when the State Government signifies its consent to the use of such words as part of the firm name by order in writing.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(5) The prescribed fee of registration shall be submitted online after the online approval given by the Registrar.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>(6) After submitting the prescribed registration fee the digitally signed registration certificate may be downloaded from the website by the applicant.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> [<i>Vide</i> Uttarakhand Act 5 of 2019, s. 2]<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528462",
+   "source_uuid": "43352914-3ec3-44e4-80cc-fcd1baaade11",
+   "text": "(1) The registration of a firm may be effected at any time by sending by post or delivering to the Registrar of the area in which any place of business of the firm is situated or proposed to be situated, a statement in the prescribed form and accompanied by the prescribed fee, stating--\n(a) the firm name,\n(b) the place or principal place of business of the firm,\n(c) the names of any other places where the firm carries on business,\n(d) the date when each partner joined the firm,\n(e) the names in full and permanent addresses of the partners, and\n(f) the duration of the firm.\nThe statement shall be signed by all the partners, or by their agents specially authorised in this behalf.\n(2) Each person signing the statement shall also verify it in the manner prescribed.\n(3) A firm name shall not contain any of the following words, namely:--\n\"Crown\", \"Emperor\", \"Empress\", \"Empire\", \"Imperial\", \"King\", \"Queen\", \"Royal\", or words expressing or implying the sanction, approval or patronage of 1*** Government 2***,except 3[when the State Government] signifies 4[its] consent to the use of such words as part of the firm name by order in writing 5***\nSTATE AMENDMENTS\nGoa, Daman and Diu.--\nThe Government of Goa is hereby pleased to levy a non-refundable processing fee of Rs. 1,000/- (Rupees one thousand only) for processing the documents for registration of Partnership Firm under the Indian Partnership Act, 1932 (Central Act 9 of 1932).\nThis Order shall come into force with effect from the 1st day of April, 2017.\n(Published in the Official Gazette Series I No. 52 (Extraordinary-2) dated 31-3-2017) (w.e.f. 8-5-2017- LD(Estt.) (C)/407 dated 31-3-2017)\nUttarakhand.--\nSubstitution of section 58.--In the Indian Partnership Act, 1932, (hereinafter referred to as the Principal Act) section 58 shall be substituted as follows, namely:--\n58. Application for registration.--(1) The registration of a firm may be effected at any time by uploading on the website following statement in the prescribed online form and accompanied with prescribed fees to the Registrar of the area in which any place of business of the firm is situated or proposed to be situated, stating.--\n(a) the firm name,\n(b) the place or principal place of business of the firm,\n(c) the names of any other places where the firm carries on business,\n(d) the date when each partner joined the firm,\n(e) the names in full and permanent addresses of the partners, and\n(f) the duration of the film.\nThe statement shall be digitally signed by all the partners or by their agents specially authorized in this behalf.\n(2) The applicant, signing the statement shall also upload to the website, verifying the statement recorded in the online format mentioned in sub-section (1), verifying it in the affidavit certified by the Notary on the non-judicial stamp paper of Rs. 10/.\n(3) The desired enclosed shall also be uploaded on website, by the applicant.\n(4) A firm name shall not contain the word Union, State, Land Mortgage, Land development, Cooperative, Gandhi, Reserve Bank or any of the words expressing or implying the sanction, approval or patronage of Government, except when the State Government signifies its consent to the use of such words as part of the firm name by order in writing.\n(5) The prescribed fee of registration shall be submitted online after the online approval given by the Registrar.\n(6) After submitting the prescribed registration fee the digitally signed registration certificate may be downloaded from the website by the applicant.\n[Vide Uttarakhand Act 5 of 2019, s. 2]",
+   "title": "Application for registration."
+  },
+  {
+   "number": "59",
+   "order": 59,
+   "repealed_flag": "false",
+   "sha256": "f295744d2985a4d21db27049024dc098d5a8a0ab62773370b78c2154be1dc75d",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34685"
+    ],
+    "dc.identifier.section_number": [
+     "59"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Where the Registrar is satisfied that the provisions of section 58 have been duly complied with, he shall record an entry of the statement in a register called the Register of Firms, and shall file the statement.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><b>STATE AMENDMENTS</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><b>Karnataka</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><b>Amendment of section 59A.--</b>In section 59A of the Indian Partnership Act, 1932 (Central Act IX of 1932), in sub-section (1), for the words \"by reason of the reorganization of States, the words, figures and brackets \"by reason of the addition of the Bellary District to the State of Mysore under the Andhra State Act, 1953 (Central Act XXX of 1953), or of the reorganization of States under the States Reorganisation Act, 1956 (Central Act 37 of 1956)\" shall be substituted.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>[<i>Vide</i> Karnataka Act 19 of 1961, s. 2]<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><b>Maharashtra</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><b>Amendment of section 59A--</b>1 of IX of 1932.-In section 59A-1 of the Indian Partnership Act, 1932 (IX of 1932), in its application to the State of Maharashtra (hereinafter referred to as \"the principal Act\"), for the words \"one hundred rupees\" the words \"one thousand rupees\" shall be substituted.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>[<i>Vide</i> Maharashtra Act 16 of 2018, s. 2]<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528463",
+   "source_uuid": "bb96dc7b-191c-4943-945f-13c523aef0de",
+   "text": "Where the Registrar is satisfied that the provisions of section 58 have been duly complied with, he shall record an entry of the statement in a register called the Register of Firms, and shall file the statement.\nSTATE AMENDMENTS\nKarnataka\nAmendment of section 59A.--In section 59A of the Indian Partnership Act, 1932 (Central Act IX of 1932), in sub-section (1), for the words \"by reason of the reorganization of States, the words, figures and brackets \"by reason of the addition of the Bellary District to the State of Mysore under the Andhra State Act, 1953 (Central Act XXX of 1953), or of the reorganization of States under the States Reorganisation Act, 1956 (Central Act 37 of 1956)\" shall be substituted.\n[Vide Karnataka Act 19 of 1961, s. 2]\nMaharashtra\nAmendment of section 59A--1 of IX of 1932.-In section 59A-1 of the Indian Partnership Act, 1932 (IX of 1932), in its application to the State of Maharashtra (hereinafter referred to as \"the principal Act\"), for the words \"one hundred rupees\" the words \"one thousand rupees\" shall be substituted.\n[Vide Maharashtra Act 16 of 2018, s. 2]",
+   "title": "Registration."
+  },
+  {
+   "number": "60",
+   "order": 60,
+   "repealed_flag": "false",
+   "sha256": "c18f81c9b93dd237eefc5b92797e3d9ce827242a75b5c6b6887e24851ada4ede",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34686"
+    ],
+    "dc.identifier.section_number": [
+     "60"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) When an alteration is made in the firm name or in the location of the principal place of business of a registered firm, a statement may be sent to the Registrar accompanied by the prescribed fee, specifying the alteration, and signed and verified in the manner required under section 58.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) When the Registrar is satisfied that the provisions of sub-section <i>(1)</i> have been duly complied with, he shall amend the entry relating to the firm in the Register of Firms in accordance with the statement, and shall file it along with the statement relating to the firm filed under section 59.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528464",
+   "source_uuid": "a66a95e1-9aef-4602-b9b6-b8887a28484d",
+   "text": "(1) When an alteration is made in the firm name or in the location of the principal place of business of a registered firm, a statement may be sent to the Registrar accompanied by the prescribed fee, specifying the alteration, and signed and verified in the manner required under section 58.\n(2) When the Registrar is satisfied that the provisions of sub-section (1) have been duly complied with, he shall amend the entry relating to the firm in the Register of Firms in accordance with the statement, and shall file it along with the statement relating to the firm filed under section 59.",
+   "title": "Recording of alterations in firm name and principal place of business."
+  },
+  {
+   "number": "61",
+   "order": 61,
+   "repealed_flag": "false",
+   "sha256": "1ae113643b89cfdecd030d3bf79d628b625b6a1a431f38a1cd99650256cf580b",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34687"
+    ],
+    "dc.identifier.section_number": [
+     "61"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>When a registered firm discontinues business at any place or begins to carry or business at any place, such place not being its principal place of business, any partner or agent of the firm may send intimation thereof to the Registrar, who shall make a note of such intimation in the entry relating to the firm in the Register of Firms, and shall file the intimation along with the statement relating to the firm filed under section 59.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528465",
+   "source_uuid": "2115eebe-579a-4909-8c34-825f9333412a",
+   "text": "When a registered firm discontinues business at any place or begins to carry or business at any place, such place not being its principal place of business, any partner or agent of the firm may send intimation thereof to the Registrar, who shall make a note of such intimation in the entry relating to the firm in the Register of Firms, and shall file the intimation along with the statement relating to the firm filed under section 59.",
+   "title": "Noting of closing and opening of branches."
+  },
+  {
+   "number": "62",
+   "order": 62,
+   "repealed_flag": "false",
+   "sha256": "f6044bee6df9474d7e258c290bd08b94cf77d55aeaf290ef2857c5710fd73c60",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34688"
+    ],
+    "dc.identifier.section_number": [
+     "62"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>When any partner in a registered firm alters his name or permanent address, an intimation of the alteration may be sent by any partner or agent of the firm to the Registrar, who shall deal with it in the manner provided in section 61.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528466",
+   "source_uuid": "fc800564-f1c1-41dd-aebc-5e759c978249",
+   "text": "When any partner in a registered firm alters his name or permanent address, an intimation of the alteration may be sent by any partner or agent of the firm to the Registrar, who shall deal with it in the manner provided in section 61.",
+   "title": "Noting of changes in names and addresses of partners."
+  },
+  {
+   "number": "63",
+   "order": 63,
+   "repealed_flag": "false",
+   "sha256": "1e57823d530230e9dbd6c4572a47b19d33f6b36be653d5ece38d3c3374a6bd46",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34689"
+    ],
+    "dc.identifier.section_number": [
+     "63"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) When a change occurs in the constitution of a registered firm any incoming, continuing or outgoing partner, and when a registered firm is dissolved any person who was a partner immediately before the dissolution, or the agent of any such partner or person specially authorised in this behalf, may give notice to the Registrar of such change or dissolution, specifying the date thereof; and the Registrar shall make a record of the notice in the entry relating to the firm in the Register of Firms, and shall file the notice along with the statement relating to the firm filed under section 59.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) When a minor who has been admitted to the benefits of partnership in a firm attains majority and elects to become or not to become a partner, and the firm is then a registered firm, he, or his agent specially authorised in this behalf, may give notice to the Registrar that he has or has not become a partner, and the Registrar shall deal with the notice in the manner provided in sub-section <i>(1)</i><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528467",
+   "source_uuid": "4f607905-99e3-4f03-9a97-e6d683bf9435",
+   "text": "(1) When a change occurs in the constitution of a registered firm any incoming, continuing or outgoing partner, and when a registered firm is dissolved any person who was a partner immediately before the dissolution, or the agent of any such partner or person specially authorised in this behalf, may give notice to the Registrar of such change or dissolution, specifying the date thereof; and the Registrar shall make a record of the notice in the entry relating to the firm in the Register of Firms, and shall file the notice along with the statement relating to the firm filed under section 59.\n(2) When a minor who has been admitted to the benefits of partnership in a firm attains majority and elects to become or not to become a partner, and the firm is then a registered firm, he, or his agent specially authorised in this behalf, may give notice to the Registrar that he has or has not become a partner, and the Registrar shall deal with the notice in the manner provided in sub-section (1)",
+   "title": "Recording of changes in and dissolution of a firm."
+  },
+  {
+   "number": "64",
+   "order": 64,
+   "repealed_flag": "false",
+   "sha256": "ab061a440117905c00462e863fee5404e722a0d1751b96fe08ddf00e33980f42",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34690"
+    ],
+    "dc.identifier.section_number": [
+     "64"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The Registrar shill have power at all times to rectify any mistake in order to bring the entry in the Register of Firms relating to any firm into conformity with the documents relating to that firm filed under this Chapter.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) On application made by all the parties who have signed any document relating to a firm filed under this Chapter, the Registrar may rectify any mistake in such document or in the record or note thereof made in the Register of Firms.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528469",
+   "source_uuid": "998c9cfb-1324-4dc3-b16d-5382f03c11a5",
+   "text": "(1) The Registrar shill have power at all times to rectify any mistake in order to bring the entry in the Register of Firms relating to any firm into conformity with the documents relating to that firm filed under this Chapter.\n(2) On application made by all the parties who have signed any document relating to a firm filed under this Chapter, the Registrar may rectify any mistake in such document or in the record or note thereof made in the Register of Firms.",
+   "title": "Rectification of mistakes."
+  },
+  {
+   "number": "65",
+   "order": 65,
+   "repealed_flag": "false",
+   "sha256": "d18b3c0d75e498d3e691a343d182bae723fd1f3607d0e469284f1287bee967ca",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34691"
+    ],
+    "dc.identifier.section_number": [
+     "65"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A Court deciding any matter relating to a registered firm may direct that the Registrar shall make any amendment in the entry in the Register of Firms relating to such firm which is consequential upon its decision; and the Registrar shall amend the entry accordingly. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528470",
+   "source_uuid": "6d3aec2e-9b91-48b5-8f5e-3b0cfef0a085",
+   "text": "A Court deciding any matter relating to a registered firm may direct that the Registrar shall make any amendment in the entry in the Register of Firms relating to such firm which is consequential upon its decision; and the Registrar shall amend the entry accordingly.",
+   "title": "Amendment of Register by order of Court."
+  },
+  {
+   "number": "66",
+   "order": 66,
+   "repealed_flag": "false",
+   "sha256": "a5389a1db5fb7831f89fc5c444a2ad3765af276b3fe540e6688bc6393ec767a5",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34692"
+    ],
+    "dc.identifier.section_number": [
+     "66"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The Register of Firms shall be open to inspection by any person on payment of such fee as may be prescribed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) All statements, notices and intimations filed under this Chapter shall be open to inspection, subject to such conditions and on payment of such fee as may be prescribed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528471",
+   "source_uuid": "c6b830bb-c2ca-49e8-b018-1e6792b75919",
+   "text": "(1) The Register of Firms shall be open to inspection by any person on payment of such fee as may be prescribed.\n(2) All statements, notices and intimations filed under this Chapter shall be open to inspection, subject to such conditions and on payment of such fee as may be prescribed.",
+   "title": "Inspection of Register and filed documents."
+  },
+  {
+   "number": "67",
+   "order": 67,
+   "repealed_flag": "false",
+   "sha256": "948dabaf409aa0a2f6185faf175fd65754aa2a58241986a1899adde6bba4b653",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34693"
+    ],
+    "dc.identifier.section_number": [
+     "67"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>The Registrar shall on application furnish to any person, on payment of such fee as may be prescribed, a copy, certified under his hand, of any entry or portion thereof in the Register of Firms.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><b>STATE AMENDMENT</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <b>Uttarakhand.--</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><b>Substituted of section 67.--</b>In Principal Act, section 67 shall be substituted as follow, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <b>67. Grant of copies.--</b>The Registrar shall on online application furnish to any person, on payment of such fee as may be prescribed , a copy digitally certified under his hand of any entry or portion thereof in the register of firms.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> [<i>Vide</i> Uttarakhand Act 5 of 2019, s. 3]<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528472",
+   "source_uuid": "02f75b59-ec3d-4022-9dd1-53e8762fbf74",
+   "text": "The Registrar shall on application furnish to any person, on payment of such fee as may be prescribed, a copy, certified under his hand, of any entry or portion thereof in the Register of Firms.\nSTATE AMENDMENT\nUttarakhand.--\nSubstituted of section 67.--In Principal Act, section 67 shall be substituted as follow, namely:--\n67. Grant of copies.--The Registrar shall on online application furnish to any person, on payment of such fee as may be prescribed , a copy digitally certified under his hand of any entry or portion thereof in the register of firms.\n[Vide Uttarakhand Act 5 of 2019, s. 3]",
+   "title": "Grant of copies."
+  },
+  {
+   "number": "68",
+   "order": 68,
+   "repealed_flag": "false",
+   "sha256": "cfd4fc5285d3be9fad8e0f37a68761c30038651cf4695cdc555c2057e40d29e6",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34694"
+    ],
+    "dc.identifier.section_number": [
+     "68"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Any statement, intimation or notice recorded or noted in the Register of Firms shall, as against any person by whom or on whose behalf such statement, intimation or notice was signed, be conclusive proof of any fact therein stated.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) A certified copy of an entry relating to a firm in the Register of Firms may be produced in proof of the fact of the registration of such firm, and of the contents of any statement, intimation or notice recorded or noted therein.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><b>STATE AMENDMENT</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <b>Uttarakhand.--</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <b>Amendment of section 68.--</b>In Principal Act, sub-section (1) of section 68 shall be substituted as follows, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><b>68. Rules of Evidence:--</b>(1) Any statement, intimation or notice recorded or noted in the register of Firms shall, as against any person by whom or on whose behalf such statement, intimation or notice was digitally signed, be conclusive proof of any fact therein stated.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> [<i>Vide</i> Uttarakhand Act 5 of 2019, s. 4]<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528473",
+   "source_uuid": "3297a7a4-516d-4c9d-b3a8-bffe17abddce",
+   "text": "(1) Any statement, intimation or notice recorded or noted in the Register of Firms shall, as against any person by whom or on whose behalf such statement, intimation or notice was signed, be conclusive proof of any fact therein stated.\n(2) A certified copy of an entry relating to a firm in the Register of Firms may be produced in proof of the fact of the registration of such firm, and of the contents of any statement, intimation or notice recorded or noted therein.\nSTATE AMENDMENT\nUttarakhand.--\nAmendment of section 68.--In Principal Act, sub-section (1) of section 68 shall be substituted as follows, namely:--\n68. Rules of Evidence:--(1) Any statement, intimation or notice recorded or noted in the register of Firms shall, as against any person by whom or on whose behalf such statement, intimation or notice was digitally signed, be conclusive proof of any fact therein stated.\n[Vide Uttarakhand Act 5 of 2019, s. 4]",
+   "title": "Rules of evidence."
+  },
+  {
+   "number": "69",
+   "order": 69,
+   "repealed_flag": "false",
+   "sha256": "065a15203f640d92510460b3f157a13513358fd349d09dfd48db12595f94bb33",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by Act 3 of 1951, s. 3 and the Schedule, for \"Part A States and Part C States\".<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>2</sup>. Subs. by s. 3 and the Schedule, <i>ibid</i>., for \"such States\".<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>3</sup>. Subs. by Act 24 of 1934, s. 2 and the First Schedule, for \"section 55\".<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "34695"
+    ],
+    "dc.identifier.section_number": [
+     "69"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) No suit to enforce a right arising from a contract or conferred by this Act shall be institutes in any Court by or on behalf of any person suing as a partner in a firm against the firm or any person alleged to be or to have been a partner in the firm unless the firm is registered and the person suing is or has been shown in the Register of Firms as a partner in the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) No suit to enforce a tight arising from a contract shall be instituted in any Court by or on behalf of a firm against any third party unless the firm is registered and the persons suing are or have been shown in the Register of Firms as partners in the firm.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The provisions of sub-sections <i>(1)</i> and <i>(2)</i> shall apply also to a claim of set-off or other proceeding to enforce a right arising from a contract, but shall not affect--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) the enforcement of any right to sue for the dissolution of a firm or for accounts of a dissolved firm, or a ay right or power to realise the property of a dissolved firm, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) the powers of an official assignee, receiver or Court under the Presidency-towns Insolvency Act, 1909 (2 of 1909), or the Provincial Insolvency Act, 1920 (5 of 1920), to realise the property of an insolvent partner.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) This section shall not apply--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) to firms or to partners in firms which have no place of business in <sup>1</sup>[the territories to which this Act extends], or whose places of business in <sup>2</sup>[the said territories] are situated in areas to which, by notification under <sup>3</sup>[section 56], this Chapter does not apply, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) to any suit or claim of set-off not exceeding one hundred rupees in value which, in the Presidency-towns, is not of a kind specified in section 19 of the Presidency Small Cause Courts Act, 1882 (15 of 1882), or, outside the Presidency-towns, is not of a kind specified in the Second Schedule to the Provincial Small Cause Courts Act, 1887 (9 of 1887), or to any proceeding in execution or other proceeding incidental to or arising from any such suit or claim. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><b>STATE AMENDMENT</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><b>Maharashtra</b><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><b>Substitution of section 69A of IX of 1932.--</b>For section 69A of the principal Act, the following section shall be substituted, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><b>\"69A. Charges for delay in compliance of section 60, 61, 62 or 63.--</b>If any statement, intimation or notice under section 60, 61, 62 or as the case may be, 63, in respect of any registered firm is not sent or given to the Registrar, within the period specified in that section, the Registrar may, make suitable amendments in the records relating to the firm, upon payment of charges for delay in sending or giving the same, at the rate of rupees two thousand per year or part thereof in respect of the period between the date of expiry of the period specified in that section and the date of making the payment.\".<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>[<i>Vide</i> Maharashtra Act 16 of 2018, s. 3]<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528474",
+   "source_uuid": "88551320-8d4b-4e62-8e9d-3fedb4b0d443",
+   "text": "(1) No suit to enforce a right arising from a contract or conferred by this Act shall be institutes in any Court by or on behalf of any person suing as a partner in a firm against the firm or any person alleged to be or to have been a partner in the firm unless the firm is registered and the person suing is or has been shown in the Register of Firms as a partner in the firm.\n(2) No suit to enforce a tight arising from a contract shall be instituted in any Court by or on behalf of a firm against any third party unless the firm is registered and the persons suing are or have been shown in the Register of Firms as partners in the firm.\n(3) The provisions of sub-sections (1) and (2) shall apply also to a claim of set-off or other proceeding to enforce a right arising from a contract, but shall not affect--\n(a) the enforcement of any right to sue for the dissolution of a firm or for accounts of a dissolved firm, or a ay right or power to realise the property of a dissolved firm, or\n(b) the powers of an official assignee, receiver or Court under the Presidency-towns Insolvency Act, 1909 (2 of 1909), or the Provincial Insolvency Act, 1920 (5 of 1920), to realise the property of an insolvent partner.\n(4) This section shall not apply--\n(a) to firms or to partners in firms which have no place of business in 1[the territories to which this Act extends], or whose places of business in 2[the said territories] are situated in areas to which, by notification under 3[section 56], this Chapter does not apply, or\n(b) to any suit or claim of set-off not exceeding one hundred rupees in value which, in the Presidency-towns, is not of a kind specified in section 19 of the Presidency Small Cause Courts Act, 1882 (15 of 1882), or, outside the Presidency-towns, is not of a kind specified in the Second Schedule to the Provincial Small Cause Courts Act, 1887 (9 of 1887), or to any proceeding in execution or other proceeding incidental to or arising from any such suit or claim.\nSTATE AMENDMENT\nMaharashtra\nSubstitution of section 69A of IX of 1932.--For section 69A of the principal Act, the following section shall be substituted, namely:--\n\"69A. Charges for delay in compliance of section 60, 61, 62 or 63.--If any statement, intimation or notice under section 60, 61, 62 or as the case may be, 63, in respect of any registered firm is not sent or given to the Registrar, within the period specified in that section, the Registrar may, make suitable amendments in the records relating to the firm, upon payment of charges for delay in sending or giving the same, at the rate of rupees two thousand per year or part thereof in respect of the period between the date of expiry of the period specified in that section and the date of making the payment.\".\n[Vide Maharashtra Act 16 of 2018, s. 3]",
+   "title": "Effect of non-registration."
+  },
+  {
+   "number": "70",
+   "order": 70,
+   "repealed_flag": "false",
+   "sha256": "e0f7e24405a3082f4711ebb6ef2871f456c4812ae1c06db9020ed412e0bd3ebd",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34696"
+    ],
+    "dc.identifier.section_number": [
+     "70"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Any person who signs any statement, amending statement, notice or intimation under this Chapter containing any particular which he knows to be false or does not believe to be true, or containing particulars which he knows to be incomplete or does not believe to be complete, shall be punishable with imprisonment which may extend to three months, or with fine, or with both. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528475",
+   "source_uuid": "f90a2c5b-0ca0-496e-8494-f7eb3aadc28f",
+   "text": "Any person who signs any statement, amending statement, notice or intimation under this Chapter containing any particular which he knows to be false or does not believe to be true, or containing particulars which he knows to be incomplete or does not believe to be complete, shall be punishable with imprisonment which may extend to three months, or with fine, or with both.",
+   "title": "Penalty for furnishing false particulars."
+  },
+  {
+   "number": "71",
+   "order": 71,
+   "repealed_flag": "false",
+   "sha256": "ab79d72cfa869bb3cc904624a469eca21ad13b081f6d00b41534c234bac0d459",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "<sup>1</sup>. Subs. by the A.O. 1937, for \"G.G. in C.\".<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>2</sup>. Subs. by Act 20 of 1983, s. 2 and the Schedule, for \"may make rules\" (w.e.f. 15-3-1984).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>3</sup>. Ins. by the A.O. 1937.<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/> <sup>4</sup>. Ins. by Act 20 of 1983, s. 2 and Schedule (w.e.f. 15-3-1984).<br/><hr style=\"border: none; margin-bottom: 3px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "34697"
+    ],
+    "dc.identifier.section_number": [
+     "71"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) The <sup>1</sup>[State Government] <sup>2</sup>[may by notification in the Official Gazette make rules] prescribing the fees which shall accompany documents sent to the Registrar of Firms, or which shall be payable for the inspection of documents in the custody of the Registrar of Firms, or for copies from the Register of Firms:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that such fees shall not exceed the maximum fees specified in Schedule I.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The State Government may <sup>3</sup>[also] make rules--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) prescribing the form of statement submitted under section 58, and of the verification thereof;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) requiring statements, intimations and notices under sections 60, 61, 62 and 63 to be in prescribed form, and prescribing the form thereof;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) prescribing the form of the Register of Firms, and the mode in which entries relating to firms are to be made therein, and the mode in which such entries are to be amended or notes made therein;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) regulating the procedure of the Registrar when disputes arise;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) regulating the filing of documents received by the Registrar;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) prescribing conditions for the inspection of original documents;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (g) regulating the grant of copies;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (h) regulating the elimination of registers and documents;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) providing for the maintenance and form of an index to the Register of Firms; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (j) generally, to carry out the purposes of this Chapter.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) All rules made under this section shall be subject to the condition of previous publication.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <sup>4</sup>[(4) Every rule made by the State Government under this section shall be laid, as soon as it is made, before the State Legislature.] <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528476",
+   "source_uuid": "e2e662b2-ed8c-471e-b34b-156756ac4071",
+   "text": "(1) The 1[State Government] 2[may by notification in the Official Gazette make rules] prescribing the fees which shall accompany documents sent to the Registrar of Firms, or which shall be payable for the inspection of documents in the custody of the Registrar of Firms, or for copies from the Register of Firms:\nProvided that such fees shall not exceed the maximum fees specified in Schedule I.\n(2) The State Government may 3[also] make rules--\n(a) prescribing the form of statement submitted under section 58, and of the verification thereof;\n(b) requiring statements, intimations and notices under sections 60, 61, 62 and 63 to be in prescribed form, and prescribing the form thereof;\n(c) prescribing the form of the Register of Firms, and the mode in which entries relating to firms are to be made therein, and the mode in which such entries are to be amended or notes made therein;\n(d) regulating the procedure of the Registrar when disputes arise;\n(e) regulating the filing of documents received by the Registrar;\n(f) prescribing conditions for the inspection of original documents;\n(g) regulating the grant of copies;\n(h) regulating the elimination of registers and documents;\n(i) providing for the maintenance and form of an index to the Register of Firms; and\n(j) generally, to carry out the purposes of this Chapter.\n(3) All rules made under this section shall be subject to the condition of previous publication.\n4[(4) Every rule made by the State Government under this section shall be laid, as soon as it is made, before the State Legislature.]",
+   "title": "Power to make rules."
+  },
+  {
+   "number": "72",
+   "order": 72,
+   "repealed_flag": "false",
+   "sha256": "c931d3c377a8fdebfc166d437bf9f6b99a3d40ec93e30138b096a9d560de5f05",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34698"
+    ],
+    "dc.identifier.section_number": [
+     "72"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>A public notice under this Act is given--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) where it relates to the retirement or expulsion of a partner from a registered firm, or to the dissolution of a registered firm, or to the election to become or not to become a partner in a registered firm by a person attaining majority who was admitted as a minor to the benefits of partnership, by notice to the Registrar of Firms under section 63, and by publication in the Official Gazette and in at least one vernacular newspaper circulating in the district where the firm to which it relates has its place or principal place of business, and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) in any other case, by publication in the Official Gazette and in at least one vernacular newspaper circulating in the district where the firm to which it relates has its place or principal place of business.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528477",
+   "source_uuid": "7a996a7f-7e92-42d3-8d01-69555f369448",
+   "text": "A public notice under this Act is given--\n(a) where it relates to the retirement or expulsion of a partner from a registered firm, or to the dissolution of a registered firm, or to the election to become or not to become a partner in a registered firm by a person attaining majority who was admitted as a minor to the benefits of partnership, by notice to the Registrar of Firms under section 63, and by publication in the Official Gazette and in at least one vernacular newspaper circulating in the district where the firm to which it relates has its place or principal place of business, and\n(b) in any other case, by publication in the Official Gazette and in at least one vernacular newspaper circulating in the district where the firm to which it relates has its place or principal place of business.",
+   "title": "Mode of giving public notice."
+  },
+  {
+   "number": "73",
+   "order": 73,
+   "repealed_flag": "false",
+   "sha256": "dd4010647fd35880d5b59ec3b8761bad8319c17e1592e9d6cfe378fd6e2bcd5e",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34699"
+    ],
+    "dc.identifier.section_number": [
+     "73"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span><i>[Repeals.] Rep. by the Repealing Act, 1938 (1 of 1938), s. 2 and Schedule. </i> <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528478",
+   "source_uuid": "41289e6e-363d-492c-807c-e61bce65dea5",
+   "text": "[Repeals.] Rep. by the Repealing Act, 1938 (1 of 1938), s. 2 and Schedule.",
+   "title": "[Repealed.]."
+  },
+  {
+   "number": "74",
+   "order": 74,
+   "repealed_flag": "false",
+   "sha256": "c453eee8726a4617d0ade8ea5416fd9f7c543d5acb0c455ac3f7a7b9f8cab493",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "34700"
+    ],
+    "dc.identifier.section_number": [
+     "74"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Nothing in this Act or any repeal effected thereby shall affect or be deemed to affect--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) any right, title, interest, obligation or liability already acquired, accrued or incurred before the commencement of this Act, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) any legal proceeding or remedy in respect of any such right, title, interest, obligation or liability, or anything done or suffered before the commencement of this Act, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) anything done or suffered before the commencement of this Act, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) any enactment relating to partnership not expressly repealed by this Act, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) any rule of insolvency relating to partnership, or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) any rule of law not inconsistent with this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/528480",
+   "source_uuid": "fcc06387-3c77-47ce-8e16-b8b004ff5191",
+   "text": "Nothing in this Act or any repeal effected thereby shall affect or be deemed to affect--\n(a) any right, title, interest, obligation or liability already acquired, accrued or incurred before the commencement of this Act, or\n(b) any legal proceeding or remedy in respect of any such right, title, interest, obligation or liability, or anything done or suffered before the commencement of this Act, or\n(c) anything done or suffered before the commencement of this Act, or\n(d) any enactment relating to partnership not expressly repealed by this Act, or\n(e) any rule of insolvency relating to partnership, or\n(f) any rule of law not inconsistent with this Act.",
+   "title": "Savings."
+  }
+ ],
+ "repealed_flag": "false",
+ "retrieved_at": "2026-12-25T05:54:32+00:00",
+ "source_url": "https://indiacode.gov.in/handle/123456789/496120",
+ "source_uuid": "aa6e4ef4-2b51-420d-aeee-4165cc9174ff",
+ "territory": "CENTRAL",
+ "title": "The Indian Partnership Act, 1932"
+}

@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from ngj.shared.config import get_settings
 from ngj.shared.db import get_session
+from ngj_api import legal
 
 DISCLAIMER = (
     "NewGenJudge produces AI-assisted, non-binding assessments of Indian civil disputes. "
@@ -18,6 +19,8 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
+
+app.include_router(legal.router)
 
 
 @app.get("/health")

@@ -1,0 +1,135 @@
+{
+ "act_id": "AC_CEN_2_11_00041_197814_1517807325128",
+ "act_number": "14",
+ "act_year": "1978",
+ "commencement_source_text": "19-08-1981",
+ "enactment_date": "1978-03-31",
+ "key": "interest-act-1978",
+ "legislative_history_html": "<p>Legislative History:</p><p></p><p>The Interest Act, 1978 </p><p></p><p>●\tAct Title - The Interest Act, 1978</p><p>●\tAct Number / Year - 14 of 1978</p><p>●\tAct ID (India Code) - 197814</p><p>●\tPresidential Assent Date - March 31, 1978</p><p>●\tEnforcement Date - August 19, 1981</p><p>●\tNodal Ministry - Ministry of Finance</p><p>Precedent &amp; Historical Rationale</p><p>●\tLaw Commission Recommendation (55th Report) - Enacted based on the detailed recommendations of the Law Commission of India in its 55th Report on the Interest Act, 1839. The old colonial statute of 1839 was brief, ambiguous, and out of alignment with modern commercial realities and contractual law.</p><p>●\tModernisation of Judicial Power to Award Interest - Formulated to consolidate and amend the law relating to the allowance of interest in cases where interest is not otherwise payable under any law or agreement. It expanded and clarified the discretionary powers of courts and tribunals to award pre-suit, pendente lite, and post-decree interest on debts or damages from the date of written demand or notice.</p><p>Parliamentary Trajectory &amp; Enactment</p><p>●\tFormulation - Introduced by the Ministry of Law and Justice to replace the archaic Interest Act, 1839 with a comprehensive statutory framework governing judicial discretion in interest awards across civil claims.</p><p>●\tParliamentary Passage - Debated and passed by both Houses of Parliament (Sixth Lok Sabha and Rajya Sabha) during the budget session in March 1978.</p><p>●\tPresidential Assent - Received Presidential Assent on March 31, 1978.</p><p>●\tEnforcement - Enforced on August 19, 1981.</p><p>Source - Official Record of Parliament, India Code, and Ministry of Finance. </p>",
+ "ministry": "Ministry of Finance",
+ "provisions": [
+  {
+   "number": "1",
+   "order": 1,
+   "repealed_flag": "false",
+   "sha256": "9a768da9bbe847e5fb2e8ba4e99cc11639d2564b15e165862b5ed6b6478f5810",
+   "source_fields": {
+    "dc.identifier.section_footnote": [
+     "*. <i>Vide</i> Notification No. S.O. 3912 (E), dated 30th October, 2019, this Act is made applicable to the Union territory of Jammu and Kashmir and the Union territory of Ladakh.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <sup>1</sup>. 19th August, 1981, <i>vide</i> notification No. S.O. 657(E), dated 19th August, 1981, <i>see</i> Gazette of India, Extraordinary, Part II, sec. 3(ii).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>"
+    ],
+    "dc.identifier.section_id": [
+     "32360"
+    ],
+    "dc.identifier.section_number": [
+     "1"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) This Act may be called the Interest Act, 1978.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) It extends to the whole of India except the State of Jammu and Kashmir*.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) It shall come into force on such date<sup>1</sup> as the Central Government may, by notification in the Official Gazette, appoint.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/526598",
+   "source_uuid": "f51ae83b-210d-4ee9-af51-46acbefa5fb4",
+   "text": "(1) This Act may be called the Interest Act, 1978.\n(2) It extends to the whole of India except the State of Jammu and Kashmir*.\n(3) It shall come into force on such date1 as the Central Government may, by notification in the Official Gazette, appoint.",
+   "title": "Short title, extent and commencement."
+  },
+  {
+   "number": "2",
+   "order": 2,
+   "repealed_flag": "false",
+   "sha256": "961ff587e52c02c237f2a1c113342af77cd58be9fd7ea561f7fd0c3af33b3b48",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "32361"
+    ],
+    "dc.identifier.section_number": [
+     "2"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>In this Act, unless the context otherwise requires,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) \"court\" includes a tribunal and an arbitrator;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) \"current rate of interest\" means the highest of the maximum rates at which interest may be paid on different classes of deposits (other than those maintained in savings account or those maintained by charitable or religious institutions) by different classes of scheduled banks in accordance with the directions given or issued to banking companies generally by the Reserve Bank of India under the Banking Regulation Act, 1949 (10 of 1949).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> <i>Explanation</i>.--In this clause, \"scheduled bank\" means a bank, not being a co-operative bank, transacting any business authorised by the Banking Regulation Act, 1949 (10 of 1949);<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) \"debt\" means by liability for an ascertained sum of money and includes a debt payable in kind, but does not include a judgment debt;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) \"personal injuries\" includes any disease and any impairment of a person's physical or mental condition;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) all other words and expressions used herein but not defined and defined in the Reserve Bank of India Act, 1934 (2 of 1934), shall have the meanings respectively assigned to them in that Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/526599",
+   "source_uuid": "4232d132-8980-40cd-920b-f5d1acb39efe",
+   "text": "In this Act, unless the context otherwise requires,--\n(a) \"court\" includes a tribunal and an arbitrator;\n(b) \"current rate of interest\" means the highest of the maximum rates at which interest may be paid on different classes of deposits (other than those maintained in savings account or those maintained by charitable or religious institutions) by different classes of scheduled banks in accordance with the directions given or issued to banking companies generally by the Reserve Bank of India under the Banking Regulation Act, 1949 (10 of 1949).\nExplanation.--In this clause, \"scheduled bank\" means a bank, not being a co-operative bank, transacting any business authorised by the Banking Regulation Act, 1949 (10 of 1949);\n(c) \"debt\" means by liability for an ascertained sum of money and includes a debt payable in kind, but does not include a judgment debt;\n(d) \"personal injuries\" includes any disease and any impairment of a person's physical or mental condition;\n(e) all other words and expressions used herein but not defined and defined in the Reserve Bank of India Act, 1934 (2 of 1934), shall have the meanings respectively assigned to them in that Act.",
+   "title": "Definitions."
+  },
+  {
+   "number": "3",
+   "order": 3,
+   "repealed_flag": "false",
+   "sha256": "ec4818b0079d12730130b46784d25861594c6be54c8e0cf380b19c7b310a15f0",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "32362"
+    ],
+    "dc.identifier.section_number": [
+     "3"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) In any proceedings for the recovery of any debt or damages or in any proceedings in which a claim for interest in respect of any debt or damages already paid is made, the court may, if it thinks fit, allow interest to the person entitled to the debt or damages or to the person making such claim, as the case may be, at a rate not exceeding the current rate of interest, for the whole or part of the following period, that is to say,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) if the proceedings relate to a debt payable by virtue of a written instrument at a certain time, then, from the date when the debt is payable to the date of institution of the proceedings;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) if the proceedings do not relate to any such debt, then, from the date mentioned in this regard in a written notice given by the person entitled or the person making the claim to the person liable that interest will be claimed, to the date of institution of the proceedings:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that where the amount of the debt or damages has been repaid before the institution of the proceedings, interest shall not be allowed under this section for the period after such repayment.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Where, in any such proceedings as are mentioned in sub-section <i>(1)</i>,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) judgment, order or award is given for a sum which, apart from interest on damages, exceeds four thousand rupees, and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) the sum represents or includes damages in respect of personal injuries to the plaintiff or any other person, or in respect of a person's death,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> then, the power conferred by that sub-section shall be exercised so as to include in that sum interest on those damages or on such part of them as the court considers appropriate for the whole or part of the period from the date mentioned in the notice to the date of institution of the proceedings, unless the court is satisfied that there are special reasons why no interest should be given in respect of those damages.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) Nothing in this section,--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) shall apply in relation to--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) any debt or damages upon which interest is payable as of right, by virtue of any agreement; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) any debt or damages upon which payment of interest is barred, by virtue of an express agreement;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) shall affect--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) the compensation recoverable for the dishonour of a bill of exchange, promissory note or cheque, as defined in the Negotiable Instruments Act, 1881 (26 of 1881); or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) the provisions of rule 2 of Order II of the First Schedule to the Code of Civil Procedure, 1908 (5 of 1908);<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) shall empower the court to award interest upon interest.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/526600",
+   "source_uuid": "f726d7de-633c-4382-907d-07c749723f19",
+   "text": "(1) In any proceedings for the recovery of any debt or damages or in any proceedings in which a claim for interest in respect of any debt or damages already paid is made, the court may, if it thinks fit, allow interest to the person entitled to the debt or damages or to the person making such claim, as the case may be, at a rate not exceeding the current rate of interest, for the whole or part of the following period, that is to say,--\n(a) if the proceedings relate to a debt payable by virtue of a written instrument at a certain time, then, from the date when the debt is payable to the date of institution of the proceedings;\n(b) if the proceedings do not relate to any such debt, then, from the date mentioned in this regard in a written notice given by the person entitled or the person making the claim to the person liable that interest will be claimed, to the date of institution of the proceedings:\nProvided that where the amount of the debt or damages has been repaid before the institution of the proceedings, interest shall not be allowed under this section for the period after such repayment.\n(2) Where, in any such proceedings as are mentioned in sub-section (1),--\n(a) judgment, order or award is given for a sum which, apart from interest on damages, exceeds four thousand rupees, and\n(b) the sum represents or includes damages in respect of personal injuries to the plaintiff or any other person, or in respect of a person's death,\nthen, the power conferred by that sub-section shall be exercised so as to include in that sum interest on those damages or on such part of them as the court considers appropriate for the whole or part of the period from the date mentioned in the notice to the date of institution of the proceedings, unless the court is satisfied that there are special reasons why no interest should be given in respect of those damages.\n(3) Nothing in this section,--\n(a) shall apply in relation to--\n(i) any debt or damages upon which interest is payable as of right, by virtue of any agreement; or\n(ii) any debt or damages upon which payment of interest is barred, by virtue of an express agreement;\n(b) shall affect--\n(i) the compensation recoverable for the dishonour of a bill of exchange, promissory note or cheque, as defined in the Negotiable Instruments Act, 1881 (26 of 1881); or\n(ii) the provisions of rule 2 of Order II of the First Schedule to the Code of Civil Procedure, 1908 (5 of 1908);\n(c) shall empower the court to award interest upon interest.",
+   "title": "Power of court to allow interest."
+  },
+  {
+   "number": "4",
+   "order": 4,
+   "repealed_flag": "false",
+   "sha256": "c94164c0f8e099ef1fb9517f5ec5728c85828db2db8101c7f3b3950387c02798",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "32363"
+    ],
+    "dc.identifier.section_number": [
+     "4"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) Notwithstanding anything contained in section 3, interest shall be payable in all cases in which it is payable by virtue of any enactment or other rule of law or usage having the force of law.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Notwithstanding as aforesaid, and without prejudice to the generality of the provisions of subsection <i>(1)</i>, the court shall, in each of the following cases, allow interest from the date specified below to the date of institution of the proceedings at such rate as the court may consider reasonable, unless the court is satisfied that there are special reasons why interest should not be allowed, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) where money or other property has been deposited as security for the performance of an obligation imposed by law or contract, from the date of the deposit;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) where the obligation to pay money or restore any property arises by virtue of a fiduciary relationship, from the date of the cause of action;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) where money or other property is obtained or retained by fraud, from the date of the cause of action;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) where the claim is for dower or maintenance, from the date of the cause of action.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/526601",
+   "source_uuid": "943236ce-5a56-4286-b3e8-54f4be582eef",
+   "text": "(1) Notwithstanding anything contained in section 3, interest shall be payable in all cases in which it is payable by virtue of any enactment or other rule of law or usage having the force of law.\n(2) Notwithstanding as aforesaid, and without prejudice to the generality of the provisions of subsection (1), the court shall, in each of the following cases, allow interest from the date specified below to the date of institution of the proceedings at such rate as the court may consider reasonable, unless the court is satisfied that there are special reasons why interest should not be allowed, namely:--\n(a) where money or other property has been deposited as security for the performance of an obligation imposed by law or contract, from the date of the deposit;\n(b) where the obligation to pay money or restore any property arises by virtue of a fiduciary relationship, from the date of the cause of action;\n(c) where money or other property is obtained or retained by fraud, from the date of the cause of action;\n(d) where the claim is for dower or maintenance, from the date of the cause of action.",
+   "title": "Interest payable under certain enactments."
+  },
+  {
+   "number": "5",
+   "order": 5,
+   "repealed_flag": "false",
+   "sha256": "736535ee43d466b81aa08f4a8868167df9bd59f393a034502c14c54ba96a2ed1",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "32364"
+    ],
+    "dc.identifier.section_number": [
+     "5"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>Nothing in this Act shall affect the provisions of section 34 of the Code of Civil Procedure, 1908 (5 of 1908).<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/526602",
+   "source_uuid": "42a87bf3-1497-443d-8f85-e4e02a4ef2fd",
+   "text": "Nothing in this Act shall affect the provisions of section 34 of the Code of Civil Procedure, 1908 (5 of 1908).",
+   "title": "Section 34 of the Code of Civil Procedure, 1908 to apply."
+  },
+  {
+   "number": "6",
+   "order": 6,
+   "repealed_flag": "false",
+   "sha256": "d9576be964fe669b67d8dd9bdb77b227655072b1655ad72145a44d8f887e4658",
+   "source_fields": {
+    "dc.identifier.section_id": [
+     "32365"
+    ],
+    "dc.identifier.section_number": [
+     "6"
+    ]
+   },
+   "source_html": "<span style=\"margin-left: 15px;\"></span>(1) As from the commencement of this Act, the Interest Act, 1839 (32 of 1839) and any other law corresponding thereto in force in any State immediately before such commencement shall stand repealed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The provisions of this Act shall not apply to any suit or other legal proceeding pending at the commencement of this Act and the provisions of the corresponding law applicable immediately before such commencement shall, notwithstanding the repeal of such law by sub-section <i>(1)</i>, continue to apply to such suit or other legal proceeding.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The mention of particular matters in sub-section <i>(2)</i> shall not be held to prejudice or affect the general application of section 6 of the General Clauses Act, 1897 (10 of 1897), with regard to the effect of repeal.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+   "source_url": "https://indiacode.gov.in/handle/123456789/526603",
+   "source_uuid": "3c0d63ac-0680-4405-8f43-5cf1ab867325",
+   "text": "(1) As from the commencement of this Act, the Interest Act, 1839 (32 of 1839) and any other law corresponding thereto in force in any State immediately before such commencement shall stand repealed.\n(2) The provisions of this Act shall not apply to any suit or other legal proceeding pending at the commencement of this Act and the provisions of the corresponding law applicable immediately before such commencement shall, notwithstanding the repeal of such law by sub-section (1), continue to apply to such suit or other legal proceeding.\n(3) The mention of particular matters in sub-section (2) shall not be held to prejudice or affect the general application of section 6 of the General Clauses Act, 1897 (10 of 1897), with regard to the effect of repeal.",
+   "title": "Repeal and saving."
+  }
+ ],
+ "repealed_flag": "false",
+ "retrieved_at": "2026-12-25T05:53:34+00:00",
+ "source_url": "https://indiacode.gov.in/handle/123456789/496263",
+ "source_uuid": "d161deb9-1354-40f6-8dff-f7e430162812",
+ "territory": "CENTRAL",
+ "title": "The Interest Act, 1978"
+}

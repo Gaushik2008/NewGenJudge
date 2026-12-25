@@ -17,6 +17,11 @@ def _schema():
     from alembic.config import Config
 
     command.upgrade(Config("alembic.ini"), "head")
+    from ngj.legal_engine.loader import load_packs
+    from ngj.shared.db import SessionLocal
+
+    with SessionLocal() as s:
+        load_packs(s)
 
 
 @pytest.fixture
@@ -24,3 +29,11 @@ def client():
     from ngj_api.main import app
 
     return TestClient(app)
+
+
+@pytest.fixture
+def session():
+    from ngj.shared.db import SessionLocal
+
+    with SessionLocal() as s:
+        yield s
