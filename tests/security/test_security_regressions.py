@@ -178,3 +178,77 @@ def test_oversized_text_fields_are_refused(client, two_party_case):
     assert client.post(f"/cases/{case_id}/submissions", headers=a, json={"statement": "x" * 50_001}).status_code == 422
     assert client.post("/cases", headers=a, json={**FREELANCE, "summary": "y" * 20_001}).status_code == 422
     assert client.post("/legal/citations/verify", json={"text": "z" * 200_001}).status_code == 422
+
+
+# ---- CSRF, resource limits, the Pillow advisory -----------------------------------------------
+def test_no_cookie_is_ever_set_and_a_cookie_alone_authorises_nothing(client, signup):
+    a = signup("csrf")
+    token = a["Authorization"].split()[1]
+    for path in ("/auth/me", "/cases", "/health"):
+        r = client.get(path, headers=a if path != "/health" else {})
+        assert "set-cookie" not in r.headers
+    # A cross-site form post can carry cookies but not our Authorization header: it must be refused.
+    forged = client.post("/cases", json=FREELANCE, cookies={"session": token, "token": token, "Authorization": f"Bearer {token}"})
+    assert forged.status_code == 401
+    assert client.delete("/auth/me", cookies={"session": token}).status_code == 401
+    assert client.get("/auth/me", headers=a).status_code == 200              # the account is untouched
+
+
+def test_work_an_upload_or_a_query_can_demand_is_bounded(client, two_party_case, monkeypatch):
+    from pypdf import PdfWriter
+
+    from ngj.evidence_engine import files
+    case_id, a, _ = two_party_case
+    monkeypatch.setattr(files, "MAX_PDF_PAGES", 3)
+    w, buf = PdfWriter(), io.BytesIO()
+    for _ in range(10):
+        w.add_blank_page(width=100, height=100)
+    w.write(buf)
+    e = client.post(f"/cases/{case_id}/evidence", headers=a, data={"title": "Many pages", "kind": "other"},
+                    files={"file": ("big.pdf", io.BytesIO(buf.getvalue()), "application/pdf")}).json()
+    assert any("Only the first 3 of 10 pages were read" in i for i in e["indicators"])
+    assert client.get("/legal/search", params={"q": "x" * 501}).status_code == 422
+    assert client.get("/legal/search", params={"q": "contract", "k": 5000}).status_code == 422
+    assert client.post("/legal/judgments/maula-bux-1969/quote", json={"quote": "w " * 1500}).status_code == 422
+    assert client.get("/review/queue", params={"limit": 100000}, headers=a).status_code == 422
+    deep = "[" * 50_000 + "]" * 50_000
+    r = client.post("/cases", headers={**a, "Content-Type": "application/json"}, content=deep.encode())
+    assert r.status_code in (400, 422) and "Traceback" not in r.text
+
+
+@pytest.mark.parametrize("magic,name", [(b"II*\x00" + b"\x00" * 64, "scan.tiff"), (b"MM\x00*" + b"\x00" * 64, "scan.tif"),
+                                        (b"GIF89a" + b"\x00" * 64, "anim.gif"), (b"BM" + b"\x00" * 64, "pic.bmp"),
+                                        (b"RIFF\x00\x00\x00\x00WEBP" + b"\x00" * 64, "pic.webp")])
+def test_image_formats_behind_the_pillow_advisory_cannot_be_uploaded(client, two_party_case, magic, name):
+    case_id, a, _ = two_party_case
+    r = client.post(f"/cases/{case_id}/evidence", headers=a, data={"title": "img", "kind": "other"},
+                    files={"file": (name, io.BytesIO(magic), "image/tiff")})
+    assert r.status_code == 415
+
+
+def test_pillow_is_never_used_on_untrusted_input():
+    """GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) needs ImageMath division on a crafted TIFF. Pillow is only a
+    dependency of the PDF library; this project never imports it, never opens an image with it,
+    and the report generator embeds no images."""
+    import re
+    from pathlib import Path
+    sources = [p for d in ("packages", "apps/api", "apps/worker", "scripts") for p in Path(d).rglob("*.py")]
+    offenders = [str(p) for p in sources if re.search(r"^\s*(from|import)\s+PIL\b|ImageMath", p.read_text(), re.MULTILINE)]
+    assert offenders == []
+    report = Path("packages/ngj/orchestration/report.py").read_text()
+    assert ".image(" not in report and "write_html" not in report            # fpdf2 only touches Pillow when an image is embedded
+
+
+def test_a_reviewer_cannot_review_without_declaring_and_cannot_forge_another_reviewer(client, signup, session):
+    from ngj.review.models import Review
+    r1, r2 = signup("r1"), signup("r2")
+    for r in (r1, r2):
+        client.put("/review/declaration", json={"declaration": "Self-declared reviewer for a test"}, headers=r)
+    item = client.get("/review/queue?type=treatment", headers=r1).json()["items"][0]
+    body = {"target_type": "treatment", "target_id": item["target_id"], "verdict": "approved"}
+    one = client.post("/review", json={**body, "reviewer_id": r2["x-id"], "declared_qualification": "Senior Advocate"}, headers=r1).json()
+    row = session.get(Review, one["id"])
+    assert row.reviewer_id == r1["x-id"] and row.declared_qualification == "Self-declared reviewer for a test"   # body fields ignored
+    two = client.post("/review", json={**body, "verdict": "disputed"}, headers=r2).json()
+    assert two["supersedes_id"] is None                                       # another person's review is not superseded
+    client.post("/review", json={**body, "verdict": "needs_more_work"}, headers=r1)

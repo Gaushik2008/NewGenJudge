@@ -16,6 +16,7 @@ from pypdf.errors import PyPdfError
 from ngj.shared.config import get_settings
 
 MAX_BYTES = 15 * 1024 * 1024
+MAX_PDF_PAGES = 300
 KINDS = {"contract", "invoice", "receipt", "email", "screenshot", "message", "payment_record", "photograph",
          "delivery_acknowledgement", "agreement", "notice", "public_legal_document", "other"}
 
@@ -120,7 +121,11 @@ def extract(data: bytes, media_type: str) -> tuple[str, dict]:
     elif media_type == "application/pdf":
         try:
             reader = PdfReader(io.BytesIO(data))
-            text = "\n".join((p.extract_text() or "") for p in reader.pages)
+            # Bound the work an uploaded PDF can demand: at most MAX_PDF_PAGES pages are read.
+            pages = reader.pages[:MAX_PDF_PAGES]
+            if len(reader.pages) > MAX_PDF_PAGES:
+                info["indicators"].append(f"Only the first {MAX_PDF_PAGES} of {len(reader.pages)} pages were read.")
+            text = "\n".join((p.extract_text() or "") for p in pages)
             meta = reader.metadata or {}
             info["pdf"] = {k.lstrip("/"): str(v)[:200] for k, v in meta.items()}
             info["pages"] = len(reader.pages)
