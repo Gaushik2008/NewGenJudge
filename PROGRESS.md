@@ -103,7 +103,7 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Cross-examination questions answered only by the real party; pause and resume | Implemented, verified by tests |
 | Dynamic termination (no new challenges / nothing contested / round limit / repetition) | Implemented, verified by tests |
 | NeutralJudge with independent retrieval, nine assessment states, abstention guards | Implemented, verified by tests |
-| Argument Stress Test with re-opening of failed findings | Implemented; the re-open branch is not exercised by a test |
+| Argument Stress Test with re-opening of failed findings | Implemented, verified by tests |
 | Durable runner: checkpoint per stage, crash recovery, cancellation, token budget | Implemented, verified by tests |
 | Live events (JSON and Server-Sent Events) | Implemented, verified by tests |
 | Run with a real model | **Not yet verified** (only the mock has been run end to end) |
@@ -125,6 +125,25 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Historical Case Replay (outcome-hidden packet, law frozen before the decision, target hidden, reveal and comparison) | Implemented, verified by tests; **one** packet (Maula Bux), written by hand from the report. Target of 50 scenarios not met |
 | Demo scenarios (5 synthetic, labelled) and runner script | Implemented; run with the mock provider |
 
-## Phases 11–12
+## Phase 11 — Front end and security hardening
 
-Front end, deployment files, benchmarks and remaining documentation: not started.
+| Item | Status |
+|---|---|
+| React + TypeScript + Vite + Tailwind front end: Overview, Cases, Case workspace, Courtroom, Evidence, Legal Library, Historical Replay, Assessments, Settings | Implemented; builds with zero type errors |
+| Three-column Courtroom, tabs below 1024px, citation inspector with verified source text | Implemented, verified by browser tests and screenshots |
+| Browser tests (Playwright, real API, mock model): sign-in gate, real case data, inspector, phone layout with no overflow on 8 routes, third-user access denied, library and replay, skip link | 6 tests pass |
+| Flows exercised by the build agent's own script but not in the committed browser tests | Sign-up form, case creation and criminal refusal, uploads, settlement, exports, what-if, reconsideration |
+| Live updates | Polling every 2 s while running (the SSE endpoint exists and is tested, but the UI does not use it) |
+| Screen-reader testing, mediator/reviewer role screens, waiting and failed proceeding states in the UI | **Not verified** |
+| Security headers, pinned CI actions, non-root containers, scanner run (see SECURITY.md) | Done |
+
+## Phase 12 — Evaluation, deployment, documentation
+
+| Item | Status |
+|---|---|
+| Benchmark harness and report (deterministic components) | Implemented; see docs/BENCHMARK_REPORT.md |
+| Comparative evaluation and ablation studies | **Not done** |
+| Dockerfiles and Compose | Written and linted; **never built or run** (no Docker access) |
+| Documentation set | Written (docs/) |
+| Demo scenarios | 5 synthetic + 1 replay, all run with the mock provider |
+| Run with a real model | See docs/PERFORMANCE_REPORT.md |

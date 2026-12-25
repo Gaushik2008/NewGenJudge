@@ -5,9 +5,9 @@
 > **MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything.**
 
 ## 1. Case reference
-- Case: Unpaid final milestone for a website build (`5676b5f749c943ebaa1b49273ab42ba0`)
-- Proceeding: `e775d2bbbaae446a8be55c61ff711a87` (trial)
-- Generated: 2026-12-25T06:48:04Z
+- Case: Unpaid final milestone for a website build (`77cc3ea4b278451f9ca404eaff246140`)
+- Proceeding: `d3da03e5d5e34e4fae57fcfed0ef0ca2` (trial)
+- Generated: 2026-12-25T07:00:06Z
 
 ## 2. Scope and jurisdiction
 - Scope: supported_civil (money_recovery). Recognised as a money recovery dispute.
@@ -152,4 +152,4 @@ Either party may ask for internal reconsideration on stated grounds (wrong facts
 - Statute corpus lock: `b6c5d0125205d7d8269c50c3ecd8e3c0655e0e13889f2db2dbafa91528b84561`
 - Judgment corpus lock: `376fe1609d9024b1d287a36491c03cc76b54843e5de9a4956c9aded31155e9ba`
 - Jurisdiction rules: 2026-12-25.1
-- Report integrity hash (SHA-256): `798653eeb0f622cb0334edad63727ae6c87d6f7a3560fbe937247fe5c765d1a6`
+- Report integrity hash (SHA-256): `7675d57be00f879eceb0410cf23872737fb04abeb13e57936f0389ca3eb308cf`

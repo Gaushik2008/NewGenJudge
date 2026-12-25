@@ -1,0 +1,91 @@
+{
+ "scenario": "replay-maula-bux-1969",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "mock",
+ "model": "mock-extractive-v1",
+ "tokens_used": 77466,
+ "wall_seconds": 1.9,
+ "labels": [
+  "MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything.",
+  "HISTORICAL REPLAY: a simulation on a packet written from a reported judgment. Law is frozen before 1969-08-19 and the target judgment is hidden."
+ ],
+ "rejected_references": [],
+ "findings": {
+  "I1": "both_partially_supported",
+  "I2": "both_partially_supported",
+  "I3": "both_partially_supported"
+ },
+ "arguments_stored": 32,
+ "rounds": 2,
+ "debate_ended": {
+  "after_round": 2,
+  "reason": "round limit of 2 reached"
+ },
+ "review": "maintained",
+ "label_swap_inconsistent": [],
+ "usage_by_agent": {
+  "Investigator": {
+   "calls": 1,
+   "tokens": 962,
+   "seconds": 0.0
+  },
+  "AdvocateA": {
+   "calls": 7,
+   "tokens": 27457,
+   "seconds": 0.0
+  },
+  "AdvocateB": {
+   "calls": 7,
+   "tokens": 27589,
+   "seconds": 0.0
+  },
+  "CrossExaminer": {
+   "calls": 1,
+   "tokens": 1591,
+   "seconds": 0.0
+  },
+  "NeutralJudge": {
+   "calls": 1,
+   "tokens": 5437,
+   "seconds": 0.0
+  },
+  "StressTester": {
+   "calls": 1,
+   "tokens": 3597,
+   "seconds": 0.0
+  },
+  "NeutralJudge (label-swap test)": {
+   "calls": 1,
+   "tokens": 5437,
+   "seconds": 0.0
+  },
+  "ReviewJudge": {
+   "calls": 1,
+   "tokens": 5396,
+   "seconds": 0.0
+  }
+ },
+ "report_sha256": "aa8aef32e4b76ac5d49fbbe05eee7f1039bcb20c09de28084ef7c2dbad42cec5",
+ "replay": [
+  {
+   "id": "I1",
+   "court_favoured": "A",
+   "our_state": "both_partially_supported",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I2",
+   "court_favoured": "A",
+   "our_state": "both_partially_supported",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I3",
+   "court_favoured": "A",
+   "our_state": "both_partially_supported",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  }
+ ]
+}

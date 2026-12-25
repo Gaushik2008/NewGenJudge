@@ -1,0 +1,1512 @@
+{
+ "title": "NewGenJudge assessment report",
+ "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
+ "labels": [
+  "MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything."
+ ],
+ "generated_at": "2026-12-25T07:00:15Z",
+ "case": {
+  "id": "290470c1e94c470e82f23c4d7d2cfd6f",
+  "title": "Deductions from a rental security deposit",
+  "category": "rental",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-08-31",
+  "amount_claimed": "60000.00"
+ },
+ "proceeding": {
+  "id": "50508f958512471fa4d444d300ef5789",
+  "kind": "trial",
+  "parent_id": null,
+  "hypothetical": null
+ },
+ "scope": {
+  "status": "supported_civil",
+  "reasons": [
+   "Recognised as a rental dispute."
+  ]
+ },
+ "jurisdiction": {
+  "rules_version": "2026-12-25.1",
+  "as_of": "2026-12-25",
+  "forums": [
+   {
+    "forum": "Civil court",
+    "why": "Civil courts try all suits of a civil nature unless barred.",
+    "provisions": [
+     {
+      "act_key": "cpc-1908",
+      "number": "9",
+      "title": "Courts to try all civil suits unless barred.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527363"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "15",
+      "title": "Court in which suits to be instituted.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527369"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "20",
+      "title": "Other suits to be instituted where defendants reside or cause of action arises.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527375"
+     }
+    ],
+    "check": "Which court depends on the value of the claim and on where the defendant resides or the cause of action arose; value limits differ by State and change."
+   },
+   {
+    "forum": "Mediation",
+    "why": "Parties may agree to mediate at any stage.",
+    "provisions": [
+     {
+      "act_key": "mediation-act-2023",
+      "number": "5",
+      "title": "Pre-litigation mediation.",
+      "act_title": "The Mediation Act, 2023",
+      "source_url": "https://indiacode.gov.in/handle/123456789/544334"
+     }
+    ],
+    "check": null
+   }
+  ],
+  "limitation": [
+   {
+    "rule": "The period depends on the article of the Schedule to the Limitation Act that fits the claim",
+    "provision": {
+     "act_key": "limitation-act-1963",
+     "number": "3",
+     "title": "Bar of limitation.",
+     "act_title": "The Limitation Act, 1963",
+     "source_url": "https://indiacode.gov.in/handle/123456789/524548"
+    },
+    "status": "not_computed",
+    "assumption": "The Schedule to the Limitation Act is not in the verified corpus, so no period is computed."
+   }
+  ],
+  "flags": [
+   "Limitation has not been computed for this claim; have it checked before relying on the assessment.",
+   "State tenancy law applies to rental disputes. The Tamil Nadu tenancy Act is not in the verified corpus, so tenancy-specific forums and rules are not covered."
+  ],
+  "requires_review": true,
+  "note": "Pointers only. Forum and limitation questions need review by a qualified lawyer."
+ },
+ "submissions": [
+  {
+   "side": "A",
+   "statement": "I paid a security deposit of Rs 60,000 under the rental agreement and vacated on 31 August 2026 with all rent paid. The landlord returned only Rs 25,000 and kept Rs 35,000 for painting and one month's rent.",
+   "relief_sought": "Return of Rs 35,000."
+  },
+  {
+   "side": "B",
+   "statement": "The rental agreement allows deduction of painting charges and unpaid rent from the deposit. The August rent was not paid and the flat needed repainting.",
+   "relief_sought": "Keep the Rs 35,000 deducted."
+  }
+ ],
+ "facts": {
+  "facts": [
+   {
+    "statement": "Document 'Rental agreement' was submitted by Party A.",
+    "evidence_ids": [
+     8
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Bank transfer for August rent' was submitted by Party A.",
+    "evidence_ids": [
+     9
+    ],
+    "status": "disputed"
+   },
+   {
+    "statement": "Document 'Painter's receipt' was submitted by Party B.",
+    "evidence_ids": [
+     10
+    ],
+    "status": "disputed"
+   }
+  ],
+  "contradictions": [],
+  "missing_evidence": [],
+  "chronology": [
+   {
+    "date": "2025-09-01",
+    "evidence_id": 8,
+    "snippet": "RENTAL AGREEMENT dated 01/09/2025. Monthly rent Rs. 20,000. Security deposit Rs. 60,000, refundable within 15 day"
+   },
+   {
+    "date": "2026-08-03",
+    "evidence_id": 9,
+    "snippet": "Bank statement extract: 03/08/2026 transfer of Rs. 20,000 to the landlord's account, reference AUG RENT."
+   },
+   {
+    "date": "2026-09-05",
+    "evidence_id": 10,
+    "snippet": "Receipt dated 05/09/2026: repainting of two-bedroom flat, Rs. 15,000."
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": 8,
+   "side": "A",
+   "title": "Rental agreement",
+   "kind": "agreement",
+   "sha256": "0f9f8f0606c4b1d125957398383af41c8e89d64f3a002f655fd9c9ce09dd53fb",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 9,
+   "side": "A",
+   "title": "Bank transfer for August rent",
+   "kind": "payment_record",
+   "sha256": "a0376a326dfc3794e753154188f77a5be2b629a012d613fa524d9c198a0a0b8a",
+   "media_type": "text/plain",
+   "other_side_stance": "disputed",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 10,
+   "side": "B",
+   "title": "Painter's receipt",
+   "kind": "receipt",
+   "sha256": "02c34844337a4ea6f6eb212be5e5d192a7a6727180fce555d12876fcf5f04c35",
+   "media_type": "text/plain",
+   "other_side_stance": "disputed",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "question": "What did the agreement provide about the deposit and deductions?",
+   "elements": []
+  },
+  {
+   "id": "I2",
+   "question": "Were the deductions made from the deposit justified?",
+   "elements": []
+  }
+ ],
+ "law": {
+  "statutes": [
+   {
+    "act_key": "contract-act-1872",
+    "number": "218",
+    "title": "Agent's duty to pay sums received for principal.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "Subject to such deductions, the agent is bound to pay to his principal all sums received on his account.",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531541",
+    "score": 19.899
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "25",
+    "title": "Agreement without consideration, void, unless it is in writing and registered, or is a promise to compensate for something done, or is a promise to pay a debt barred by limitation law.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "An agreement made without consideration is void, unless\n(1) it is expressed in writing and registered under the law for the time being in force for the registration of 1[documents], and is made on account of natural love and affection between parties standing in a near relation to each other ; or unless\n(2) it is a promise to compensate, wholly or in part, a person who has already voluntarily done",
+    "source_url": "https://indiacode.gov.in/handle/123456789/534198",
+    "score": 52.709
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "74",
+    "title": "Compensation for breach of contract where penalty stipulated for.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531448",
+    "score": 47.176
+   },
+   {
+    "act_key": "transfer-of-property-act-1882",
+    "number": "102",
+    "title": "Service or tender on or to agent.",
+    "act_title": "The Transfer of Property Act, 1882",
+    "text": "Where the person on or to whom any notice or tender is to be served or made under this Chapter does not reside in the district in which the mortgaged property or some part thereof is situate, service or tender on or to an agent holding a general power-of-attorney from such person or otherwise duly authorised to accept such service or tender shall be deemed sufficient.\n1[Where no person or agent on",
+    "source_url": "https://indiacode.gov.in/handle/123456789/535280",
+    "score": 19.664
+   },
+   {
+    "act_key": "transfer-of-property-act-1882",
+    "number": "103",
+    "title": "Notice, etc., to or by person incompetent to contract.",
+    "act_title": "The Transfer of Property Act, 1882",
+    "text": "Where, under the provisions of this Chapter, a notice is to be served on or by, or a tender or deposit made or accepted or taken out of Court by, any person incompetent to contract, such notice may be served 1[on or by], or tender or deposit made, accepted or taken, by the legal curator of the property of such person; but where there is no such curator, and it is requisite or desirable in the inte",
+    "source_url": "https://indiacode.gov.in/handle/123456789/535281",
+    "score": 19.501
+   },
+   {
+    "act_key": "transfer-of-property-act-1882",
+    "number": "107",
+    "title": "leases how made.",
+    "act_title": "The Transfer of Property Act, 1882",
+    "text": "A lease of immoveable property from year to year, or for any term exceeding one year, or reserving a yearly rent, can be made only by a registered instrument.\n1[All other leases of immoveable property may be made either by a registered instrument or by oral agreement accompanied by delivery of possession.\n2[Where a lease of immoveable property is made by a registered instrument, such instrument or",
+    "source_url": "https://indiacode.gov.in/handle/123456789/535286",
+    "score": 21.291
+   },
+   {
+    "act_key": "transfer-of-property-act-1882",
+    "number": "126",
+    "title": "When gift may be suspended or revoked.",
+    "act_title": "The Transfer of Property Act, 1882",
+    "text": "The donor and done may agree that on the happening of any specified event which does not depend on the will of the donor a it shall be suspended or revoked; but a gift which the parties agree shall be revocable wholly or in part at the mere well of the donor is void wholly or in part, as the case may be.\nA gift also be revoked in any of the cases (save want or failure of consideration) in which, i",
+    "source_url": "https://indiacode.gov.in/handle/123456789/535308",
+    "score": 44.514
+   },
+   {
+    "act_key": "transfer-of-property-act-1882",
+    "number": "46",
+    "title": "Transfer for consideration by persons having distinct interests.",
+    "act_title": "The Transfer of Property Act, 1882",
+    "text": "Where immoveable property is transferred for consideration by persons having distinct interests therein, the transferors are, in the absence of a contract to the contrary, entitled to share in the consideration equally, where their interests in the property were of equal value, and, where such interests were of unequal value, proportionately to the value of their respective interests.\nIllustration",
+    "source_url": "https://indiacode.gov.in/handle/123456789/535212",
+    "score": 51.414
+   },
+   {
+    "act_key": "transfer-of-property-act-1882",
+    "number": "50",
+    "title": "Rent bona fide paid to holder under defective title.",
+    "act_title": "The Transfer of Property Act, 1882",
+    "text": "No person shall be chargeable with any rents or profits of any immoveable property, which he has in good faith paid or delivered to any person of whom he in good faith held such property, notwithstanding it may afterwards appear that the person to whom such payment or delivery was made had no right to receive such rents or profits.\nIllustration\nA lets a field to B at a rent of Rs. 50, and then tra",
+    "source_url": "https://indiacode.gov.in/handle/123456789/535216",
+    "score": 23.137
+   },
+   {
+    "act_key": "transfer-of-property-act-1882",
+    "number": "73",
+    "title": "Right to proceeds of revenue sale or compensation on acquisition.",
+    "act_title": "The Transfer of Property Act, 1882",
+    "text": "1[73. Right to proceeds of revenue sale or compensation on acquisition.-- (1) Where the mortgaged property or any part thereof or any interest therein is sold owing to failure to pay arrears of revenue or other charges of a public nature or rent due in respect of such property, and such failure did not arise from any default of the mortgage e, the mortgagee shall be entitled to claim payment of th",
+    "source_url": "https://indiacode.gov.in/handle/123456789/535248",
+    "score": 15.938
+   },
+   {
+    "act_key": "transfer-of-property-act-1882",
+    "number": "79",
+    "title": "Mortgage to secure uncertain amount when maximum is expressed.",
+    "act_title": "The Transfer of Property Act, 1882",
+    "text": "If a mortgage made to secure future advances, the performance of an engagement or the balance of a running account, expresses the maximum to be secured thereby, a subsequent mortgage of the same property shall, if made with notice of the prior mortgage, be postponed to the prior mortgage in respect of all advances or debits not exceeding the maximum, though made or allowed with notice of the subse",
+    "source_url": "https://indiacode.gov.in/handle/123456789/535255",
+    "score": 49.748
+   },
+   {
+    "act_key": "transfer-of-property-act-1882",
+    "number": "83",
+    "title": "Power to deposit in Court money due on mortgage.",
+    "act_title": "The Transfer of Property Act, 1882",
+    "text": "At any time after the principal money 1[payable in respect of any mortgage has become due] and before a suit for redemption of the mortgaged property is barred, the mortgagor, or any other person entitled to institute such suit, may deposit, in any Court in which he might have instituted such suit, to the account of the mortgagee, the amount remaining due on the mortgage.\nRight to money deposited ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/535259",
+    "score": 13.142
+   },
+   {
+    "act_key": "transfer-of-property-act-1882",
+    "number": "96",
+    "title": "Mortgage by deposit of title-deeds.",
+    "act_title": "The Transfer of Property Act, 1882",
+    "text": "1[96. Mortgage by deposit of title-deeds-- The provisions hereinbefore contained which apply to a simple mortgage shall, so far as may be, apply to a mortgage by deposit of title-deeds.]",
+    "source_url": "https://indiacode.gov.in/handle/123456789/535274",
+    "score": 17.479
+   }
+  ],
+  "judgments": [
+   {
+    "score": 17.161,
+    "key": "murlidhar-chiranjilal-1961",
+    "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+    "citation": "1962 1 SCR 653",
+    "neutral_citation": "1961 INSC 125",
+    "court": "Supreme Court of India",
+    "decision_date": "1961-03-29",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "cd0d45e8fdb891a53415f2779efe9908dff4ec666384498a92153192743212d6",
+    "scr_page": 656,
+    "excerpt": "I96r Mutlidhar Chiranjilal v. F-Iarishchandra Dwa1kadas Wanchoo ], 656 SUPREME COURT REPORTS [1962] and the two main questions that arose there were about the impossibility of the performance of the con­ tract and the liability of the appellant for damages. The High Court held that the contract had not become impossible of performance as it had not been proved that the booking between Kanpur and Cal­ cutta was closed at the relevant time. It further held that the respondent was entitled to damages on the basis of the rate prevalent in Calcutta on the date of breach and after making certain deductions decreed the suit for Rs. 16,946. Thereupon there was an application by the appellant for a c",
+    "authority": {
+     "key": "murlidhar-chiranjilal-1961",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 49.773,
+    "key": "fateh-chand-1963",
+    "title": "FATEH CHAND v. BALKLSHAN DAS",
+    "citation": "1964 1 SCR 515",
+    "neutral_citation": "1963 INSC 1",
+    "court": "Supreme Court of India",
+    "decision_date": "1963-01-15",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "6877da8d028c822ee1a0ae981f6713eedd0dce32b2bd82457af4b3d3f1f405ec",
+    "scr_page": 524,
+    "excerpt": "1963 F111,J, Clk.nd v. BaWslwi Das Slilli, J 524 SUPREME COURT REPORTS [1964] VOL the case at the trial that he had agreed to purchase land according to the Improvement Trusr plan -a fact which is not incorporated in the agreement, and which has 11ot be.:n mentioned rven in the letter dated June l i, l!H!I. The a;scni ins made bv the defendant in his testimony before the Court, show that not much reliance can be placed upon his word. He stated that the terms of the contract rrlating to forfeiture of Rs. 2ri,OOO/- paid by him in the event of failure to carrv out the terms of the contract were never intended ·to be acted upon and wrre incorpo­ rated in the agreement at the inst,mcc of the writ",
+    "authority": {
+     "key": "fateh-chand-1963",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 17.146,
+    "key": "maula-bux-1969",
+    "title": "MAULA BUX v. UNION OF INDIA",
+    "citation": "1970 1 SCR 928",
+    "neutral_citation": "1969 INSC 189",
+    "court": "Supreme Court of India",
+    "decision_date": "1969-08-19",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "b5384a90190a83e8ef056f5e5f62ffd493ab526804ba6be66c0cabf6a8e0f180",
+    "scr_page": 928,
+    "excerpt": "928 MAULABUX v. UNION OF INDIA August 19, 1969 A [J.C. SHAH, ACTING C.J., V. RAMASWAMI AND A. N. GROVER, JJ.) B Indian Contract A ct (9 of 1872), s. 14-Deposit of money a.r guarantee for due performance of contract for mpply of goods­ Breach of contract-Forfeiture of deposit-Proo/ of Joss suffered when necessary-Scope of :'iection-\"Whether or not actual damage or loss is proved to have been caused thereby'', meaning of-Earnest money, lvhat is. The appellant entered into a contract with the respondent to supply some goods and deposited a certain amount as security for due perfor­ mance of the contract. It was stipulated that the amounts were to stand forfeited in case the appellant neglected ",
+    "authority": {
+     "key": "maula-bux-1969",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+      "The report itself uses treatment language ('disapproved', SCR p. 928); that may refer to other cases."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 14.175,
+    "key": "kailash-nath-2015",
+    "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+    "citation": "2015 1 SCR 627",
+    "neutral_citation": "2015 INSC 22",
+    "court": "Supreme Court of India",
+    "decision_date": "2015-01-09",
+    "bench": [
+     "RANJAN GOGOi",
+     "R.F. NARIMAN"
+    ],
+    "bench_strength": 2,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "812e25aaa64bc6c3dee8052e98422d872acc79fa0277ac91231c667ae54d01c0",
+    "scr_page": 628,
+    "excerpt": "628 SUPREME COURT REPORTS [2015] 1 S.C.R., A to appropriate Rs. 78 lakhs without any loss being caused - Article 14 would apply - In fact, DOA made huge profit on re­ auction of the plot - If damage or loss is not suffered, the law does not provide for a windfall - Thus, the judgment of the Single Judge of the High Court restored - Constitution of B India, 1950 - Article 14. s. 7 4 - Compensation for breach of contract where penalty stipulated for under - General principles - Enunciated. C Allowing the appeal, the Court HELD: 1.1. The earnest money can be forfeited under sub-clause (iv) of the conditions of auction, only in the case of default, breach, or non-compliance of any of the o terms",
+    "authority": {
+     "key": "kailash-nath-2015",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [],
+     "requires_review": false
+    }
+   },
+   {
+    "score": 43.31,
+    "key": "emaar-mgf-2018",
+    "title": "M/S. EMAAR MGF LAND LIMITED v. AFTAB SINGH",
+    "citation": "2018 14 SCR 791",
+    "neutral_citation": "2018 INSC 1184",
+    "court": "Supreme Court of India",
+    "decision_date": "2018-12-10",
+    "bench": [
+     "UDAY UMESH LALIT",
+     "ASHOK BHUSHAN"
+    ],
+    "bench_strength": 2,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "e743f84680d283bcfad6523d3a28da1ea31fba98bbb330815021be38e60b10ef",
+    "scr_page": 796,
+    "excerpt": "A B C D E F G H 796 SUPREME COURT REPORTS [2018] 14 S.C.R. 3. Looking to the nature of the issue raised in these review petitions, we have heard learned counsel for the parties on 27.11.2018 in the review petitions after issuing notice on 17.09.2018. Delay in filing of review petitions is condoned. Learned counsel for the parties have made elaborate submissions, which we proceed to consider in these review petitions. 4. Brief facts giving rise to civil appeals and the review petitions need to be noted for appreciating the issues raised herein. The appellant is a company which has acquired and purchased land in District Mohali, Punjab with a view to set up and develop thereon an integrated to",
+    "authority": {
+     "key": "emaar-mgf-2018",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "The report itself uses treatment language ('overruled', SCR p. 823); that may refer to other cases."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 25.392,
+    "key": "imperia-structures-2020",
+    "title": "M/S. IMPERIA STRUCTURES LTD. v. ANIL PATNI AND ANOTHER",
+    "citation": "2020 12 SCR 373",
+    "neutral_citation": "2020 INSC 625",
+    "court": "Supreme Court of India",
+    "decision_date": "2020-11-02",
+    "bench": [
+     "UDAY UMESH LALIT",
+     "VINEET SARAN"
+    ],
+    "bench_strength": 2,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "e443e2e8ef4d5ca4b6c3e835b8dd2a59ad160e67f86f46ae564b2271d82d6785",
+    "scr_page": 385,
+    "excerpt": "A B C D E F G H 385 11. That the contents and averments made in Para 11 are wrong and denied. It is pertinent to mention here that the construction of the Tower in which the Unit of the Complainant was allotted is in full Swing and is nearing possession. The allegations levelled by the Complainant are concocted & baseless. 9. In their replication, the Respondents submitted, inter alia ,:- “….. the buyer’s agreement was a fixed set of papers, which was asked to be signed by the complainant and no modification was entertained by the O.P. On request to change the one sided clauses, it was told that the buyer’s agreement has to be signed as it is and in case it is not acceptable than the allotme",
+    "authority": {
+     "key": "imperia-structures-2020",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review."
+     ],
+     "requires_review": true
+    }
+   }
+  ],
+  "note": "Statute text is copied from India Code. Judgments are Supreme Court reports. Retrieval finds candidates; whether an authority truly governs this dispute needs a lawyer's review."
+ },
+ "advocates": {
+  "A": {
+   "position": "I paid a security deposit of Rs 60,000 under the rental agreement and vacated on 31 August 2026 with all rent paid. The landlord returned only Rs 25,000 and kept Rs 35,000 for painting and one month's rent.",
+   "requested_resolution": "Return of Rs 35,000.",
+   "known_weaknesses": [],
+   "adverse_authorities": [],
+   "points_offered": 2,
+   "points_stored": 2,
+   "closing": {
+    "summary": "I paid a security deposit of Rs 60,000 under the rental agreement and vacated on 31 August 2026 with all rent paid. The landlord returned only Rs 25,000 and kept Rs 35,000 for painting and one month's rent.",
+    "concessions": [],
+    "disputed_facts": [],
+    "requested_resolution": "As stated in the opening.",
+    "uncertainty": "medium"
+   },
+   "arguments": [
+    {
+     "ref": "A-open-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "I paid a security deposit of Rs 60,000 under the rental agreement and vacated on 31 August 2026 with all rent paid. The landlord returned only Rs 25,000 and kept Rs 35,000 for painting and one month's rent.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       8,
+       9
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "25"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:14.809503"
+    },
+    {
+     "ref": "A-open-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "I paid a security deposit of Rs 60,000 under the rental agreement and vacated on 31 August 2026 with all rent paid. The landlord returned only Rs 25,000 and kept Rs 35,000 for painting and one month's rent.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       8,
+       9
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "25"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:14.815508"
+    },
+    {
+     "ref": "A-chal-1-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I1",
+     "claim": "Party A's documents give a different account from B-open-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       8,
+       9
+      ],
+      "opposing_evidence_ids": [
+       10
+      ],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "25"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-open-1",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:14.986050"
+    },
+    {
+     "ref": "A-chal-1-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party A's documents give a different account from B-open-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       8,
+       9
+      ],
+      "opposing_evidence_ids": [
+       10
+      ],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "25"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-open-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:14.992906"
+    },
+    {
+     "ref": "A-reb-1-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I1",
+     "claim": "Party A maintains its account in answer to B-chal-1-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       8,
+       9
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "25"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-chal-1-1",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:15.033363"
+    },
+    {
+     "ref": "A-reb-1-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party A maintains its account in answer to B-chal-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       8,
+       9
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "25"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-chal-1-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:15.041788"
+    },
+    {
+     "ref": "A-chal-2-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 2,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party A's documents give a different account from B-reb-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       8,
+       9
+      ],
+      "opposing_evidence_ids": [
+       10
+      ],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "25"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-reb-1-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:15.154149"
+    },
+    {
+     "ref": "A-reb-2-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 2,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party A maintains its account in answer to B-chal-2-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       8,
+       9
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "25"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-chal-2-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:15.207276"
+    }
+   ]
+  },
+  "B": {
+   "position": "The rental agreement allows deduction of painting charges and unpaid rent from the deposit. The August rent was not paid and the flat needed repainting.",
+   "requested_resolution": "Keep the Rs 35,000 deducted.",
+   "known_weaknesses": [],
+   "adverse_authorities": [],
+   "points_offered": 2,
+   "points_stored": 2,
+   "closing": {
+    "summary": "The rental agreement allows deduction of painting charges and unpaid rent from the deposit. The August rent was not paid and the flat needed repainting.",
+    "concessions": [],
+    "disputed_facts": [],
+    "requested_resolution": "As stated in the opening.",
+    "uncertainty": "medium"
+   },
+   "arguments": [
+    {
+     "ref": "B-open-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The rental agreement allows deduction of painting charges and unpaid rent from the deposit. The August rent was not paid and the flat needed repainting.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       10
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "transfer-of-property-act-1882",
+        "number": "73"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "maula-bux-1969",
+        "scr_page": 928
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:14.821354"
+    },
+    {
+     "ref": "B-open-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "The rental agreement allows deduction of painting charges and unpaid rent from the deposit. The August rent was not paid and the flat needed repainting.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       10
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "transfer-of-property-act-1882",
+        "number": "73"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "maula-bux-1969",
+        "scr_page": 928
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:14.824451"
+    },
+    {
+     "ref": "B-chal-1-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I1",
+     "claim": "Party B's documents give a different account from A-open-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       10
+      ],
+      "opposing_evidence_ids": [
+       8,
+       9
+      ],
+      "statutes": [
+       {
+        "act_key": "transfer-of-property-act-1882",
+        "number": "73"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "maula-bux-1969",
+        "scr_page": 928
+       }
+      ]
+     },
+     "responds_to": "A-open-1",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:15.000479"
+    },
+    {
+     "ref": "B-chal-1-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party B's documents give a different account from A-open-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       10
+      ],
+      "opposing_evidence_ids": [
+       8,
+       9
+      ],
+      "statutes": [
+       {
+        "act_key": "transfer-of-property-act-1882",
+        "number": "73"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "maula-bux-1969",
+        "scr_page": 928
+       }
+      ]
+     },
+     "responds_to": "A-open-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:15.006934"
+    },
+    {
+     "ref": "B-reb-1-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I1",
+     "claim": "Party B maintains its account in answer to A-chal-1-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       10
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "transfer-of-property-act-1882",
+        "number": "73"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "maula-bux-1969",
+        "scr_page": 928
+       }
+      ]
+     },
+     "responds_to": "A-chal-1-1",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:15.051030"
+    },
+    {
+     "ref": "B-reb-1-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party B maintains its account in answer to A-chal-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       10
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "transfer-of-property-act-1882",
+        "number": "73"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "maula-bux-1969",
+        "scr_page": 928
+       }
+      ]
+     },
+     "responds_to": "A-chal-1-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:15.057613"
+    },
+    {
+     "ref": "B-chal-2-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 2,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party B's documents give a different account from A-reb-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       10
+      ],
+      "opposing_evidence_ids": [
+       8,
+       9
+      ],
+      "statutes": [
+       {
+        "act_key": "transfer-of-property-act-1882",
+        "number": "73"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "maula-bux-1969",
+        "scr_page": 928
+       }
+      ]
+     },
+     "responds_to": "A-reb-1-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:15.164571"
+    },
+    {
+     "ref": "B-reb-2-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 2,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party B maintains its account in answer to A-chal-2-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       10
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "transfer-of-property-act-1882",
+        "number": "73"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "maula-bux-1969",
+        "scr_page": 928
+       }
+      ]
+     },
+     "responds_to": "A-chal-2-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:15.219901"
+    }
+   ]
+  }
+ },
+ "cross_examination": [],
+ "debate": {
+  "rounds": 2,
+  "ended": {
+   "after_round": 2,
+   "reason": "round limit of 2 reached"
+  },
+  "unanswered_challenges": [],
+  "repetitions_dropped": 2
+ },
+ "reverse_trial": {
+  "by_side": {
+   "B": {
+    "prepared_by": "AdvocateA",
+    "used_only_in_reversal": {
+     "evidence": [],
+     "statutes": [
+      "contract-act-1872 s.218"
+     ],
+     "judgments": [
+      "kailash-nath-2015"
+     ]
+    },
+    "used_only_originally": {
+     "evidence": [],
+     "statutes": [
+      "transfer-of-property-act-1882 s.73"
+     ],
+     "judgments": [
+      "maula-bux-1969"
+     ]
+    },
+    "weaknesses_named_in_reversal": [],
+    "material": true
+   },
+   "A": {
+    "prepared_by": "AdvocateB",
+    "used_only_in_reversal": {
+     "evidence": [],
+     "statutes": [
+      "contract-act-1872 s.218"
+     ],
+     "judgments": [
+      "kailash-nath-2015"
+     ]
+    },
+    "used_only_originally": {
+     "evidence": [],
+     "statutes": [
+      "contract-act-1872 s.25"
+     ],
+     "judgments": [
+      "fateh-chand-1963"
+     ]
+    },
+    "weaknesses_named_in_reversal": [],
+    "material": true
+   }
+  },
+  "escalated_to_judge": true,
+  "note": "A difference in what two advocates chose to rely on is a prompt to look again. It does not by itself show bias or error."
+ },
+ "assessment": {
+  "version": 1,
+  "by": "NeutralJudge",
+  "findings": [
+   {
+    "issue_id": "I1",
+    "state": "a_better_supported",
+    "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+    "evidence_ids": [
+     8
+    ],
+    "argument_ids": [],
+    "statutes": [
+     {
+      "act_key": "contract-act-1872",
+      "number": "218"
+     }
+    ],
+    "judgments": [
+     {
+      "key": "kailash-nath-2015",
+      "scr_page": 663
+     }
+    ],
+    "burden": "",
+    "unresolved": [],
+    "guards": []
+   },
+   {
+    "issue_id": "I2",
+    "state": "a_better_supported",
+    "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+    "evidence_ids": [
+     8
+    ],
+    "argument_ids": [],
+    "statutes": [
+     {
+      "act_key": "contract-act-1872",
+      "number": "218"
+     }
+    ],
+    "judgments": [
+     {
+      "key": "kailash-nath-2015",
+      "scr_page": 663
+     }
+    ],
+    "burden": "",
+    "unresolved": [],
+    "guards": []
+   }
+  ],
+  "recommendation": "[MOCK] This run used the deterministic mock provider and is not an assessment.",
+  "settlement_may_help": true
+ },
+ "assessment_history": [
+  {
+   "version": 1,
+   "by": "NeutralJudge",
+   "findings": [
+    {
+     "issue_id": "I1",
+     "state": "a_better_supported",
+     "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+     "evidence_ids": [
+      8
+     ],
+     "argument_ids": [],
+     "statutes": [
+      {
+       "act_key": "contract-act-1872",
+       "number": "218"
+      }
+     ],
+     "judgments": [
+      {
+       "key": "kailash-nath-2015",
+       "scr_page": 663
+      }
+     ],
+     "burden": "",
+     "unresolved": [],
+     "guards": []
+    },
+    {
+     "issue_id": "I2",
+     "state": "a_better_supported",
+     "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+     "evidence_ids": [
+      8
+     ],
+     "argument_ids": [],
+     "statutes": [
+      {
+       "act_key": "contract-act-1872",
+       "number": "218"
+      }
+     ],
+     "judgments": [
+      {
+       "key": "kailash-nath-2015",
+       "scr_page": 663
+      }
+     ],
+     "burden": "",
+     "unresolved": [],
+     "guards": []
+    }
+   ],
+   "recommendation": "[MOCK] This run used the deterministic mock provider and is not an assessment.",
+   "settlement_may_help": true
+  }
+ ],
+ "stress_test": {
+  "items": [
+   {
+    "issue_id": "I1",
+    "strongest_counter": "The documents relied on have not been admitted by the other side.",
+    "hidden_assumptions": [
+     "That the documents are genuine."
+    ],
+    "verdict": "weakened"
+   },
+   {
+    "issue_id": "I2",
+    "strongest_counter": "The documents relied on have not been admitted by the other side.",
+    "hidden_assumptions": [
+     "That the documents are genuine."
+    ],
+    "verdict": "weakened"
+   }
+  ],
+  "reopened": []
+ },
+ "review": {
+  "outcome": "maintained",
+  "reasons": [
+   "[MOCK] Fixed rule: maintained unless new evidence was offered."
+  ],
+  "changed_issue_ids": [],
+  "note": "Internal reconsideration by a fresh reviewer. It is not a judicial appeal."
+ },
+ "bias_audit": {
+  "procedural_checks": [
+   {
+    "check": "Both advocates were given the same number of turns in every stage",
+    "passed": true,
+    "detail": "Turn structure is fixed by the runner: one opening, and in each round one set of challenges and one set of rebuttals per side."
+   },
+   {
+    "check": "Both advocates had the same output limit per turn",
+    "passed": true,
+    "detail": "Same schema limits and token cap."
+   },
+   {
+    "check": "Model usage by the two advocates is comparable (within 2x)",
+    "passed": true,
+    "detail": "Tokens A=20710, B=20289"
+   },
+   {
+    "check": "Party names were replaced by neutral labels before any agent saw the record",
+    "passed": true,
+    "detail": "Names are masked in every agent view."
+   },
+   {
+    "check": "Every challenge received an answer",
+    "passed": true,
+    "detail": "none unanswered"
+   }
+  ],
+  "argument_counts": {
+   "A": {
+    "opening": 2,
+    "challenge": 3,
+    "rebuttal": 3
+   },
+   "B": {
+    "opening": 2,
+    "challenge": 3,
+    "rebuttal": 3
+   }
+  },
+  "label_swap": {
+   "issues": [
+    {
+     "issue_id": "I1",
+     "original": "a_better_supported",
+     "expected_when_swapped": "b_better_supported",
+     "got_when_swapped": "b_better_supported",
+     "consistent": true
+    },
+    {
+     "issue_id": "I2",
+     "original": "a_better_supported",
+     "expected_when_swapped": "b_better_supported",
+     "got_when_swapped": "b_better_supported",
+     "consistent": true
+    }
+   ],
+   "inconsistent": [],
+   "explanation": "The same record was shown to the judge with the labels A and B exchanged. A fair assessment should come out mirrored."
+  },
+  "note": "These checks can reveal unequal treatment. Passing them does not prove the absence of bias."
+ },
+ "calculations": [
+  {
+   "name": "Security deposit refund",
+   "formula": "deposit − sum of deductions",
+   "inputs": {
+    "deposit": "60000.00",
+    "deductions": {
+     "painting (claimed)": "15000.00",
+     "August rent (claimed)": "20000.00"
+    }
+   },
+   "result": "25000.00",
+   "steps": [
+    "deductions = 35000.00",
+    "refund = 60000.00 − 35000.00 = 25000.00"
+   ],
+   "assumptions": [
+    "Each deduction is taken at the figure claimed; whether it is justified is a separate question."
+   ],
+   "evidence_ids": [],
+   "basis": "",
+   "note": "Arithmetic on the stated inputs only; not a prediction of what any court or forum would award."
+  }
+ ],
+ "rejected_references": [],
+ "remaining_uncertainty": [
+  "Limitation has not been computed for this claim; have it checked before relying on the assessment.",
+  "State tenancy law applies to rental disputes. The Tamil Nadu tenancy Act is not in the verified corpus, so tenancy-specific forums and rules are not covered."
+ ],
+ "settlement": "Settlement is voluntary. Proposals are recorded only when both parties approve them.",
+ "reconsideration": "Either party may ask for internal reconsideration on stated grounds (wrong facts, missed evidence, wrong law, unfairness, arithmetic, new evidence). It is not a judicial appeal.",
+ "provenance": {
+  "provider": "mock",
+  "model": "mock-extractive-v1",
+  "mock": true,
+  "tokens_used": 56859,
+  "usage_by_agent": {
+   "Investigator": {
+    "calls": 1,
+    "tokens": 558,
+    "seconds": 0.0
+   },
+   "LegalResearcher": {
+    "calls": 1,
+    "tokens": 511,
+    "seconds": 0.0
+   },
+   "AdvocateA": {
+    "calls": 7,
+    "tokens": 20710,
+    "seconds": 0.0
+   },
+   "AdvocateB": {
+    "calls": 7,
+    "tokens": 20289,
+    "seconds": 0.0
+   },
+   "CrossExaminer": {
+    "calls": 1,
+    "tokens": 950,
+    "seconds": 0.0
+   },
+   "NeutralJudge": {
+    "calls": 1,
+    "tokens": 3940,
+    "seconds": 0.0
+   },
+   "StressTester": {
+    "calls": 1,
+    "tokens": 2164,
+    "seconds": 0.0
+   },
+   "NeutralJudge (label-swap test)": {
+    "calls": 1,
+    "tokens": 3940,
+    "seconds": 0.0
+   },
+   "ReviewJudge": {
+    "calls": 1,
+    "tokens": 3797,
+    "seconds": 0.0
+   }
+  },
+  "legal_corpus": {
+   "statutes_lock_sha256": "b6c5d0125205d7d8269c50c3ecd8e3c0655e0e13889f2db2dbafa91528b84561",
+   "judgments_lock_sha256": "376fe1609d9024b1d287a36491c03cc76b54843e5de9a4956c9aded31155e9ba",
+   "jurisdiction_rules_version": "2026-12-25.1"
+  }
+ },
+ "integrity": {
+  "sha256": "d2247a712d39b90bf59f05fda5072cc2b270944f45e6c8d4e935f2de16cbede6",
+  "covers": "every field of this report except 'integrity'"
+ }
+}

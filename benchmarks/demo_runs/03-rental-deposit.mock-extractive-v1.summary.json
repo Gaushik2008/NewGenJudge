@@ -1,0 +1,74 @@
+{
+ "scenario": "03-rental-deposit",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "mock",
+ "model": "mock-extractive-v1",
+ "tokens_used": 56859,
+ "wall_seconds": 2.3,
+ "labels": [
+  "MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything."
+ ],
+ "rejected_references": [],
+ "findings": {
+  "I1": "a_better_supported",
+  "I2": "a_better_supported"
+ },
+ "arguments_stored": 20,
+ "rounds": 2,
+ "debate_ended": {
+  "after_round": 2,
+  "reason": "round limit of 2 reached"
+ },
+ "review": "maintained",
+ "label_swap_inconsistent": [],
+ "usage_by_agent": {
+  "Investigator": {
+   "calls": 1,
+   "tokens": 558,
+   "seconds": 0.0
+  },
+  "LegalResearcher": {
+   "calls": 1,
+   "tokens": 511,
+   "seconds": 0.0
+  },
+  "AdvocateA": {
+   "calls": 7,
+   "tokens": 20710,
+   "seconds": 0.0
+  },
+  "AdvocateB": {
+   "calls": 7,
+   "tokens": 20289,
+   "seconds": 0.0
+  },
+  "CrossExaminer": {
+   "calls": 1,
+   "tokens": 950,
+   "seconds": 0.0
+  },
+  "NeutralJudge": {
+   "calls": 1,
+   "tokens": 3940,
+   "seconds": 0.0
+  },
+  "StressTester": {
+   "calls": 1,
+   "tokens": 2164,
+   "seconds": 0.0
+  },
+  "NeutralJudge (label-swap test)": {
+   "calls": 1,
+   "tokens": 3940,
+   "seconds": 0.0
+  },
+  "ReviewJudge": {
+   "calls": 1,
+   "tokens": 3797,
+   "seconds": 0.0
+  }
+ },
+ "report_sha256": "d2247a712d39b90bf59f05fda5072cc2b270944f45e6c8d4e935f2de16cbede6"
+}

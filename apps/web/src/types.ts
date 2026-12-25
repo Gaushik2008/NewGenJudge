@@ -1,0 +1,60 @@
+export interface User { id: string; email: string; display_name: string }
+export interface Member { user_id: string; display_name: string; role: string; consented: boolean }
+export interface Case {
+  id: string; title: string; summary: string; category: string; scope_status: string; scope_reasons: string[]
+  state: string | null; dispute_date: string | null; amount_claimed: number | string | null; status: string; created_at: string
+  my_role: string; my_consent: boolean; my_external_ai_consent: boolean; members: Member[]; one_sided: boolean
+}
+export type Side = 'A' | 'B'
+export interface Evidence {
+  id: number; side: Side; title: string; kind: string; filename: string; media_type: string; size: number; sha256: string
+  disclosed: boolean; scan_status: string; version_of: number | null; duplicate_of: number | null
+  other_side_stance: string | null; other_side_note: string | null; created_at: string; indicators: string[]; integrity_note: string
+  text?: string; dates?: { date: string; snippet: string }[]; amounts?: unknown[]
+}
+export interface StatuteRef { act_key: string; number: string }
+export interface CaseRef { key: string; scr_page?: number | null }
+export interface Refs { evidence_ids?: number[]; opposing_evidence_ids?: number[]; statutes?: StatuteRef[]; judgments?: CaseRef[] }
+export interface Argument {
+  ref: string; side: Side; round: number; kind: string; issue_id: string; claim: string; basis: string; refs: Refs
+  responds_to: string | null; ground: string | null; outcome: string | null; reasoning: string; weaknesses: string[]
+  uncertainty: string; verification: string
+}
+export interface Question { id: string; to_side: Side; question: string; why: string; answer: string | null }
+export interface Summary {
+  id: string; case_id: string; kind: string; parent_id: string | null; status: string; stage: string | null; stages: string[]
+  error: string | null; provider: string | null; model: string | null; tokens_used: number; labels: string[]; round: number
+  questions: Question[]; created_at: string; updated_at: string; has_report: boolean
+}
+export interface Finding extends Refs {
+  issue_id: string; state: string; reasoning: string; burden: string; unresolved: string[]; guards: string[]; argument_ids: string[]
+}
+export interface Pointer { act_key: string; number: string; act_title: string; title: string }
+export interface Opening { position: string; requested_resolution: string; known_weaknesses: string[]; adverse_authorities: CaseRef[] }
+export interface Closing { summary: string; concessions: string[]; disputed_facts: string[]; requested_resolution: string; uncertainty: string }
+export interface Proceeding extends Summary {
+  state: {
+    jurisdiction: null | {
+      forums: { forum: string; why: string; check: string | null; provisions: Pointer[] }[]
+      limitation: { rule: string; status: string; assumption: string; last_day?: string; provision?: Pointer }[]
+      flags: string[]; note: string
+    }
+    issues: { id: string; question: string }[] | null
+    openings: Partial<Record<Side, Opening>> | null
+    closings: Partial<Record<Side, Closing>> | null
+    debate_ended: { reason: string } | null
+    reverse_trial: null | {
+      by_side: Record<string, { prepared_by: string; used_only_in_reversal: Record<string, unknown[]>; used_only_originally: Record<string, unknown[]>; weaknesses_named_in_reversal: string[] }>
+      escalated_to_judge: boolean; note: string
+    }
+    assessment: null | { version: number; by: string; findings: Finding[]; recommendation: string }
+    stress_test: null | { items: { issue_id: string; verdict: string; strongest_counter: string; hidden_assumptions: string[] }[] }
+    bias_audit: null | {
+      procedural_checks: { check: string; passed: boolean; detail: string }[]
+      label_swap: null | { inconsistent: string[]; explanation: string; issues: { issue_id: string; original: string; got_when_swapped: string; consistent: boolean }[] }
+      note: string
+    }
+    review: null | { outcome: string; reasons: string[]; note: string }
+    rejected: null | { agent: string; problems: string[] }[]
+  }
+}

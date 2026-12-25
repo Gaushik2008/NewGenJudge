@@ -371,3 +371,28 @@ def test_provider_retries_then_gives_up(fail_times, expected, monkeypatch):
     else:
         with pytest.raises(LLMError):
             llm.complete(agent="x", system="s", user="u", schema=Issues)
+
+
+def test_failed_stress_test_reopens_the_assessment(client, ready_case, session, new_proceeding):
+    case_id, *_ = ready_case
+    seen = {"judge_calls": 0}
+
+    def harsh(agent, schema, ctx):
+        out = default_script(agent, schema, ctx)
+        if schema.__name__ == "StressTest":
+            out["items"][0]["verdict"] = "fails"
+        if schema.__name__ == "Assessment" and agent == "NeutralJudge":
+            seen["judge_calls"] += 1
+            if seen["judge_calls"] == 2:  # the re-opened assessment after the stress test
+                out["findings"][0]["state"] = "both_partially_supported"
+        return out
+
+    p = advance(session, new_proceeding(case_id, label_swap_test=False), MockProvider(harsh))
+    assert p.status == "completed" and seen["judge_calls"] == 2
+    first_issue = p.state["stress_test"]["reopened"][0]
+    history = p.state["assessment_history"]
+    assert [h["version"] for h in history][:2] == [1, 2] and "after stress test" in history[1]["by"]
+    before = next(f for f in history[0]["findings"] if f["issue_id"] == first_issue)
+    after = next(f for f in history[1]["findings"] if f["issue_id"] == first_issue)
+    assert (before["state"], after["state"]) == ("a_better_supported", "both_partially_supported")
+    assert p.state["report"]["assessment"]["version"] >= 2 and len(p.state["report"]["assessment_history"]) >= 2

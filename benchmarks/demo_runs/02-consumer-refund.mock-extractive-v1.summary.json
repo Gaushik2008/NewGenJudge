@@ -1,0 +1,74 @@
+{
+ "scenario": "02-consumer-refund",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "mock",
+ "model": "mock-extractive-v1",
+ "tokens_used": 55519,
+ "wall_seconds": 1.9,
+ "labels": [
+  "MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything."
+ ],
+ "rejected_references": [],
+ "findings": {
+  "I1": "both_partially_supported",
+  "I2": "both_partially_supported"
+ },
+ "arguments_stored": 20,
+ "rounds": 2,
+ "debate_ended": {
+  "after_round": 2,
+  "reason": "round limit of 2 reached"
+ },
+ "review": "maintained",
+ "label_swap_inconsistent": [],
+ "usage_by_agent": {
+  "Investigator": {
+   "calls": 1,
+   "tokens": 552,
+   "seconds": 0.0
+  },
+  "LegalResearcher": {
+   "calls": 1,
+   "tokens": 507,
+   "seconds": 0.0
+  },
+  "AdvocateA": {
+   "calls": 7,
+   "tokens": 19849,
+   "seconds": 0.0
+  },
+  "AdvocateB": {
+   "calls": 7,
+   "tokens": 19919,
+   "seconds": 0.0
+  },
+  "CrossExaminer": {
+   "calls": 1,
+   "tokens": 892,
+   "seconds": 0.0
+  },
+  "NeutralJudge": {
+   "calls": 1,
+   "tokens": 3907,
+   "seconds": 0.0
+  },
+  "StressTester": {
+   "calls": 1,
+   "tokens": 2158,
+   "seconds": 0.0
+  },
+  "NeutralJudge (label-swap test)": {
+   "calls": 1,
+   "tokens": 3907,
+   "seconds": 0.0
+  },
+  "ReviewJudge": {
+   "calls": 1,
+   "tokens": 3828,
+   "seconds": 0.0
+  }
+ },
+ "report_sha256": "e119a0364646d1a7f12637e5e235b9578f829df9397badf2dcb08a519e9467ea"
+}

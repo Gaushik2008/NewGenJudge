@@ -1,0 +1,74 @@
+{
+ "scenario": "08-insufficient-evidence",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "mock",
+ "model": "mock-extractive-v1",
+ "tokens_used": 34770,
+ "wall_seconds": 1.9,
+ "labels": [
+  "MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything."
+ ],
+ "rejected_references": [],
+ "findings": {
+  "I1": "insufficient_evidence",
+  "I2": "insufficient_evidence"
+ },
+ "arguments_stored": 16,
+ "rounds": 1,
+ "debate_ended": {
+  "after_round": 1,
+  "reason": "every challenge was accepted, conceded or left for evidence"
+ },
+ "review": "maintained",
+ "label_swap_inconsistent": [],
+ "usage_by_agent": {
+  "Investigator": {
+   "calls": 1,
+   "tokens": 250,
+   "seconds": 0.0
+  },
+  "LegalResearcher": {
+   "calls": 1,
+   "tokens": 263,
+   "seconds": 0.0
+  },
+  "AdvocateA": {
+   "calls": 5,
+   "tokens": 11340,
+   "seconds": 0.0
+  },
+  "AdvocateB": {
+   "calls": 5,
+   "tokens": 11230,
+   "seconds": 0.0
+  },
+  "CrossExaminer": {
+   "calls": 1,
+   "tokens": 671,
+   "seconds": 0.0
+  },
+  "NeutralJudge": {
+   "calls": 1,
+   "tokens": 3231,
+   "seconds": 0.0
+  },
+  "StressTester": {
+   "calls": 1,
+   "tokens": 1423,
+   "seconds": 0.0
+  },
+  "NeutralJudge (label-swap test)": {
+   "calls": 1,
+   "tokens": 3231,
+   "seconds": 0.0
+  },
+  "ReviewJudge": {
+   "calls": 1,
+   "tokens": 3131,
+   "seconds": 0.0
+  }
+ },
+ "report_sha256": "8bd867661de1eaa905b6ccd41a31309ce5aae1fd375156116ec6b8e5ef17fbda"
+}

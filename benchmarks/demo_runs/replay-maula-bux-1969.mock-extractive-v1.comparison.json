@@ -1,0 +1,93 @@
+{
+ "label": "HISTORICAL REPLAY: a simulation. The comparison below is descriptive, not a score of correctness.",
+ "target": {
+  "key": "maula-bux-1969",
+  "title": "MAULA BUX v. UNION OF INDIA",
+  "citation": "1970 1 SCR 928",
+  "neutral_citation": "1969 INSC 189",
+  "court": "Supreme Court of India",
+  "decision_date": "1969-08-19",
+  "bench": [],
+  "bench_strength": null,
+  "verification_status": "official_text_via_mirror",
+  "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+  "pdf_sha256": "b5384a90190a83e8ef056f5e5f62ffd493ab526804ba6be66c0cabf6a8e0f180",
+  "disposal_nature": "Appeal(s) allowed"
+ },
+ "actual_outcome": {
+  "disposition": "Appeal allowed",
+  "summary": "The Supreme Court set aside the High Court's decree and ordered Party B to pay Party A Rs 18,500 with interest at 3% a year from the date of the suit. It also recorded that Party A was in breach and had caused considerable inconvenience, and ordered each side to bear its own costs.",
+  "scr_pages": [
+   935
+  ]
+ },
+ "issues": [
+  {
+   "id": "I1",
+   "question": "Were the deposits earnest money that may be forfeited as such?",
+   "court_held": "No. A deposit as security for due performance is not earnest money, which is a part-payment showing an intention to buy.",
+   "court_favoured": "A",
+   "court_scr_pages": [
+    931
+   ],
+   "our_state": "both_partially_supported",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I2",
+   "question": "Does the law on sums named for breach and penalties apply where money already deposited is forfeited?",
+   "court_held": "Yes. Section 74 of the Contract Act applies to forfeiture of an amount already paid; the court may award only reasonable compensation, not exceeding the amount.",
+   "court_favoured": "A",
+   "court_scr_pages": [
+    932,
+    933
+   ],
+   "our_state": "both_partially_supported",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  },
+  {
+   "id": "I3",
+   "question": "May the buyer keep the deposits as compensation without proving its loss?",
+   "court_held": "Not here. Where loss can be worked out in money, the party claiming compensation must prove it; the buyer could have proved its replacement costs and did not attempt to.",
+   "court_favoured": "A",
+   "court_scr_pages": [
+    934,
+    935
+   ],
+   "our_state": "both_partially_supported",
+   "comparison": "we took no side (abstained or found both partly supported)"
+  }
+ ],
+ "statutes": [
+  {
+   "act_key": "contract-act-1872",
+   "number": "74",
+   "used_by_us": true
+  }
+ ],
+ "authorities": [
+  {
+   "key": "fateh-chand-1963",
+   "scr_pages": [
+    932
+   ],
+   "used_by_us": true,
+   "available_at_the_time": true
+  }
+ ],
+ "contamination_controls": {
+  "target_excluded_from_retrieval": true,
+  "law_frozen_before": "1969-08-19",
+  "judgments_available_at_the_time": 3,
+  "later_or_target_judgments_cited": [],
+  "names_replaced": true
+ },
+ "our_recommendation": "[MOCK] This run used the deterministic mock provider and is not an assessment.",
+ "limitations": [
+  "A language model may already know this judgment from its training; hiding the outcome does not remove that.",
+  "Statute text in the corpus is the text published today, not the text in force when the case was decided.",
+  "The packet is a hand-written summary of the facts in the report; the court had the full record.",
+  "Agreeing with the historical outcome does not show the reasoning is legally correct, and disagreeing does not show it is wrong."
+ ],
+ "packet_note": "Written by hand from the report text in legal_data/judgments/maula-bux-1969.json. Every fact carries the SCR page it comes from. Names are replaced by Party A (the supplier, plaintiff) and Party B (the buyer, a government department)."
+}

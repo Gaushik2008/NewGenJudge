@@ -52,6 +52,7 @@ def case_view(case: Case, me: CaseMember) -> dict:
         "scope_status": case.scope_status, "scope_reasons": case.scope_reasons, "state": case.state,
         "dispute_date": case.dispute_date, "amount_claimed": case.amount_claimed, "status": case.status,
         "created_at": case.created_at, "my_role": me.role, "my_consent": me.consent_at is not None,
+        "my_external_ai_consent": me.external_ai_consent,
         "members": [{"user_id": m.user_id, "display_name": m.user.display_name, "role": m.role,
                      "consented": m.consent_at is not None} for m in case.members if m.revoked_at is None],
         "one_sided": not any(m.role == "party_b" and m.revoked_at is None for m in case.members),

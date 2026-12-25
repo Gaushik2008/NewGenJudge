@@ -31,3 +31,19 @@ jobs:
         run: |
           if [ -z "$NGJ_DATABASE_URL" ]; then unset NGJ_DATABASE_URL; fi
           uv run pytest -q
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+      - run: corepack enable
+      - run: uv sync --frozen
+      - working-directory: apps/web
+        run: pnpm install --frozen-lockfile
+      - working-directory: apps/web
+        run: pnpm build
+      - name: Browser tests against the real API (mock model)
+        working-directory: apps/web
+        run: |
+          pnpm exec playwright install --with-deps chromium-headless-shell
+          pnpm exec playwright test

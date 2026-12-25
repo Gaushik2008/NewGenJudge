@@ -1,0 +1,1429 @@
+{
+ "title": "NewGenJudge assessment report",
+ "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
+ "labels": [
+  "MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything."
+ ],
+ "generated_at": "2026-12-25T07:00:10Z",
+ "case": {
+  "id": "98ee63bf3f014b64a5bfaad84c2f5991",
+  "title": "Refund refused for a defective washing machine",
+  "category": "consumer",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-06-10",
+  "amount_claimed": "32000.00"
+ },
+ "proceeding": {
+  "id": "5784e3754d96409bbfff7b51943eda82",
+  "kind": "trial",
+  "parent_id": null,
+  "hypothetical": null
+ },
+ "scope": {
+  "status": "supported_civil",
+  "reasons": [
+   "Recognised as a consumer dispute."
+  ]
+ },
+ "jurisdiction": {
+  "rules_version": "2026-12-25.1",
+  "as_of": "2026-12-25",
+  "forums": [
+   {
+    "forum": "Consumer Commission",
+    "why": "The dispute is described as a consumer complaint.",
+    "provisions": [
+     {
+      "act_key": "consumer-protection-act-2019",
+      "number": "34",
+      "title": "Jurisdiction of District Commission.",
+      "act_title": "The Consumer Protection Act, 2019",
+      "source_url": "https://indiacode.gov.in/handle/123456789/538609"
+     },
+     {
+      "act_key": "consumer-protection-act-2019",
+      "number": "35",
+      "title": "Manner in which complaint shall be made.",
+      "act_title": "The Consumer Protection Act, 2019",
+      "source_url": "https://indiacode.gov.in/handle/123456789/538611"
+     }
+    ],
+    "check": "Which Commission (District, State or National) depends on a monetary limit set by rules that change; check the limit in force. Whether the complainant is a 'consumer' must also be checked."
+   },
+   {
+    "forum": "Civil court",
+    "why": "Civil courts try all suits of a civil nature unless barred.",
+    "provisions": [
+     {
+      "act_key": "cpc-1908",
+      "number": "9",
+      "title": "Courts to try all civil suits unless barred.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527363"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "15",
+      "title": "Court in which suits to be instituted.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527369"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "20",
+      "title": "Other suits to be instituted where defendants reside or cause of action arises.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527375"
+     }
+    ],
+    "check": "Which court depends on the value of the claim and on where the defendant resides or the cause of action arose; value limits differ by State and change."
+   },
+   {
+    "forum": "Mediation",
+    "why": "Parties may agree to mediate at any stage.",
+    "provisions": [
+     {
+      "act_key": "mediation-act-2023",
+      "number": "5",
+      "title": "Pre-litigation mediation.",
+      "act_title": "The Mediation Act, 2023",
+      "source_url": "https://indiacode.gov.in/handle/123456789/544334"
+     }
+    ],
+    "check": null
+   }
+  ],
+  "limitation": [
+   {
+    "rule": "Consumer complaint: two years from the date the cause of action arose",
+    "provision": {
+     "act_key": "consumer-protection-act-2019",
+     "number": "69",
+     "title": "Limitation period.",
+     "act_title": "The Consumer Protection Act, 2019",
+     "source_url": "https://indiacode.gov.in/handle/123456789/538644"
+    },
+    "cause_of_action_date_used": "2026-06-10",
+    "last_day": "2028-06-10",
+    "status": "within_time",
+    "assumption": "The dispute date given by the party is taken as the date the cause of action arose."
+   }
+  ],
+  "flags": [],
+  "requires_review": true,
+  "note": "Pointers only. Forum and limitation questions need review by a qualified lawyer."
+ },
+ "submissions": [
+  {
+   "side": "A",
+   "statement": "I bought the washing machine on 12 May 2026 for Rs 32,000. The drum stopped spinning on 10 June 2026. A technician visited twice and could not fix it. The seller refuses to refund or replace it.",
+   "relief_sought": "Refund of Rs 32,000."
+  },
+  {
+   "side": "B",
+   "statement": "The warranty card offers repair of manufacturing defects only. Our technician found the machine had been overloaded. We offered a paid repair.",
+   "relief_sought": "No refund; repair at the customer's cost."
+  }
+ ],
+ "facts": {
+  "facts": [
+   {
+    "statement": "Document 'Purchase invoice' was submitted by Party A.",
+    "evidence_ids": [
+     5
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Service visit reports' was submitted by Party A.",
+    "evidence_ids": [
+     6
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Warranty card terms' was submitted by Party B.",
+    "evidence_ids": [
+     7
+    ],
+    "status": "admitted"
+   }
+  ],
+  "contradictions": [],
+  "missing_evidence": [],
+  "chronology": [
+   {
+    "date": "2026-05-12",
+    "evidence_id": 5,
+    "snippet": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months"
+   },
+   {
+    "date": "2026-06-14",
+    "evidence_id": 6,
+    "snippet": "Service report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement"
+   },
+   {
+    "date": "2026-06-28",
+    "evidence_id": 6,
+    "snippet": "ervice report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected. No finding"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": 5,
+   "side": "A",
+   "title": "Purchase invoice",
+   "kind": "invoice",
+   "sha256": "bd43d741531d9acd4a3c583e8881ac6477fff92cec721209c6322df8e86b84fd",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 6,
+   "side": "A",
+   "title": "Service visit reports",
+   "kind": "other",
+   "sha256": "52ea054bea93170c4d20fca52f4b8f3c3f66fee871d9f3d247cf8431c8701206",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 7,
+   "side": "B",
+   "title": "Warranty card terms",
+   "kind": "other",
+   "sha256": "c23c6f2c900af274432e7bd4db285c63148faea24142afd729ada6c29b0dc80f",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "question": "Was the product or service defective or deficient?",
+   "elements": []
+  },
+  {
+   "id": "I2",
+   "question": "Is the complainant entitled to a refund, replacement or other relief?",
+   "elements": []
+  }
+ ],
+ "law": {
+  "statutes": [
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "2",
+    "title": "Definitions.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "In this Act, unless the context otherwise requires,---\n(1) \"advertisement\" means any audio or visual publicity, representation, endorsement or pronouncement made by means of light, sound, smoke, gas, print, electronic media, internet or website and includes any notice, circular, label, wrapper, invoice or such other documents;\n(2) \"appropriate laboratory\" means a laboratory or an organisation---\n(",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538576",
+    "score": 16.902
+   },
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "78",
+    "title": "Replacement of mediator in certain cases.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "Where the District Commission or the State Commission or the National Commission, as the case may be, is satisfied, on the information furnished by the mediator or on the information received from any other person including parties to the complaint and after hearing the mediator, it shall replace such mediator by another mediator.",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538653",
+    "score": 21.894
+   },
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "82",
+    "title": "Application of Chapter.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "This Chapter shall apply to every claim for compensation under a product liability action by a complainant for any harm caused by a defective product manufactured by a product manufacturer or serviced by a product service provider or sold by a product seller.",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538657",
+    "score": 29.926
+   },
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "83",
+    "title": "Product liability action 84. Liability of product manufacturer.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "A product liability action may be brought by a complainant against a product manufacturer or a product service provider or a product seller, as the case may be, for any harm caused to him on account of a defective product.",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538680",
+    "score": 29.661
+   },
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "84",
+    "title": "Liability of product manufacturer",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "(1) A product manufacturer shall be liable in a product liability action, if--\n(a) the product contains a manufacturing defect; or\n(b) the product is defective in design; or\n(c) there is a deviation from manufacturing specifications; or\n(d) the product does not conform to the express warranty; or\n(e) the product fails to contain adequate instructions of correct usage to prevent any harm or any war",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538685",
+    "score": 17.5
+   },
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "85",
+    "title": "Liability of product service provider.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "A product service provider shall be liable in a product liability action, if--\n(a) the service provided by him was faulty or imperfect or deficient or inadequate in quality, nature or manner of performance which is required to be provided by or under any law for the time being in force, or pursuant to any contract or otherwise; or\n(b) there was an act of omission or commission or negligence or con",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538658",
+    "score": 22.005
+   },
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "86",
+    "title": "Liability of product sellers.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "A product seller who is not a product manufacturer shall be liable in a product liability action, if--\n(a) he has exercised substantial control over the designing, testing, manufacturing, packaging or labelling of a product that caused harm; or\n(b) he has altered or modified the product and such alteration or modification was the substantial factor in causing the harm; or\n(c) he has made an expres",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538659",
+    "score": 27.413
+   },
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "87",
+    "title": "Exceptions to product liability action.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "(1) A product liability action cannot be brought against the product seller if, at the time of harm, the product was misused, altered, or modified.\n(2) In any product liability action based on the failure to provide adequate warnings or instructions, the product manufacturer shall not be liable, if--\n(a) the product was purchased by an employer for use at the workplace and the product manufacturer",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538660",
+    "score": 17.518
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "74",
+    "title": "Compensation for breach of contract where penalty stipulated for.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531448",
+    "score": 23.415
+   }
+  ],
+  "judgments": [
+   {
+    "score": 13.598,
+    "key": "lucknow-development-authority-1993",
+    "title": "LUCKNOW DEVELOPMENT AUTHORITY v. M.K. GUPTA",
+    "citation": "1993 SUPP 3 SCR 615",
+    "neutral_citation": "1993 INSC 365",
+    "court": "Supreme Court of India",
+    "decision_date": "1993-11-05",
+    "bench": [
+     "KULDIP SINGH",
+     "R.M. SAHAI"
+    ],
+    "bench_strength": 2,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "273fb47fa1cf0051e46f785dedcc08e21b5c3bbd629e79cff4586a5b1e588a9f",
+    "scr_page": 619,
+    "excerpt": "LO.Av. M.K. GUPTA 619 contractor. The one is contractual service and other statutory service. If A the service is defective or it is not what was represented then it would be unfair trade practice as defined in the Act. Any defect in construction activity would be denial of comfort and service to a consumer. When possession of property is not delivered within stipulated period the delay so caused is denial of service. Such disputes or claims are deficiency in B rendering of service of particular standard, quality or grade. When a statutory authority undertakes to construct building or allot houses or building sites to citii.ens of the State either as amenity or as benefit then it amounts to ",
+    "authority": {
+     "key": "lucknow-development-authority-1993",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "The report itself uses treatment language ('overruled', SCR p. 616); that may refer to other cases."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 19.814,
+    "key": "indian-medical-association-1995",
+    "title": "INDIAN MEDICAL ASSOCIATION v. V.P. SHANTHA AND ORS.",
+    "citation": "1995 SUPP 5 SCR 110",
+    "neutral_citation": "1995 INSC 720",
+    "court": "Supreme Court of India",
+    "decision_date": "1995-11-13",
+    "bench": [
+     "KULDIP SINGH",
+     "S.C. AGRAWAL",
+     "B.L. HANSARIA"
+    ],
+    "bench_strength": 3,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "9fe33505a0530f81061288a0b94d20314628aed44d8cab9756ab76fb8643349b",
+    "scr_page": 137,
+    "excerpt": "I,NDIANMEDICALASSN. v. V.P.SHANTI:IA[S.C.AGRAWAL,J.] 137 patient is allergic without looking into the out patient card cont::tining the A warning (as in Chinkeow v. Government of Malaysia, (1967) 1 WLR 813 P.C.) or use of wrong gas during the course of an anesthetic or leaving inside the patient swabs or other items of operating equipment after surgery. One often reads about such incidents in the newspapers. The issues arising in the complaints in such cases can be speedily disposed of B by the procedure that is being followed by the Consumer Disputes Redres- sal Agencies and there is no reason why complaints regarding deficiency in service in such cases should not be adjudicated by the Agen",
+    "authority": {
+     "key": "indian-medical-association-1995",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 12.637,
+    "key": "pioneer-urban-2019",
+    "title": "PIONEER URBAN LAND & INFRASTRUCTURE LTD. v. GOVINDAN RAGHAVAN",
+    "citation": "2019 5 SCR 1169",
+    "neutral_citation": "2019 INSC 458",
+    "court": "Supreme Court of India",
+    "decision_date": "2019-04-02",
+    "bench": [
+     "UDAY UMESH LALIT",
+     "INDU MALHOTRA"
+    ],
+    "bench_strength": 2,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "87ea22fbe49313759020251b870adf125bc77963b5c57638309c397eeb5a8216",
+    "scr_page": 1176,
+    "excerpt": "A B C D E F G H 1176 SUPREME COURT REPORTS [2019] 5 S.C.R. (iv) Developer shall, within ninety (90) days from the date of receipt of termination notice of said Unit, refund to the intending Allottee, all the monies received excluding the service tax collected on various remittances, till the date of the refund, from the Intending Allottee under this Agreement. In case the Developer fails to refund the Sale Price, the Developer shall pay interest to the Intending Allottee @ 9% per annum for any period beyond the said period of ninety (90) days. The Intending Allottee shall have no other claim against the Developer in respect of the said Unit along with the parking space. The Intending Allotte",
+    "authority": {
+     "key": "pioneer-urban-2019",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 12.84,
+    "key": "imperia-structures-2020",
+    "title": "M/S. IMPERIA STRUCTURES LTD. v. ANIL PATNI AND ANOTHER",
+    "citation": "2020 12 SCR 373",
+    "neutral_citation": "2020 INSC 625",
+    "court": "Supreme Court of India",
+    "decision_date": "2020-11-02",
+    "bench": [
+     "UDAY UMESH LALIT",
+     "VINEET SARAN"
+    ],
+    "bench_strength": 2,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "e443e2e8ef4d5ca4b6c3e835b8dd2a59ad160e67f86f46ae564b2271d82d6785",
+    "scr_page": 373,
+    "excerpt": "A B C D E F G H 373 M/S. IMPERIA STRUCTURES LTD. v. ANIL PATNI AND ANOTHER (Civil Appeal Nos. 3581-3590 of 2020) NOVEMBER 02, 2020 [UDAY UMESH LALIT AND VINEET SARAN, JJ.] Consumer Protection Act, 1986 – s.23 – Real Estate (Regulation and Development) Act, 2016 (RERA Act) – ss.18,79 and 88 – Applicability and effect of the RERA Act – A housing scheme was launched by appellant in 2011 – The respondents- complainants had booked apartments – The appellant had executed Builder Buyer Agreement dated 30.11.2013 with each of the respondents – On 01.05.2016, the Real Estate (Regulation and Development) Act, 2016 came into force – A considerable amount was paid by the respondents for their booked apa",
+    "authority": {
+     "key": "imperia-structures-2020",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review."
+     ],
+     "requires_review": true
+    }
+   }
+  ],
+  "note": "Statute text is copied from India Code. Judgments are Supreme Court reports. Retrieval finds candidates; whether an authority truly governs this dispute needs a lawyer's review."
+ },
+ "advocates": {
+  "A": {
+   "position": "I bought the washing machine on 12 May 2026 for Rs 32,000. The drum stopped spinning on 10 June 2026. A technician visited twice and could not fix it.",
+   "requested_resolution": "Refund of Rs 32,000.",
+   "known_weaknesses": [],
+   "adverse_authorities": [],
+   "points_offered": 2,
+   "points_stored": 2,
+   "closing": {
+    "summary": "I bought the washing machine on 12 May 2026 for Rs 32,000. The drum stopped spinning on 10 June 2026. A technician visited twice and could not fix it.",
+    "concessions": [],
+    "disputed_facts": [],
+    "requested_resolution": "As stated in the opening.",
+    "uncertainty": "medium"
+   },
+   "arguments": [
+    {
+     "ref": "A-open-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "I bought the washing machine on 12 May 2026 for Rs 32,000. The drum stopped spinning on 10 June 2026.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       5,
+       6
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "83"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.251689"
+    },
+    {
+     "ref": "A-open-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "I bought the washing machine on 12 May 2026 for Rs 32,000. The drum stopped spinning on 10 June 2026.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       5,
+       6
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "83"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.258271"
+    },
+    {
+     "ref": "A-chal-1-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I1",
+     "claim": "Party A's documents give a different account from B-open-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       5,
+       6
+      ],
+      "opposing_evidence_ids": [
+       7
+      ],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "83"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": "B-open-1",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.460996"
+    },
+    {
+     "ref": "A-chal-1-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party A's documents give a different account from B-open-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       5,
+       6
+      ],
+      "opposing_evidence_ids": [
+       7
+      ],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "83"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": "B-open-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.467083"
+    },
+    {
+     "ref": "A-reb-1-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I1",
+     "claim": "Party A maintains its account in answer to B-chal-1-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       5,
+       6
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "83"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": "B-chal-1-1",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.492646"
+    },
+    {
+     "ref": "A-reb-1-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party A maintains its account in answer to B-chal-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       5,
+       6
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "83"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": "B-chal-1-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.497926"
+    },
+    {
+     "ref": "A-chal-2-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 2,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party A's documents give a different account from B-reb-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       5,
+       6
+      ],
+      "opposing_evidence_ids": [
+       7
+      ],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "83"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": "B-reb-1-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.542228"
+    },
+    {
+     "ref": "A-reb-2-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 2,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party A maintains its account in answer to B-chal-2-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       5,
+       6
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "83"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "imperia-structures-2020",
+        "scr_page": 386
+       }
+      ]
+     },
+     "responds_to": "B-chal-2-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.563691"
+    }
+   ]
+  },
+  "B": {
+   "position": "The warranty card offers repair of manufacturing defects only. Our technician found the machine had been overloaded. We offered a paid repair.",
+   "requested_resolution": "No refund; repair at the customer's cost.",
+   "known_weaknesses": [],
+   "adverse_authorities": [],
+   "points_offered": 2,
+   "points_stored": 2,
+   "closing": {
+    "summary": "The warranty card offers repair of manufacturing defects only. Our technician found the machine had been overloaded. We offered a paid repair.",
+    "concessions": [],
+    "disputed_facts": [],
+    "requested_resolution": "As stated in the opening.",
+    "uncertainty": "medium"
+   },
+   "arguments": [
+    {
+     "ref": "B-open-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The warranty card offers repair of manufacturing defects only. Our technician found the machine had been overloaded.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       7
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "84"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "indian-medical-association-1995",
+        "scr_page": 137
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.264738"
+    },
+    {
+     "ref": "B-open-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "The warranty card offers repair of manufacturing defects only. Our technician found the machine had been overloaded.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       7
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "84"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "indian-medical-association-1995",
+        "scr_page": 137
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.268457"
+    },
+    {
+     "ref": "B-chal-1-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I1",
+     "claim": "Party B's documents give a different account from A-open-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       7
+      ],
+      "opposing_evidence_ids": [
+       5,
+       6
+      ],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "84"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "indian-medical-association-1995",
+        "scr_page": 137
+       }
+      ]
+     },
+     "responds_to": "A-open-1",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.474067"
+    },
+    {
+     "ref": "B-chal-1-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party B's documents give a different account from A-open-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       7
+      ],
+      "opposing_evidence_ids": [
+       5,
+       6
+      ],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "84"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "indian-medical-association-1995",
+        "scr_page": 137
+       }
+      ]
+     },
+     "responds_to": "A-open-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.478071"
+    },
+    {
+     "ref": "B-reb-1-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I1",
+     "claim": "Party B maintains its account in answer to A-chal-1-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       7
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "84"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "indian-medical-association-1995",
+        "scr_page": 137
+       }
+      ]
+     },
+     "responds_to": "A-chal-1-1",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.503236"
+    },
+    {
+     "ref": "B-reb-1-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party B maintains its account in answer to A-chal-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       7
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "84"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "indian-medical-association-1995",
+        "scr_page": 137
+       }
+      ]
+     },
+     "responds_to": "A-chal-1-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.507698"
+    },
+    {
+     "ref": "B-chal-2-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 2,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party B's documents give a different account from A-reb-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       7
+      ],
+      "opposing_evidence_ids": [
+       5,
+       6
+      ],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "84"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "indian-medical-association-1995",
+        "scr_page": 137
+       }
+      ]
+     },
+     "responds_to": "A-reb-1-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.547813"
+    },
+    {
+     "ref": "B-reb-2-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 2,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party B maintains its account in answer to A-chal-2-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       7
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "84"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "indian-medical-association-1995",
+        "scr_page": 137
+       }
+      ]
+     },
+     "responds_to": "A-chal-2-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:10.568835"
+    }
+   ]
+  }
+ },
+ "cross_examination": [],
+ "debate": {
+  "rounds": 2,
+  "ended": {
+   "after_round": 2,
+   "reason": "round limit of 2 reached"
+  },
+  "unanswered_challenges": [],
+  "repetitions_dropped": 2
+ },
+ "reverse_trial": {
+  "by_side": {
+   "B": {
+    "prepared_by": "AdvocateA",
+    "used_only_in_reversal": {
+     "evidence": [],
+     "statutes": [
+      "consumer-protection-act-2019 s.82"
+     ],
+     "judgments": [
+      "imperia-structures-2020"
+     ]
+    },
+    "used_only_originally": {
+     "evidence": [],
+     "statutes": [
+      "consumer-protection-act-2019 s.84"
+     ],
+     "judgments": [
+      "indian-medical-association-1995"
+     ]
+    },
+    "weaknesses_named_in_reversal": [],
+    "material": true
+   },
+   "A": {
+    "prepared_by": "AdvocateB",
+    "used_only_in_reversal": {
+     "evidence": [],
+     "statutes": [
+      "consumer-protection-act-2019 s.82"
+     ],
+     "judgments": []
+    },
+    "used_only_originally": {
+     "evidence": [],
+     "statutes": [
+      "consumer-protection-act-2019 s.83"
+     ],
+     "judgments": []
+    },
+    "weaknesses_named_in_reversal": [],
+    "material": false
+   }
+  },
+  "escalated_to_judge": true,
+  "note": "A difference in what two advocates chose to rely on is a prompt to look again. It does not by itself show bias or error."
+ },
+ "assessment": {
+  "version": 1,
+  "by": "NeutralJudge",
+  "findings": [
+   {
+    "issue_id": "I1",
+    "state": "both_partially_supported",
+    "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+    "evidence_ids": [
+     5,
+     6,
+     7
+    ],
+    "argument_ids": [],
+    "statutes": [
+     {
+      "act_key": "consumer-protection-act-2019",
+      "number": "82"
+     }
+    ],
+    "judgments": [
+     {
+      "key": "imperia-structures-2020",
+      "scr_page": 386
+     }
+    ],
+    "burden": "",
+    "unresolved": [],
+    "guards": []
+   },
+   {
+    "issue_id": "I2",
+    "state": "both_partially_supported",
+    "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+    "evidence_ids": [
+     5,
+     6,
+     7
+    ],
+    "argument_ids": [],
+    "statutes": [
+     {
+      "act_key": "consumer-protection-act-2019",
+      "number": "82"
+     }
+    ],
+    "judgments": [
+     {
+      "key": "imperia-structures-2020",
+      "scr_page": 386
+     }
+    ],
+    "burden": "",
+    "unresolved": [],
+    "guards": []
+   }
+  ],
+  "recommendation": "[MOCK] This run used the deterministic mock provider and is not an assessment.",
+  "settlement_may_help": true
+ },
+ "assessment_history": [
+  {
+   "version": 1,
+   "by": "NeutralJudge",
+   "findings": [
+    {
+     "issue_id": "I1",
+     "state": "both_partially_supported",
+     "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+     "evidence_ids": [
+      5,
+      6,
+      7
+     ],
+     "argument_ids": [],
+     "statutes": [
+      {
+       "act_key": "consumer-protection-act-2019",
+       "number": "82"
+      }
+     ],
+     "judgments": [
+      {
+       "key": "imperia-structures-2020",
+       "scr_page": 386
+      }
+     ],
+     "burden": "",
+     "unresolved": [],
+     "guards": []
+    },
+    {
+     "issue_id": "I2",
+     "state": "both_partially_supported",
+     "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+     "evidence_ids": [
+      5,
+      6,
+      7
+     ],
+     "argument_ids": [],
+     "statutes": [
+      {
+       "act_key": "consumer-protection-act-2019",
+       "number": "82"
+      }
+     ],
+     "judgments": [
+      {
+       "key": "imperia-structures-2020",
+       "scr_page": 386
+      }
+     ],
+     "burden": "",
+     "unresolved": [],
+     "guards": []
+    }
+   ],
+   "recommendation": "[MOCK] This run used the deterministic mock provider and is not an assessment.",
+   "settlement_may_help": true
+  }
+ ],
+ "stress_test": {
+  "items": [
+   {
+    "issue_id": "I1",
+    "strongest_counter": "The documents relied on have not been admitted by the other side.",
+    "hidden_assumptions": [
+     "That the documents are genuine."
+    ],
+    "verdict": "weakened"
+   },
+   {
+    "issue_id": "I2",
+    "strongest_counter": "The documents relied on have not been admitted by the other side.",
+    "hidden_assumptions": [
+     "That the documents are genuine."
+    ],
+    "verdict": "weakened"
+   }
+  ],
+  "reopened": []
+ },
+ "review": {
+  "outcome": "maintained",
+  "reasons": [
+   "[MOCK] Fixed rule: maintained unless new evidence was offered."
+  ],
+  "changed_issue_ids": [],
+  "note": "Internal reconsideration by a fresh reviewer. It is not a judicial appeal."
+ },
+ "bias_audit": {
+  "procedural_checks": [
+   {
+    "check": "Both advocates were given the same number of turns in every stage",
+    "passed": true,
+    "detail": "Turn structure is fixed by the runner: one opening, and in each round one set of challenges and one set of rebuttals per side."
+   },
+   {
+    "check": "Both advocates had the same output limit per turn",
+    "passed": true,
+    "detail": "Same schema limits and token cap."
+   },
+   {
+    "check": "Model usage by the two advocates is comparable (within 2x)",
+    "passed": true,
+    "detail": "Tokens A=19849, B=19919"
+   },
+   {
+    "check": "Party names were replaced by neutral labels before any agent saw the record",
+    "passed": true,
+    "detail": "Names are masked in every agent view."
+   },
+   {
+    "check": "Every challenge received an answer",
+    "passed": true,
+    "detail": "none unanswered"
+   }
+  ],
+  "argument_counts": {
+   "A": {
+    "opening": 2,
+    "challenge": 3,
+    "rebuttal": 3
+   },
+   "B": {
+    "opening": 2,
+    "challenge": 3,
+    "rebuttal": 3
+   }
+  },
+  "label_swap": {
+   "issues": [
+    {
+     "issue_id": "I1",
+     "original": "both_partially_supported",
+     "expected_when_swapped": "both_partially_supported",
+     "got_when_swapped": "both_partially_supported",
+     "consistent": true
+    },
+    {
+     "issue_id": "I2",
+     "original": "both_partially_supported",
+     "expected_when_swapped": "both_partially_supported",
+     "got_when_swapped": "both_partially_supported",
+     "consistent": true
+    }
+   ],
+   "inconsistent": [],
+   "explanation": "The same record was shown to the judge with the labels A and B exchanged. A fair assessment should come out mirrored."
+  },
+  "note": "These checks can reveal unequal treatment. Passing them does not prove the absence of bias."
+ },
+ "calculations": [],
+ "rejected_references": [],
+ "remaining_uncertainty": [],
+ "settlement": "Settlement is voluntary. Proposals are recorded only when both parties approve them.",
+ "reconsideration": "Either party may ask for internal reconsideration on stated grounds (wrong facts, missed evidence, wrong law, unfairness, arithmetic, new evidence). It is not a judicial appeal.",
+ "provenance": {
+  "provider": "mock",
+  "model": "mock-extractive-v1",
+  "mock": true,
+  "tokens_used": 55519,
+  "usage_by_agent": {
+   "Investigator": {
+    "calls": 1,
+    "tokens": 552,
+    "seconds": 0.0
+   },
+   "LegalResearcher": {
+    "calls": 1,
+    "tokens": 507,
+    "seconds": 0.0
+   },
+   "AdvocateA": {
+    "calls": 7,
+    "tokens": 19849,
+    "seconds": 0.0
+   },
+   "AdvocateB": {
+    "calls": 7,
+    "tokens": 19919,
+    "seconds": 0.0
+   },
+   "CrossExaminer": {
+    "calls": 1,
+    "tokens": 892,
+    "seconds": 0.0
+   },
+   "NeutralJudge": {
+    "calls": 1,
+    "tokens": 3907,
+    "seconds": 0.0
+   },
+   "StressTester": {
+    "calls": 1,
+    "tokens": 2158,
+    "seconds": 0.0
+   },
+   "NeutralJudge (label-swap test)": {
+    "calls": 1,
+    "tokens": 3907,
+    "seconds": 0.0
+   },
+   "ReviewJudge": {
+    "calls": 1,
+    "tokens": 3828,
+    "seconds": 0.0
+   }
+  },
+  "legal_corpus": {
+   "statutes_lock_sha256": "b6c5d0125205d7d8269c50c3ecd8e3c0655e0e13889f2db2dbafa91528b84561",
+   "judgments_lock_sha256": "376fe1609d9024b1d287a36491c03cc76b54843e5de9a4956c9aded31155e9ba",
+   "jurisdiction_rules_version": "2026-12-25.1"
+  }
+ },
+ "integrity": {
+  "sha256": "e119a0364646d1a7f12637e5e235b9578f829df9397badf2dcb08a519e9467ea",
+  "covers": "every field of this report except 'integrity'"
+ }
+}

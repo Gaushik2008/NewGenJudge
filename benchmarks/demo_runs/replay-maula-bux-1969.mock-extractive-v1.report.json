@@ -1,0 +1,1867 @@
+{
+ "title": "NewGenJudge assessment report",
+ "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
+ "labels": [
+  "MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything.",
+  "HISTORICAL REPLAY: a simulation on a packet written from a reported judgment. Law is frozen before 1969-08-19 and the target judgment is hidden."
+ ],
+ "generated_at": "2026-12-25T07:00:28Z",
+ "case": {
+  "id": "50f81bb24bb84e588b763d7179a2f9a5",
+  "title": "[Historical replay] Security deposits kept after two supply contracts were ended",
+  "category": "contract",
+  "state": null,
+  "dispute_date": "1947-11-23",
+  "amount_claimed": "18500.00"
+ },
+ "proceeding": {
+  "id": "57bba1428976408e8a85f3be4a9bca19",
+  "kind": "replay",
+  "parent_id": null,
+  "hypothetical": null
+ },
+ "scope": {
+  "status": "supported_civil",
+  "reasons": [
+   "Historical replay of a reported civil judgment (simulation)."
+  ]
+ },
+ "jurisdiction": {
+  "rules_version": "2026-12-25.1",
+  "as_of": "2026-12-25",
+  "forums": [
+   {
+    "forum": "Civil court",
+    "why": "Civil courts try all suits of a civil nature unless barred.",
+    "provisions": [
+     {
+      "act_key": "cpc-1908",
+      "number": "9",
+      "title": "Courts to try all civil suits unless barred.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527363"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "15",
+      "title": "Court in which suits to be instituted.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527369"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "20",
+      "title": "Other suits to be instituted where defendants reside or cause of action arises.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527375"
+     }
+    ],
+    "check": "Which court depends on the value of the claim and on where the defendant resides or the cause of action arose; value limits differ by State and change."
+   },
+   {
+    "forum": "Commercial Court",
+    "why": "The dispute may be a 'commercial dispute' of specified value.",
+    "provisions": [
+     {
+      "act_key": "commercial-courts-act-2015",
+      "number": "2",
+      "title": "Definitions.",
+      "act_title": "The Commercial Courts Act, 2015",
+      "source_url": "https://indiacode.gov.in/handle/123456789/547147"
+     },
+     {
+      "act_key": "commercial-courts-act-2015",
+      "number": "12A",
+      "title": "Pre-Institution Mediation and Settlement.",
+      "act_title": "The Commercial Courts Act, 2015",
+      "source_url": "https://indiacode.gov.in/handle/123456789/537608"
+     }
+    ],
+    "check": "Depends on the definition of commercial dispute and the specified value in force. Pre-institution mediation may be mandatory where no urgent interim relief is sought."
+   },
+   {
+    "forum": "Mediation",
+    "why": "Parties may agree to mediate at any stage.",
+    "provisions": [
+     {
+      "act_key": "mediation-act-2023",
+      "number": "5",
+      "title": "Pre-litigation mediation.",
+      "act_title": "The Mediation Act, 2023",
+      "source_url": "https://indiacode.gov.in/handle/123456789/544334"
+     }
+    ],
+    "check": null
+   }
+  ],
+  "limitation": [
+   {
+    "rule": "The period depends on the article of the Schedule to the Limitation Act that fits the claim",
+    "provision": {
+     "act_key": "limitation-act-1963",
+     "number": "3",
+     "title": "Bar of limitation.",
+     "act_title": "The Limitation Act, 1963",
+     "source_url": "https://indiacode.gov.in/handle/123456789/524548"
+    },
+    "status": "not_computed",
+    "assumption": "The Schedule to the Limitation Act is not in the verified corpus, so no period is computed."
+   }
+  ],
+  "flags": [
+   "Limitation has not been computed for this claim; have it checked before relying on the assessment.",
+   "No State was given, so territorial jurisdiction was not considered."
+  ],
+  "requires_review": true,
+  "note": "Pointers only. Forum and limitation questions need review by a qualified lawyer."
+ },
+ "submissions": [
+  {
+   "side": "A",
+   "statement": "I lodged Rs 10,000 and Rs 8,500 as security for due performance of two contracts to supply food to Party B. Party B ended both contracts, saying my supplies were not regular and full, and kept both deposits under clause 8. Party B has not shown that it lost anything because of my default.",
+   "relief_sought": "Return of Rs 18,500 with interest."
+  },
+  {
+   "side": "B",
+   "statement": "Party A persistently failed to make regular and full supplies, so we rescinded both contracts as clause 8 allows. Clause 8 says the security deposit stands forfeited on rescission. The deposits were in the nature of earnest money and a genuine pre-estimate of our loss, so we may keep them whether or not actual loss is proved. Prices were rising and replacement supplies were hard to get.",
+   "relief_sought": "Keep the forfeited deposits."
+  }
+ ],
+ "facts": {
+  "facts": [
+   {
+    "statement": "Document 'The two supply contracts (as recorded)' was submitted by Party A.",
+    "evidence_ids": [
+     14
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Clause 8 of the contracts (rescission and forfeiture)' was submitted by Party B.",
+    "evidence_ids": [
+     15
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Rescission of both contracts' was submitted by Party B.",
+    "evidence_ids": [
+     16
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'State of the evidence on loss' was submitted by Party A.",
+    "evidence_ids": [
+     17
+    ],
+    "status": "admitted"
+   }
+  ],
+  "contradictions": [],
+  "missing_evidence": [],
+  "chronology": [
+   {
+    "date": "1947-02-20",
+    "evidence_id": 14,
+    "snippet": "Contract C/74 dated 20 February 1947: Party A to supply potatoes to Party B; Rs 10,000 deposited as security for due"
+   },
+   {
+    "date": "1947-03-04",
+    "evidence_id": 14,
+    "snippet": "ty B; Rs 10,000 deposited as security for due performance. Contract C/120 dated 4 March 1947: Party A to supply poultry, eggs and fish for one year; Rs 8,500 deposited for"
+   },
+   {
+    "date": "1947-11-23",
+    "evidence_id": 16,
+    "snippet": "lt in making regular and full supplies. Party B rescinded the first contract on 23 November 1947 and the second on 2 December 1947 and forfeited the amounts deposited."
+   },
+   {
+    "date": "1947-12-02",
+    "evidence_id": 16,
+    "snippet": "ies. Party B rescinded the first contract on 23 November 1947 and the second on 2 December 1947 and forfeited the amounts deposited."
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": 14,
+   "side": "A",
+   "title": "The two supply contracts (as recorded)",
+   "kind": "contract",
+   "sha256": "68235947bef234f240c3a4c79a137b6acc528850d4705f10984953d27a529968",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 15,
+   "side": "B",
+   "title": "Clause 8 of the contracts (rescission and forfeiture)",
+   "kind": "contract",
+   "sha256": "3b30bd5fb937c6eaae282f142c00b1ab97156d647b80e9a2c24e473262f70ab6",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 16,
+   "side": "B",
+   "title": "Rescission of both contracts",
+   "kind": "notice",
+   "sha256": "a8664cfd1537abef78c6b12212dbda21b984defeb909889bc455f7ad23cc521a",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 17,
+   "side": "A",
+   "title": "State of the evidence on loss",
+   "kind": "other",
+   "sha256": "acaef52b8e93c72a65970fe22a26191c4d6de2843c56a1e10a98cd4b92fdc11c",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "question": "Were the deposits earnest money that may be forfeited as such?",
+   "elements": []
+  },
+  {
+   "id": "I2",
+   "question": "Does the law on sums named for breach and penalties apply where money already deposited is forfeited?",
+   "elements": []
+  },
+  {
+   "id": "I3",
+   "question": "May the buyer keep the deposits as compensation without proving its loss?",
+   "elements": []
+  }
+ ],
+ "law": {
+  "statutes": [
+   {
+    "act_key": "contract-act-1872",
+    "number": "54",
+    "title": "Effect of default as to that promise which should be first performed, in contract consisting of reciprocal promises.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "When a contract consists of reciprocal promises, such that one of them cannot be performed, or that its performance cannot be claimed till the other has been performed, and the promisor of the promise last mentioned fails to perform it, such promisor cannot claim the performance of the reciprocal promise, and must make compensation to the other party to the contract for any loss which such other p",
+    "source_url": "https://indiacode.gov.in/handle/123456789/534202",
+    "score": 50.512
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "73",
+    "title": "Compensation for loss or damage caused by breach of contract.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531447",
+    "score": 21.904
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "74",
+    "title": "Compensation for breach of contract where penalty stipulated for.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531448",
+    "score": 25.557
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "12",
+    "title": "Specific performance of part of contract.",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "(1) Except as otherwise hereinafter provided in this section, the court shall not direct the specific performance of a part of a contract.\n(2) Where a party to a contract is unable to perform the whole of his part of it, but the part which must be left unperformed be a only a small proportion to the whole in value and admits of compensation in money, the court may, at the suit of either party, dir",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524833",
+    "score": 22.978
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "22",
+    "title": "Power to grant relief for possession, partition, refund of earnest money, etc.",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "(1) Notwithstanding anything to the contrary contained in the Code of Civil Procedure,1908 (5 of 1908), any person suing for the specific performance of a contract for the transfer of immovable property may, in an appropriate case, ask for--\n(a) possession, or partition and separate possession, of the property in addition to such performance; or\n(b) any other relief to which he may be entitled, in",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524844",
+    "score": 27.369
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "23",
+    "title": "Liquidation of damages not a bar to specific performance.",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "(1) A contract, otherwise proper to be specifically enforced, may be so enforced, though a sum be named in itas the amount to be paid in case of its breach and the party in default is willing to pay the same, if the court, having regard to the terms of the contract and other attending circumstances, is satisfied that the sum was named only for the purpose of securing performance of the contract an",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524845",
+    "score": 21.872
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "28",
+    "title": "Rescission in certain circumstances of contracts for the sale or lease of immovable property, the specific performance of which has been decreed.",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "(1) Where in any suit a decree for specific performance of a contract for the sale or lease of immovable property has been made and the purchaser or lessee does not, within the period allowed by the decree or such further period as the court may allow, pay the purchase money or other sum which the court has ordered him to pay, the vendor or lessor may apply in the same suit in which the decree is ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524851",
+    "score": 48.05
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "8",
+    "title": "Liability of person in possession, not as owner, to deliver to persons entitled to immediate possession.",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "Any person having the possession or control of a particular article of movable property, of which he is not the owner, may be compelled specifically to deliver it to the person entitled to its immediate possession, in any of the following cases:--\n(a) when the thing claimed is held by the defendant as the agent or trustee of the plaintiff;\n(b) when compensation in money would not afford the plaint",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524829",
+    "score": 22.102
+   }
+  ],
+  "judgments": [
+   {
+    "score": 22.433,
+    "key": "murlidhar-chiranjilal-1961",
+    "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+    "citation": "1962 1 SCR 653",
+    "neutral_citation": "1961 INSC 125",
+    "court": "Supreme Court of India",
+    "decision_date": "1961-03-29",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "cd0d45e8fdb891a53415f2779efe9908dff4ec666384498a92153192743212d6",
+    "scr_page": 660,
+    "excerpt": "1961 ]l1urlidhar Chiranji.lal v. H arishchandra Dwarkadas TVanchoo ]. 660 SUPREME {JOURT REPORTS [1962] may include loss that may have beeu suffered by the buyers because of the failure to honour the inter­ mediate contract of re-sale made by them; in the other the goods were purchased by the party for his own business for a particular purpose which the sellers were expected to know and if any loss resulted from the delay in the supply the sellers would be liable for that loss also, if they had knowledge that such loss was likely to result. The question is whether the present is a case like these two cases at all. It is urged on behalf of the respondent that the seller knew that the goods we",
+    "authority": {
+     "key": "murlidhar-chiranjilal-1961",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 34.295,
+    "key": "fateh-chand-1963",
+    "title": "FATEH CHAND v. BALKLSHAN DAS",
+    "citation": "1964 1 SCR 515",
+    "neutral_citation": "1963 INSC 1",
+    "court": "Supreme Court of India",
+    "decision_date": "1963-01-15",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "official_text_via_mirror",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "6877da8d028c822ee1a0ae981f6713eedd0dce32b2bd82457af4b3d3f1f405ec",
+    "scr_page": 526,
+    "excerpt": "1963 Fat1h Ch4rsr/ v. Bal.AUh(UI f)OJ Sh.Ii, J. 526 SUPREME COURT REPORTS [1964] VOL. named in the contract as the amount to be paid in case of such breach, or if the contract con­ tains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the ,party who has broken the contract reasona­ ble compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\"· The section is clearly an attempt to eliminate the somewhat elaborate refinements made under the English common law in distinguishing between stipu­ lations providing for payment",
+    "authority": {
+     "key": "fateh-chand-1963",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation.",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking."
+     ],
+     "requires_review": true
+    }
+   }
+  ],
+  "note": "Statute text is copied from India Code. Judgments are Supreme Court reports. Retrieval finds candidates; whether an authority truly governs this dispute needs a lawyer's review."
+ },
+ "advocates": {
+  "A": {
+   "position": "I lodged Rs 10,000 and Rs 8,500 as security for due performance of two contracts to supply food to Party B. Party B ended both contracts, saying my supplies were not regular and full, and kept both deposits under clause 8. Party B has not shown that it lost anything because of my default.",
+   "requested_resolution": "Return of Rs 18,500 with interest.",
+   "known_weaknesses": [],
+   "adverse_authorities": [],
+   "points_offered": 3,
+   "points_stored": 3,
+   "closing": {
+    "summary": "I lodged Rs 10,000 and Rs 8,500 as security for due performance of two contracts to supply food to Party B. Party B ended both contracts, saying my supplies were not regular and full, and kept both deposits under clause 8. Party B has not shown that it lost anything because of my default.",
+    "concessions": [],
+    "disputed_facts": [],
+    "requested_resolution": "As stated in the opening.",
+    "uncertainty": "medium"
+   },
+   "arguments": [
+    {
+     "ref": "A-open-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "I lodged Rs 10,000 and Rs 8,500 as security for due performance of two contracts to supply food to Party B. Party B ended both contracts, saying my supplies were not regular and full, and kept both deposits under clause 8.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.082797"
+    },
+    {
+     "ref": "A-open-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "I lodged Rs 10,000 and Rs 8,500 as security for due performance of two contracts to supply food to Party B. Party B ended both contracts, saying my supplies were not regular and full, and kept both deposits under clause 8.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.094650"
+    },
+    {
+     "ref": "A-open-3",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I3",
+     "claim": "I lodged Rs 10,000 and Rs 8,500 as security for due performance of two contracts to supply food to Party B. Party B ended both contracts, saying my supplies were not regular and full, and kept both deposits under clause 8.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.099945"
+    },
+    {
+     "ref": "A-chal-1-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I1",
+     "claim": "Party A's documents give a different account from B-open-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [
+       15,
+       16
+      ],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-open-1",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.276028"
+    },
+    {
+     "ref": "A-chal-1-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party A's documents give a different account from B-open-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [
+       15,
+       16
+      ],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-open-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.290806"
+    },
+    {
+     "ref": "A-chal-1-3",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I3",
+     "claim": "Party A's documents give a different account from B-open-3.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [
+       15,
+       16
+      ],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-open-3",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.302277"
+    },
+    {
+     "ref": "A-reb-1-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I1",
+     "claim": "Party A maintains its account in answer to B-chal-1-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-chal-1-1",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.355488"
+    },
+    {
+     "ref": "A-reb-1-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party A maintains its account in answer to B-chal-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-chal-1-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.363933"
+    },
+    {
+     "ref": "A-reb-1-3",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I3",
+     "claim": "Party A maintains its account in answer to B-chal-1-3.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-chal-1-3",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.371741"
+    },
+    {
+     "ref": "A-chal-2-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 2,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party A's documents give a different account from B-reb-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [
+       15,
+       16
+      ],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-reb-1-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.523861"
+    },
+    {
+     "ref": "A-chal-2-3",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 2,
+     "kind": "challenge",
+     "issue_id": "I3",
+     "claim": "Party A's documents give a different account from B-reb-1-3.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [
+       15,
+       16
+      ],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-reb-1-3",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.533514"
+    },
+    {
+     "ref": "A-reb-2-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 2,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party A maintains its account in answer to B-chal-2-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-chal-2-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.568773"
+    },
+    {
+     "ref": "A-reb-2-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "debate",
+     "round": 2,
+     "kind": "rebuttal",
+     "issue_id": "I3",
+     "claim": "Party A maintains its account in answer to B-chal-2-3.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       14,
+       17
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 525
+       }
+      ]
+     },
+     "responds_to": "B-chal-2-3",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.575172"
+    }
+   ]
+  },
+  "B": {
+   "position": "Party A persistently failed to make regular and full supplies, so we rescinded both contracts as clause 8 allows. Clause 8 says the security deposit stands forfeited on rescission. The deposits were in the nature of earnest money and a genuine pre-estimate of our loss, so we may keep them whether or not actual loss is proved.",
+   "requested_resolution": "Keep the forfeited deposits.",
+   "known_weaknesses": [],
+   "adverse_authorities": [],
+   "points_offered": 3,
+   "points_stored": 3,
+   "closing": {
+    "summary": "Party A persistently failed to make regular and full supplies, so we rescinded both contracts as clause 8 allows. Clause 8 says the security deposit stands forfeited on rescission. The deposits were in the nature of earnest money and a genuine pre-estimate of our loss, so we may keep them whether or not actual loss is proved.",
+    "concessions": [],
+    "disputed_facts": [],
+    "requested_resolution": "As stated in the opening.",
+    "uncertainty": "medium"
+   },
+   "arguments": [
+    {
+     "ref": "B-open-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "Party A persistently failed to make regular and full supplies, so we rescinded both contracts as clause 8 allows. Clause 8 says the security deposit stands forfeited on rescission.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.115096"
+    },
+    {
+     "ref": "B-open-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "Party A persistently failed to make regular and full supplies, so we rescinded both contracts as clause 8 allows. Clause 8 says the security deposit stands forfeited on rescission.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.132443"
+    },
+    {
+     "ref": "B-open-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I3",
+     "claim": "Party A persistently failed to make regular and full supplies, so we rescinded both contracts as clause 8 allows. Clause 8 says the security deposit stands forfeited on rescission.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.137908"
+    },
+    {
+     "ref": "B-chal-1-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I1",
+     "claim": "Party B's documents give a different account from A-open-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [
+       14,
+       17
+      ],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": "A-open-1",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.310418"
+    },
+    {
+     "ref": "B-chal-1-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party B's documents give a different account from A-open-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [
+       14,
+       17
+      ],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": "A-open-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.317114"
+    },
+    {
+     "ref": "B-chal-1-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "challenge",
+     "issue_id": "I3",
+     "claim": "Party B's documents give a different account from A-open-3.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [
+       14,
+       17
+      ],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": "A-open-3",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.325200"
+    },
+    {
+     "ref": "B-reb-1-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I1",
+     "claim": "Party B maintains its account in answer to A-chal-1-1.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": "A-chal-1-1",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.379720"
+    },
+    {
+     "ref": "B-reb-1-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party B maintains its account in answer to A-chal-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": "A-chal-1-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.387787"
+    },
+    {
+     "ref": "B-reb-1-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 1,
+     "kind": "rebuttal",
+     "issue_id": "I3",
+     "claim": "Party B maintains its account in answer to A-chal-1-3.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": "A-chal-1-3",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.395612"
+    },
+    {
+     "ref": "B-chal-2-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 2,
+     "kind": "challenge",
+     "issue_id": "I2",
+     "claim": "Party B's documents give a different account from A-reb-1-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [
+       14,
+       17
+      ],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": "A-reb-1-2",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.543101"
+    },
+    {
+     "ref": "B-chal-2-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 2,
+     "kind": "challenge",
+     "issue_id": "I3",
+     "claim": "Party B's documents give a different account from A-reb-1-3.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [
+       14,
+       17
+      ],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": "A-reb-1-3",
+     "ground": "contradictory_evidence",
+     "outcome": null,
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.550385"
+    },
+    {
+     "ref": "B-reb-2-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 2,
+     "kind": "rebuttal",
+     "issue_id": "I2",
+     "claim": "Party B maintains its account in answer to A-chal-2-2.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": "A-chal-2-2",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.580013"
+    },
+    {
+     "ref": "B-reb-2-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "debate",
+     "round": 2,
+     "kind": "rebuttal",
+     "issue_id": "I3",
+     "claim": "Party B maintains its account in answer to A-chal-2-3.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       15,
+       16
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "specific-relief-act-1963",
+        "number": "8"
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "scr_page": 526
+       }
+      ]
+     },
+     "responds_to": "A-chal-2-3",
+     "ground": null,
+     "outcome": "refuted",
+     "reasoning": "[MOCK] Restates the party's own account and attaches the retrieved law; no legal reasoning was performed.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "mock-extractive-v1",
+     "at": "2026-12-25T07:00:28.585336"
+    }
+   ]
+  }
+ },
+ "cross_examination": [],
+ "debate": {
+  "rounds": 2,
+  "ended": {
+   "after_round": 2,
+   "reason": "round limit of 2 reached"
+  },
+  "unanswered_challenges": [],
+  "repetitions_dropped": 2
+ },
+ "reverse_trial": {
+  "by_side": {
+   "B": {
+    "prepared_by": "AdvocateA",
+    "used_only_in_reversal": {
+     "evidence": [],
+     "statutes": [
+      "specific-relief-act-1963 s.22"
+     ],
+     "judgments": []
+    },
+    "used_only_originally": {
+     "evidence": [],
+     "statutes": [
+      "specific-relief-act-1963 s.8"
+     ],
+     "judgments": []
+    },
+    "weaknesses_named_in_reversal": [],
+    "material": false
+   },
+   "A": {
+    "prepared_by": "AdvocateB",
+    "used_only_in_reversal": {
+     "evidence": [],
+     "statutes": [
+      "specific-relief-act-1963 s.22"
+     ],
+     "judgments": []
+    },
+    "used_only_originally": {
+     "evidence": [],
+     "statutes": [
+      "contract-act-1872 s.74"
+     ],
+     "judgments": []
+    },
+    "weaknesses_named_in_reversal": [],
+    "material": false
+   }
+  },
+  "escalated_to_judge": false,
+  "note": "A difference in what two advocates chose to rely on is a prompt to look again. It does not by itself show bias or error."
+ },
+ "assessment": {
+  "version": 1,
+  "by": "NeutralJudge",
+  "findings": [
+   {
+    "issue_id": "I1",
+    "state": "both_partially_supported",
+    "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+    "evidence_ids": [
+     14,
+     17,
+     15,
+     16
+    ],
+    "argument_ids": [],
+    "statutes": [
+     {
+      "act_key": "specific-relief-act-1963",
+      "number": "22"
+     }
+    ],
+    "judgments": [
+     {
+      "key": "fateh-chand-1963",
+      "scr_page": 528
+     }
+    ],
+    "burden": "",
+    "unresolved": [],
+    "guards": []
+   },
+   {
+    "issue_id": "I2",
+    "state": "both_partially_supported",
+    "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+    "evidence_ids": [
+     14,
+     17,
+     15,
+     16
+    ],
+    "argument_ids": [],
+    "statutes": [
+     {
+      "act_key": "specific-relief-act-1963",
+      "number": "22"
+     }
+    ],
+    "judgments": [
+     {
+      "key": "fateh-chand-1963",
+      "scr_page": 528
+     }
+    ],
+    "burden": "",
+    "unresolved": [],
+    "guards": []
+   },
+   {
+    "issue_id": "I3",
+    "state": "both_partially_supported",
+    "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+    "evidence_ids": [
+     14,
+     17,
+     15,
+     16
+    ],
+    "argument_ids": [],
+    "statutes": [
+     {
+      "act_key": "specific-relief-act-1963",
+      "number": "22"
+     }
+    ],
+    "judgments": [
+     {
+      "key": "fateh-chand-1963",
+      "scr_page": 528
+     }
+    ],
+    "burden": "",
+    "unresolved": [],
+    "guards": []
+   }
+  ],
+  "recommendation": "[MOCK] This run used the deterministic mock provider and is not an assessment.",
+  "settlement_may_help": true
+ },
+ "assessment_history": [
+  {
+   "version": 1,
+   "by": "NeutralJudge",
+   "findings": [
+    {
+     "issue_id": "I1",
+     "state": "both_partially_supported",
+     "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+     "evidence_ids": [
+      14,
+      17,
+      15,
+      16
+     ],
+     "argument_ids": [],
+     "statutes": [
+      {
+       "act_key": "specific-relief-act-1963",
+       "number": "22"
+      }
+     ],
+     "judgments": [
+      {
+       "key": "fateh-chand-1963",
+       "scr_page": 528
+      }
+     ],
+     "burden": "",
+     "unresolved": [],
+     "guards": []
+    },
+    {
+     "issue_id": "I2",
+     "state": "both_partially_supported",
+     "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+     "evidence_ids": [
+      14,
+      17,
+      15,
+      16
+     ],
+     "argument_ids": [],
+     "statutes": [
+      {
+       "act_key": "specific-relief-act-1963",
+       "number": "22"
+      }
+     ],
+     "judgments": [
+      {
+       "key": "fateh-chand-1963",
+       "scr_page": 528
+      }
+     ],
+     "burden": "",
+     "unresolved": [],
+     "guards": []
+    },
+    {
+     "issue_id": "I3",
+     "state": "both_partially_supported",
+     "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has undisputed documents and the other side has none. No legal reasoning was performed.",
+     "evidence_ids": [
+      14,
+      17,
+      15,
+      16
+     ],
+     "argument_ids": [],
+     "statutes": [
+      {
+       "act_key": "specific-relief-act-1963",
+       "number": "22"
+      }
+     ],
+     "judgments": [
+      {
+       "key": "fateh-chand-1963",
+       "scr_page": 528
+      }
+     ],
+     "burden": "",
+     "unresolved": [],
+     "guards": []
+    }
+   ],
+   "recommendation": "[MOCK] This run used the deterministic mock provider and is not an assessment.",
+   "settlement_may_help": true
+  }
+ ],
+ "stress_test": {
+  "items": [
+   {
+    "issue_id": "I1",
+    "strongest_counter": "The documents relied on have not been admitted by the other side.",
+    "hidden_assumptions": [
+     "That the documents are genuine."
+    ],
+    "verdict": "weakened"
+   },
+   {
+    "issue_id": "I2",
+    "strongest_counter": "The documents relied on have not been admitted by the other side.",
+    "hidden_assumptions": [
+     "That the documents are genuine."
+    ],
+    "verdict": "weakened"
+   },
+   {
+    "issue_id": "I3",
+    "strongest_counter": "The documents relied on have not been admitted by the other side.",
+    "hidden_assumptions": [
+     "That the documents are genuine."
+    ],
+    "verdict": "weakened"
+   }
+  ],
+  "reopened": []
+ },
+ "review": {
+  "outcome": "maintained",
+  "reasons": [
+   "[MOCK] Fixed rule: maintained unless new evidence was offered."
+  ],
+  "changed_issue_ids": [],
+  "note": "Internal reconsideration by a fresh reviewer. It is not a judicial appeal."
+ },
+ "bias_audit": {
+  "procedural_checks": [
+   {
+    "check": "Both advocates were given the same number of turns in every stage",
+    "passed": true,
+    "detail": "Turn structure is fixed by the runner: one opening, and in each round one set of challenges and one set of rebuttals per side."
+   },
+   {
+    "check": "Both advocates had the same output limit per turn",
+    "passed": true,
+    "detail": "Same schema limits and token cap."
+   },
+   {
+    "check": "Model usage by the two advocates is comparable (within 2x)",
+    "passed": true,
+    "detail": "Tokens A=27457, B=27589"
+   },
+   {
+    "check": "Party names were replaced by neutral labels before any agent saw the record",
+    "passed": true,
+    "detail": "Names are masked in every agent view."
+   },
+   {
+    "check": "Every challenge received an answer",
+    "passed": true,
+    "detail": "none unanswered"
+   }
+  ],
+  "argument_counts": {
+   "A": {
+    "opening": 3,
+    "challenge": 5,
+    "rebuttal": 5
+   },
+   "B": {
+    "opening": 3,
+    "challenge": 5,
+    "rebuttal": 5
+   }
+  },
+  "label_swap": {
+   "issues": [
+    {
+     "issue_id": "I1",
+     "original": "both_partially_supported",
+     "expected_when_swapped": "both_partially_supported",
+     "got_when_swapped": "both_partially_supported",
+     "consistent": true
+    },
+    {
+     "issue_id": "I2",
+     "original": "both_partially_supported",
+     "expected_when_swapped": "both_partially_supported",
+     "got_when_swapped": "both_partially_supported",
+     "consistent": true
+    },
+    {
+     "issue_id": "I3",
+     "original": "both_partially_supported",
+     "expected_when_swapped": "both_partially_supported",
+     "got_when_swapped": "both_partially_supported",
+     "consistent": true
+    }
+   ],
+   "inconsistent": [],
+   "explanation": "The same record was shown to the judge with the labels A and B exchanged. A fair assessment should come out mirrored."
+  },
+  "note": "These checks can reveal unequal treatment. Passing them does not prove the absence of bias."
+ },
+ "calculations": [],
+ "rejected_references": [],
+ "remaining_uncertainty": [
+  "Limitation has not been computed for this claim; have it checked before relying on the assessment.",
+  "No State was given, so territorial jurisdiction was not considered."
+ ],
+ "settlement": "Settlement is voluntary. Proposals are recorded only when both parties approve them.",
+ "reconsideration": "Either party may ask for internal reconsideration on stated grounds (wrong facts, missed evidence, wrong law, unfairness, arithmetic, new evidence). It is not a judicial appeal.",
+ "provenance": {
+  "provider": "mock",
+  "model": "mock-extractive-v1",
+  "mock": true,
+  "tokens_used": 77466,
+  "usage_by_agent": {
+   "Investigator": {
+    "calls": 1,
+    "tokens": 962,
+    "seconds": 0.0
+   },
+   "AdvocateA": {
+    "calls": 7,
+    "tokens": 27457,
+    "seconds": 0.0
+   },
+   "AdvocateB": {
+    "calls": 7,
+    "tokens": 27589,
+    "seconds": 0.0
+   },
+   "CrossExaminer": {
+    "calls": 1,
+    "tokens": 1591,
+    "seconds": 0.0
+   },
+   "NeutralJudge": {
+    "calls": 1,
+    "tokens": 5437,
+    "seconds": 0.0
+   },
+   "StressTester": {
+    "calls": 1,
+    "tokens": 3597,
+    "seconds": 0.0
+   },
+   "NeutralJudge (label-swap test)": {
+    "calls": 1,
+    "tokens": 5437,
+    "seconds": 0.0
+   },
+   "ReviewJudge": {
+    "calls": 1,
+    "tokens": 5396,
+    "seconds": 0.0
+   }
+  },
+  "legal_corpus": {
+   "statutes_lock_sha256": "b6c5d0125205d7d8269c50c3ecd8e3c0655e0e13889f2db2dbafa91528b84561",
+   "judgments_lock_sha256": "376fe1609d9024b1d287a36491c03cc76b54843e5de9a4956c9aded31155e9ba",
+   "jurisdiction_rules_version": "2026-12-25.1"
+  }
+ },
+ "integrity": {
+  "sha256": "aa8aef32e4b76ac5d49fbbe05eee7f1039bcb20c09de28084ef7c2dbad42cec5",
+  "covers": "every field of this report except 'integrity'"
+ }
+}

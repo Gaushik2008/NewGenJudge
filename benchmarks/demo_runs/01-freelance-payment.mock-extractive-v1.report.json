@@ -4,9 +4,9 @@
  "labels": [
   "MOCK RUN: produced by the deterministic mock provider. Not an assessment of anything."
  ],
- "generated_at": "2026-12-25T06:48:04Z",
+ "generated_at": "2026-12-25T07:00:06Z",
  "case": {
-  "id": "5676b5f749c943ebaa1b49273ab42ba0",
+  "id": "77cc3ea4b278451f9ca404eaff246140",
   "title": "Unpaid final milestone for a website build",
   "category": "money_recovery",
   "state": "Tamil Nadu",
@@ -14,7 +14,7 @@
   "amount_claimed": "30000.00"
  },
  "proceeding": {
-  "id": "e775d2bbbaae446a8be55c61ff711a87",
+  "id": "d3da03e5d5e34e4fae57fcfed0ef0ca2",
   "kind": "trial",
   "parent_id": null,
   "hypothetical": null
@@ -550,7 +550,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.176712"
+     "at": "2026-12-25T07:00:05.996148"
     },
     {
      "ref": "A-open-2",
@@ -590,7 +590,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.179153"
+     "at": "2026-12-25T07:00:06.003573"
     },
     {
      "ref": "A-chal-1-1",
@@ -632,7 +632,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.214107"
+     "at": "2026-12-25T07:00:06.097988"
     },
     {
      "ref": "A-chal-1-2",
@@ -674,7 +674,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.217428"
+     "at": "2026-12-25T07:00:06.107563"
     },
     {
      "ref": "A-reb-1-1",
@@ -714,7 +714,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.230586"
+     "at": "2026-12-25T07:00:06.152793"
     },
     {
      "ref": "A-reb-1-2",
@@ -754,7 +754,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.233826"
+     "at": "2026-12-25T07:00:06.162668"
     },
     {
      "ref": "A-chal-2-2",
@@ -796,7 +796,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.258911"
+     "at": "2026-12-25T07:00:06.226759"
     },
     {
      "ref": "A-reb-2-1",
@@ -836,7 +836,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.273414"
+     "at": "2026-12-25T07:00:06.252869"
     }
    ]
   },
@@ -891,7 +891,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.181664"
+     "at": "2026-12-25T07:00:06.012718"
     },
     {
      "ref": "B-open-2",
@@ -929,7 +929,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.182691"
+     "at": "2026-12-25T07:00:06.015939"
     },
     {
      "ref": "B-chal-1-1",
@@ -971,7 +971,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.220365"
+     "at": "2026-12-25T07:00:06.119720"
     },
     {
      "ref": "B-chal-1-2",
@@ -1013,7 +1013,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.222317"
+     "at": "2026-12-25T07:00:06.127380"
     },
     {
      "ref": "B-reb-1-1",
@@ -1051,7 +1051,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.236745"
+     "at": "2026-12-25T07:00:06.172354"
     },
     {
      "ref": "B-reb-1-2",
@@ -1089,7 +1089,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.238676"
+     "at": "2026-12-25T07:00:06.179084"
     },
     {
      "ref": "B-chal-2-2",
@@ -1131,7 +1131,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.262322"
+     "at": "2026-12-25T07:00:06.233246"
     },
     {
      "ref": "B-reb-2-1",
@@ -1169,7 +1169,7 @@
      "uncertainty": "medium",
      "verification": "verified",
      "model": "mock-extractive-v1",
-     "at": "2026-12-25T06:48:04.276905"
+     "at": "2026-12-25T07:00:06.262611"
     }
    ]
   }
@@ -1531,7 +1531,7 @@
   }
  },
  "integrity": {
-  "sha256": "798653eeb0f622cb0334edad63727ae6c87d6f7a3560fbe937247fe5c765d1a6",
+  "sha256": "7675d57be00f879eceb0410cf23872737fb04abeb13e57936f0389ca3eb308cf",
   "covers": "every field of this report except 'integrity'"
  }
 }
