@@ -36,6 +36,22 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Per-section amendment history, Schedules/Orders/Rules | **Not available** from the source used |
 | Embeddings / vector search / reranking | Not implemented |
 
-## Phases 3–12
+## Phase 4 — Secure case management
 
-Not started.
+| Item | Status |
+|---|---|
+| Accounts: argon2 passwords, opaque revocable session tokens (hashed at rest), rate-limited login | Implemented, verified by tests |
+| Case membership with roles (parties, representatives, lawyers, mediator, reviewer) | Implemented, verified by tests |
+| Server-side authorization on every case resource; outsiders get 404 | Implemented, verified by tests |
+| Invitations bound to the invited email, single use, expiring | Implemented, verified by tests |
+| Consent (processing, external AI) required before submissions | Implemented, verified by tests |
+| Confidential submissions visible to own side only | Implemented, verified by tests |
+| Access revocation, account deletion, two-party case deletion | Implemented, verified by tests |
+| CivilScopeGuard (fixed rules): criminal rejected, mixed held for review, unclear not accepted | Implemented, verified by tests |
+| Tamper-evident audit chain | Implemented, verified by tests |
+| Model-assisted scope classification on top of the rules | Not implemented |
+| Email delivery of invitations | Not implemented (token is returned to the inviter) |
+
+## Phases 3, 5–12
+
+Phase 3 (judgments) in progress. Others not started.
