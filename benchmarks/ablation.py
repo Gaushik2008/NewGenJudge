@@ -11,6 +11,7 @@ not measured here.
 """
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -35,6 +36,9 @@ from ngj.shared.db import SessionLocal
 from ngj_api.main import app
 
 TAKES_A_SIDE = ("a_better_supported", "b_better_supported", "both_partially_supported")
+
+
+COMMIT = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()  # noqa: S607
 
 
 def measure(session, p: Proceeding, wall: float) -> dict:
@@ -98,7 +102,7 @@ def main() -> None:
             s.commit()
             started = time.time()
             p = advance(s, p.id)
-            row = {"scenario": scenario, "arm": mode, "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            row = {"scenario": scenario, "arm": mode, "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commit": COMMIT,
                    **measure(s, p, time.time() - started)}
         with out.open("a") as f:
             f.write(json.dumps(row) + "\n")

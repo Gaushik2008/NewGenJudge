@@ -12,6 +12,7 @@ Appends one row per run to benchmarks/results/judge_eval.jsonl. Nothing is tuned
 """
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -35,6 +36,9 @@ from ngj.precedent_engine.corpus import load_judgments
 from ngj.shared.db import SessionLocal
 from ngj_api.auth import _limit
 from ngj_api.main import app
+
+
+COMMIT = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()  # noqa: S607
 
 
 def score(expected: str, states: list[str]) -> str:
@@ -70,7 +74,7 @@ def main() -> None:
             findings = (p.state.get("assessment") or {}).get("findings", [])
             row = {"case": name, "expected": case["expected"]["direction"], "arm": mode,
                    "verdict": score(case["expected"]["direction"], [f["state"] for f in findings]) if p.status == "completed" else "run_failed",
-                   "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **m,
+                   "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commit": COMMIT, **m,
                    "findings_detail": [{"issue": f["issue_id"], "state": f["state"], "evidence": f["evidence_ids"], "guards": f.get("guards", []),
                                         "reasoning": f["reasoning"][:400]} for f in findings]}
         with out.open("a") as f:
