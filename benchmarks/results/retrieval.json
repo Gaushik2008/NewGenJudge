@@ -2,7 +2,7 @@
  "dataset": "benchmarks/retrieval/queries.jsonl",
  "queries": 50,
  "k": 10,
- "embedding_model": null,
+ "embedding_model": "nomic-embed-text:latest",
  "corpus": {
   "provisions": 1869,
   "judgments": 620,
@@ -18,6 +18,22 @@
     "mrr": 0.196,
     "ndcg@10": 0.175,
     "queries": 25
+   },
+   "semantic": {
+    "recall@5": 0.1,
+    "recall@10": 0.106,
+    "precision@5": 0.032,
+    "mrr": 0.095,
+    "ndcg@10": 0.079,
+    "queries": 25
+   },
+   "hybrid": {
+    "recall@5": 0.18,
+    "recall@10": 0.199,
+    "precision@5": 0.048,
+    "mrr": 0.167,
+    "ndcg@10": 0.141,
+    "queries": 25
    }
   },
   "judgments": {
@@ -27,6 +43,22 @@
     "precision@5": 0.103,
     "mrr": 0.249,
     "ndcg@10": 0.269,
+    "queries": 29
+   },
+   "semantic": {
+    "recall@5": 0.271,
+    "recall@10": 0.295,
+    "precision@5": 0.083,
+    "mrr": 0.187,
+    "ndcg@10": 0.203,
+    "queries": 29
+   },
+   "hybrid": {
+    "recall@5": 0.281,
+    "recall@10": 0.405,
+    "precision@5": 0.076,
+    "mrr": 0.263,
+    "ndcg@10": 0.281,
     "queries": 29
    }
   }
