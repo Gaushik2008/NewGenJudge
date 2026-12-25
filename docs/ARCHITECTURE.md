@@ -25,10 +25,28 @@ apps/web  (React, Vite)  ──/api──▶  apps/api (FastAPI)  ──▶  Pos
 | Opaque bearer session tokens, hashed at rest | Revocable server-side; no cookie, so no CSRF surface. |
 | Agents see disclosed material only | Whatever an advocate reads can surface in an argument the other side reads, so confidential submissions, undisclosed evidence and settlement ranges are never placed in any prompt. |
 
+## Three layers of checking on anything a model writes
+
+1. **Shape** (`debate_engine/schemas.py`): output must validate; two repair attempts, counted.
+2. **Existence** (`debate_engine/validate.py`): evidence ids, provisions, judgments and pages must exist and be citable; prose citations must resolve.
+3. **Support and time** (`debate_engine/support.py`, `temporal_engine/engine.py`): quoted words must be in the cited document; a quotation that stops before a qualifier is flagged; figures must be in the cited document; the claim must share distinctive words with what it cites; a cited report page must relate to the point; every date must be a date found in the record. Failures downgrade the point (evidence → allegation, law → inference), strike the date, and are logged in the report.
+
+## Execution modes
+
+| Mode | Model calls | Stages |
+|---|---|---|
+| express | 4 | intake, jurisdiction, facts (by rule), issues, research, openings, judge, report |
+| standard | 8 | express + one debate round + procedural fairness checks |
+| comprehensive | 17–21 | everything: model fact extraction, cross-examination, up to four rounds, ReverseTrial, closings, stress test, label-swap test, independent review |
+
+The checks in the three layers above, masking, consent and the judge guards are identical in every mode (`ALWAYS_ON` in `orchestration/runner.py`; a test runs the fabrication attack in express mode). `GET /modes` lists what each mode omits and the same list is printed on the report. A fourth arm, `baseline` (one model with retrieval, no advocates), exists only for ablation.
+
+Reading tasks (facts, issues, questions) can be routed to a smaller model with `NGJ_LLM_MODEL_FAST`; argument, judgment and review always use the main model.
+
 ## Request path of a proceeding
 
 1. `POST /cases/{id}/proceedings` creates a `Proceeding` row (`queued`) and schedules `advance`.
-2. `advance` runs stages in order: intake → jurisdiction → facts → issues → research → openings → cross_exam → debate (repeats per round) → reverse → closings → judge → stress → bias → review → report.
+2. `advance` runs the stages of the chosen mode in order (comprehensive: intake → jurisdiction → facts → issues → research → openings → cross_exam → debate (repeats per round) → reverse → closings → judge → stress → bias → review → report).
 3. After each stage the checkpoint is committed and an event row is written (read by `/events` and the SSE `/stream`).
 4. A stage may pause (`waiting_human`, `waiting_consent`), halt (scope, consent to an external provider), fail (provider error) or exhaust its token budget. In every case the row says where it stopped and `POST /resume` continues from there.
 

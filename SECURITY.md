@@ -24,6 +24,14 @@ Do not commit secrets, API keys or private case documents. `var/`, `storage/` an
 | Headers | `nosniff`, `X-Frame-Options: DENY`, `no-referrer`, `no-store`, restrictive CSP; CORS limited to configured origins |
 | Supply chain | CI actions pinned to commit SHAs; lockfiles committed |
 
+## Security assessment (25 December 2026)
+
+`tests/security/test_security_regressions.py` attacks each control: SQL-injection strings in every free-text and path input; script in titles, statements and uploaded HTML (served as text/plain with `nosniff` and a sandbox CSP; escaped in the HTML report); expired, logged-out, malformed and guessed session tokens; forged, escalated (`party_a`, `administrator`), duplicate and expired invitations; reviewer, mediator and lawyer roles attempting party actions; ids from another case used against one's own; registration and proceeding-start floods; secrets, emails and document contents in prompts, audit data and error bodies; oversized fields; CORS from a foreign origin; and an OpenAPI scan confirming no route accepts a URL to fetch.
+
+Result: **no critical or high-severity defect found**; all 15 tests pass, along with the earlier access-control, upload and prompt-injection tests. One gap was closed during the assessment: proceeding starts were unlimited and are now rate-limited.
+
+This is a self-assessment by the authors with automated tests. It is not an independent penetration test.
+
 ## Scanner results (25 December 2026, `secscan`)
 
 - gitleaks: clean after allow-listing public legal data and tests, whose `"key": "<case-id>"` fields were false positives.
