@@ -31,7 +31,7 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Case-citation extraction (SCC, AIR, SCR, INSC, SCC OnLine) | Implemented; verification against judgments waits for Phase 3 |
 | BM25 statute search with Act filter | Implemented, verified by tests |
 | Legal library API (`/legal/*`) | Implemented, verified by tests |
-| Constitution of India | **Not ingested** (no record on India Code; manual import pending) |
+| Constitution of India | 13 selected Articles ingested from the official PDF (see below); the rest is not in the corpus |
 | Indian Evidence Act, 1872; Tamil Nadu tenancy Act | **Not ingested** (see docs/LEGAL_DATA_SOURCES.md) |
 | Per-section amendment history, Schedules/Orders/Rules | **Not available** from the source used |
 | Embeddings / vector search / reranking | Not implemented |
@@ -85,7 +85,7 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Overruled / superseded status | Only from a lawyer-reviewed treatments file, which is **empty**; text mentions are surfaced as leads |
 | Ratio decidendi / obiter / issues extraction | **Not implemented** (not machine-extracted; pages are shown instead) |
 | High Courts, tribunals, consumer commissions | **Not ingested** |
-| Corpus size | Seed judgments only. The 100 / 500 / 1,000 targets are **not met** |
+| Corpus size | 20 Supreme Court judgments. The 100 / 500 / 1,000 targets are **not met** |
 | Semantic embeddings, reranking | Not implemented (BM25 only) |
 
 ## Phases 6–8 — Advocates, DebateEngine, NeutralJudge
@@ -106,7 +106,7 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Argument Stress Test with re-opening of failed findings | Implemented, verified by tests |
 | Durable runner: checkpoint per stage, crash recovery, cancellation, token budget | Implemented, verified by tests |
 | Live events (JSON and Server-Sent Events) | Implemented, verified by tests |
-| Run with a real model | **Not yet verified** (only the mock has been run end to end) |
+| Run with a real model | Verified: one full comprehensive proceeding (docs/REAL_MODEL_RUN.md) |
 | LangGraph | Not used: a small database-checkpointed runner does the same job with no extra dependency |
 
 ## Phases 9–10 — Advanced modules and resolution
@@ -124,6 +124,27 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Jurisdiction pointers from the corpus; consumer limitation computed; other limitation not guessed | Implemented, verified by tests |
 | Historical Case Replay (outcome-hidden packet, law frozen before the decision, target hidden, reveal and comparison) | Implemented, verified by tests; **one** packet (Maula Bux), written by hand from the report. Target of 50 scenarios not met |
 | Demo scenarios (5 synthetic, labelled) and runner script | Implemented; run with the mock provider |
+
+## Second round of work (25 December 2026)
+
+| Area | Status |
+|---|---|
+| TemporalLegalEngine: day-first reading, document convention, ambiguity, two-digit years, date roles, limitation windows, precedent eligibility; originals kept beside normalised values | Implemented, verified by 261 frozen scenarios (incl. the date a real model invented) |
+| Dates written by a model checked against the record and struck out if absent; unclear dates put to the owning party as questions | Implemented, verified by tests |
+| Amendment applicability of individual sections | **Not available** (no per-section history in the corpus); reported as unknown |
+| Evidence support beyond existence: misquotation, selective quotation, unsupported figures, disputed or contradicted evidence, citation not addressing the claim, irrelevant report page, legal conclusion without authority | Implemented, verified by tests; 30 of 32 on a frozen hand-labelled set (both misses listed in BENCHMARK_REPORT.md) |
+| Court-order wording in a recommendation flagged | Implemented after it appeared in the real run; verified by tests |
+| Constitution: Articles 13, 14, 19, 21, 32, 39A, 136, 137, 141, 142, 226, 227, 300A from the official PDF on India Code | Ingested, each extract read against the PDF; Article 141 quoted from the corpus |
+| Constitutional applicability reasoning (public vs private law) | **Not built**; Articles are never auto-retrieved for private disputes |
+| Corpus audit with live re-check against India Code | Implemented; 60 of 60 sampled sections identical |
+| Execution modes express / standard / comprehensive with identical safeguards; fast-model routing; schema-repair counts | Implemented, verified by tests |
+| Semantic retrieval: cached public-corpus embeddings fused with BM25, BM25 fallback | Implemented, verified by tests with a fake embedder; see PERFORMANCE_REPORT.md for whether the cache was built |
+| Full real-model proceeding (comprehensive) | **Completed**: 20 calls, 106.7 min on CPU, 120,754 tokens; trace committed; see docs/REAL_MODEL_RUN.md |
+| Ablation: single-model baseline vs adversarial arms | Script implemented; real-model rows in benchmarks/results/ablation.jsonl; too few runs to conclude anything (see BENCHMARK_REPORT.md) |
+| Historical replay | 2 hand-written packets with automatic outcome-leakage check. **Target of 50 not met** |
+| Security assessment | 15-test attack suite, no critical or high finding; proceeding starts now rate-limited |
+| Front end polish and screenshots; 22 browser tests over 16 workflows | Done; provider-failure workflow is API-level; live/failed/halted views have no UI test |
+| Defects found by browser tests and fixed | Unreachable provider left a run queued; apostrophes read as quotations; budget-halted run could not resume |
 
 ## Phase 11 — Front end and security hardening
 

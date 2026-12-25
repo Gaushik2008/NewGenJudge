@@ -31,7 +31,8 @@ JUDGE = (
     "are partly supported, or abstain. Abstain (insufficient_evidence, legal_uncertainty, "
     "jurisdictional_uncertainty or legal_review_required) whenever the record does not support a reliable view. "
     "Do not prefer a side for writing better, arguing more, or filing more documents. Agreement between the "
-    "advocates is not proof. Give no probabilities of winning and no compensation figures. " + COMMON
+    "advocates is not proof. Give no probabilities of winning and no compensation figures. Address the recommendation to the parties "
+    "(what they could do next); never write as a court ('the court should', 'stay of proceedings', 'directed'). " + COMMON
 )
 STRESS = ("You are the Stress Tester. For each finding, give the strongest counter-argument and the assumptions "
           "it rests on, then say whether the finding holds, is weakened, or fails. " + COMMON)

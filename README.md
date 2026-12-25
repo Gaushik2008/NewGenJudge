@@ -12,17 +12,19 @@ neutral assessment.
 
 ## What works today
 
-- Statute corpus from India Code (20 Acts, 1,817 sections) and 20 Supreme Court reports, all checksummed.
+- Statute corpus from India Code (20 Acts, 1,817 sections), 13 Articles of the Constitution from the official PDF, and 20 Supreme Court reports, all checksummed.
 - Accounts, two-party cases, consent, invitations, confidential submissions, evidence with integrity checks.
 - A civil-only scope guard that refuses criminal matters.
 - Two advocates, a structured debate, cross-examination answered only by the real parties, a neutral judge that can abstain, ReverseTrial, stress test, label-swap bias test, fresh review, what-if, reconsideration, settlement.
-- Every citation an agent makes is checked against the case record and the corpus; invented ones are refused.
+- Every citation an agent makes is checked against the case record and the corpus; invented ones are refused. Cited evidence is also checked for whether it backs the claim (quotations, figures, relevance), and every date a model writes is checked against the documents.
+- Three execution modes (express, standard, comprehensive) with the same safeguards.
+- One full proceeding run end to end on a real local model, with its trace committed ([docs/REAL_MODEL_RUN.md](docs/REAL_MODEL_RUN.md)).
 - Reports in JSON, Markdown, HTML and PDF with an integrity hash.
-- Historical replay of one reported judgment with the law frozen in time.
+- Historical replay of two reported judgments with the law frozen in time.
 
 ## What it is not
 
-A small corpus, no Constitution or State law, no overruling data, no lawyer's review, no comparative evaluation. Read [docs/LEGAL_LIMITATIONS.md](docs/LEGAL_LIMITATIONS.md) and [docs/HACKATHON_READINESS.md](docs/HACKATHON_READINESS.md). [PROGRESS.md](PROGRESS.md) lists what is implemented and verified; nothing is claimed here that it does not back.
+A small corpus, no State law, no High Court decisions, no overruling data, no lawyer's review, and no evaluation of reasoning quality. Read [docs/LEGAL_LIMITATIONS.md](docs/LEGAL_LIMITATIONS.md) and [docs/HACKATHON_READINESS.md](docs/HACKATHON_READINESS.md). [PROGRESS.md](PROGRESS.md) lists what is implemented and verified; nothing is claimed here that it does not back.
 
 ## Run locally
 

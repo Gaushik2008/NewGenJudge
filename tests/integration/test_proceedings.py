@@ -547,3 +547,20 @@ def test_possessive_apostrophes_are_not_read_as_quotations():
     doc = {1: {"stance": "admitted", "text": "Invoice 17 for the website milestone, Rs. 30,000 payable on delivery."}}
     r = support.assess("Advocate B's point about the website milestone ignores the party's own invoice.", "", doc)
     assert "misquotation" not in r["kinds"]
+
+
+def test_court_order_wording_in_a_recommendation_is_flagged(client, ready_case, session, new_proceeding):
+    case_id, *_ = ready_case
+
+    def court_voice(agent, schema, ctx):
+        out = default_script(agent, schema, ctx)
+        if schema.__name__ == "Assessment":
+            out["recommendation"] = "The court should not rule at this stage. A stay of proceedings is recommended."   # seen in the real run
+        return out
+
+    p = advance(session, new_proceeding(case_id, mode="express"), MockProvider(court_voice))
+    rec = p.state["assessment"]["recommendation"]
+    assert rec.startswith("[Read as a suggestion to the parties only. NewGenJudge is not a court")
+    assert any("language of a court order" in pr for r in p.state["rejected"] for pr in r["problems"])
+    plain = advance(session, new_proceeding(case_id, mode="express"), MockProvider())
+    assert not plain.state["assessment"]["recommendation"].startswith("[Read as")

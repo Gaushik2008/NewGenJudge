@@ -539,6 +539,20 @@ def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict
     return sorted(out, key=lambda d: d["issue_id"])
 
 
+_COURT_WORDS = re.compile(r"\b(the court (should|shall|must|may|will)|stay of (the )?proceedings|is hereby|it is ordered|"
+                          r"(are|is|be) directed to|decree(d)?|injunction is granted|we hold|judg(e)?ment is (passed|entered))\b", re.IGNORECASE)
+
+
+def _not_a_court(c: Ctx, who: str, text: str) -> str:
+    """The real model once wrote 'The court should not rule... a stay of proceedings is recommended'.
+    The system is not a court: such wording is flagged on the recommendation itself."""
+    text = c.clean(who, text)
+    if _COURT_WORDS.search(text):
+        c.reject(who, text, ["the recommendation used the language of a court order; flagged as a suggestion to the parties only"])
+        return ("[Read as a suggestion to the parties only. NewGenJudge is not a court and directs nothing.] " + text)
+    return text
+
+
 def _judge_prompt(c: Ctx, view: View, law: dict, extra: str = "") -> str:
     rt = c.state.get("reverse_trial")
     reverse = ""
@@ -561,7 +575,7 @@ def s_judge(c: Ctx):
                 {"view": view.dict(), "issues": c.state["issues"], "research": law})
     c.state["judge_research"] = law
     c.state["assessment"] = {"version": 1, "by": "NeutralJudge", "findings": _guard(c, out.findings, view, "NeutralJudge"),
-                             "recommendation": c.clean("NeutralJudge", out.recommendation),
+                             "recommendation": _not_a_court(c, "NeutralJudge", out.recommendation),
                              "settlement_may_help": out.settlement_may_help}
     c.state["assessment_history"] = [copy.deepcopy(c.state["assessment"])]
 
@@ -582,7 +596,8 @@ def s_stress(c: Ctx):
                       {"view": view.dict(), "issues": c.state["issues"], "research": law})
         c.state["assessment"] = {"version": 2, "by": "NeutralJudge (after stress test)",
                                  "findings": _guard(c, again.findings, view, "NeutralJudge"),
-                                 "recommendation": again.recommendation, "settlement_may_help": again.settlement_may_help}
+                                 "recommendation": _not_a_court(c, "NeutralJudge", again.recommendation),
+                                 "settlement_may_help": again.settlement_may_help}
         c.state["assessment_history"].append(copy.deepcopy(c.state["assessment"]))
 
 
