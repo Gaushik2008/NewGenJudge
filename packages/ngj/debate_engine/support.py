@@ -39,6 +39,49 @@ def _amounts(text: str) -> set[Decimal]:
     return out
 
 
+_WORDNUM = {w: i for i, w in enumerate(["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"])}
+_COUNT = re.compile(r"\b(\d{1,3}|" + "|".join(_WORDNUM) + r")\s+(?:monthly\s+|equal\s+|more\s+|further\s+)?"
+                    r"(instalments?|installments?|months?|days?|weeks?|years?|payments?|cartons?|units?|items?|times)\b", re.IGNORECASE)
+
+
+def derivable(cited_texts: list[str], said: str = "") -> set[Decimal]:
+    """Figures that follow from the cited documents by plain arithmetic: any figure in them; a sum
+    or difference of two; a figure times a count that is actually stated ("ten instalments",
+    "for 20 days") or times the number of times it appears (three credits of Rs 20,000); and one
+    figure less such a product (a loan less the instalments paid). A multiple with no stated
+    count is not derivable: Rs 12,500 a day does not make Rs 25,000 a day."""
+    occurrences: dict[Decimal, int] = {}
+    for text in cited_texts:
+        for m in _AMOUNT.finditer(text):
+            try:
+                v = Decimal(m.group(1).replace(",", "")).normalize()
+            except InvalidOperation:
+                continue
+            occurrences[v] = occurrences.get(v, 0) + 1
+    counts = set()
+    for m in _COUNT.finditer(" ".join(cited_texts) + " " + said):
+        n = _WORDNUM.get(m.group(1).lower()) if not m.group(1).isdigit() else int(m.group(1))
+        if n and 2 <= n <= 366:
+            counts.add(n)
+    base = list(occurrences)[:40]
+    out = set(base)
+    products = set()
+    for a in base:
+        for k in counts | set(range(2, occurrences[a] + 1)):
+            products.add((a * k).normalize())
+    out |= products
+    for a in base:
+        for b in base:
+            if a == b and occurrences[a] < 2:
+                continue  # a figure that appears once cannot be added to itself
+            out.add((a + b).normalize())
+            out.add(abs(a - b).normalize())
+        for m in products:
+            out.add(abs(a - m).normalize())
+            out.add((a + m).normalize())
+    return out
+
+
 def distinctive(text: str) -> set[str]:
     return {t for t in tokens(text) if len(t) > 3 and t not in _GENERIC and not t.isdigit()}
 
@@ -125,7 +168,7 @@ def assess(claim: str, reasoning: str, cited: dict[int, dict], opposing: dict[in
                 kinds.append("selective_quotation")
                 break
     cited_amounts = set().union(*(_amounts(t) for t in texts.values())) if texts else set()
-    missing = sorted(_amounts(said) - cited_amounts)
+    missing = sorted(_amounts(said) - derivable(list(texts.values()), said))
     if missing:
         flags.append("States an amount that is not in any cited document: " + ", ".join(f"Rs {a:f}" for a in missing) + ".")
         kinds.append("unsupported_figure")

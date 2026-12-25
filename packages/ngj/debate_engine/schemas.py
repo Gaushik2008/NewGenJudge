@@ -111,8 +111,17 @@ class Closing(BaseModel):
     uncertainty: Uncertainty = "medium"
 
 
+class Element(BaseModel):
+    element: str = Field(max_length=300, description="One thing that has to be shown for this issue")
+    burden_on: Side
+    status: Literal["established", "contested", "not_shown"]
+    evidence_for: list[int] = []
+    evidence_against: list[int] = []
+
+
 class Finding(BaseModel):
     issue_id: str
+    elements: list[Element] = Field([], max_length=8)
     state: FindingState
     reasoning: str = Field(max_length=1800)
     evidence_ids: list[int] = []

@@ -12,19 +12,48 @@ import pytest
 from fastapi.testclient import TestClient
 
 
+def _corpus_fingerprint() -> str:
+    """Changes whenever the corpus, the migrations or the code that builds corpus tables changes."""
+    import hashlib
+    from pathlib import Path
+    h = hashlib.sha256()
+    for pattern in ("legal_data/manifests/*.lock.json", "infrastructure/migrations/versions/*.py", "packages/ngj/legal_engine/*.py",
+                    "packages/ngj/precedent_engine/*.py"):
+        for f in sorted(Path().glob(pattern)):
+            h.update(f.name.encode())
+            h.update(f.read_bytes())
+    return h.hexdigest()[:16]
+
+
 @pytest.fixture(scope="session", autouse=True)
 def _schema():
+    """Migrate and load the legal corpus once. On SQLite the loaded database is kept as a template
+    under var/ and copied for later sessions, because loading 600 judgments takes minutes."""
+    import shutil
+    from pathlib import Path
+
     from alembic import command
     from alembic.config import Config
 
+    url = os.environ["NGJ_DATABASE_URL"]
+    template = Path("var") / f"test-template-{_corpus_fingerprint()}.db"
+    if url.startswith("sqlite:///") and template.exists():
+        shutil.copy(template, url.removeprefix("sqlite:///"))
+        return
     command.upgrade(Config("alembic.ini"), "head")
     from ngj.legal_engine.loader import load_packs
     from ngj.precedent_engine.corpus import load_judgments
-    from ngj.shared.db import SessionLocal
+    from ngj.shared.db import SessionLocal, engine
 
     with SessionLocal() as s:
         load_packs(s)
         load_judgments(s)
+    if url.startswith("sqlite:///"):
+        engine.dispose()
+        template.parent.mkdir(exist_ok=True)
+        for old in template.parent.glob("test-template-*.db"):
+            old.unlink()
+        shutil.copy(url.removeprefix("sqlite:///"), template)
 
 
 @pytest.fixture

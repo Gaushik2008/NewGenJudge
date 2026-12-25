@@ -150,8 +150,8 @@ def test_abstains_when_there_is_no_evidence(client, two_party_case, session, new
 
     p = advance(session, new_proceeding(case_id), MockProvider(overconfident))
     findings = p.state["assessment"]["findings"]
-    assert {f["state"] for f in findings} == {"insufficient_evidence"}
-    assert all("without citing any evidence" in f["guards"][0] for f in findings)
+    assert {f["state"] for f in findings} == {"insufficient_evidence"} and {f["model_state"] for f in findings} == {"a_better_supported"}
+    assert all(any("reconciled with the element table" in g or "without citing any evidence" in g for g in f["guards"]) for f in findings)
 
 
 def test_one_sided_case_is_labelled_and_infers_nothing(client, signup):
@@ -384,7 +384,10 @@ def test_failed_stress_test_reopens_only_the_failed_issue(client, ready_case, se
         if schema.__name__ == "Assessment" and agent == "NeutralJudge":
             seen["judge_calls"] += 1
             if seen["judge_calls"] > seen["issues"]:          # the re-assessment after the stress test
-                out["findings"][0]["state"] = "both_partially_supported"
+                f0 = out["findings"][0]
+                f0["state"] = "both_partially_supported"
+                f0["elements"].append({"element": "Party B's objection is shown by its message", "burden_on": "B", "status": "established",
+                                       "evidence_for": [e["id"] for e in ctx["view"]["evidence"] if e["side"] == "B"], "evidence_against": []})
         if schema.__name__ == "Issues":
             seen["issues"] = len(out["issues"])
         return out
@@ -617,3 +620,56 @@ def test_unsupported_points_get_one_repair_chance_and_nothing_is_attached_for_th
     args = {x.ref: x for x in session.scalars(select(Argument).where(Argument.proceeding_id == p.id))}
     assert args["A-open-1"].refs["evidence_ids"] == [inv]                           # A had a document and cited it on repair
     assert args["B-open-1"].refs["evidence_ids"] == [] and args["B-open-1"].basis == "allegation"   # B had none: stays an allegation
+
+
+# ---- the judge's element table ---------------------------------------------------------------------
+@pytest.mark.parametrize("elements,expected", [
+    ([("A", "established"), ("A", "established")], "a_better_supported"),
+    ([("A", "established"), ("B", "not_shown")], "a_better_supported"),
+    ([("B", "established")], "b_better_supported"),
+    ([("A", "established"), ("B", "established")], "both_partially_supported"),
+    ([("A", "established"), ("A", "not_shown")], "insufficient_evidence"),          # burden only partly discharged
+    ([("A", "contested"), ("B", "not_shown")], "insufficient_evidence"),
+    ([("A", "not_shown")], "insufficient_evidence"),
+    ([("A", "established"), ("A", "contested"), ("B", "established")], "both_partially_supported"),
+])
+def test_the_finding_follows_from_the_element_table(elements, expected):
+    from ngj.orchestration.runner import derive_state
+    table = [{"element": f"e{i}", "burden_on": side, "status": status, "evidence_for": [1], "evidence_against": []}
+             for i, (side, status) in enumerate(elements)]
+    assert derive_state(table)[0] == expected
+    assert derive_state([]) == (None, "no element table")
+
+
+def test_a_label_that_contradicts_its_own_table_is_reconciled(client, ready_case, session, new_proceeding):
+    """Seen with a real model: reasoning and table say Party A's documents decide the issue, label says 'both partly supported'."""
+    case_id, _a, _b, inv, _msg = ready_case
+
+    def hedging(agent, schema, ctx):
+        out = default_script(agent, schema, ctx)
+        if schema.__name__ == "Assessment":
+            f = out["findings"][0]
+            f["state"] = "both_partially_supported"
+            f["elements"] = [{"element": "The invoice amount is due under the contract", "burden_on": "A", "status": "established",
+                              "evidence_for": [inv], "evidence_against": []},
+                             {"element": "A feature was missing", "burden_on": "B", "status": "established", "evidence_for": [], "evidence_against": []},
+                             {"element": "Delivery was accepted", "burden_on": "A", "status": "established", "evidence_for": [inv, 987654], "evidence_against": []}]
+        return out
+
+    p = advance(session, new_proceeding(case_id, mode="express"), MockProvider(hedging))
+    f = p.state["assessment"]["findings"][0]
+    assert f["state"] == "a_better_supported" and f["model_state"] == "both_partially_supported"
+    assert any("reconciled with the element table" in g for g in f["guards"])
+    assert any("no document cited for it" in g for g in f["guards"])                 # B's 'established' element had no document
+    assert all(987654 not in e["evidence_for"] for e in f["elements"]) and f["evidence_ids"] == [inv]
+    assert "Party A established every element" in f["basis_of_finding"]
+
+
+def test_figures_that_follow_by_arithmetic_from_cited_documents_are_not_flagged():
+    from ngj.debate_engine import support
+    docs = {1: {"stance": "admitted", "text": "Loan note: Rs. 2,00,000 repayable in ten instalments of Rs. 20,000."},
+            2: {"stance": "admitted", "text": "Credits received: Rs. 20,000, Rs. 20,000 and Rs. 20,000."}}
+    ok = support.assess("Three instalments totalling Rs 60,000 were paid on the loan, leaving Rs 1,40,000 outstanding.", "", docs)
+    assert "unsupported_figure" not in ok["kinds"]
+    bad = support.assess("The loan note shows Rs 3,75,000 outstanding on the loan after the instalments.", "", docs)
+    assert "unsupported_figure" in bad["kinds"]

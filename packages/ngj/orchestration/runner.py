@@ -574,6 +574,31 @@ def s_closings(c: Ctx):
         c.state["closings"][side] = out.model_dump()
 
 
+def derive_state(elements: list[dict]) -> tuple[str | None, str]:
+    """The finding the element table itself supports. Not a count of arguments: for each element,
+    has the party who needs it shown it, by documents that exist on the record?
+
+    - every element a party must show is established, and the other party has established none
+      of its own  ->  that party's position is better supported
+    - both have established something they needed  ->  both partly supported
+    - the party with the burden has established only part, or nothing, and the other nothing
+      ->  insufficient evidence (the burden is not discharged; nobody is preferred for that)
+    """
+    need = {s: [e for e in elements if e["burden_on"] == s] for s in "AB"}
+    done = {s: [e for e in need[s] if e["status"] == "established"] for s in "AB"}
+    if not elements:
+        return None, "no element table"
+    full = {s: bool(need[s]) and len(done[s]) == len(need[s]) for s in "AB"}
+    if full["A"] and not done["B"]:
+        return "a_better_supported", "Party A established every element it had to show; Party B established none of its own."
+    if full["B"] and not done["A"]:
+        return "b_better_supported", "Party B established every element it had to show; Party A established none of its own."
+    if done["A"] and done["B"]:
+        return "both_partially_supported", "Each party established something it had to show."
+    short = [e["element"] for s in "AB" for e in need[s] if e["status"] != "established"]
+    return "insufficient_evidence", "The burden is not discharged: not established: " + "; ".join(short)[:400]
+
+
 def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict]:
     """Rules a model's assessment cannot override."""
     out, seen = [], set()
@@ -591,6 +616,24 @@ def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict
         d = f.model_dump()
         d["argument_ids"] = [a for a in f.argument_ids if a in known_args]
         d["guards"] = ["a date not in the record was struck from the reasoning"] if bad_dates else []
+        # The element table decides. An element counts as established only on documents that exist and are citable.
+        for e in d["elements"]:
+            e["evidence_for"] = [i for i in e["evidence_for"] if i in view.citable_evidence_ids]
+            e["evidence_against"] = [i for i in e["evidence_against"] if i in view.citable_evidence_ids]
+            if e["status"] == "established" and not e["evidence_for"]:
+                e["status"] = "not_shown"
+                d["guards"].append(f"element not treated as established (no document cited for it): {e['element'][:80]}")
+            if e["status"] == "established" and e["evidence_against"]:
+                e["status"] = "contested"
+        derived, why = derive_state(d["elements"]) if keep else (None, "withdrawn")
+        d["model_state"] = d["state"]
+        if derived and d["state"] not in ("outside_scope", "jurisdictional_uncertainty") and derived != d["state"]:
+            d["guards"].append(f"finding reconciled with the element table: the label given was '{d['state']}', the table shows "
+                               f"'{derived}' ({why})")
+            d["state"] = derived
+        d["basis_of_finding"] = why
+        d["evidence_ids"] = sorted(set(d["evidence_ids"]) | {i for e in d["elements"] if e["status"] == "established" for i in e["evidence_for"]})
+        f.evidence_ids = d["evidence_ids"]
         if _COURT_WORDS.search(f.reasoning):  # seen in a real run: "the court should not rule ... a stay is recommended"
             d["guards"].append("the reasoning used the language of a court order; read it as a view for the parties only")
             c.reject(who, f.reasoning, ["used the language of a court order; flagged as a view for the parties only"])
@@ -661,11 +704,11 @@ def _judge_job(c: Ctx, issue: dict, view: View, law: dict, extra: str = "", agen
     user = (render(view, issue["question"]) + prompts.law_block(law) + _dossier(c, issue, view) +
             "\nJURISDICTION FLAGS: " + "; ".join(c.state.get("jurisdiction", {}).get("flags", []) or ["none"]) +
             reverse + one_sided + extra +
-            f"\n\nTASK: assess issue {issue['id']} only. Work in this order: (1) who has to prove what (burden); (2) for each "
-            "element, which documents support it and which go against it, by id; (3) the state: say a position is better "
-            "supported only if documents you cite by id support it and you put those ids in evidence_ids; if the documents "
-            "support both in part, say so; abstain only if, after reading them, the documents genuinely do not decide the "
-            "issue or the law is unclear, and then say exactly what is missing. Return exactly one finding.")
+            f"\n\nTASK: assess issue {issue['id']} only. Return exactly one finding with: elements (the table: each element, "
+            "burden_on, status, evidence_for, evidence_against); state; reasoning in three or four sentences tied to document "
+            "ids; burden; unresolved (what is missing, if anything). The state must follow from your table: every element a party "
+            "had to show is established and the other party established none of its own -> that party is better supported; "
+            "each established something -> both partly supported; the burden is not discharged -> insufficient_evidence.")
     vd = copy.deepcopy(view.dict())  # each job gets its own copy: the swap below must not touch another job's view
     if swap:
         user = _swap(user)
