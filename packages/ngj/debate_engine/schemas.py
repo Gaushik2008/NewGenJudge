@@ -111,11 +111,32 @@ class Closing(BaseModel):
     uncertainty: Uncertainty = "medium"
 
 
+class FactRef(BaseModel):
+    """One fact relied on for an element. Who did it and whom it helps are separate fields on purpose."""
+    evidence_id: int
+    passage: str = Field(max_length=300, description="The exact words of the document that state the fact")
+    actor: Literal["A", "B", "third_party", "unknown"] = Field("unknown", description="Who did or said the thing")
+    subject: str = Field("", max_length=80)
+    action: str = Field("", max_length=80)
+    object: str = Field("", max_length=120)
+    favours: Literal["A", "B", "neither"] = Field(description="Whose position on this issue the fact helps; not who is mentioned")
+
+
+class Attribution(BaseModel):
+    fact_id: str
+    favours: Literal["A", "B", "neither"]
+
+
+class Attributions(BaseModel):
+    items: list[Attribution] = Field(max_length=60)
+
+
 class Element(BaseModel):
     element: str = Field(max_length=300, description="One thing that has to be shown for this issue")
     burden_on: Side
     status: Literal["established", "contested", "not_shown"]
-    evidence_for: list[int] = []
+    facts: list[FactRef] = Field([], max_length=6)
+    evidence_for: list[int] = []      # filled in by the fact attribution guard from checked facts, not by the model
     evidence_against: list[int] = []
 
 

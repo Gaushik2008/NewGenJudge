@@ -18,7 +18,7 @@ from ngj.agents import prompts
 from ngj.agents.contexts import View, build_view, render
 from ngj.agents.provider import BudgetExceeded, LLMError, get_provider
 from ngj.cases.models import Case, Submission, now
-from ngj.debate_engine import levels, support
+from ngj.debate_engine import attribution, levels, support
 from ngj.debate_engine import schemas as S
 from ngj.debate_engine.models import Argument, Proceeding, ProceedingEvent
 from ngj.debate_engine.validate import Corpus, check
@@ -639,9 +639,30 @@ def derive_state(elements: list[dict]) -> tuple[str | None, str]:
     return "insufficient_evidence", "The burden is not discharged: not established: " + "; ".join(short)[:400]
 
 
-def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict]:
-    """Rules a model's assessment cannot override."""
+def _attribution_votes(c: Ctx, findings: list[S.Finding], view: View) -> dict[str, str]:
+    """An independent reading of whom each relied-on fact favours. The verifier sees the parties' positions, the issue and
+    the passage; it does not see the element, the burden or the assessor's answer. One call for all issues."""
+    questions = {i["id"]: i["question"] for i in c.state["issues"]}
+    facts = [{"fact_id": attribution.fact_id(f.issue_id, n, k), "issue": questions.get(f.issue_id, ""), "evidence_id": x.evidence_id,
+              "passage": x.passage} for f in findings for n, e in enumerate(f.elements, 1) for k, x in enumerate(e.facts, 1)]
+    if not facts:
+        return {}
+    positions = "\n".join(f"Party {s['side']} says: {s['text'][:700]}" for s in view.statements)
+    user = (positions + "\n\nPASSAGES:\n" + "\n".join(f"- {x['fact_id']} (issue: {x['issue']}) document #{x['evidence_id']}: \"{x['passage']}\""
+                                                       for x in facts) +
+            "\n\nTASK: for each passage, by its fact_id, say whose position on its issue it helps: A, B or neither.")
+    try:
+        got = c.ask("FactAttributionVerifier", prompts.ATTRIBUTION, user, S.Attributions, {"view": view.dict(), "facts": facts})
+    except LLMError:
+        return {}   # no independent reading: every fact stays unverified and decides nothing
+    return {a.fact_id: a.favours for a in got.items}
+
+
+def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str, second=None) -> list[dict]:
+    """Rules a model's assessment cannot override. `second`, when given, is called with an issue to get a fresh,
+    independent assessment where the table and the label name different sides."""
     out, seen = [], set()
+    votes = _attribution_votes(c, findings, view)
     known_args = {a["ref"] for a in c.arguments()}
     for f in findings:
         if f.issue_id not in {i["id"] for i in c.state["issues"]} or f.issue_id in seen:
@@ -656,15 +677,15 @@ def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict
         d = f.model_dump()
         d["argument_ids"] = [a for a in f.argument_ids if a in known_args]
         d["guards"] = ["a date not in the record was struck from the reasoning"] if bad_dates else []
-        # The element table decides. An element counts as established only on documents that exist and are citable.
+        # An element counts as established only on facts whose passage is in a citable document and whose attribution
+        # (whom the fact helps) was confirmed independently. See debate_engine/attribution.py.
         for e in d["elements"]:
-            e["evidence_for"] = [i for i in e["evidence_for"] if i in view.citable_evidence_ids]
-            e["evidence_against"] = [i for i in e["evidence_against"] if i in view.citable_evidence_ids]
-            if e["status"] == "established" and not e["evidence_for"]:
-                e["status"] = "not_shown"
-                d["guards"].append(f"element not treated as established (no document cited for it): {e['element'][:80]}")
-            if e["status"] == "established" and e["evidence_against"]:
-                e["status"] = "contested"
+            e["facts"] = [x for x in e["facts"] if x["evidence_id"] in view.citable_evidence_ids]
+        ids = [x["evidence_id"] for e in d["elements"] for x in e["facts"]]
+        d["elements"], d["facts"], notes = attribution.resolve(f.issue_id, d["elements"], c.evidence_rows(ids), votes)
+        d["guards"] += notes
+        missing = next((m["unresolved"] for m in c.state.get("matrix", []) if m["issue_id"] == f.issue_id), [])
+        d["unresolved"] = list(dict.fromkeys(d.get("unresolved", []) + missing))   # missing material evidence stays on the finding
         derived, why = derive_state(d["elements"]) if keep else (None, "withdrawn")
         d["model_state"] = d["state"]
         sides = ("a_better_supported", "b_better_supported", "both_partially_supported")
@@ -674,8 +695,22 @@ def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict
             # a finding names or withdraw it; it never turns an abstention into a finding.
             d["guards"].append(f"the element table would show '{derived}' but the assessment took no view; left as no view, for review")
             d.setdefault("unresolved", []).append("The element table and the assessment disagree; a person should read both.")
+        elif derived in sides and d["state"] in sides and derived != d["state"]:
+            # The table and the label name different sides. Neither is adopted by rule: a fresh assessment is asked for,
+            # and if that does not settle it the issue goes to review.
+            again = second(f.issue_id) if second else None
+            if again and again["state"] == derived and again["model_state"] == derived:
+                note = (f"a first assessment labelled this '{d['state']}' while its table showed '{derived}'; this second, "
+                        "independent assessment agrees with the table")
+                out.append({**again, "guards": [*again["guards"], note], "first_assessment": d})
+                continue
+            else:
+                d["guards"].append(f"conflicting assessments: label '{d['state']}', element table '{derived}'" +
+                                   (f", second assessment '{again['state']}'" if again else "") + "; referred for review")
+                d["unresolved"].append("Which party the record favours on this issue was assessed inconsistently.")
+                d["state"] = "legal_review_required"
         elif derived and d["state"] not in ("outside_scope", "jurisdictional_uncertainty") and derived != d["state"]:
-            d["guards"].append(f"finding reconciled with the element table: the label given was '{d['state']}', the table shows "
+            d["guards"].append(f"finding withdrawn to match the element table: the label given was '{d['state']}', the table shows "
                                f"'{derived}' ({why})")
             d["state"] = derived
         d["basis_of_finding"] = why
@@ -752,7 +787,7 @@ def _judge_job(c: Ctx, issue: dict, view: View, law: dict, extra: str = "", agen
             "\nJURISDICTION FLAGS: " + "; ".join(c.state.get("jurisdiction", {}).get("flags", []) or ["none"]) +
             reverse + one_sided + extra +
             f"\n\nTASK: assess issue {issue['id']} only. Return exactly one finding with: elements (the table: each element, "
-            "burden_on, status, evidence_for, evidence_against); state; reasoning in three or four sentences tied to document "
+            "burden_on, status, and its facts: evidence_id, the passage in the document's exact words, actor, favours); state; reasoning in three or four sentences tied to document "
             "ids; burden; unresolved (what is missing, if anything). The state must follow from your table: every element a party "
             "had to show is established and the other party established none of its own -> that party is better supported; "
             "each established something -> both partly supported; the burden is not discharged -> insufficient_evidence.")
@@ -802,7 +837,11 @@ def s_judge(c: Ctx):
     view = c.view("neutral")
     law = c.law(_issue_text(c))  # the judge's own retrieval, from the issues alone
     c.state["judge_research"] = law
-    findings = _guard(c, _assess(c, c.state["issues"], view, law), view, "NeutralJudge")
+    def second(issue_id: str) -> dict | None:
+        issue = next(i for i in c.state["issues"] if i["id"] == issue_id)
+        got = _guard(c, _assess(c, [issue], view, law), view, "NeutralJudge (second assessment)")
+        return got[0] if got else None
+    findings = _guard(c, _assess(c, c.state["issues"], view, law), view, "NeutralJudge", second)
     c.state["assessment"] = {"version": 1, "by": "NeutralJudge", "findings": findings,
                              "recommendation": _recommendation(c, findings),
                              "settlement_may_help": any(f["state"] in SUPPORTED_STATES for f in findings)}

@@ -114,12 +114,15 @@ def default_script(agent: str, schema, ctx: dict) -> dict:
                      else "b_better_supported" if b else "insufficient_evidence")
             statutes, judgments = _law(research) if state != "insufficient_evidence" else ([], [])
             relied = " ".join(_first_sentences(e["text"], 3) for e in view["evidence"] if e["id"] in a + b)[:900]
+            text = {e["id"]: e["text"] for e in view["evidence"]}
+
+            def facts(ids, side, text=text):   # fixed rule: a document is read as helping the party who filed it
+                return [{"evidence_id": i, "passage": _first_sentences(text[i], 1)[:300], "actor": side, "favours": side} for i in ids]
             elements = ([{"element": "Party A's account is shown by an undisputed document", "burden_on": "A", "status": "established",
-                          "evidence_for": a, "evidence_against": []}] if a else
-                        [{"element": "Party A's account is shown by an undisputed document", "burden_on": "A", "status": "not_shown",
-                          "evidence_for": [], "evidence_against": []}]) + \
+                          "facts": facts(a, "A")}] if a else
+                        [{"element": "Party A's account is shown by an undisputed document", "burden_on": "A", "status": "not_shown"}]) + \
                        ([{"element": "Party B's account is shown by an undisputed document", "burden_on": "B", "status": "established",
-                          "evidence_for": b, "evidence_against": []}] if b else [])
+                          "facts": facts(b, "B")}] if b else [])
             findings.append({"issue_id": i["id"], "state": state, "elements": elements, "evidence_ids": a + b, "statutes": statutes,
                              "judgments": judgments, "argument_ids": [],
                              "reasoning": "[MOCK] Fixed rule: a side is treated as supported on an issue when it has "
@@ -128,6 +131,9 @@ def default_script(agent: str, schema, ctx: dict) -> dict:
                              "burden": "", "unresolved": [] if a or b else ["No undisputed document addresses this issue."]})
         return {"findings": findings, "settlement_may_help": True,
                 "recommendation": "[MOCK] This run used the deterministic mock provider and is not an assessment."}
+    if name == "Attributions":   # the same fixed rule, applied without seeing the assessor's answer
+        side = {e["id"]: e["side"] for e in view["evidence"]}
+        return {"items": [{"fact_id": f["fact_id"], "favours": side.get(f["evidence_id"], "neither")} for f in ctx.get("facts", [])]}
     if name == "Repairs":
         _, evidence = _own(view, side)
         return {"repairs": [{"index": b["index"], "evidence_ids": evidence, "unsupported": not evidence} for b in ctx.get("bare", [])]}

@@ -151,7 +151,7 @@ def test_abstains_when_there_is_no_evidence(client, two_party_case, session, new
     p = advance(session, new_proceeding(case_id), MockProvider(overconfident))
     findings = p.state["assessment"]["findings"]
     assert {f["state"] for f in findings} == {"insufficient_evidence"} and {f["model_state"] for f in findings} == {"a_better_supported"}
-    assert all(any("reconciled with the element table" in g or "without citing any evidence" in g for g in f["guards"]) for f in findings)
+    assert all(any("withdrawn to match the element table" in g or "without citing any evidence" in g for g in f["guards"]) for f in findings)
 
 
 def test_one_sided_case_is_labelled_and_infers_nothing(client, signup):
@@ -386,8 +386,12 @@ def test_failed_stress_test_reopens_only_the_failed_issue(client, ready_case, se
             if seen["judge_calls"] > seen["issues"]:          # the re-assessment after the stress test
                 f0 = out["findings"][0]
                 f0["state"] = "both_partially_supported"
-                f0["elements"].append({"element": "Party B's objection is shown by its message", "burden_on": "B", "status": "established",
-                                       "evidence_for": [e["id"] for e in ctx["view"]["evidence"] if e["side"] == "B"], "evidence_against": []})
+                admitted = next(e for e in ctx["view"]["evidence"] if e["other_side_stance"] == "admitted")
+                f0["elements"].append({"element": "Party B's objection is shown by a term of the admitted document", "burden_on": "B",
+                                       "status": "established", "facts": [{"evidence_id": admitted["id"], "favours": "B", "actor": "A",
+                                                                           "passage": admitted["text"].split(". ")[0]}]})
+        if schema.__name__ == "Attributions" and seen["judge_calls"] > seen["issues"]:
+            out["items"][-1]["favours"] = "B"                 # the independent reading agrees that this term helps Party B
         if schema.__name__ == "Issues":
             seen["issues"] = len(out["issues"])
         return out
@@ -489,7 +493,7 @@ def test_faster_modes_run_fewer_stages_and_say_so(client, ready_case, session, n
     assert p.status == "completed"
     calls = Counter(c["agent"] for c in llm.calls)
     repairs = sum(c["schema"] == "Repairs" for c in llm.calls)
-    assert set(calls) == {"LegalResearcher", "AdvocateA", "AdvocateB", "NeutralJudge"}
+    assert set(calls) == {"LegalResearcher", "AdvocateA", "AdvocateB", "NeutralJudge", "FactAttributionVerifier"}
     assert calls["LegalResearcher"] == 1 and calls["NeutralJudge"] == len(p.state["issues"])      # one judge call per issue
     assert calls["AdvocateA"] + calls["AdvocateB"] == 2 * advocate_calls + repairs
     assert all(k not in p.state for k in absent)
@@ -641,28 +645,57 @@ def test_the_finding_follows_from_the_element_table(elements, expected):
     assert derive_state([]) == (None, "no element table")
 
 
-def test_a_label_that_contradicts_its_own_table_is_reconciled(client, ready_case, session, new_proceeding):
-    """Seen with a real model: reasoning and table say Party A's documents decide the issue, label says 'both partly supported'."""
-    case_id, _a, _b, inv, _msg = ready_case
+def _table_for_a(inv):
+    return [{"element": "The invoice amount is due under the contract", "burden_on": "A", "status": "established",
+             "facts": [{"evidence_id": inv, "passage": "Final milestone Rs. 30,000 payable on delivery", "actor": "A", "favours": "A"}]},
+            {"element": "A feature was missing", "burden_on": "B", "status": "established"},                       # no fact given
+            {"element": "Delivery was accepted", "burden_on": "A", "status": "established",
+             "facts": [{"evidence_id": inv, "passage": "INVOICE 17 dated 01/03/2026", "actor": "A", "favours": "A"},
+                       {"evidence_id": 987654, "passage": "a document that does not exist", "actor": "A", "favours": "A"}]}]
 
-    def hedging(agent, schema, ctx):
+
+def test_a_label_that_names_another_side_than_its_table_gets_a_second_assessment(client, ready_case, session, new_proceeding):
+    """Seen with a real model: the table says Party A's documents decide the issue, the label says 'both partly supported'.
+    Neither is adopted by rule. A second, independent assessment is asked for; here it agrees with the table."""
+    case_id, _a, _b, inv, _msg = ready_case
+    calls = {"n": 0, "issues": 0}
+
+    def hedges_once(agent, schema, ctx):
         out = default_script(agent, schema, ctx)
+        if schema.__name__ == "Issues":
+            calls["issues"] = len(out["issues"])
         if schema.__name__ == "Assessment":
+            calls["n"] += 1
             f = out["findings"][0]
-            f["state"] = "both_partially_supported"
-            f["elements"] = [{"element": "The invoice amount is due under the contract", "burden_on": "A", "status": "established",
-                              "evidence_for": [inv], "evidence_against": []},
-                             {"element": "A feature was missing", "burden_on": "B", "status": "established", "evidence_for": [], "evidence_against": []},
-                             {"element": "Delivery was accepted", "burden_on": "A", "status": "established", "evidence_for": [inv, 987654], "evidence_against": []}]
+            if calls["n"] == 1:
+                f.update(state="both_partially_supported", elements=_table_for_a(inv))
+            elif calls["n"] > calls["issues"]:                         # the second assessment of that issue
+                f.update(state="a_better_supported", elements=_table_for_a(inv)[:1])
         return out
 
-    p = advance(session, new_proceeding(case_id, mode="express"), MockProvider(hedging))
+    p = advance(session, new_proceeding(case_id, mode="express"), MockProvider(hedges_once))
     f = p.state["assessment"]["findings"][0]
-    assert f["state"] == "a_better_supported" and f["model_state"] == "both_partially_supported"
-    assert any("reconciled with the element table" in g for g in f["guards"])
-    assert any("no document cited for it" in g for g in f["guards"])                 # B's 'established' element had no document
-    assert all(987654 not in e["evidence_for"] for e in f["elements"]) and f["evidence_ids"] == [inv]
-    assert "Party A established every element" in f["basis_of_finding"]
+    assert f["state"] == "a_better_supported" and f["first_assessment"]["model_state"] == "both_partially_supported"
+    assert any("second, independent assessment agrees with the table" in g for g in f["guards"])
+    first = f["first_assessment"]
+    assert any("no fact was given for it" in g for g in first["guards"])              # B's 'established' element had nothing under it
+    assert all(987654 not in e["evidence_for"] for e in first["elements"]) and f["evidence_ids"] == [inv]
+    assert {x["verification"] for x in f["facts"]} == {"verified"} and f["facts"][0]["relation"] == "supporting"
+
+
+def test_assessments_that_keep_disagreeing_go_to_review(client, ready_case, session, new_proceeding):
+    case_id, _a, _b, inv, _msg = ready_case
+
+    def always_hedges(agent, schema, ctx):
+        out = default_script(agent, schema, ctx)
+        if schema.__name__ == "Assessment":
+            out["findings"][0].update(state="both_partially_supported", elements=_table_for_a(inv))
+        return out
+
+    p = advance(session, new_proceeding(case_id, mode="express"), MockProvider(always_hedges))
+    f = p.state["assessment"]["findings"][0]
+    assert f["state"] == "legal_review_required" and any("conflicting assessments" in g for g in f["guards"])
+    assert "assessed inconsistently" in " ".join(f["unresolved"])
 
 
 def test_figures_that_follow_by_arithmetic_from_cited_documents_are_not_flagged():
@@ -699,9 +732,88 @@ def test_a_table_never_turns_an_abstention_into_a_finding(client, ready_case, se
             f = out["findings"][0]
             f["state"] = "insufficient_evidence"
             f["elements"] = [{"element": "A fact that in truth goes against Party A", "burden_on": "A", "status": "established",
-                              "evidence_for": [inv], "evidence_against": []}]
+                              "facts": [{"evidence_id": inv, "passage": "Final milestone Rs. 30,000 payable on delivery", "actor": "A", "favours": "A"}]}]
         return out
 
     p = advance(session, new_proceeding(case_id, mode="express"), MockProvider(abstaining))
     f = p.state["assessment"]["findings"][0]
     assert f["state"] == "insufficient_evidence" and any("left as no view" in g for g in f["guards"])
+
+
+# ---- fact attribution guard: the exact J2 failure and its relatives ----------------------------------------------------------
+J2_EMAIL = "Email from the Buyer dated 17 May 2026: The headphones work fine, I have used them for a few days, but I have changed my mind."
+
+
+def _j2_case(client, two_party_case):
+    import io
+    cid, a, b = two_party_case
+    client.post(f"/cases/{cid}/submissions", headers=a, json={"statement": "I asked for a refund within a week and the seller refused."})
+    client.post(f"/cases/{cid}/submissions", headers=b, json={"statement": "The policy allows a refund only for unopened products. The buyer used them."})
+    r = client.post(f"/cases/{cid}/evidence", headers=b, data={"title": "Buyer's email", "kind": "email"},
+                    files={"file": ("f.txt", io.BytesIO(J2_EMAIL.encode()), "text/plain")})
+    client.post(f"/cases/{cid}/evidence/{r.json()['id']}/stance", json={"stance": "admitted"}, headers=a)
+    return cid, r.json()["id"]
+
+
+@pytest.mark.parametrize("assessor,verifier,expected_state,expected_check", [
+    ("A", "B", "insufficient_evidence", "unresolved"),     # the J2 failure: the buyer's own admission counted for the buyer
+    ("B", "B", "insufficient_evidence", "verified"),       # read correctly as against the buyer: it cannot establish the buyer's element
+    ("A", "neither", "insufficient_evidence", "unresolved"),
+])
+def test_a_fact_against_a_party_never_establishes_that_partys_element(client, two_party_case, session, new_proceeding, assessor, verifier,
+                                                                      expected_state, expected_check):
+    cid, email = _j2_case(client, two_party_case)
+
+    def j2(agent, schema, ctx):
+        out = default_script(agent, schema, ctx)
+        if schema.__name__ == "Assessment":
+            out["findings"][0].update(state="a_better_supported", elements=[{
+                "element": "The buyer must show that the product was opened and used by the buyer", "burden_on": "A", "status": "established",
+                "facts": [{"evidence_id": email, "passage": "I have used them for a few days", "actor": "A", "subject": "the buyer",
+                           "action": "used", "object": "the headphones", "favours": assessor}]}])
+        if schema.__name__ == "Attributions":
+            out = {"items": [{"fact_id": f["fact_id"], "favours": verifier} for f in ctx["facts"]]}
+        return out
+
+    p = advance(session, new_proceeding(cid, mode="express"), MockProvider(j2))
+    f = p.state["assessment"]["findings"][0]
+    assert f["state"] == expected_state and f["model_state"] == "a_better_supported"          # never a finding for the buyer
+    fact = f["facts"][0]
+    assert fact["verification"].startswith(expected_check) and fact["relevant_party"] == "A" and fact["date"] is None
+    assert fact["status"] == "admitted" and fact["burden_on"] == "A" and fact["element"].startswith("The buyer must show")
+    assert f["elements"][0]["status"] in ("not_shown", "contested") and f["elements"][0]["evidence_for"] == []
+
+
+def test_attribution_rules_one_by_one():
+    from ngj.debate_engine.attribution import resolve
+    rows = {1: {"text": "Receipt. Received Rs. 12,000 on 30 September 2026 as part of the second instalment.", "stance": "admitted"},
+            2: {"text": "Gate register. 60 bags received on 10 June 2026.", "stance": "disputed"},
+            3: {"text": "Policy. A refund is available if the product is unopened. Opened products are not refundable.", "stance": "admitted"}}
+
+    def run(burden, favours, vote, eid=1, passage="Received Rs. 12,000 on 30 September 2026", status="established"):
+        els, facts, guards = resolve("I1", [{"element": "x", "burden_on": burden, "status": status,
+                                             "facts": [{"evidence_id": eid, "passage": passage, "favours": favours}]}], rows,
+                                     {"I1-E1-F1": vote} if vote else {})
+        return els[0], facts[0], guards
+    e, f, _ = run("A", "A", "A")                                             # agreed and supporting
+    assert e["status"] == "established" and f["verification"] == "verified" and f["date"] == "2026-09-30" and f["amount"] == ["12000"]
+    e, f, _ = run("A", "A", "B")                                             # party reversal between the two readings
+    assert e["status"] == "not_shown" and f["verification"].startswith("unresolved")
+    e, f, _ = run("A", "B", "B")                                             # both read it as the other party's fact: adverse
+    assert e["status"] == "contested" and f["relation"] == "adverse" and e["evidence_against"] == [1]
+    e, f, _ = run("A", "A", None)                                            # no independent reading
+    assert e["status"] == "not_shown" and f["verification"].startswith("unverified")
+    e, f, _ = run("A", "A", "A", passage="Received the whole of the second instalment")       # partial payment overstated: not the document's words
+    assert e["status"] == "not_shown" and "not in the cited document" in f["verification"]
+    e, f, _ = run("B", "B", "B", eid=2, passage="60 bags received on 10 June 2026")           # contradictory documents: a disputed record
+    assert e["status"] == "contested" and f["verification"].startswith("disputed") and f["status"] == "disputed"
+    e, f, _ = run("A", "A", "A", eid=3, passage="Opened products are not refundable")         # a negative, quoted exactly, read alike by both
+    assert e["status"] == "established"
+    e, f, _ = run("A", "neither", "neither", eid=3, passage="A refund is available if the product is unopened")   # conditional term: helps nobody yet
+    assert e["status"] == "not_shown" and f["relation"] == "neutral"
+    e, f, g = run("A", "A", "A", status="established", eid=9)               # a third party's document that is not on the record
+    assert e["status"] == "not_shown" and g
+    els, facts, _ = resolve("I1", [{"element": "x", "burden_on": "A", "status": "established", "facts": [
+        {"evidence_id": 1, "passage": "Received Rs. 12,000 on 30 September 2026", "favours": "A"},
+        {"evidence_id": 3, "passage": "Opened products are not refundable", "favours": "B"}]}], rows, {"I1-E1-F1": "A", "I1-E1-F2": "B"})
+    assert els[0]["status"] == "contested" and [x["relation"] for x in facts] == ["supporting", "adverse"]     # several facts, both ways
