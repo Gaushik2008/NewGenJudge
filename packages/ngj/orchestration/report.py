@@ -8,6 +8,7 @@ from sqlalchemy import select
 
 from ngj.agents.contexts import apply_mask, name_mask
 from ngj.cases.models import now
+from ngj.debate_engine import levels
 from ngj.evidence_engine.models import Evidence
 from ngj.jurisdiction_engine.rules import RULES_VERSION
 from ngj.legal_engine.loader import LEGAL_DATA
@@ -95,6 +96,11 @@ def build(c) -> dict:
         "advocates": {s: {**st.get("openings", {}).get(s, {}), "closing": st.get("closings", {}).get(s),
                           "arguments": [a for a in args if a["side"] == s]} for s in "AB"},
         "source_coverage": source_coverage(args), "repairs": st.get("repairs"),
+        "citation_levels": {
+            "statutes": levels.summarise([x["levels"] for a in args for x in a["refs"]["statutes"] if "levels" in x]),
+            "judgments": levels.summarise([x["levels"] for a in args for x in a["refs"]["judgments"] if "levels" in x]),
+            "note": "Five separate questions per citation. 'Supports' is a lexical screen and 'applicable' means nothing known "
+                    "rules it out; neither is a legal opinion. Only 'professionally reviewed' involves a person."},
         "recovered_evidence_mentions": st.get("recovered_evidence_mentions", 0),
         "cross_examination": st.get("questions", []),
         "debate": {"rounds": st.get("round", 0), "ended": st.get("debate_ended"),

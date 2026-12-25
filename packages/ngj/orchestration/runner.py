@@ -18,8 +18,8 @@ from ngj.agents import prompts
 from ngj.agents.contexts import View, build_view, render
 from ngj.agents.provider import BudgetExceeded, LLMError, get_provider
 from ngj.cases.models import Case, Submission, now
+from ngj.debate_engine import levels, support
 from ngj.debate_engine import schemas as S
-from ngj.debate_engine import support
 from ngj.debate_engine.models import Argument, Proceeding, ProceedingEvent
 from ngj.debate_engine.validate import Corpus, check
 from ngj.evidence_engine import graph
@@ -204,8 +204,12 @@ class Ctx:
                     j.scr_page = None
         if problems:
             self.reject(agent, point.claim, problems)
+        said = f"{point.claim} {point.reasoning}"
         refs = {"evidence_ids": point.evidence_ids, "opposing_evidence_ids": point.opposing_evidence_ids,
-                "statutes": [s.model_dump() for s in point.statutes], "judgments": [j.model_dump() for j in point.judgments],
+                "statutes": [s.model_dump() | {"levels": levels.statute(self.session, s.act_key, s.number, said, self.case.dispute_date)}
+                             for s in point.statutes],
+                "judgments": [j.model_dump() | {"levels": levels.judgment(self.session, j.model_dump(), said, self.case.state, self.cutoff)}
+                              for j in point.judgments],
                 "support": sup}
         self.session.add(Argument(
             proceeding_id=self.p.id, case_id=self.case.id, ref=ref, agent=agent, side=side, stage=stage, round=round_,

@@ -253,3 +253,26 @@ def test_review_needs_a_declared_reviewer_and_keeps_history(client, signup, sess
 def test_paragraph_rows_exist_for_numbered_judgments_only(session):
     numbered = {jid for (jid,) in session.execute(select(JudgmentParagraph.judgment_id).distinct())}
     assert J(session, "vidya-drolia-2020").id in numbered and J(session, "fateh-chand-1963").id not in numbered
+
+
+# ---- citation verification levels ----------------------------------------------------------------
+def test_citation_levels_are_separate_questions(session):
+    from ngj.debate_engine import levels
+    said = "Compensation for loss or damage caused by breach of contract arising naturally in the usual course of things."
+    s73 = levels.statute(session, "contract-act-1872", "73", said, date(2026, 3, 15))
+    assert s73 == {**s73, "exists": True, "text_matches": None, "supports_proposition": True, "legally_applicable": True, "professionally_reviewed": False}
+    off_topic = levels.statute(session, "contract-act-1872", "73", "The tenant vacated the flat and the landlord repainted it.", date(2026, 3, 15))
+    assert off_topic["exists"] and off_topic["supports_proposition"] is False            # exists, but does not support the point
+    old = levels.statute(session, "specific-relief-act-1963", "10", "Specific performance of a contract shall be enforced by the court.", date(2017, 5, 1))
+    assert old["supports_proposition"] and old["legally_applicable"] is False            # supports, but that text was not in force then
+    assert "wording in force on that date is not in the corpus" in old["applicability_note"]
+    staged = levels.statute(session, "consumer-protection-act-2019", "69", "limitation period of two years for a complaint", date(2021, 1, 1))
+    assert staged["legally_applicable"] is None                                          # commencement unverified: not determined
+    assert levels.statute(session, "contract-act-1872", "999", said, None) == {"exists": False}
+    j = levels.judgment(session, {"key": "maula-bux-1969", "scr_page": 934}, "the party claiming compensation must prove the loss suffered", "Tamil Nadu", None)
+    assert j["exists"] and j["supports_proposition"] and j["legally_applicable"] and j["authority"] == "binding" and j["text_matches"] is None
+    later = levels.judgment(session, {"key": "kailash-nath-2015"}, "forfeiture of earnest money", None, date(1969, 8, 19))
+    assert later["legally_applicable"] is False                                          # decided after the date in question
+    s = levels.summarise([s73, off_topic, old, staged])
+    assert s["exists"]["yes"] == 4 and s["supports_proposition"] == {"yes": 3, "no": 1, "not_determined": 0}
+    assert s["legally_applicable"] == {"yes": 2, "no": 1, "not_determined": 1} and s["professionally_reviewed"]["yes"] == 0
