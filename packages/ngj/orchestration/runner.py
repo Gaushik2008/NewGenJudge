@@ -667,7 +667,14 @@ def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str) -> list[dict
                 e["status"] = "contested"
         derived, why = derive_state(d["elements"]) if keep else (None, "withdrawn")
         d["model_state"] = d["state"]
-        if derived and d["state"] not in ("outside_scope", "jurisdictional_uncertainty") and derived != d["state"]:
+        sides = ("a_better_supported", "b_better_supported", "both_partially_supported")
+        if derived in sides and d["state"] not in sides and d["state"] not in ("outside_scope", "jurisdictional_uncertainty"):
+            # Seen with a real model: a fact against the buyer was listed as the buyer's element, marked established, and the
+            # table then "showed" the buyer ahead although the assessment itself had abstained. A table may correct which side
+            # a finding names or withdraw it; it never turns an abstention into a finding.
+            d["guards"].append(f"the element table would show '{derived}' but the assessment took no view; left as no view, for review")
+            d.setdefault("unresolved", []).append("The element table and the assessment disagree; a person should read both.")
+        elif derived and d["state"] not in ("outside_scope", "jurisdictional_uncertainty") and derived != d["state"]:
             d["guards"].append(f"finding reconciled with the element table: the label given was '{d['state']}', the table shows "
                                f"'{derived}' ({why})")
             d["state"] = derived

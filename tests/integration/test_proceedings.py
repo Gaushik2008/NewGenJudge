@@ -687,3 +687,21 @@ def test_the_record_is_laid_out_by_issue_before_anyone_argues(client, ready_case
     from ngj.orchestration.runner import _issues_block
     block = _issues_block(type("C", (), {"state": p.state})())      # what every advocate is shown
     assert f"#{inv} " in block and "from Party" in block
+
+
+def test_a_table_never_turns_an_abstention_into_a_finding(client, ready_case, session, new_proceeding):
+    """Seen with a real model (judge case J2): a mislabelled table would have decided an issue the assessment left open."""
+    case_id, _a, _b, inv, _msg = ready_case
+
+    def abstaining(agent, schema, ctx):
+        out = default_script(agent, schema, ctx)
+        if schema.__name__ == "Assessment":
+            f = out["findings"][0]
+            f["state"] = "insufficient_evidence"
+            f["elements"] = [{"element": "A fact that in truth goes against Party A", "burden_on": "A", "status": "established",
+                              "evidence_for": [inv], "evidence_against": []}]
+        return out
+
+    p = advance(session, new_proceeding(case_id, mode="express"), MockProvider(abstaining))
+    f = p.state["assessment"]["findings"][0]
+    assert f["state"] == "insufficient_evidence" and any("left as no view" in g for g in f["guards"])
