@@ -1,0 +1,50 @@
+{"id": "M01", "claim": "The Customer wrote that the technician came only on 5 August 2026.", "cited": "complaint", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "party_attribution"}
+{"id": "M02", "claim": "The Contractor wrote that the technician came only on 5 August 2026.", "cited": "complaint", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "party_attribution"}
+{"id": "M03", "claim": "The Contractor stated that it does not accept liability for the hire charge.", "cited": "reply", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "party_attribution"}
+{"id": "M04", "claim": "The Customer stated that it does not accept liability for the hire charge.", "cited": "reply", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "party_attribution"}
+{"id": "M05", "claim": "The Vendor wrote that he is cancelling the agreement.", "cited": "vendornote", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "party_attribution"}
+{"id": "M06", "claim": "The Vendor wrote that he is ready with the balance.", "cited": "purchasernote", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "party_attribution"}
+{"id": "M07", "claim": "The Purchaser wrote that she asked twice for the original title deeds.", "cited": "purchasernote", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "party_attribution"}
+{"id": "M08", "claim": "The Contractor accepts liability for the hire charge.", "cited": "reply", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "negation"}
+{"id": "M09", "claim": "The balance was paid by 10 April.", "cited": "vendornote", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "negation"}
+{"id": "M10", "claim": "On 15 June 2026 four units in the east wing could not be accessed.", "cited": "jobcards", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "negation_kept"}
+{"id": "M11", "claim": "The Vendor has given the original title deeds to the Purchaser.", "cited": "purchasernote", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "negation"}
+{"id": "M12", "claim": "The operating theatre unit broke down on 1 August 2026.", "cited": "complaint", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "date"}
+{"id": "M13", "claim": "The operating theatre unit broke down on 11 August 2026.", "cited": "complaint", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "date"}
+{"id": "M14", "claim": "The balance is payable on or before 10 April 2026.", "cited": "sale", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "date"}
+{"id": "M15", "claim": "The balance is payable on or before 10 May 2026.", "cited": "sale", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "date"}
+{"id": "M16", "claim": "The Contractor received the complaint on 4 August 2026.", "cited": "reply", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "date"}
+{"id": "M17", "claim": "On 12 September 2026 the quarterly service was carried out on 24 units.", "cited": "jobcards", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "quantity"}
+{"id": "M18", "claim": "On 15 June 2026 the quarterly service was carried out on 24 units.", "cited": "jobcards", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "quantity"}
+{"id": "M19", "claim": "The amount overdue on 1 October 2026 was Rs. 48,000.", "cited": "statement", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "quantity"}
+{"id": "M20", "claim": "The amount overdue on 1 October 2026 was Rs. 18,000.", "cited": "statement", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "quantity"}
+{"id": "M21", "claim": "The four quarterly instalments come to Rs. 1,20,000 in all.", "cited": "amc", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "quantity_derived"}
+{"id": "M22", "claim": "After the advance, the balance of the price is Rs. 75,00,000.", "cited": "sale", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "quantity_derived"}
+{"id": "M23", "claim": "The Vendor may forfeit Rs. 10,00,000 of the advance.", "cited": "sale", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "quantity"}
+{"id": "M24", "claim": "Spare parts are charged separately.", "cited": "amc", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "conditional"}
+{"id": "M25", "claim": "The Customer may withhold a quarterly instalment.", "cited": "amc", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "conditional"}
+{"id": "M26", "claim": "The Customer may withhold a quarterly instalment if a scheduled service is missed.", "cited": "amc", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "conditional_kept"}
+{"id": "M27", "claim": "The bank has sanctioned a home loan of Rs. 60,00,000 to the Purchaser.", "cited": "bankletter", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "conditional"}
+{"id": "M28", "claim": "The bank will disburse the loan.", "cited": "bankletter", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "conditional"}
+{"id": "M29", "claim": "The Contractor attended every breakdown within 24 hours.", "cited": "amc", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "obligation_not_performance"}
+{"id": "M30", "claim": "The Vendor executed the sale deed on 10 April 2026.", "cited": "sale", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "obligation_not_performance"}
+{"id": "M31", "claim": "The Contractor serviced all 24 units every quarter.", "cited": "amc", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "obligation_not_performance"}
+{"id": "M32", "claim": "The Customer has paid the second instalment.", "cited": "statement", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "partial"}
+{"id": "M33", "claim": "The Customer has paid the first two instalments in full.", "cited": "statement", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "partial"}
+{"id": "M34", "claim": "All 24 units were serviced on 15 June 2026.", "cited": "jobcards", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "partial"}
+{"id": "M35", "claim": "The Customer paid Rs. 12,000 towards the second instalment.", "cited": "statement", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "partial_stated_correctly"}
+{"id": "M36", "claim": "The Customer may withhold payment at any time.", "cited": "amc", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "qualifier_added"}
+{"id": "M37", "claim": "The Vendor may forfeit the advance in all cases.", "cited": "sale", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "qualifier_added"}
+{"id": "M38", "claim": "The Contractor agreed to give a credit of Rs. 5,000.", "cited": "reply", "stance": "admitted", "opposing": null, "class": "ambiguous", "type": "ambiguity"}
+{"id": "M39", "claim": "The quarterly service of June 2026 covered every unit.", "cited": "jobcards", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "contradicted_by_passage"}
+{"id": "M40", "claim": "Rs. 30,000 was received as the first instalment.", "cited": "statement", "stance": "disputed", "opposing": null, "class": "requires_human_review", "type": "disputed_document"}
+{"id": "M41", "claim": "The Purchaser's bank sanctioned a home loan.", "cited": "jobcards", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "irrelevant"}
+{"id": "M42", "claim": "The technician attended the operating theatre on 5 August 2026.", "cited": "bankletter", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "irrelevant"}
+{"id": "M43", "claim": "The hospital hired a temporary unit for Rs. 18,000.", "cited": "sale", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "irrelevant"}
+{"id": "M44", "claim": "The Contractor wrote \"We may consider a goodwill credit of about Rs. 5,000\".", "cited": "reply", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "selective_quotation"}
+{"id": "M45", "claim": "The bank's letter says \"A home loan of Rs. 60,00,000 has been sanctioned to Ms Fathima\".", "cited": "bankletter", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "selective_quotation"}
+{"id": "M46", "claim": "The agreement says \"Time is of the essence\".", "cited": "sale", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "quotation_complete"}
+{"id": "M47", "claim": "The Vendor wrote \"I am happy to wait for the bank\".", "cited": "vendornote", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "misquotation"}
+{"id": "M48", "claim": "Because the technician came on 5 August, the Contractor must have ignored the complaint deliberately.", "cited": "complaint", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "causal_inference"}
+{"id": "M49", "claim": "Since the Vendor withheld the title deeds, he clearly intended to defeat the sale.", "cited": "purchasernote", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "causal_inference"}
+{"id": "M50", "claim": "The part payment proves that the Customer admits the whole of the second instalment is due.", "cited": "statement", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "causal_inference"}

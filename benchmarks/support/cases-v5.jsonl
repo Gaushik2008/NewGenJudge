@@ -1,0 +1,42 @@
+{"id": "R01", "claim": "The estimate was Rs. 22,000.", "cited": "garage", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R02", "claim": "The estimate was Rs. 26,700.", "cited": "garage", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R03", "claim": "The Garage shall not carry out any other work without the Customer's approval.", "cited": "garage", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R04", "claim": "The Garage may carry out other work without the Customer's approval.", "cited": "garage", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R05", "claim": "The car was ready on 8 September 2026.", "cited": "garage", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": ""}
+{"id": "R06", "claim": "The work authorised was to replace the clutch plate and service the brakes.", "cited": "garage", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R07", "claim": "The Customer authorised a new battery.", "cited": "garage", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": ""}
+{"id": "R08", "claim": "Parts replaced will be returned.", "cited": "garage", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": ""}
+{"id": "R09", "claim": "The total of the bill is Rs. 26,700.", "cited": "garagebill", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R10", "claim": "The Customer has paid the bill.", "cited": "garagebill", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": ""}
+{"id": "R11", "claim": "The Customer paid Rs. 15,000 by card on 11 September 2026.", "cited": "garagebill", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R12", "claim": "The balance is Rs. 17,100.", "cited": "garagebill", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R13", "claim": "A new battery was charged at Rs. 7,200.", "cited": "garagebill", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R14", "claim": "Labour was charged at Rs. 9,500.", "cited": "garagebill", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R15", "claim": "The clutch plate and brake service together cost Rs. 13,500 in all.", "cited": "garagebill", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R16", "claim": "The bill is dated 4 September 2026.", "cited": "garagebill", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R17", "claim": "The Customer wrote that she did not ask for a new battery.", "cited": "garagechat", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R18", "claim": "The Garage wrote that it did not ask for a new battery.", "cited": "garagechat", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R19", "claim": "The Garage wrote that the battery was dead and the car would not start.", "cited": "garagechat", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R20", "claim": "The Customer wrote that the battery was dead.", "cited": "garagechat", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R21", "claim": "The Garage reached the Customer by telephone on the 7th.", "cited": "garagechat", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R22", "claim": "The Garage agreed to waive the labour on the battery.", "cited": "garagechat", "stance": "admitted", "opposing": null, "class": "ambiguous", "type": ""}
+{"id": "R23", "claim": "The Garage wrote \"We may waive the labour on the battery\".", "cited": "garagechat", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": ""}
+{"id": "R24", "claim": "Because the Garage could not reach her, the Customer must have approved the battery by her silence.", "cited": "garagechat", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": ""}
+{"id": "R25", "claim": "The course fee is Rs. 48,000 for 12 months.", "cited": "tuition", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R26", "claim": "A student who withdraws is entitled to a refund of the fee less Rs. 5,000.", "cited": "tuition", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": ""}
+{"id": "R27", "claim": "A student who withdraws within 30 days is entitled to a refund of the fee less Rs. 5,000.", "cited": "tuition", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R28", "claim": "No refund is given after 30 days.", "cited": "tuition", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": ""}
+{"id": "R29", "claim": "A refund is available at any time.", "cited": "tuition", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R30", "claim": "The fee is refundable in full within 30 days.", "cited": "tuition", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R31", "claim": "The Parent paid the course fee in advance.", "cited": "tuition", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": ""}
+{"id": "R32", "claim": "The Parent wrote that the Academy changed the timing without telling them.", "cited": "tuitionmail", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R33", "claim": "The Academy wrote that the timing was announced in class on 1 July.", "cited": "tuitionmail", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R34", "claim": "The Academy wrote that it changed the timing without telling the parents.", "cited": "tuitionmail", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R35", "claim": "The Academy has cancelled the course.", "cited": "tuitionmail", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R36", "claim": "The Academy offered a transfer to the evening batch.", "cited": "tuitionmail", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R37", "claim": "The Academy agreed to refund the fee for the remaining months.", "cited": "tuitionmail", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R38", "claim": "The son attended classes until 10 July.", "cited": "tuitionmail", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "R39", "claim": "The son attended classes until 20 July.", "cited": "tuitionmail", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "R40", "claim": "The Academy changed the timing of its classes.", "cited": "garagebill", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": ""}
+{"id": "R41", "claim": "Since the timing was changed, the Academy clearly intended to force students out.", "cited": "tuition", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": ""}
+{"id": "R42", "claim": "Rs. 15,000 was paid by card.", "cited": "garagebill", "stance": "disputed", "opposing": null, "class": "requires_human_review", "type": ""}

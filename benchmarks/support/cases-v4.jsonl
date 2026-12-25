@@ -1,0 +1,48 @@
+{"id": "Q01", "claim": "The contract price is Rs. 6,40,000.", "cited": "reno", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "supported"}
+{"id": "Q02", "claim": "The Builder shall complete the work by 30 May 2026.", "cited": "reno", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "supported"}
+{"id": "Q03", "claim": "The Builder completed the work by 30 May 2026.", "cited": "reno", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "obligation_not_performance"}
+{"id": "Q04", "claim": "For every week of delay the Builder shall allow a deduction of Rs. 8,000.", "cited": "reno", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "conditional"}
+{"id": "Q05", "claim": "A deduction of Rs. 8,000 a week applies unless the delay is caused by changes requested by the Owner.", "cited": "reno", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "conditional_kept"}
+{"id": "Q06", "claim": "The deduction for delay is Rs. 18,000 a week.", "cited": "reno", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "quantity"}
+{"id": "Q07", "claim": "Variations may be carried out without any written agreement.", "cited": "reno", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "negation"}
+{"id": "Q08", "claim": "The last 30% of the price is payable on handover.", "cited": "reno", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "supported"}
+{"id": "Q09", "claim": "The Owner paid 30% of the price on signing.", "cited": "reno", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "obligation_not_performance"}
+{"id": "Q10", "claim": "Rs. 1,92,000 was received on 2 March 2026.", "cited": "receipts", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "date"}
+{"id": "Q11", "claim": "Rs. 1,92,000 was received on 20 April 2026.", "cited": "receipts", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "date"}
+{"id": "Q12", "claim": "The Builder has received Rs. 3,92,000 in all.", "cited": "receipts", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "quantity_derived"}
+{"id": "Q13", "claim": "The Builder has received the whole contract price.", "cited": "receipts", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "partial"}
+{"id": "Q14", "claim": "A third receipt was issued for the handover payment.", "cited": "receipts", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "negation"}
+{"id": "Q15", "claim": "No receipt other than the two has been issued.", "cited": "receipts", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "negation_kept"}
+{"id": "Q16", "claim": "The architect certified that the kitchen is complete.", "cited": "architect", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "supported"}
+{"id": "Q17", "claim": "Tiling is complete in both bathrooms.", "cited": "architect", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "partial"}
+{"id": "Q18", "claim": "Tiling is complete.", "cited": "architect", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "partial"}
+{"id": "Q19", "claim": "The floor of the second bathroom is not laid.", "cited": "architect", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "negation_kept"}
+{"id": "Q20", "claim": "The floor of the second bathroom has been laid.", "cited": "architect", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "negation"}
+{"id": "Q21", "claim": "The architect inspected the flat on 21 June 2026.", "cited": "architect", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "date"}
+{"id": "Q22", "claim": "The architect inspected the flat on 21 May 2026.", "cited": "architect", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "date"}
+{"id": "Q23", "claim": "The shifting of the electrical points added exactly ten days to the work.", "cited": "architect", "stance": "admitted", "opposing": null, "class": "ambiguous", "type": "ambiguity"}
+{"id": "Q24", "claim": "Because the electrical points were shifted, the whole delay must have been the Owner's fault.", "cited": "architect", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "causal_inference"}
+{"id": "Q25", "claim": "The Builder wrote that the floor tiles are out of stock.", "cited": "builderchat", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "party_attribution"}
+{"id": "Q26", "claim": "The Owner wrote that the floor tiles are out of stock.", "cited": "builderchat", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "party_attribution"}
+{"id": "Q27", "claim": "The Owner wrote that he never asked for the tiles to be changed.", "cited": "builderchat", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "party_attribution"}
+{"id": "Q28", "claim": "The Builder wrote that he never asked for the tiles to be changed.", "cited": "builderchat", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "party_attribution"}
+{"id": "Q29", "claim": "The Builder promised to finish by the 20th.", "cited": "builderchat", "stance": "admitted", "opposing": null, "class": "ambiguous", "type": "ambiguity"}
+{"id": "Q30", "claim": "The Builder wrote \"I may be able to finish by the 20th\".", "cited": "builderchat", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": "selective_quotation"}
+{"id": "Q31", "claim": "The Owner asked for three electrical points in the kitchen to be shifted.", "cited": "variation", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "supported"}
+{"id": "Q32", "claim": "The Owner agreed to pay Rs. 15,000 for the extra work.", "cited": "variation", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "supported"}
+{"id": "Q33", "claim": "The Owner agreed to pay Rs. 51,000 for the extra work.", "cited": "variation", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "quantity"}
+{"id": "Q34", "claim": "The Builder asked for the electrical points to be shifted.", "cited": "variation", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "party_attribution"}
+{"id": "Q35", "claim": "The architect certified that tiling is complete.", "cited": "variation", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "irrelevant"}
+{"id": "Q36", "claim": "Profits and losses are shared in the ratio 60:40.", "cited": "deed", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "supported"}
+{"id": "Q37", "claim": "A partner may draw more than Rs. 50,000 a month.", "cited": "deed", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "negation"}
+{"id": "Q38", "claim": "A partner may draw any amount at any time.", "cited": "deed", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "qualifier_added"}
+{"id": "Q39", "claim": "The two partners' capital comes to Rs. 20,00,000 in all.", "cited": "deed", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "quantity_derived"}
+{"id": "Q40", "claim": "Mr Imran drew Rs. 90,000 in November 2025.", "cited": "drawings", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "supported"}
+{"id": "Q41", "claim": "Ms Kavya drew Rs. 90,000 in November 2025.", "cited": "drawings", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "party_attribution"}
+{"id": "Q42", "claim": "Mr Imran drew Rs. 50,000 in every month of 2025.", "cited": "drawings", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "partial"}
+{"id": "Q43", "claim": "Mr Imran accepts that he drew more than the limit in November and December.", "cited": "imranmail", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": "supported"}
+{"id": "Q44", "claim": "Mr Imran asked Ms Kavya before drawing the excess.", "cited": "imranmail", "stance": "admitted", "opposing": null, "class": "contradicted", "type": "negation"}
+{"id": "Q45", "claim": "Mr Imran has brought the excess back.", "cited": "imranmail", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "obligation_not_performance"}
+{"id": "Q46", "claim": "Since his daughter was in hospital, Ms Kavya clearly consented to the excess drawings.", "cited": "imranmail", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "causal_inference"}
+{"id": "Q47", "claim": "Mr Imran's daughter was in hospital in November 2025.", "cited": "deed", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": "irrelevant"}
+{"id": "Q48", "claim": "Rs. 2,00,000 was received by cheque on 20 April 2026.", "cited": "receipts", "stance": "disputed", "opposing": null, "class": "requires_human_review", "type": "disputed_document"}

@@ -1,0 +1,38 @@
+{"id": "T01", "claim": "The declared value of the consignment was Rs. 3,20,000.", "cited": "courier", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T02", "claim": "The declared value of the consignment was Rs. 2,30,000.", "cited": "courier", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T03", "claim": "The contents declared were 40 silk sarees.", "cited": "courier", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T04", "claim": "The Carrier's liability for loss or damage is limited to Rs. 5,000 per consignment.", "cited": "courier", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": ""}
+{"id": "T05", "claim": "The Sender paid an insurance charge of Rs. 1,600.", "cited": "courier", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T06", "claim": "The consignment was delivered within 3 working days.", "cited": "courier", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": ""}
+{"id": "T07", "claim": "The Carrier is liable for the full declared value in every case.", "cited": "courier", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T08", "claim": "The Sender did not pay the insurance charge.", "cited": "courier", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T09", "claim": "31 sarees were received at Hyderabad.", "cited": "pod", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T10", "claim": "40 sarees were received at Hyderabad.", "cited": "pod", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T11", "claim": "The consignee remarked that 9 sarees were missing.", "cited": "pod", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T12", "claim": "The outer carton was intact on delivery.", "cited": "pod", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T13", "claim": "The consignment was delivered on 21 October 2026.", "cited": "pod", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T14", "claim": "The consignment was delivered on 17 October 2026.", "cited": "pod", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T15", "claim": "All the sarees were delivered.", "cited": "pod", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": ""}
+{"id": "T16", "claim": "The Carrier wrote that the carton was intact when it left the Chennai hub.", "cited": "carriermail", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T17", "claim": "The Sender wrote that the carton was intact when it left the Chennai hub.", "cited": "carriermail", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T18", "claim": "The Carrier admits that sarees were lost in its custody.", "cited": "carriermail", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T19", "claim": "The Carrier agreed to pay Rs. 50,000.", "cited": "carriermail", "stance": "admitted", "opposing": null, "class": "ambiguous", "type": ""}
+{"id": "T20", "claim": "The Carrier wrote \"we could look at a payment of about Rs. 50,000\".", "cited": "carriermail", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": ""}
+{"id": "T21", "claim": "The Carrier regrets the delay in delivery.", "cited": "carriermail", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T22", "claim": "Since the Carrier offered money, it must have known the sarees were stolen by its staff.", "cited": "carriermail", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": ""}
+{"id": "T23", "claim": "The Sender wrote that nine sarees worth Rs. 72,000 are missing.", "cited": "sendermail", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T24", "claim": "The Carrier wrote that nine sarees worth Rs. 72,000 are missing.", "cited": "sendermail", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T25", "claim": "The Sender wrote that the delivery was four days late.", "cited": "sendermail", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T26", "claim": "The Sender expects Rs. 3,20,000.", "cited": "sendermail", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T27", "claim": "The package price is Rs. 1,50,000.", "cited": "shoot", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T28", "claim": "An advance of Rs. 50,000 was paid.", "cited": "shoot", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T29", "claim": "After the advance, Rs. 1,00,000 of the package price remains.", "cited": "shoot", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T30", "claim": "The Photographer delivered 300 edited photographs within 45 days of the event.", "cited": "shoot", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": ""}
+{"id": "T31", "claim": "The advance is not refundable.", "cited": "shoot", "stance": "admitted", "opposing": null, "class": "partially_supported", "type": ""}
+{"id": "T32", "claim": "The advance is refundable if the Client cancels less than 30 days before the event.", "cited": "shoot", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T33", "claim": "The wedding is on 12 December 2026.", "cited": "shoot", "stance": "admitted", "opposing": null, "class": "directly_supported", "type": ""}
+{"id": "T34", "claim": "The wedding is on 21 December 2026.", "cited": "shoot", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T35", "claim": "The Photographer shall deliver 500 edited photographs.", "cited": "shoot", "stance": "admitted", "opposing": null, "class": "contradicted", "type": ""}
+{"id": "T36", "claim": "The Photographer shall deliver 300 edited photographs.", "cited": "courier", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": ""}
+{"id": "T37", "claim": "The Carrier offered about Rs. 50,000.", "cited": "pod", "stance": "admitted", "opposing": null, "class": "insufficient_evidence", "type": ""}
+{"id": "T38", "claim": "Received 31 sarees.", "cited": "pod", "stance": "disputed", "opposing": null, "class": "requires_human_review", "type": ""}

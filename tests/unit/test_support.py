@@ -65,8 +65,10 @@ def test_classes():
     def c(claim, docs):
         return support.assess(claim, "", docs)["classification"]
 
-    assert c("Three instalments have been received on the loan note.", LOAN) == "directly_supported"
-    assert c("No extension was agreed on the call of 14 February 2026.", CALL) == "directly_supported"   # a true negative claim
+    assert c("Three instalments have been received.", LOAN) == "directly_supported"                     # restates the document
+    assert c("The borrower has so far repaid three of the instalments on the note.", LOAN) == "requires_human_review"   # rewords it: not confirmed by rule
+    assert c("No extension was agreed.", CALL) == "directly_supported"                                   # a true negative claim, restated
+    assert c("No extension was agreed on the call of 14 February 2026.", CALL) == "requires_human_review"  # true, but it joins two sentences
     assert c("An extension was agreed on the call of 14 February 2026.", CALL) == "contradicted"         # the negative is in another sentence
     assert c("Interest is payable on the loan from the date of the note.", LOAN) == "contradicted"
     assert c("The loan note is dated 5 February 2026.", LOAN) == "contradicted"                          # the note gives another date
@@ -74,7 +76,7 @@ def test_classes():
     assert c("The tenant repainted the kitchen before leaving.", LOAN) == "insufficient_evidence"
     assert c("Three instalments were received, so the borrower clearly intends to repay.", LOAN) == "insufficient_evidence"
     assert c("The parties agreed an extension.", {1: {"stance": "admitted", "text": "The parties discussed a possible extension."}}) == "ambiguous"
-    assert c("Three instalments have been received on the loan note.", {1: {**LOAN[1], "stance": "disputed"}}) == "requires_human_review"
+    assert c("Three instalments have been received.", {1: {**LOAN[1], "stance": "disputed"}}) == "requires_human_review"
     assert support.assess("Anything.", "", {})["classification"] == "insufficient_evidence"
 
 
@@ -106,3 +108,23 @@ def test_a_real_contract_clause_exemptions_figures_and_clause_scope():
     assert c("The supplier is liable for delay caused by strikes.", contract) == "contradicted"
     assert c("The agreed damages come to Rs 4,00,000 under the agreement for delay.", contract) != "directly_supported"
     assert "negation_mismatch" not in support.assess("The security deposit was Rs. 1,50,000.", "", notice)["kinds"]   # "failing which" is another clause
+
+
+def test_only_a_restatement_is_accepted_by_rule():
+    """Measured on unseen claims: rules that looked for faults accepted about a third of unsupported claims. So a claim is
+    called directly supported only when it restates one passage; a rewording that passes every check is left for a reader."""
+    cert = {1: {"stance": "admitted", "text": "Certificate of the Owner's architect dated 22 June 2026: The kitchen is complete. Tiling is complete in one of the "
+                                              "two bathrooms. The Builder shall complete the work by 30 May 2026."}}
+    chat = {1: {"stance": "admitted", "text": "Message from the Customer, 9 September 2026: I did not ask for a new battery. "
+                                              "Message from the Garage, 9 September 2026: The battery was dead."}}
+
+    def c(claim, docs):
+        return support.assess(claim, "", docs)["classification"]
+    assert c("The kitchen is complete.", cert) == "directly_supported"
+    assert c("Tiling is complete.", cert) != "directly_supported"                       # true of one bathroom only
+    assert c("Tiling is complete in both bathrooms.", cert) != "directly_supported"
+    assert c("The Builder completed the work by 30 May 2026.", cert) == "insufficient_evidence"   # an obligation is not performance
+    assert c("The Garage wrote that it did not ask for a new battery.", chat) == "contradicted"   # the Customer wrote that
+    assert c("The Customer wrote that she did not ask for a new battery.", chat) != "contradicted"
+    r = support.assess("The kitchen has been finished by the builder's team.", "", cert)
+    assert r["classification"] == "requires_human_review" and r["flags"] == []                    # no fault found, not confirmed either
