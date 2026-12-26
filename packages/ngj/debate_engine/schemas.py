@@ -188,3 +188,9 @@ class Repair(BaseModel):
 
 class Repairs(BaseModel):
     repairs: list[Repair] = Field(max_length=10)
+
+
+class Expansion(BaseModel):
+    issues: list[str] = Field(default=[], max_length=10)
+    statutory_terms: list[str] = Field(default=[], max_length=15)
+    likely_provisions: list[str] = Field(default=[], max_length=10)

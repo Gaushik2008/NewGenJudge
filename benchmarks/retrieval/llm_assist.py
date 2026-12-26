@@ -9,7 +9,7 @@
   both       expand, then rerank
 Same labels and metrics as evaluate.py. The queries are headnote narratives of reported cases, which a large model may
 have seen: a gain here can be recall of the case, not reasoning. Appends a row to benchmarks/results/retrieval_llm.jsonl.
-Nothing here is used by the product.
+The product uses expansion with a hosted main model (Ctx.expansion); reranking is not used.
 """
 import json
 import sys

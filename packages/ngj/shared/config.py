@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = 900
     # Evidence support read by a model as well as by rule: auto = with a hosted model only, on, off.
     semantic_support: str = "auto"
+    # Search words added by a hosted main model (see Ctx.expansion in orchestration/runner.py).
+    query_expansion: bool = True
     # A local call is refused, and the proceeding halts at its checkpoint, when less memory than this is free.
     llm_min_free_mb: int = 1500
 

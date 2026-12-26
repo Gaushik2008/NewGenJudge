@@ -101,8 +101,26 @@ class Ctx:
         self.session.add(ProceedingEvent(proceeding_id=self.p.id, type=type_, payload=payload))
 
     def law(self, query: str) -> dict:
-        return research(self.session, query, self.case.category, self.case.state,
+        return research(self.session, f"{query} {self.expansion()}".strip(), self.case.category, self.case.state,
                         decided_before=self.cutoff, exclude_judgments=self.excluded_judgments)
+
+    def expansion(self) -> str:
+        """Search words a hosted main model adds to the issues: legal issues, statutory terms, likely provisions. They are
+        only words for the search; what comes back is still only the verified corpus, under the same date limits. Measured
+        on the frozen retrieval queries: statute recall@10 0.56 to 0.62, judgment recall@10 0.45 to 0.57 (BENCHMARK_REPORT.md).
+        Not used in a historical replay (a model may recognise the case), with a local model, or when NGJ_QUERY_EXPANSION=false."""
+        if "query_expansion" not in self.state:
+            words: list[str] = []
+            if self.llm.is_external and self.p.kind != "replay" and self.state.get("issues") and get_settings().query_expansion:
+                try:
+                    e = self.ask("QueryExpander", prompts.EXPANSION, _issue_text(self), S.Expansion, {})
+                    words = [w[:120] for w in [*e.issues, *e.statutory_terms, *e.likely_provisions]][:30]
+                except BudgetExceeded:
+                    raise
+                except LLMError:
+                    pass      # no expansion: the search runs on the issues as before
+            self.state["query_expansion"] = words
+        return " ".join(self.state["query_expansion"])
 
     def arguments(self, stage_not: str | None = "reverse", **where) -> list[dict]:
         q = select(Argument).where(Argument.proceeding_id == self.transcript_id).order_by(Argument.id)

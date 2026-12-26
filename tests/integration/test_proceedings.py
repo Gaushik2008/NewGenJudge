@@ -347,7 +347,9 @@ def test_external_provider_needs_every_partys_consent(client, ready_case, sessio
     for h in (a, b):
         client.post(f"/cases/{case_id}/consent", json={"process_case": True, "external_ai": True}, headers=h)
     session.expire_all()
-    assert advance(session, new_proceeding(case_id), External()).status == "completed"
+    done = advance(session, new_proceeding(case_id), External())
+    # a hosted model is asked once for search words (the mock gives none) and reads evidence support
+    assert done.status == "completed" and done.state["query_expansion"] == [] and done.state["usage"]["QueryExpander"]["calls"] == 1
 
 
 @pytest.mark.parametrize("fail_times,expected", [(2, "ok"), (3, "error")])

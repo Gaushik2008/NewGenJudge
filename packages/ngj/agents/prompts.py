@@ -91,3 +91,7 @@ def transcript_block(arguments: list[dict], full: set[str] | None = None) -> str
         else:
             lines.append(f"- {head}): {a['claim'][:150]}{cite}")
     return "\n".join(lines)
+
+EXPANSION = ("You prepare a search of Indian statutes and Supreme Court judgments. From the issues, name the legal issues, the "
+             "statutory terms a provision on them would use, and the provisions likely to apply (Act and section). Short phrases. "
+             "These are search words only: nothing you name is treated as law unless the search finds it in the verified corpus.")
