@@ -204,6 +204,10 @@ def to_markdown(r: dict) -> str:
         out += [f"### {f['issue_id']}: {STATE_TEXT[f['state']]}", f"{f['reasoning']}{_cites(f)}"]
         out += [f"- Burden: {f['burden']}"] if f.get("burden") else []
         out += [f"- Unresolved: {u}" for u in f.get("unresolved", [])] + [f"- Safeguard applied: {g}" for g in f.get("guards", [])]
+    if r.get("preliminary_vs_final"):     # judge-first (experimental): what was thought before argument, and what changed
+        out += ["", "### Preliminary assessment (made before any argument; not authoritative) against the final assessment"]
+        out += [f"- {x['issue_id']}: preliminary **{STATE_TEXT[x['preliminary']]}**, final **{STATE_TEXT[x.get('final_after_comparison', x['final'])]}**. "
+                f"{x['explanation']}" for x in r["preliminary_vs_final"]]
     out += ["", "## 15. Calculations"] + ([f"- **{x['name']}** = {x['result']} ({x['formula']}; inputs {x['inputs']}). {x['note']}" for x in r["calculations"]] or ["- None requested."])
     stt = r["stress_test"]
     out += ["", "## 16. Argument stress test"] + ([f"- {i['issue_id']}: **{i['verdict']}**. Counter: {i['strongest_counter']}" for i in stt["items"]] if stt else ["- Not run."])

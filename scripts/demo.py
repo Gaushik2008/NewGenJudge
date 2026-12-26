@@ -3,6 +3,7 @@
     uv run python scripts/demo.py 01-freelance-payment          # with the configured provider
     uv run python scripts/demo.py 04-commercial-supply --mode standard
     uv run python scripts/demo.py --replay maula-bux-1969
+    uv run python scripts/demo.py 04-commercial-supply --mode judge_first --options '{"adaptive": true}'   # experimental
     NGJ_LLM_PROVIDER=ollama NGJ_LLM_MODEL=qwen3.5:4b uv run python scripts/demo.py 01-freelance-payment
 
 Scenarios in benchmarks/demos/ are synthetic and labelled so. Output goes to benchmarks/demo_runs/.
@@ -76,10 +77,23 @@ def main() -> None:
         name = args[0]
         demo = json.loads(Path(f"benchmarks/demos/{name}.json").read_text())
         cid, h = build(client, demo)
-        r = client.post(f"/cases/{cid}/proceedings", json={"skip_human": True, "mode": mode}, headers=h)
         name += "" if mode == "comprehensive" else f".{mode}"
-    r.raise_for_status()  # the proceeding runs inside this call (background task)
-    pid = r.json()["id"]
+        if "--options" in args:     # experimental modes and options are not offered by the API: run the proceeding directly
+            from ngj.debate_engine.models import Proceeding
+            from ngj.orchestration.runner import advance
+            with SessionLocal() as s:
+                p = Proceeding(case_id=cid, kind="trial", options={"skip_human": True, "mode": mode, **json.loads(args[args.index("--options") + 1])})
+                s.add(p)
+                s.commit()
+                pid = p.id
+                started = time.time()
+                advance(s, pid)
+            r = None
+        else:
+            r = client.post(f"/cases/{cid}/proceedings", json={"skip_human": True, "mode": mode}, headers=h)
+    if r is not None:
+        r.raise_for_status()  # the proceeding runs inside this call (background task)
+        pid = r.json()["id"]
     p = client.get(f"/proceedings/{pid}", headers=h).json()
     tag = f"{name}.{p['model'].replace(':', '-').replace('/', '-')}"
     OUT.mkdir(parents=True, exist_ok=True)
