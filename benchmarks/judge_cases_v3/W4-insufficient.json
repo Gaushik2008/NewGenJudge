@@ -1,0 +1,54 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "The admitted contract makes the mover liable only for damage caused in transit, and the admitted delivery acknowledgement says nothing about the condition of the goods. The only documents about when the television and refrigerator were damaged are the customer's photographs and the mover's loading inventory, which point in opposite directions and are each disputed."
+ },
+ "case": {
+  "title": "Household goods said to be damaged while being shifted",
+  "state": "Maharashtra",
+  "dispute_date": "2026-04-30",
+  "amount_claimed": "60000.00",
+  "summary": "under a service contract for shifting household goods from Pune to Bengaluru, the customer claims Rs 60,000 for a television and a refrigerator that she says were damaged in transit, which the mover denies."
+ },
+ "submissions": {
+  "A": {
+   "statement": "When I unpacked, the television screen was cracked and the refrigerator door was dented. Both were in perfect condition when the movers packed them.",
+   "relief_sought": "Payment of Rs 60,000 as the cost of the damaged goods"
+  },
+  "B": {
+   "statement": "The television screen was already cracked and the refrigerator already dented when my men packed them. Nothing was damaged on the way.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Packing and moving contract dated 3 April 2026",
+   "stance": "admitted",
+   "text": "SERVICE CONTRACT dated 3 April 2026 between SafeShift Packers and Movers, Pune (Mover), and Ms Ananya Deshpande (Customer). The Mover will pack and carry the Customer's household goods from Kothrud, Pune to Indiranagar, Bengaluru for Rs 38,000. The Mover is liable for the cost of any article damaged in transit. The Mover is not liable for damage existing before packing. Signed by both parties."
+  },
+  {
+   "side": "B",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery acknowledgement dated 8 April 2026",
+   "stance": "admitted",
+   "text": "DELIVERY ACKNOWLEDGEMENT. Date: 8 April 2026. Received from SafeShift Packers and Movers 42 packages at Indiranagar, Bengaluru. The number of packages tallies with the loading list. The packages have not yet been opened and the condition of the articles has not been checked at the time of signing. Signed: Ananya Deshpande."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Photographs with customer's note",
+   "stance": "disputed",
+   "text": "Note attached to four printed photographs filed by Ananya Deshpande: The photographs show a 55-inch television with a crack across the screen and a double-door refrigerator with a dent on the lower door. I took them on my phone on 9 April 2026 while unpacking at Bengaluru. The photographs carry no printed date. Both articles were undamaged when handed over for packing on 4 April 2026."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Loading inventory dated 4 April 2026",
+   "stance": "disputed",
+   "text": "LOADING INVENTORY of SafeShift Packers and Movers. Date: 4 April 2026. Customer: Ananya Deshpande, Kothrud, Pune. Total packages: 42. Remarks column, item 17, television: screen already cracked at one corner before packing. Item 23, refrigerator: old dent on lower door. Prepared by: packing supervisor R. Shinde. The space for the customer's signature is blank."
+  }
+ ]
+}

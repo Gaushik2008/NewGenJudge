@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted purchase order fixes 600 bags at Rs 310 each (Rs 1,86,000), and the buyer's own admitted message of 2 September 2026 confirms that all 600 bags were received and that Rs 1,86,000 is pending. The buyer has filed no document supporting his complaint about the quality of the cement."
+ },
+ "case": {
+  "title": "Unpaid price of cement supplied to a building contractor",
+  "state": "Telangana",
+  "dispute_date": "2026-10-15",
+  "amount_claimed": "186000.00",
+  "summary": "for goods sold under a purchase order, a cement dealer claims Rs 1,86,000 as the unpaid price of 600 bags of cement supplied to a building contractor, who says some bags were of poor quality."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I supplied 600 bags of cement against his purchase order on 14 August 2026. He confirmed the amount in writing and has still not paid a single rupee.",
+   "relief_sought": "Payment of Rs 1,86,000"
+  },
+  "B": {
+   "statement": "Many of the bags had hardened lumps and I could not use them. I should not have to pay the full amount for such material.",
+   "relief_sought": "Dismissal of the claim or a reduction of the price"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Purchase order dated 10 August 2026",
+   "stance": "admitted",
+   "text": "PURCHASE ORDER No. RC/44. Date: 10 August 2026. From: Ramesh Constructions (Prop. K. Ramesh Reddy), Warangal. To: Sri Venkateshwara Cement Agency, Warangal. Please supply 600 bags of 53-grade cement at Rs 310 per bag, total Rs 1,86,000, delivered to our Hanamkonda site. Payment within 15 days of delivery. Signed: K. Ramesh Reddy."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "WhatsApp message from the contractor dated 2 September 2026",
+   "stance": "admitted",
+   "text": "Message from K. Ramesh Reddy to Sri Venkateshwara Cement Agency, 2 September 2026, 11:42 am: Namaste. All 600 bags were received at the Hanamkonda site on 14 August. I confirm that Rs 1,86,000 is pending from my side. A client payment is delayed. I will clear the full amount by 30 September. Please bear with me."
+  }
+ ]
+}

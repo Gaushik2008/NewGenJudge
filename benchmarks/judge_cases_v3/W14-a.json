@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "A",
+  "why": "The respondent's own admitted letter of 1 June 2026 authorises Suresh Nair to place orders and receive goods on behalf of Anand Sweets and promises to pay the claimant's invoices for goods he receives. The admitted delivery acknowledgement shows Nair received 500 kg of cashew for Anand Sweets on 15 June 2026, the admitted invoice fixes the price at Rs 3,90,000, and the respondent has no document withdrawing the authority or showing payment."
+ },
+ "case": {
+  "title": "Cashew received by a sweet maker's authorised agent",
+  "state": "Goa",
+  "dispute_date": "2026-07-25",
+  "amount_claimed": "390000.00",
+  "summary": "under a supply agreement for 500 kg of cashew kernels delivered to the authorised purchase agent of a sweets manufacturer, the supplier claims the invoice price of Rs 3,90,000, and the manufacturer says it never dealt with the supplier."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Anand Sweets gave me a letter naming Suresh Nair as its purchase agent. I delivered 500 kg of cashew to him for Anand Sweets and my invoice is unpaid.",
+   "relief_sought": "Payment of Rs 3,90,000"
+  },
+  "B": {
+   "statement": "I never dealt with this supplier and never ordered anything from it. Whatever Nair took, he took for himself, and I am not liable.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Authorisation letter dated 1 June 2026",
+   "stance": "admitted",
+   "text": "LETTER on the letterhead of Anand Sweets, Margao. Date: 1 June 2026. To: Konkan Cashew Processors, Ponda. This is to inform you that Mr Suresh Nair is our authorised purchase agent. He is authorised to place orders with you and to receive goods on behalf of Anand Sweets. We will pay your invoices for all goods received by him until we withdraw this letter in writing. Signed: Anand Gupta, proprietor, Anand Sweets."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery acknowledgement dated 15 June 2026",
+   "stance": "admitted",
+   "text": "DELIVERY ACKNOWLEDGEMENT. Date: 15 June 2026. Received from Konkan Cashew Processors, Ponda: 500 kg of cashew kernels, grade W320, in 50 tins of 10 kg each, in good condition. Received on behalf of Anand Sweets, Margao. Signed: Suresh Nair, authorised purchase agent of Anand Sweets."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Tax invoice dated 15 June 2026",
+   "stance": "admitted",
+   "text": "TAX INVOICE No. KCP/341. Date: 15 June 2026. Konkan Cashew Processors, Ponda. Billed to: Anand Sweets, Margao. Order placed by Mr Suresh Nair, authorised purchase agent. 500 kg cashew kernels, grade W320, at Rs 780 per kg. Total: Rs 3,90,000 including GST. Payable within 30 days of delivery."
+  }
+ ]
+}

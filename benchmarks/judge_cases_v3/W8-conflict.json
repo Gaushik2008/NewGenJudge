@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "No admitted document shows whether the price was paid: the seller's sale note says nothing was paid on the day and the price was due in 30 days, while the buyer's receipt says the full Rs 1,60,000 was paid in cash on the same day. The two documents contradict each other and each side denies signing the other's document."
+ },
+ "case": {
+  "title": "Price of two buffaloes, conflicting papers",
+  "state": "Haryana",
+  "dispute_date": "2026-05-01",
+  "amount_claimed": "160000.00",
+  "summary": "under a sale agreement for two Murrah buffaloes sold by one dairy farmer to another, the seller claims the price of Rs 1,60,000 as unpaid, and the buyer says he paid the whole price in cash on the day of the sale."
+ },
+ "submissions": {
+  "A": {
+   "statement": "He took both buffaloes on 5 March 2026 and promised to pay within thirty days. He has paid nothing, and I never signed the receipt he is showing.",
+   "relief_sought": "Payment of Rs 1,60,000"
+  },
+  "B": {
+   "statement": "I paid Rs 1,60,000 in cash when I took the animals and he signed a receipt. I never signed any note agreeing to pay later.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Handwritten sale note dated 5 March 2026",
+   "stance": "disputed",
+   "text": "SALE NOTE. Date: 5 March 2026. Village Kheri, District Rohtak. Seller: Satbir Singh Dahiya. Buyer: Rajpal Hooda. Two Murrah buffaloes sold and handed over today for a total price of Rs 1,60,000. No amount has been paid today. The Buyer will pay the full price within 30 days, that is by 4 April 2026. Two signatures appear below, written as Satbir Singh and Rajpal Hooda."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Cash receipt dated 5 March 2026",
+   "stance": "disputed",
+   "text": "RECEIPT. Date: 5 March 2026. Village Kheri, District Rohtak. Received from Rajpal Hooda the sum of Rs 1,60,000 (Rupees one lakh sixty thousand only) in cash, being the full and final price of two Murrah buffaloes sold and delivered to him today. Nothing remains due. One signature appears below over a revenue stamp, written as Satbir Singh Dahiya."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted invoice allows a refund only if the return request is made within 10 days of delivery, and the admitted delivery acknowledgement shows delivery on 3 June 2026. The customer's own admitted email shows the first return request was made on 7 July 2026, well outside that period, and she has no document for the promise of an open-ended return that she relies on."
+ },
+ "case": {
+  "title": "Refund sought for a mattress after the return period",
+  "state": "Karnataka",
+  "dispute_date": "2026-07-25",
+  "amount_claimed": "28500.00",
+  "summary": "a consumer complaint about a refund of Rs 28,500 for a mattress bought from a furnishing store, where the store says the request to return it was made after the return period on the invoice had ended."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The mattress is too firm for me and I do not want it. The salesman told me I could return it whenever I liked.",
+   "relief_sought": "Refund of Rs 28,500"
+  },
+  "B": {
+   "statement": "Our return period is printed on the invoice. She asked to return the mattress more than a month after delivery, so no refund is due.",
+   "relief_sought": "Dismissal of the complaint"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Tax invoice dated 1 June 2026",
+   "stance": "admitted",
+   "text": "TAX INVOICE No. DS/2026/311. Date: 1 June 2026. Seller: DreamRest Furnishings, Mysuru. Buyer: Mrs Kavitha Rao. One queen-size orthopaedic mattress, 8 inch: Rs 28,500 including GST. Paid in full by card. Terms printed below the total: Goods once sold will be taken back for refund only if the buyer makes a return request within 10 days of delivery. No return request will be accepted after that."
+  },
+  {
+   "side": "B",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery acknowledgement dated 3 June 2026",
+   "stance": "admitted",
+   "text": "DELIVERY ACKNOWLEDGEMENT. DreamRest Furnishings, Mysuru. Invoice No. DS/2026/311. Delivered on 3 June 2026 at the buyer's residence: one queen-size orthopaedic mattress, 8 inch, in sealed original packing. Received in good condition. Signed by the buyer: Kavitha Rao, 3 June 2026, 4:30 pm."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Email from the customer dated 7 July 2026",
+   "stance": "admitted",
+   "text": "Email from Kavitha Rao to DreamRest Furnishings, 7 July 2026. Subject: Return of mattress, invoice DS/2026/311. Dear Sir, I have used the mattress delivered on 3 June for about a month and I find it too firm for my liking. This is my first request to you about it. Please arrange to take it back and refund Rs 28,500 to my card."
+  }
+ ]
+}

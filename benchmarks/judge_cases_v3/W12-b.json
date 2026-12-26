@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted contract is between the claimant and Mehta Polymers Private Limited, and the respondent signed it for and on behalf of the company as its director; the admitted invoice is also addressed to the company. No document contains any personal promise or guarantee by the director to pay the company's bills."
+ },
+ "case": {
+  "title": "Housekeeping charges claimed from a company director",
+  "state": "Gujarat",
+  "dispute_date": "2026-07-20",
+  "amount_claimed": "255000.00",
+  "summary": "under a service contract for housekeeping at a factory, the service provider claims three months of unpaid charges totalling Rs 2,55,000 personally from the director who signed the contract for the company."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Mr Mehta signed the contract and he runs the company. My bills for April, May and June are unpaid, so he should pay them himself.",
+   "relief_sought": "Payment of Rs 2,55,000 by Mr Arvind Mehta"
+  },
+  "B": {
+   "statement": "I signed as a director for the company. The contract and the bills are with Mehta Polymers Private Limited, and I never agreed to pay them from my own pocket.",
+   "relief_sought": "Dismissal of the claim against him"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Housekeeping services contract dated 1 January 2026",
+   "stance": "admitted",
+   "text": "SERVICE CONTRACT dated 1 January 2026 between CleanSweep Facility Services, Ahmedabad (Service Provider), and Mehta Polymers Private Limited, Sanand (Client). The Service Provider will provide housekeeping staff at the Client's Sanand factory for twelve months. The Client will pay Rs 85,000 per month within 15 days of each monthly invoice. Signed for the Service Provider: Rakesh Solanki, proprietor. Signed for and on behalf of Mehta Polymers Private Limited: Arvind Mehta, Director."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Consolidated invoice dated 1 July 2026",
+   "stance": "admitted",
+   "text": "INVOICE No. CS/2026/096. Date: 1 July 2026. CleanSweep Facility Services, Ahmedabad. Billed to: Mehta Polymers Private Limited, Sanand. Housekeeping services at the Sanand factory for April, May and June 2026 at Rs 85,000 per month under the contract dated 1 January 2026. Total outstanding: Rs 2,55,000. Payable by the Client within 15 days."
+  }
+ ]
+}

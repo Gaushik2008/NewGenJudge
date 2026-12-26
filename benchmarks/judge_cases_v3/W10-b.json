@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted purchase order and the admitted invoice both name Kaveri Agro Foods Private Limited as the buyer, and the respondent signed the order only as its purchase manager for the company. No document shows that he bought the cartons for himself or personally undertook to pay."
+ },
+ "case": {
+  "title": "Cartons ordered by a purchase manager for his company",
+  "state": "Karnataka",
+  "dispute_date": "2026-07-10",
+  "amount_claimed": "240000.00",
+  "summary": "for goods sold under a purchase order for 20,000 printed cartons, a packaging supplier claims the unpaid price of Rs 2,40,000 personally from the purchase manager who placed the order in the name of the company he works for."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Mr Dinesh Rao came to my unit, placed the order and assured me the bill would be cleared. The cartons were delivered and nobody has paid, so he must pay me.",
+   "relief_sought": "Payment of Rs 2,40,000 by Mr Dinesh Rao"
+  },
+  "B": {
+   "statement": "I placed the order as the purchase manager of Kaveri Agro Foods Private Limited. The company bought the cartons and the bill is in the company's name, not mine.",
+   "relief_sought": "Dismissal of the claim against him"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Purchase order dated 4 May 2026",
+   "stance": "admitted",
+   "text": "PURCHASE ORDER No. KAF/PO/212. Date: 4 May 2026. On the letterhead of Kaveri Agro Foods Private Limited, Mandya. Buyer: Kaveri Agro Foods Private Limited. Supplier: Sri Lakshmi Packaging Industries, Mysuru. Item: 20,000 printed five-ply cartons at Rs 12 each, total Rs 2,40,000. Payment by the Buyer within 30 days of delivery. Signed: Dinesh Rao, Purchase Manager, for Kaveri Agro Foods Private Limited."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Tax invoice dated 18 May 2026",
+   "stance": "admitted",
+   "text": "TAX INVOICE No. SLP/0573. Date: 18 May 2026. Sri Lakshmi Packaging Industries, Mysuru. Billed to: Kaveri Agro Foods Private Limited, Mandya, with the company's GST number. Against Purchase Order KAF/PO/212. 20,000 printed five-ply cartons at Rs 12 each. Total payable: Rs 2,40,000 including GST. Due within 30 days of delivery."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Goods receipt dated 18 May 2026",
+   "stance": "admitted",
+   "text": "GOODS RECEIPT NOTE. Date: 18 May 2026. Kaveri Agro Foods Private Limited, Mandya factory stores. Received from Sri Lakshmi Packaging Industries against Purchase Order KAF/PO/212: 20,000 printed five-ply cartons, counted and found in order. Signed by the stores in-charge under the rubber stamp of Kaveri Agro Foods Private Limited."
+  }
+ ]
+}

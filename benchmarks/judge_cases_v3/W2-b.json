@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "B",
+  "why": "The landlord's own admitted message of 2 July 2026 acknowledges receipt of Rs 90,000 towards the shop rent for April, May and June 2026 and says nothing is pending up to June. The landlord's only other document is the rental agreement, which shows the rent rate but not any default."
+ },
+ "case": {
+  "title": "Shop rent claimed for April to June 2026",
+  "state": "Punjab",
+  "dispute_date": "2026-08-01",
+  "amount_claimed": "90000.00",
+  "summary": "under a rental agreement for a shop in Ludhiana, the landlord claims Rs 90,000 as unpaid rent for April, May and June 2026, and the tenant says that rent has already been paid."
+ },
+ "submissions": {
+  "A": {
+   "statement": "My tenant has not paid the shop rent for April, May and June 2026. The message he relies on was sent by me in a hurry without checking my account.",
+   "relief_sought": "Payment of Rs 90,000 arrears of rent"
+  },
+  "B": {
+   "statement": "I transferred Rs 90,000 for those three months on 1 July 2026 and the landlord himself confirmed it to me the next day.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Shop rental agreement dated 1 January 2026",
+   "stance": "admitted",
+   "text": "RENTAL AGREEMENT dated 1 January 2026 between Harbhajan Singh Sodhi (Landlord) and Manpreet Kaur Gill, proprietor of Gill Mobile Accessories (Tenant). Premises: Shop No. 7, Model Town Market, Ludhiana. Term: eleven months from 1 January 2026. Rent: Rs 30,000 per month, payable by the 5th of each month by bank transfer. Signed by both parties."
+  },
+  {
+   "side": "B",
+   "kind": "message",
+   "title": "Message from the landlord dated 2 July 2026",
+   "stance": "admitted",
+   "text": "Message from Harbhajan Singh Sodhi to Manpreet Kaur Gill, 2 July 2026, 9:15 am: Received your transfer of Rs 90,000 towards the shop rent for April, May and June 2026. Nothing is pending from you up to June. Kindly pay the July rent on time by the 5th."
+  }
+ ]
+}

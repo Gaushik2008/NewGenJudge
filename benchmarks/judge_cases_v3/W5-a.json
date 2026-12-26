@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted agreement makes the balance of Rs 1,20,000 payable within seven days after the distribution company issues the net-meter commissioning certificate and attaches no other condition, and the admitted certificate shows it was issued on 20 April 2026. The homeowner has no document showing any promised level of generation or any other ground to withhold payment."
+ },
+ "case": {
+  "title": "Balance price of a rooftop solar system",
+  "state": "Gujarat",
+  "dispute_date": "2026-05-15",
+  "amount_claimed": "120000.00",
+  "summary": "under a supply agreement for a rooftop solar power system at a house in Vadodara, the installer claims the balance price of Rs 1,20,000, and the homeowner withholds it saying the system produces less electricity than he expected."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The system was installed and the electricity company commissioned the net meter on 20 April 2026. The balance became due a week later and remains unpaid.",
+   "relief_sought": "Payment of the balance of Rs 1,20,000"
+  },
+  "B": {
+   "statement": "The panels are generating fewer units than the salesman told me they would. I will pay the balance only when the output improves.",
+   "relief_sought": "Permission to withhold the balance"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Supply and installation agreement dated 1 March 2026",
+   "stance": "admitted",
+   "text": "SUPPLY AGREEMENT dated 1 March 2026 between Suryakiran Solar Solutions, Vadodara (Supplier), and Mr Jignesh Parikh (Customer). The Supplier will supply and install a 5 kW rooftop solar system at the Customer's house for Rs 3,00,000. Rs 1,80,000 is paid today as advance. The balance of Rs 1,20,000 is payable within 7 days after the electricity distribution company issues the net-meter commissioning certificate. No other condition applies to the balance. Signed by both parties."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Net-meter commissioning certificate dated 20 April 2026",
+   "stance": "admitted",
+   "text": "COMMISSIONING CERTIFICATE. Issued by the electricity distribution company, Vadodara City Division. Date of issue: 20 April 2026. Consumer: Jignesh Parikh. This is to certify that the 5 kW rooftop solar system installed by Suryakiran Solar Solutions at the consumer's premises has been inspected, that the bidirectional net meter has been installed, and that the system is commissioned and connected to the grid from this date."
+  }
+ ]
+}

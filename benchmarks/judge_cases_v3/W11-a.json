@@ -1,0 +1,54 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "A",
+  "why": "By the admitted deed the respondent personally guaranteed the company's dues for steel up to Rs 5,00,000 and promised to pay on written demand if an invoice stayed unpaid for 45 days. The admitted invoice, the company's admitted email confirming that Rs 3,60,000 remains unpaid, and the admitted demand notice show that each of those conditions has been met."
+ },
+ "case": {
+  "title": "Personal guarantee for a company's steel purchases",
+  "state": "Maharashtra",
+  "dispute_date": "2026-05-25",
+  "amount_claimed": "360000.00",
+  "summary": "under a supply agreement for steel sold on credit to a fabrication company, the supplier claims the unpaid invoice of Rs 3,60,000 from the person who signed a written personal guarantee for the company's dues."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The company has not paid my invoice and has told me it cannot. Mrs Kulkarni guaranteed the company's dues in writing and I have demanded payment from her.",
+   "relief_sought": "Payment of Rs 3,60,000 by the guarantor"
+  },
+  "B": {
+   "statement": "This is the company's debt, not mine. I signed that paper only as a formality, and the supplier should recover from the company first.",
+   "relief_sought": "Dismissal of the claim against her"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Deed of personal guarantee dated 1 February 2026",
+   "stance": "admitted",
+   "text": "DEED OF GUARANTEE dated 1 February 2026. I, Meena Kulkarni, residing at Nashik, in my personal capacity, guarantee to Bharat Steel Traders, Nashik, the payment of all sums due from Kulkarni Fabricators Private Limited for steel supplied on credit, up to a limit of Rs 5,00,000. If the company does not pay any invoice within 45 days of its date, I will pay the amount myself on written demand. Bharat Steel Traders need not first proceed against the company. Signed: Meena Kulkarni."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Tax invoice dated 10 March 2026",
+   "stance": "admitted",
+   "text": "TAX INVOICE No. BST/118. Date: 10 March 2026. Bharat Steel Traders, Nashik. Billed to: Kulkarni Fabricators Private Limited, Nashik. 6 tonnes of mild steel angles and channels at Rs 60,000 per tonne. Total: Rs 3,60,000 including GST. Credit period: 45 days from the date of invoice. Goods received: signed and stamped by the company's stores on 10 March 2026."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Email from the company dated 5 May 2026",
+   "stance": "admitted",
+   "text": "Email from accounts@kulkarnifabricators.example to Bharat Steel Traders, 5 May 2026. Subject: Invoice BST/118. Dear Sir, we confirm that invoice BST/118 dated 10 March 2026 for Rs 3,60,000 remains wholly unpaid. Owing to a shortage of funds the company is unable to pay it at present. Regards, Accounts Department, Kulkarni Fabricators Private Limited."
+  },
+  {
+   "side": "A",
+   "kind": "notice",
+   "title": "Demand notice to the guarantor dated 10 May 2026",
+   "stance": "admitted",
+   "text": "NOTICE dated 10 May 2026 from Bharat Steel Traders to Mrs Meena Kulkarni, Nashik. Invoice BST/118 dated 10 March 2026 for Rs 3,60,000 issued to Kulkarni Fabricators Private Limited has remained unpaid for more than 45 days. Under your deed of guarantee dated 1 February 2026 we call upon you to pay Rs 3,60,000 within 10 days. Received by hand: Meena Kulkarni, 10 May 2026."
+  }
+ ]
+}

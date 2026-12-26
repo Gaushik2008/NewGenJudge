@@ -9,7 +9,8 @@ DEBT = next(r for r in E.load_rules() if r["id"] == "IN-CIV-DEBT-001")
 
 def st(**over):
     base = {x["id"]: {"id": x["id"], "status": "not_established", "extent": "none", "contradicted": False, "source": "", "passage": "", "why": "", "note": ""}
-            for x in DEBT["elements"] + DEBT["defences"]}
+            for x in E.conditions(DEBT)}
+    base["P1"].update(status="established", extent="whole")      # unless a test says otherwise, the respondent contracted in his own name
     for k, v in over.items():
         base[k] = {**base[k], **(v if isinstance(v, dict) else {"status": v, "extent": "whole" if v == "established" else "none"})}
     return base
@@ -19,12 +20,12 @@ def test_every_rule_is_complete_provisional_and_cites_only_provisions_in_the_cor
     from ngj.legal_engine.models import Act, Provision
     have = {(k, n) for k, n in session.execute(select(Act.key, Provision.number).join(Provision.act))}
     ids = [r["id"] for r in E.load_rules()]
-    assert len(ids) == len(set(ids)) >= 5
+    assert len(ids) == len(set(ids)) >= 7 and all(r["capacity"] and r["capacity_rule"] == "IN-CIV-PARTY-001" for r in E.load_rules())
     for r in E.load_rules():
         assert all((p["act_key"], p["number"]) in have for p in r["provisions"]), r["id"]
         assert r["verification_status"].startswith("provisional") and r["legal_review_status"] == "not reviewed by a lawyer"   # never presented as law
-        assert not any("entitled" in x["text"].lower() or "relief" in x["text"].lower() for x in r["elements"] if r["id"] != "IN-CIV-CONTRACT-000"
-                       and "entitles the claimant to have the sum" not in x["text"])      # no conclusion or relief as a condition
+        assert r["remedy"]["eligibility"] and r["remedy"]["calculation"] and r["procedural"]      # remedy and procedure are kept apart from the conditions
+        assert not any(w in x["text"].lower() for x in E.conditions(r) for w in ("relief", "is liable", "damages are", "compensation is"))
 
 
 @pytest.mark.parametrize("statuses,expected", [
@@ -35,7 +36,12 @@ def test_every_rule_is_complete_provisional_and_cites_only_provisions_in_the_cor
     ({"E1": "established", "E2": {"status": "not_established", "contradicted": True}}, "b_better_supported"),   # the condition is shown to be false
     ({"E1": "established", "E2": "established", "D2": "disputed"}, "insufficient_evidence"),                 # an answer resting on disputed material
     ({"E1": "established", "E2": "disputed"}, "insufficient_evidence"),
-    ({"E1": "established", "E2": "established", "D3": "inapplicable"}, "a_better_supported"),
+    ({"E1": "established", "E2": "established", "D2": "inapplicable"}, "a_better_supported"),
+    # who is bound comes first (the wrong-party finding of version 1: an employee who ordered for his company)
+    ({"P1": {"status": "not_established", "contradicted": True}, "E1": "established", "E2": "established"}, "b_better_supported"),
+    ({"P1": "not_established", "E1": "established", "E2": "established"}, "insufficient_evidence"),             # not shown either way: no finding against him
+    ({"P1": {"status": "not_established", "contradicted": True}, "P2": "established", "E1": "established", "E2": "established"}, "a_better_supported"),   # personal guarantee
+    ({"P1": "not_established", "P3": "established", "E1": "established", "E2": "established"}, "a_better_supported"),   # bound through an authorised agent
     ({"E1": "unknown", "E2": "established"}, "insufficient_evidence"),
 ])
 def test_burdens_are_applied_by_rule_with_five_values(statuses, expected):
@@ -52,7 +58,7 @@ def test_a_status_must_rest_on_words_that_are_in_the_record():
                    R(id="D1", status="established", extent="whole", source="#2", passage="Received Rs. 2,00,000 in full repayment"),   # disputed document
                    R(id="D2", status="established", extent="whole", source="statement B", passage="I repaid everything")], DEBT, docs, said)   # own statement
     assert got["E1"]["status"] == "established" and got["E2"]["status"] == "unknown" and got["D1"]["status"] == "disputed"
-    assert got["D2"]["status"] == "not_established" and got["D3"]["status"] == "unknown" and got["D3"]["note"] == "not read"
+    assert got["D2"]["status"] == "not_established" and got["P2"]["status"] == "unknown" and got["P2"]["note"] == "not read"
     admission = E.check([R(id="E1", status="established", extent="whole", source="statement B", passage="I accept the loan was given")], DEBT, docs, said)
     assert admission["E1"]["status"] == "established"          # the other side's own words count against it
     said_only = E.check([R(id="D2", status="disputed", extent="none", source="statement B", passage="I repaid everything")], DEBT, docs, said)
@@ -63,6 +69,38 @@ def test_a_status_must_rest_on_words_that_are_in_the_record():
 
 def test_the_issue_compiler_picks_a_template_from_the_dispute_or_says_it_could_not():
     assert E.compile_issue("Refund of a security deposit after vacating the flat")[0]["id"] == "IN-CIV-REFUND-001"
+    assert E.compile_issue("Refund of a security deposit after the tenant vacated", "Tamil Nadu")[0]["id"] == "IN-CIV-DEPOSIT-TN-001"     # a State rule only in its State
     assert E.compile_issue("Unpaid invoice for website work; the balance is outstanding")[0]["id"] == "IN-CIV-DEBT-001"
     rule, provisional = E.compile_issue("A disagreement between two neighbours about a shared wall")
     assert rule["id"] == "IN-CIV-CONTRACT-000" and provisional
+
+
+def test_two_independent_readings_must_agree_and_a_conflict_is_read_again_or_left_for_a_person():
+    a, b = st(E1="established", E2="established"), st(E1="established", E2="not_established")
+    got, conflicts = E.reconcile(DEBT, a, b)
+    assert conflicts == ["E2"] and got["E2"]["status"] == "unknown" and got["E1"]["review"]["agreed"]
+    assert E.evaluate(DEBT, got)["state"] == "insufficient_evidence"                     # nothing is decided on a condition in conflict
+    settled = E.settle(DEBT, got, a, b, st(E2="established"), conflicts)
+    assert settled == [] and got["E2"]["status"] == "established" and E.evaluate(DEBT, got)["state"] == "a_better_supported"
+    got, conflicts = E.reconcile(DEBT, a, b)
+    assert E.settle(DEBT, got, a, b, st(E2="disputed"), conflicts) == ["E2"] and got["E2"]["status"] == "unknown"    # three readings, no two alike
+
+
+def test_the_fact_graph_keeps_burden_source_and_whom_a_fact_helps_apart():
+    docs = {1: {"text": "Invoice 204 dated 05 June 2026 billed to Kaveri Mills Pvt Ltd for Rs. 1,25,000.", "stance": "admitted"}}
+    s1 = st(P1={"status": "not_established", "contradicted": True, "source": "#1", "passage": "billed to Kaveri Mills Pvt Ltd for Rs. 1,25,000"},
+            E1={"status": "established", "extent": "whole", "source": "#1", "passage": "Invoice 204 dated 05 June 2026"})
+    g = E.fact_graph(DEBT, s1, docs, {"A": "x", "B": "y"})
+    fact = {n["id"]: n for n in g["nodes"]}
+    assert fact["fact:P1"]["helps"] == "B" and fact["fact:P1"]["amounts"] == ["125000"] and fact["fact:E1"]["dates"] == ["2026-06-05"]
+    assert {"from": "party:A", "to": "cond:P1", "type": "bears_burden"} in g["edges"] and {"from": "fact:P1", "to": "cond:P1", "type": "contradicts"} in g["edges"]
+    assert {"from": "fact:E1", "to": "doc:1", "type": "stated_in"} in g["edges"] and fact["cond:P1"]["kind"] == "capacity"
+
+
+def test_a_review_is_never_assumed_and_an_incomplete_one_is_refused(tmp_path, monkeypatch):
+    assert all(r["legal_review_status"] == "not reviewed by a lawyer" for r in E.load_rules())      # nothing ships as approved
+    f = tmp_path / "reviews.json"
+    f.write_text('{"reviews": [{"subject": "IN-CIV-DEBT-001", "subject_version": 2, "decision": "approved"}]}')     # no reviewer named
+    monkeypatch.setattr(E, "REVIEWS", f)
+    with pytest.raises(ValueError):
+        E.recorded_reviews()

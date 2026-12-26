@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted agreement makes Rs 1,50,000 payable within 15 days of delivery of each refrigerator, and the admitted delivery acknowledgement shows that one unit was delivered on 12 August 2026 and states that the second unit has not been delivered. The supplier is therefore owed Rs 1,50,000 for the delivered unit but not the price of the second, and the restaurant cannot withhold everything until both arrive."
+ },
+ "case": {
+  "title": "Price of two commercial refrigerators, one delivered",
+  "state": "West Bengal",
+  "dispute_date": "2026-09-10",
+  "amount_claimed": "300000.00",
+  "summary": "under a supply agreement for two commercial refrigerators for a restaurant in Kolkata, the supplier claims the full price of Rs 3,00,000, and the restaurant owner says only one unit ever arrived and refuses to pay anything."
+ },
+ "submissions": {
+  "A": {
+   "statement": "He ordered two refrigerators and I have billed him for two. He must pay the full Rs 3,00,000 as agreed.",
+   "relief_sought": "Payment of Rs 3,00,000"
+  },
+  "B": {
+   "statement": "Only one refrigerator came. I will not pay anything until both units are installed in my kitchen.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Supply agreement dated 20 July 2026",
+   "stance": "admitted",
+   "text": "SUPPLY AGREEMENT dated 20 July 2026 between Himalaya Cooling Systems, Howrah (Supplier), and Mr Debashish Sen, proprietor of Sen's Kitchen, Kolkata (Buyer). The Supplier will supply two 500-litre commercial refrigerators at Rs 1,50,000 each, total Rs 3,00,000. The units may be delivered separately. The price of each unit is payable within 15 days of delivery of that unit. Signed by both parties."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice dated 1 August 2026",
+   "stance": "admitted",
+   "text": "INVOICE No. HCS/208. Date: 1 August 2026. Himalaya Cooling Systems, Howrah. Billed to: Sen's Kitchen, Kolkata. Two 500-litre commercial refrigerators as per supply agreement dated 20 July 2026, at Rs 1,50,000 each. Total: Rs 3,00,000 including GST. Payment as per the agreement. This invoice is raised in advance of dispatch and is not a proof of delivery."
+  },
+  {
+   "side": "B",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery acknowledgement dated 12 August 2026",
+   "stance": "admitted",
+   "text": "DELIVERY ACKNOWLEDGEMENT. Date: 12 August 2026. Received at Sen's Kitchen, Kolkata, from Himalaya Cooling Systems: one 500-litre commercial refrigerator, serial number HC-5521, in working condition. The second unit under the agreement dated 20 July 2026 has not been delivered. Signed: Debashish Sen. Countersigned by the Supplier's delivery supervisor: P. Ghosh."
+  }
+ ]
+}

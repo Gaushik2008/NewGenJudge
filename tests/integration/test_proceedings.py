@@ -921,19 +921,28 @@ def test_adaptive_judge_first_debates_only_issues_the_preliminary_assessment_lef
         assert p.state["debate_ended"]["reason"] == "no issue was left open for debate"
 
 
-def test_symbolic_mode_never_turns_the_judges_abstention_into_a_finding(ready_case, session, new_proceeding):
+@pytest.mark.parametrize("judge_e2,third_e2,expected", [("established", None, "a_better_supported"), ("not_established", "not_established", "insufficient_evidence"),
+                                                       ("not_established", "unknown", "legal_review_required")])
+def test_symbolic_mode_decides_only_on_conditions_two_independent_readings_agree_on(ready_case, session, new_proceeding, judge_e2, third_e2, expected):
     case_id, *_ = ready_case
 
     def script(agent, schema, ctx):
-        if schema.__name__ == "ConditionReadings":      # a reader that calls everything established on a real passage of an admitted document
-            doc = next(e for e in ctx["view"]["evidence"] if e["other_side_stance"] == "admitted")
-            words = " ".join(doc["text"].split()[:6])
-            return {"items": [{"id": x["id"], "status": "established", "extent": "whole", "source": f"#{doc['id']}", "passage": words} for x in ctx["rule"]["elements"]] +
-                             [{"id": x["id"], "status": "not_established", "extent": "none"} for x in ctx["rule"]["defences"]]}
-        return default_script(agent, schema, ctx)
-    p = advance(session, new_proceeding(case_id, mode="symbolic"), MockProvider(script))
+        if schema.__name__ not in ("ConditionReadings", "ElementReview"):
+            return default_script(agent, schema, ctx)
+        doc = next(e for e in ctx["view"]["evidence"] if e["other_side_stance"] == "admitted")
+        words, rule = " ".join(doc["text"].split()[:6]), ctx["rule"]
+        yes = {"status": "established", "extent": "whole", "source": f"#{doc['id']}", "passage": words}
+        no = {"status": "not_established", "extent": "none"}
+        e2 = "established" if agent == "ElementReader" else judge_e2 if agent == "ElementReviewJudge" else third_e2
+        return {"items": [{"id": x["id"], **(yes if x["id"] in ("P1", "E1") or (x["id"] == "E2" and e2 == "established") else
+                                             {"status": e2, "extent": "none"} if x["id"] == "E2" else no)}
+                          for x in [*rule.get("capacity", []), *rule["elements"], *rule["defences"]]]}
+    llm = MockProvider(script)
+    p = advance(session, new_proceeding(case_id, mode="symbolic"), llm)
     f = p.state["assessment"]["findings"][0]
-    assert p.status == "completed" and f["symbolic"]["evaluation"]["state"] == "a_better_supported"      # the table would give a finding
-    assert f["state"] == "insufficient_evidence" and not f["symbolic"]["agreement"]                      # the judge abstained: it stands
-    assert any("took no view" in g for g in f["guards"]) and any("provisional" in g for g in f["guards"])
-    assert f["symbolic"]["resolution_steps"][0]["action"].startswith("second independent review")
+    assert p.status == "completed" and f["state"] == expected and f["symbolic"]["capacity_rule"] == "IN-CIV-PARTY-001"
+    agents = [c["agent"] for c in llm.calls if c["agent"].startswith("Element")]
+    assert agents[:2] == ["ElementReader", "ElementReviewJudge"] and (len(agents) == 3) == (judge_e2 != "established")     # a third reading only on a conflict
+    judge_prompt = next(c["user"] for c in llm.calls if c["agent"] == "ElementReviewJudge")
+    assert "-> established" not in judge_prompt and "CONDITIONS:" in judge_prompt          # the judge is not shown the reader's statuses
+    assert any("not reviewed by a lawyer" in g for g in f["guards"]) and f["symbolic"]["fact_graph"]["nodes"]

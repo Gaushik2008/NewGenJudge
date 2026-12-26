@@ -148,10 +148,9 @@ def default_script(agent: str, schema, ctx: dict) -> dict:
     if name == "ElementReadings":   # the mock agrees with the burden it is given and reads every passage as showing its element
         return {"facts": [{"fact_id": f["fact_id"], "shows": "true"} for f in ctx.get("facts", [])],
                 "elements": [{"element_id": k, "needed_by": v} for k, v in ctx.get("burden", {}).items()]}
-    if name == "ConditionReadings":      # the mock cannot read: every condition is unknown
-        return {"items": [{"id": x["id"], "status": "unknown", "extent": "none"} for x in ctx["rule"]["elements"] + ctx["rule"]["defences"]]}
-    if name == "TableReview":
-        return {"state": "insufficient_evidence", "reasoning": "[MOCK] No review was made.", "condition_not_met": "E1"}
+    if name in ("ConditionReadings", "ElementReview"):      # the mock cannot read: every condition is unknown
+        r = ctx["rule"]
+        return {"items": [{"id": x["id"], "status": "unknown", "extent": "none"} for x in [*r.get("capacity", []), *r["elements"], *r["defences"]]]}
     if name == "Expansion":
         return {}
     if name == "Reading":    # the mock cannot read: it never calls a claim supported

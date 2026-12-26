@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted contract and delivery acknowledgement show that freight of Rs 90,000 became payable after delivery on 6 February 2026, and the customer's own admitted bank statement shows a single transfer of Rs 50,000 and no other payment to the transporter. The customer has no document for the Rs 40,000 he says he paid in cash, so the balance of Rs 40,000 claimed is due."
+ },
+ "case": {
+  "title": "Balance of lorry freight after part payment",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-03-20",
+  "amount_claimed": "40000.00",
+  "summary": "under a service contract for carrying a lorry load of turmeric from Erode to Mumbai, the transporter claims the balance freight of Rs 40,000 after giving credit for Rs 50,000, and the trader says he has paid the freight in full."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The freight was Rs 90,000. I received Rs 50,000 by bank transfer and have given credit for it. The remaining Rs 40,000 has never been paid.",
+   "relief_sought": "Payment of the balance of Rs 40,000"
+  },
+  "B": {
+   "statement": "I have paid the entire freight: Rs 50,000 by bank transfer and Rs 40,000 in cash to the lorry driver at Mumbai.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Freight contract dated 2 February 2026",
+   "stance": "admitted",
+   "text": "FREIGHT CONTRACT dated 2 February 2026 between Maruti Roadlines, Erode (Transporter), and Mr S. Palanisamy, proprietor of Palani Spice Traders, Erode (Customer). The Transporter will carry 18 tonnes of turmeric from Erode to Vashi market, Mumbai, for a freight of Rs 90,000. Freight is payable within 7 days of delivery, only to the Transporter's office or bank account. Drivers are not permitted to collect freight. Signed by both parties."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery acknowledgement dated 6 February 2026",
+   "stance": "admitted",
+   "text": "DELIVERY ACKNOWLEDGEMENT. Date: 6 February 2026. Received at Vashi market, Mumbai, from Maruti Roadlines, lorry TN 33 AB 4417: 18 tonnes of turmeric in 360 bags consigned by Palani Spice Traders, Erode. All bags received in good condition with no shortage. Signed by the consignee's agent at Vashi on behalf of Palani Spice Traders."
+  },
+  {
+   "side": "B",
+   "kind": "payment_record",
+   "title": "Customer's bank statement, February and March 2026",
+   "stance": "admitted",
+   "text": "BANK STATEMENT EXTRACT. Account holder: Palani Spice Traders, Erode. Period: 1 February 2026 to 15 March 2026. Entry dated 10 February 2026: NEFT transfer to Maruti Roadlines, Rs 50,000, narration 'freight part payment'. No other transfer to Maruti Roadlines appears in this period. Entry dated 12 February 2026: cash withdrawal, self, Rs 40,000, no narration."
+  }
+ ]
+}

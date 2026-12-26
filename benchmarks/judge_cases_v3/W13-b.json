@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "B",
+  "why": "The wholesaler's admitted email of 2 March 2026 told the retailer in writing that Vikas Jain had left its service and was not authorised to take orders or collect payments, and that payment was to be made only to its bank account. The admitted receipt shows the retailer nevertheless paid Rs 1,10,000 in cash to Vikas Jain on 20 March 2026, and nothing shows the money reached the wholesaler."
+ },
+ "case": {
+  "title": "Advance for tiles paid to a former salesman",
+  "state": "Rajasthan",
+  "dispute_date": "2026-04-25",
+  "amount_claimed": "110000.00",
+  "summary": "for goods sold under a purchase order for 400 boxes of floor tiles, a retailer claims back an advance of Rs 1,10,000 from the wholesaler, having paid the money in cash to a man who said he was collecting for the wholesaler."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I paid Rs 1,10,000 to Vikas Jain, who has always taken orders and money for Royal Ceramics. No tiles came, so Royal Ceramics must return my advance.",
+   "relief_sought": "Refund of Rs 1,10,000 by Royal Ceramics"
+  },
+  "B": {
+   "statement": "We told this customer in writing that Vikas Jain had left us and could not collect payments. We received no order and no money.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Email from the wholesaler dated 2 March 2026",
+   "stance": "admitted",
+   "text": "Email from Royal Ceramics, Jaipur, to Sharma Tile House, Ajmer, 2 March 2026. Subject: Important, change of sales staff. Dear Mr Sharma, please note that Mr Vikas Jain has left our service from 28 February 2026. He is not authorised to take orders or to collect any payment on behalf of Royal Ceramics. Please make all payments only to our bank account. Signed: Imran Qureshi, proprietor. Reply from Sharma Tile House the same day: Noted, thank you."
+  },
+  {
+   "side": "A",
+   "kind": "receipt",
+   "title": "Handwritten receipt dated 20 March 2026",
+   "stance": "admitted",
+   "text": "RECEIPT, handwritten on plain paper. Date: 20 March 2026. Received from Sharma Tile House, Ajmer, Rs 1,10,000 in cash as advance against their purchase order for 400 boxes of vitrified floor tiles, to be supplied by Royal Ceramics, Jaipur. Signed: Vikas Jain. The receipt carries no stamp or letterhead of Royal Ceramics."
+  },
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Purchase order dated 20 March 2026",
+   "stance": "admitted",
+   "text": "PURCHASE ORDER dated 20 March 2026 from Sharma Tile House, Ajmer. To: Royal Ceramics, Jaipur, through Mr Vikas Jain. Please supply 400 boxes of 600 x 600 mm vitrified floor tiles at Rs 550 per box, total Rs 2,20,000. Advance of Rs 1,10,000 paid in cash today to Mr Vikas Jain. Order handed over to Mr Vikas Jain in person. Signed: Mohan Sharma."
+  }
+ ]
+}

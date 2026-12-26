@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fifth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. The expected answer is the case writer's, not a lawyer's.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted loan agreement shows Rs 2,00,000 was lent and was repayable by 30 June 2026, but the lender's own admitted receipt of 15 April 2026 records Rs 75,000 received towards that loan and a balance of Rs 1,25,000. The lender is therefore owed Rs 1,25,000 and not the Rs 2,00,000 claimed, and the borrower has no document for any further adjustment."
+ },
+ "case": {
+  "title": "Working-capital loan to a dealer, part repaid",
+  "state": "Madhya Pradesh",
+  "dispute_date": "2026-07-20",
+  "amount_claimed": "200000.00",
+  "summary": "under a loan agreement, a distributor claims Rs 2,00,000 lent to one of its dealers as working capital, and the dealer says he has repaid part and that the rest was to be adjusted."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I lent him Rs 2,00,000 for his shop and the date for repayment has passed. Whatever he paid in April should be counted against his old goods account, so I claim the full loan.",
+   "relief_sought": "Payment of Rs 2,00,000"
+  },
+  "B": {
+   "statement": "I repaid Rs 75,000 in April and hold his receipt. The remaining amount was to be adjusted against commission he owes me, so I owe nothing.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Loan agreement dated 10 January 2026",
+   "stance": "admitted",
+   "text": "LOAN AGREEMENT dated 10 January 2026 between Shree Balaji Distributors, Indore, through its proprietor Mahesh Agrawal (Lender), and Sunil Patidar, proprietor of Patidar General Stores, Dewas (Borrower). The Lender has today lent the Borrower Rs 2,00,000 by cheque as working capital. The loan carries no interest. The Borrower shall repay the full amount on or before 30 June 2026. Signed by both parties."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Receipt signed by the lender dated 15 April 2026",
+   "stance": "admitted",
+   "text": "RECEIPT. Date: 15 April 2026. Received from Sunil Patidar, Patidar General Stores, Dewas, the sum of Rs 75,000 (Rupees seventy-five thousand only) by cash towards part repayment of the loan of Rs 2,00,000 given under the loan agreement dated 10 January 2026. Balance of loan now outstanding: Rs 1,25,000. Signed: Mahesh Agrawal, for Shree Balaji Distributors."
+  }
+ ]
+}
