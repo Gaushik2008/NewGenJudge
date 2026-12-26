@@ -9,7 +9,7 @@
   "state": "Telangana",
   "dispute_date": "2026-10-05",
   "amount_claimed": "72000.00",
-  "summary": "A sender claims the value of nine cartons said to be missing from a consignment; the carrier says every carton handed to it was delivered."
+  "summary": "A sender claims the value of nine cartons said to be missing from a consignment carried under a courier service contract; the carrier says every carton handed to it was delivered."
  },
  "submissions": {
   "A": {
@@ -24,14 +24,14 @@
  "evidence": [
   {
    "side": "A",
-   "kind": "record",
+   "kind": "other",
    "title": "Sender's packing list",
    "stance": "disputed",
    "text": "Packing list of the Sender dated 28 September 2026: 40 cartons packed for the Consignee at Hyderabad."
   },
   {
    "side": "B",
-   "kind": "record",
+   "kind": "other",
    "title": "Carrier's delivery sheet",
    "stance": "disputed",
    "text": "Delivery sheet of the Carrier dated 30 September 2026: 31 cartons booked at origin, 31 cartons delivered to the Consignee."

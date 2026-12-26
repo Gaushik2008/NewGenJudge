@@ -8,8 +8,10 @@ a paraphrase; a model can, but may be wrong about a figure. So:
    speaker are checked by rule (support.assess). An objection of that kind is a hard constraint.
 2-4. One model reading: does the document entail the claim, contradict it, and attribute it to the same party? The
    reading must copy the passage it relies on, and that passage must really be in the document.
-5. An independent second reading (a different model where one is configured) when the first reading and a rule
-   disagree about accepting or contradicting a claim.
+5. An independent second reading (a different model where one is configured), told to look for what the claim leaves
+   out, before any claim is accepted that is not an exact restatement, and when a reading calls a restatement
+   contradicted. Measured on the blind set: one reading alone accepted 19 of 65 unsupported claims, mostly dropped
+   conditions and obligations read as performance.
 6. Final class, with the passages and what remains uncertain.
 
 A model never overrides a hard rule objection. A claim is "directly supported" only on a verified passage; when
@@ -43,6 +45,12 @@ SYSTEM = ("You check whether documents support a claim made in a civil dispute. 
           "In `passage` copy, word for word, the one sentence you relied on (empty if none). In `attributed_to` name who, according to "
           "the document, did or said the thing the claim is about (empty if the document does not say). In `uncertainty` say in a few "
           "words what, if anything, is left open.")
+
+
+SECOND = (SYSTEM + "\nYou are the independent second reader; another reader may already have accepted this claim. Before answering, "
+          "look for a reason it is NOT fully supported: a condition, exception or limit the document attaches that the claim leaves out; "
+          "a part stated as the whole; something the document says must or may be done where the claim says it was done; a different "
+          "party, date or figure; a tentative statement given as settled. Answer directly_supported only if you find none.")
 
 
 class Reading(BaseModel):
@@ -86,9 +94,9 @@ def verify(claim: str, reasoning: str, cited: dict[int, dict], opposing: dict[in
     out["readings"], said = [first], first["classification"]
     accepted = said == GOOD and first["passage_verified"]
     rule_objects = rules not in (GOOD, REVIEW)
-    # the two cases where a wrong answer costs most: a claim accepted over a rule's objection, or called contradicted
+    # where a wrong answer costs most: a claim accepted that no rule could confirm as a restatement, or called contradicted
     # although a rule found it restates the document
-    conflict = (accepted and rule_objects) or (said == "contradicted" and rules == GOOD)
+    conflict = (accepted and rules != GOOD) or (said == "contradicted" and rules == GOOD)
     if said == GOOD and not first["passage_verified"]:
         final, why = (GOOD, "the passage the model gave is not in the documents, but the claim restates one by rule") if rules == GOOD else \
                      (REVIEW, "the model called it supported but the passage it gave is not in the documents")
@@ -96,9 +104,10 @@ def verify(claim: str, reasoning: str, cited: dict[int, dict], opposing: dict[in
         second = reading(True)
         out["readings"].append(second)
         if second and second["classification"] == said and (said != GOOD or second["passage_verified"]):
-            final, why = said, f"two independent readings agree; a rule had suggested '{rules}'"
+            final, why = said, "two independent readings agree" + (f"; a rule had suggested '{rules}'" if rule_objects or rules == GOOD else "")
         else:
-            final, why = REVIEW, f"the first reading says '{said}', the rules '{rules}', and a second reading did not settle it"
+            final = second["classification"] if said == GOOD and second and second["classification"] not in (GOOD, REVIEW) else REVIEW
+            why = f"the first reading says '{said}', the rules '{rules}', the second reading '{second['classification'] if second else 'nothing'}'"
     elif accepted:
         final, why = GOOD, ""
     elif said == GOOD:

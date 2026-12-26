@@ -24,14 +24,14 @@
  "evidence": [
   {
    "side": "B",
-   "kind": "policy",
+   "kind": "other",
    "title": "Fee policy",
    "stance": "admitted",
    "text": "FEE POLICY of the Academy: Course fee Rs. 48,000. A student who withdraws in writing within 30 days of the start of the course is entitled to a refund of the fee less a registration charge of Rs. 5,000. No refund after 30 days."
   },
   {
    "side": "A",
-   "kind": "letter",
+   "kind": "other",
    "title": "Withdrawal letter",
    "stance": "admitted",
    "text": "Letter from the Parent dated 12 July 2026, received by the Academy on 12 July 2026: My son is withdrawing from the course that started on 01 July 2026. Please refund the fee."

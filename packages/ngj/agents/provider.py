@@ -236,7 +236,9 @@ def get_provider():
         provider = OpenAICompatible(base, model, key, reasoning_effort=effort, fast_model=fast, timeout=s.llm_timeout_seconds,
                                     max_concurrency=s.llm_max_concurrency, requests_per_minute=s.llm_requests_per_minute,
                                     min_free_mb=s.llm_min_free_mb)
-        provider.deep_agents, provider.deep_effort = frozenset(x.strip() for x in s.llm_deep_agents.split(",") if x.strip()), s.llm_deep_effort
+        # nvidia: the second evidence reader reasons before answering (blind set: 5 of 65 unsupported claims accepted without, 0 with)
+        deep = s.llm_deep_agents or ("EvidenceReviewer" if s.llm_provider == "nvidia" else "")
+        provider.deep_agents, provider.deep_effort = frozenset(x.strip() for x in deep.split(",") if x.strip()), s.llm_deep_effort
         try:
             available = provider.models()
         except (httpx.HTTPError, ValueError, KeyError) as exc:  # unreachable provider must fail the run, not strand it

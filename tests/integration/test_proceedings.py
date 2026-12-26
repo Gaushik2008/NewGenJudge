@@ -525,8 +525,8 @@ def test_reading_tasks_go_to_the_fast_model_and_argument_never_does(client, read
     advance(session, new_proceeding(case_id), llm)
     tiers = {c["agent"]: c["tier"] for c in llm.calls}
     assert tiers["Investigator"] == tiers["CrossExaminer"] == "fast"
-    # framing issues and elements is legal reasoning; whom a fact favours is read by the other model, independently
-    assert tiers["LegalResearcher"] == "main" and tiers["FactAttributionVerifier"] == "fast"
+    # framing issues and elements is legal reasoning; so is checking whom a fact favours (measured: the smaller model did it worse)
+    assert tiers["LegalResearcher"] == tiers["FactAttributionVerifier"] == "main"
     assert tiers["AdvocateA"] == tiers["AdvocateB"] == tiers["NeutralJudge"] == tiers["ReviewJudge"] == "main"
     sent = []
 

@@ -124,9 +124,10 @@ class Ctx:
         # Reading and question-framing go to the fast model when one is configured; argument and judgment never do.
         # Reading and structuring go to the smaller model. Framing the issues and their elements is legal reasoning (a
         # mis-framed element caused a wrong finding), so it stays with the main model, like advocacy, assessment and review.
-        # Whom a fact favours and whether a document supports a claim are read by the smaller model, which makes them a
-        # different model's reading from the advocate's or judge's; the second, independent evidence reading is the main model's.
-        tier = "fast" if agent in ("Investigator", "CrossExaminer", "FactAttributionVerifier", "EvidenceVerifier") else "main"
+        # Measured on the hosted models (BENCHMARK_REPORT.md): with the smaller model checking whom a fact favours, 1 of 13
+        # judge cases was decided correctly against 4 of 12 with the larger model doing it; reading evidence support, the
+        # smaller model reached 68 of 100 on the blind set against 81. So both stay with the main model.
+        tier = "fast" if agent in ("Investigator", "CrossExaminer") else "main"
         return {"agent": agent, "system": system, "user": user, "schema": schema, "context": context, "tier": tier}
 
     def ask_many(self, jobs: list[dict]) -> list:
@@ -166,7 +167,7 @@ class Ctx:
 
         def read(user: str, second: bool):
             try:
-                return self.ask("EvidenceReviewer" if second else "EvidenceVerifier", verify.SYSTEM, user, verify.Reading, {})
+                return self.ask("EvidenceReviewer" if second else "EvidenceVerifier", verify.SECOND if second else verify.SYSTEM, user, verify.Reading, {})
             except BudgetExceeded:
                 raise
             except LLMError:

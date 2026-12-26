@@ -21,9 +21,11 @@ def good(passage="The security deposit of Rs. 60,000 shall be returned to the Te
 
 def test_a_paraphrase_is_accepted_only_on_a_passage_that_is_in_the_document():
     claim = "The Tenant gets the deposit back inside a month of leaving, after any rent owing is taken off."
-    read, _ = reader(good())
+    read, calls = reader(good(), good())
     out = verify(claim, "", DOC, None, read)
-    assert out["classification"] == GOOD and out["method"] == "hybrid" and out["passages"]
+    assert out["classification"] == GOOD and out["method"] == "hybrid" and out["passages"] and calls == [False, True]
+    read, _ = reader(good(), Reading(classification="partially_supported"))    # the second reader finds something left out
+    assert verify(claim, "", DOC, None, read)["classification"] == "partially_supported"
     read, _ = reader(good("The deposit comes back within a month."))           # a passage the model made up
     assert verify(claim, "", DOC, None, read)["classification"] == REVIEW
 
@@ -43,7 +45,7 @@ def test_accepting_over_a_rule_objection_needs_a_second_independent_reading():
     read, calls = reader(good(), Reading(classification="partially_supported"))
     out = verify(claim, "", DOC, None, read)
     assert out["rules_classification"] == "partially_supported" and calls == [False, True]
-    assert out["classification"] == REVIEW and len(out["readings"]) == 2            # they disagree: nobody is believed
+    assert out["classification"] == "partially_supported" and len(out["readings"]) == 2            # the acceptance does not stand
     read, _ = reader(good(), good())
     assert verify(claim, "", DOC, None, read)["classification"] == GOOD             # two readings agree, each on a real passage
 

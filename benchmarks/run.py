@@ -145,7 +145,7 @@ def temporal() -> dict:
 def evidence_support() -> dict:
     sys.path.insert(0, "benchmarks/support")
     import evaluate
-    later = [evaluate.run(f"cases-v{n}.jsonl") for n in range(3, 8) if Path(f"benchmarks/support/cases-v{n}.jsonl").exists()]
+    later = [evaluate.run(f"cases-v{n}.jsonl") for n in range(3, 9) if Path(f"benchmarks/support/cases-v{n}.jsonl").exists()]
     return {"held_out": evaluate.run("cases-test.jsonl"), "original": evaluate.run("cases.jsonl"), "fresh": evaluate.run("cases-v2.jsonl"),
             "later": later,
             "protocol": "Three sets. cases.jsonl and cases-test.jsonl are development sets: every mismatch in them was read and the rules "
@@ -266,16 +266,17 @@ def judge_section() -> list[str]:
     rows = [json.loads(line) for line in Path("benchmarks/results/judge_eval.jsonl").read_text().splitlines()]
     groups: dict[tuple, dict[str, dict]] = {}
     for r in rows:      # the last run of each case in each configuration
-        key = (r.get("config") or "-", r["model"], r.get("fast_model") or "-", r["arm"], r.get("commit") or "900fd74 (earlier judge)")
+        key = (r.get("config") or "-", r["model"].split("/")[-1], (r.get("fast_model") or "-").split("/")[-1], "yes" if r.get("reasoning") else "no",
+               r["arm"], r.get("commit") or "900fd74 (earlier judge)")
         groups.setdefault(key, {})[r["case"]] = r
     lines += ["### Every configuration run so far", "",
               "One run per case. Tokens and seconds are means per case. Cost is not shown: no price was verified.", "",
-              "| Config | Model | Fast model | Mode | Commit | Cases | " + " | ".join(COLS) + " | Schema repairs | Mean s | Mean tokens |",
-              "|---|---|---|---|---|---:|" + "---:|" * (len(COLS) + 3)]
-    for (config, model, fast, mode, commit), by_case in groups.items():
+              "| Config | Model | Fast model | Judge reasons | Mode | Commit | Cases | " + " | ".join(COLS) + " | Schema repairs | Mean s | Mean tokens |",
+              "|---|---|---|---|---|---|---:|" + "---:|" * (len(COLS) + 3)]
+    for (config, model, fast, deep, mode, commit), by_case in groups.items():
         rs = list(by_case.values())
         n = Counter(KIND[r["verdict"]] for r in rs)
-        lines.append(f"| {config} | {model} | {fast} | {mode} | {commit} | {len(rs)} | " + " | ".join(str(n[k]) for k in COLS) +
+        lines.append(f"| {config} | {model} | {fast} | {deep} | {mode} | {commit} | {len(rs)} | " + " | ".join(str(n[k]) for k in COLS) +
                      f" | {sum(r['schema_repairs'] for r in rs)} | {sum(r['wall_seconds'] for r in rs) / len(rs):.0f} | "
                      f"{sum(r['tokens'] for r in rs) / len(rs):.0f} |")
     lines += ["", ("Rows at different commits are different code and are not a like-for-like comparison. A handful of cases per row "
@@ -337,7 +338,8 @@ def markdown(r: dict) -> str:
     role = {"cases-v3.jsonl": "development (rules written against it)",
             "cases-v4.jsonl": "written by the rules' author; scored after each rule change, mismatches listed but not tuned to",
             "cases-v5.jsonl": "as v4", "cases-v6.jsonl": "as v4",
-            "cases-v7.jsonl": "frozen: written and labelled by a separate annotator who was not shown the rules; scored once"}
+            "cases-v7.jsonl": "written and labelled by a separate annotator who was not shown the rules; rules scored once (disclosed benchmark)",
+            "cases-v8.jsonl": "final validation: a second separate annotator; scored once after the design was fixed"}
     lines += ["### Later sets (six support classes)", "",
               "| Set | Role | Claims | Class agreed | Unsupported claims accepted | Supported claims not passed |", "|---|---|---:|---:|---|---|"]
     lines += [f"| {d['dataset']} | {role.get(d['dataset'], '')} | {d['items']} | {d['class_correct']} ({d['class_accuracy']:.1%}) | "
@@ -348,7 +350,39 @@ def markdown(r: dict) -> str:
         if d["dataset"] == "cases-v7.jsonl":
             lines += ["Mismatches on the frozen set (expected -> got):"] + \
                      [f"- {f['id']} [{f['type']}]: {f['expected']} -> {f['got']}: {f['claim']}" for f in d["class_failures"]] + [""]
+    sm = Path("benchmarks/results/support_models.jsonl")
+    if sm.exists():
+        runs = [json.loads(line) for line in sm.read_text().splitlines()]
+        lines += ["### Rules, model and hybrid on the separately labelled sets (hosted models)", "",
+                  ("From `benchmarks/support/model_check.py`. \"Rules\" is the deterministic checker; \"model\" is one reading by the first "
+                  "model; \"hybrid\" is `debate_engine/verify.py`: exact checks are hard constraints, a reading must quote a passage "
+                  "that is in the document, and nothing is accepted beyond a restatement without a second reading by the second model. "
+                  "cases-v7.jsonl was scored more than once and the design was changed after its first scoring (rows in order), so "
+                  "it is a disclosed benchmark, not a clean test; cases-v8.jsonl was written by another separate annotator and scored "
+                  "once, after the design was fixed."), "",
+                  ("| Set | First model | Second model | Method | Class agreed | Unsupported accepted | Supported not passed | Paraphrase recognised | "
+                  "Contradiction detected | Party attribution | Calls (failed) | Tokens | Seconds |"), "|---|---|---|---|---:|---|---|---|---|---|---:|---:|---:|"]
+        for x in runs:
+            for col in ("rules", "model", "hybrid"):
+                d = x[col]
+                lines.append(f"| {x['dataset']} | {x['first_model'].split('/')[-1]} | {x['second_model'].split('/')[-1]} | {col} | "
+                             f"{d['class_correct']} of {x['items']} | {d['unsupported_accepted']} | {d['supported_not_passed']} | "
+                             f"{d['paraphrase_recognised']} | {d['contradiction_detected']} | {d['party_attribution']} | "
+                             f"{x.get('calls', 0)} ({x.get('calls_failed', 0)}) | {x.get('tokens', 0)} | {x['seconds']:.0f} |")
+        lines.append("")
     lines += retrieval_section()
+    rl = Path("benchmarks/results/retrieval_llm.jsonl")
+    if rl.exists():
+        lines += ["### Retrieval with a hosted model (expansion and reranking)", "",
+                  ("From `benchmarks/retrieval/llm_assist.py`; recall@10 / MRR. The queries are headnote narratives of reported cases, "
+                  "which a large model may have seen. Not used by the product unless a gain holds on the frozen queries."), "",
+                  "| Queries | Model | Task | pipeline | expand | rerank | both | Calls (failed) | Tokens |", "|---|---|---|---|---|---|---|---:|---:|"]
+        for x in (json.loads(line) for line in rl.read_text().splitlines()):
+            for task, by in x["results"].items():
+                cell = lambda c: f"{by[c]['recall@10']} / {by[c]['mrr']}" if by[c]["queries"] else "-"   # noqa: B023
+                lines.append(f"| {x['dataset']} ({by['pipeline']['queries']}) | {x['model'].split('/')[-1]} | {task} | {cell('pipeline')} | "
+                             f"{cell('expand')} | {cell('rerank')} | {cell('both')} | {x['calls']} ({x['failed']}) | {x['tokens']} |")
+        lines.append("")
     lines += ["## Pipeline mechanics (mock provider)", "",
               (f"Provider: {pm['provider']}. {pm['completed']} of {pm['runs']} runs completed (5 synthetic scenarios × 3 modes). "
               f"Model calls by mode: {pm['calls_by_mode']}."), "",

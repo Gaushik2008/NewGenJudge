@@ -1,0 +1,114 @@
+{
+ "scenario": "04-commercial-supply.express",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "openai_compatible:integrate.api.nvidia.com",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tokens_used": 42064,
+ "wall_seconds": 380.0,
+ "labels": [
+  "EXPRESS MODE: a shorter proceeding. Omitted: Model-based fact extraction (facts come from document stances and dates only); Cross-examination questions; Challenge and rebuttal rounds; ReverseTrial; Closings; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "The supply agreement required delivery by 30 April 2026, time of delivery was of the essence, and the goods were delivered on 20 May 2026, constituting delay.",
+   "problems": [
+    "support check: Semantic reading: partially supported."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The agreed sum of Rs 12,500 per day for 20 days is recoverable as agreed damages, not an unenforceable penalty, and no actual loss needs to be proved.",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party B cannot invoke the strike excuse under Clause 11 because it failed to give written notice within 7 days of the strike beginning on 22 April 2026; its notice is dated only 10 May 2026.",
+   "problems": [
+    "stated the date '29 April 2026', which does not appear in the record; the nearest date in the record is 2026-04-30",
+    "support check: Relies on evidence the other side disputes: #3."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The delay was caused by a port strike beginning 2026-04-22 and Clause 11 excuses delay caused by strikes beyond reasonable control.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The document states this subject to a condition that the claim leaves out."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Even if the strike clause does not apply, the daily sum of Rs 12,500 is a penalty stipulation, and under s. 74 Party A is entitled only to reasonable compensation not exceeding the named amount, wheth",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party A must prove that time of delivery was of the essence and that delivery occurred after 2026-04-30.",
+   "problems": [
+    "support check: The claim draws a conclusion about intention, fault or waiver that the document does not state.",
+    "support check: Semantic reading: partially supported (the first reading says 'directly_supported', the rules 'insufficient_evidence', the second reading 'partially_supported')."
+   ]
+  }
+ ],
+ "findings": {
+  "I1": "legal_review_required"
+ },
+ "arguments_stored": 6,
+ "rounds": 0,
+ "debate_ended": null,
+ "review": null,
+ "mode": "express",
+ "label_swap_inconsistent": null,
+ "usage_by_agent": {
+  "LegalResearcher": {
+   "calls": 1,
+   "tokens": 1251,
+   "seconds": 2.6,
+   "repairs": 0
+  },
+  "AdvocateA": {
+   "calls": 1,
+   "tokens": 4260,
+   "seconds": 10.4,
+   "repairs": 0
+  },
+  "AdvocateB": {
+   "calls": 1,
+   "tokens": 4267,
+   "seconds": 30.1,
+   "repairs": 0
+  },
+  "EvidenceVerifier": {
+   "calls": 4,
+   "tokens": 2355,
+   "seconds": 13.1,
+   "repairs": 0
+  },
+  "EvidenceReviewer": {
+   "calls": 1,
+   "tokens": 17227,
+   "seconds": 225.6,
+   "repairs": 1
+  },
+  "NeutralJudge": {
+   "calls": 2,
+   "tokens": 10203,
+   "seconds": 31.1,
+   "repairs": 0
+  },
+  "FactAttributionVerifier": {
+   "calls": 2,
+   "tokens": 2501,
+   "seconds": 3.7,
+   "repairs": 0
+  }
+ },
+ "report_sha256": "1b95d4ca51421456dacc5a0917cddc492fb7501bedfcd3819e1684d671688d7f"
+}

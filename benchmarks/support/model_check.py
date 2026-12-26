@@ -32,7 +32,7 @@ def main() -> None:
 
     def read(user: str, second: bool):
         try:
-            out, usage = llm.complete(agent="EvidenceReviewer" if second else "EvidenceVerifier", system=V.SYSTEM, user=user,
+            out, usage = llm.complete(agent="EvidenceReviewer" if second else "EvidenceVerifier", system=V.SECOND if second else V.SYSTEM, user=user,
                                       schema=V.Reading, max_tokens=400, tier="main" if second else "fast")
         except LLMError:
             stats["calls_failed"] += 1
