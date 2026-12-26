@@ -349,7 +349,9 @@ def s_intake(c: Ctx):
         omits = BASELINE["omits"] if c.mode == "baseline" else (MODES | EXPERIMENTAL)[c.mode]["omits"]
         labels.append(("SINGLE-MODEL BASELINE (ablation control, not an adversarial proceeding). " if c.mode == "baseline" else
                        "JUDGE-FIRST (experimental): a preliminary assessment is made before argument, challenged by both advocates, "
-                       "and a separate final assessment is made on the full record. " if c.mode == "judge_first"
+                       "and a separate final assessment is made on the full record. " if c.mode == "judge_first" else
+                       "SYMBOLIC (experimental): a provisional, unreviewed rule template is evaluated by rule and reviewed by an "
+                       "independent judge; no advocates take part. " if c.mode == "symbolic"
                        else f"{c.mode.upper()} MODE: a shorter proceeding. ") + "Omitted: " + "; ".join(omits) + ".")
     c.state.update(one_sided="B" not in sides, labels=labels, mode=c.mode)
 
@@ -1087,6 +1089,86 @@ def s_compare(c: Ctx):
     c.state["assessment_history"] = [copy.deepcopy(a)]
 
 
+def s_symbolic(c: Ctx):
+    """Symbolic mode (experimental): see ngj/symbolic/engine.py. Three to five model calls: one reading of the record
+    against the rule's conditions, one independent review, and only where they disagree a second reading of the
+    conditions in dispute or a second review."""
+    from ngj.symbolic import engine as E
+    view = c.view("neutral")
+    said = {s["side"]: s["text"] for s in view.statements}
+    rule, provisional = E.compile_issue(f"{c.case.title} {c.case.summary} " + " ".join(said.values()))
+    c.state["issues"] = [{"id": "I1", "question": f"Is Party A's claim made out under the rule \"{rule['title']}\", and has Party B an answer to it?",
+                          "elements": [x["text"] for x in rule["elements"]]}]
+    docs = c.evidence_rows(sorted(view.citable_evidence_ids))
+    conditions = "\n".join(f"- {x['id']} ({'A must show' if x['burden'] == 'claimant' else 'B may show in answer'}): {x['text']}"
+                           for x in rule["elements"] + rule["defences"])
+
+    def read(items: str, agent: str) -> list:
+        return c.ask(agent, E.READER, render(view) + f"\n\nCONDITIONS:\n{items}\n\nTASK: give the status of each condition, by its id.",
+                     E.ConditionReadings, {"view": view.dict(), "rule": rule}).items
+    st = E.check(read(conditions, "ElementReader"), rule, docs, said)
+    sym = E.evaluate(rule, st)
+
+    def review(agent: str, extra: str = ""):
+        return c.ask(agent, E.JUDGE, render(view) + "\n\n" + E.table(rule, st) + extra +
+                     "\n\nTASK: check the table against the record, list your disagreements, and give your own conclusion.",
+                     E.TableReview, {"view": view.dict(), "rule": rule, "statuses": st, "symbolic": sym})
+    rev, steps = review("NeutralJudge"), []
+    ids = {x["id"] for x in rule["elements"] + rule["defences"]}
+    disputed_ids = sorted({d.id for d in rev.disagreements if d.id in ids})
+    if rev.state != sym["state"] and disputed_ids:
+        # the conflict is about named conditions: those alone are read again, by a reader that sees neither earlier answer
+        again = E.check(read("\n".join(line for line in conditions.splitlines() if line.split(" ")[1] in disputed_ids), "ElementReader (second reading)"),
+                        {**rule, "elements": [x for x in rule["elements"] if x["id"] in disputed_ids],
+                         "defences": [x for x in rule["defences"] if x["id"] in disputed_ids]}, docs, said)
+        changed = [i for i in disputed_ids if (again[i]["status"], again[i]["contradicted"], again[i]["extent"]) != (st[i]["status"], st[i]["contradicted"], st[i]["extent"])]
+        st.update(again)
+        sym = E.evaluate(rule, st)
+        steps.append({"action": "second reading of the conditions in dispute", "conditions": disputed_ids, "changed": changed,
+                      "resolved": sym["state"] == rev.state})
+    elif rev.state != sym["state"] and rev.state not in E.SIDES and sym["state"] in E.SIDES:
+        # the judge took no view and named no condition it disagrees with: a fresh, separate review, told only that it must name what stops it
+        second = review("NeutralJudge (second review)", "\n\nNOTE: if you take no view you must name the one condition that is not met and say "
+                        "why its status in the table is wrong. If you cannot name one, your conclusion must follow the table.")
+        steps.append({"action": "second independent review (the first took no view and named no condition)", "first": rev.state,
+                      "second": second.state, "resolved": second.state == sym["state"]})
+        rev = second
+    agree = rev.state == sym["state"]
+    guards = [f"rule template {rule['id']} v{rule['version']} is provisional and has not been reviewed by a lawyer"]
+    guards += ["no specific rule template matched this dispute; the general template was used"] if provisional else []
+    if agree:
+        state = rev.state
+    elif rev.state not in E.SIDES:      # the judge's abstention stands; nothing turns it into a finding
+        state = rev.state
+        guards.append(f"the rule evaluation would give '{sym['state']}' ({sym['basis']}) but the judge took no view; left as no view")
+    else:
+        state = "legal_review_required"
+        guards.append(f"the judge concluded '{rev.state}' and the rule evaluation '{sym['state']}' ({sym['basis']}); the disagreement was not "
+                      "resolved by reading the conditions again; referred for review")
+    used = sorted({int(r["source"][1:]) for r in st.values() if re.fullmatch(r"#\d+", r["source"]) and r["status"] in ("established", "disputed")})
+    unresolved = list(rev.unresolved) + [f"Not decided here: {x}" for x in rule.get("not_formalised", [])] + \
+        [f"Condition {i} is {st[i]['status'].replace('_', ' ')}: {next(x['text'] for x in rule['elements'] + rule['defences'] if x['id'] == i)}"
+         for i in sym["blocking"]]
+    statutes = [p for p in rule["provisions"] if (p["act_key"], p["number"]) in c.corpus.provisions]
+    status_word = {"established": "established", "disputed": "contested"}
+    finding = {
+        "issue_id": "I1", "state": state, "model_state": rev.state, "reasoning": temporal.scrub_dates(rev.reasoning, c.known_dates)[0],
+        "evidence_ids": used, "argument_ids": [], "statutes": statutes, "judgments": [],
+        "burden": "Party A bears the burden on E conditions, Party B on D conditions.", "unresolved": unresolved, "guards": guards,
+        "basis_of_finding": sym["basis"],
+        "elements": [{"element": x["text"], "burden_on": "A" if x["burden"] == "claimant" else "B",
+                      "status": status_word.get(st[x["id"]]["status"], "not_shown"), "facts": [], "evidence_for": [], "evidence_against": []}
+                     for x in rule["elements"] + rule["defences"] if st[x["id"]]["status"] != "inapplicable"],
+        "symbolic": {"rule": rule["id"], "rule_version": rule["version"], "rule_status": rule["verification_status"],
+                     "legal_review_status": rule["legal_review_status"], "provisional_template_choice": provisional, "conditions": st,
+                     "evaluation": sym, "judge_state": rev.state, "judge_disagreements": [d.model_dump() for d in rev.disagreements],
+                     "condition_named_by_judge": rev.condition_not_met, "agreement": agree, "resolution_steps": steps}}
+    c.state["judge_research"] = {"query": "", "issues": [], "statutes": [], "judgments": []}
+    c.state["assessment"] = {"version": 1, "by": "Rule evaluation reviewed by NeutralJudge (symbolic mode, experimental)", "findings": [finding],
+                             "recommendation": _recommendation(c, [finding]), "settlement_may_help": state in SUPPORTED_STATES}
+    c.state["assessment_history"] = [copy.deepcopy(c.state["assessment"])]
+
+
 def _categories(c: Ctx) -> str:
     return prompts.CATEGORIES if c.opt.get("category_verification") else ""
 
@@ -1230,7 +1312,10 @@ MODES = {
 }
 # Experimental, not offered in the interface: the judge assesses first, the advocates argue and then challenge that
 # assessment, and a fresh judge decides. Compared with the stable modes in BENCHMARK_REPORT.md.
-EXPERIMENTAL = {"judge_first": {
+EXPERIMENTAL = {"symbolic": {
+    "stages": ["intake", "jurisdiction", "facts", "symbolic", "report"],
+    "omits": ["Both advocates and the debate", "Retrieval of judgments (the rule template names its provisions)", "Cross-examination questions",
+              "ReverseTrial", "Argument stress test", "Label-swap bias test", "Independent review"]}, "judge_first": {
     "stages": ["intake", "jurisdiction", "facts", "issues", "research", "preliminary", "openings", "debate", "contest", "judge", "compare", "report"],
     "omits": ["Model-based fact extraction", "Cross-examination questions", "Further debate rounds", "ReverseTrial", "Closings",
               "Argument stress test", "Label-swap bias test", "Independent review"]}}
@@ -1247,7 +1332,7 @@ STAGE_FN = {"intake": s_intake, "jurisdiction": s_jurisdiction, "facts": s_facts
             "research": s_research, "openings": s_openings, "cross_exam": s_cross_exam, "debate": s_debate,
             "reverse": s_reverse, "closings": s_closings, "judge": s_judge, "stress": s_stress, "bias": s_bias,
             "review": s_review, "report": s_report,
-            "preliminary": s_preliminary, "contest": s_contest, "compare": s_compare}
+            "preliminary": s_preliminary, "contest": s_contest, "compare": s_compare, "symbolic": s_symbolic}
 FINAL = ("completed", "cancelled", "halted")
 
 

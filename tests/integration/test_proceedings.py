@@ -919,3 +919,21 @@ def test_adaptive_judge_first_debates_only_issues_the_preliminary_assessment_lef
     assert p.status == "completed" and challenged <= left_open
     if not left_open:
         assert p.state["debate_ended"]["reason"] == "no issue was left open for debate"
+
+
+def test_symbolic_mode_never_turns_the_judges_abstention_into_a_finding(ready_case, session, new_proceeding):
+    case_id, *_ = ready_case
+
+    def script(agent, schema, ctx):
+        if schema.__name__ == "ConditionReadings":      # a reader that calls everything established on a real passage of an admitted document
+            doc = next(e for e in ctx["view"]["evidence"] if e["other_side_stance"] == "admitted")
+            words = " ".join(doc["text"].split()[:6])
+            return {"items": [{"id": x["id"], "status": "established", "extent": "whole", "source": f"#{doc['id']}", "passage": words} for x in ctx["rule"]["elements"]] +
+                             [{"id": x["id"], "status": "not_established"} for x in ctx["rule"]["defences"]]}
+        return default_script(agent, schema, ctx)
+    p = advance(session, new_proceeding(case_id, mode="symbolic"), MockProvider(script))
+    f = p.state["assessment"]["findings"][0]
+    assert p.status == "completed" and f["symbolic"]["evaluation"]["state"] == "a_better_supported"      # the table would give a finding
+    assert f["state"] == "insufficient_evidence" and not f["symbolic"]["agreement"]                      # the judge abstained: it stands
+    assert any("took no view" in g for g in f["guards"]) and any("provisional" in g for g in f["guards"])
+    assert f["symbolic"]["resolution_steps"][0]["action"].startswith("second independent review")
