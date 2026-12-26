@@ -269,7 +269,7 @@ One run per case. Tokens and seconds are means per case. Cost is not shown: no p
 | full | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | comprehensive | f0cfa14 | 16 | 4 | 5 | 0 | 7 | 0 | 0 | 2 | 290 | 116152 |
 | deep | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | yes | express | f0cfa14 | 16 | 5 | 5 | 1 | 4 | 1 | 0 | 34 | 340 | 64306 |
 | final-rules-only | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | bf7407b | 16 | 1 | 5 | 1 | 9 | 0 | 0 | 0 | 66 | 20608 |
-| final | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | bf7407b | 7 | 1 | 2 | 2 | 2 | 0 | 0 | 5 | 248 | 40042 |
+| final | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | bf7407b | 16 | 2 | 5 | 3 | 6 | 0 | 0 | 10 | 234 | 38899 |
 
 Rows at different commits are different code and are not a like-for-like comparison. A handful of cases per row is not a study.
 

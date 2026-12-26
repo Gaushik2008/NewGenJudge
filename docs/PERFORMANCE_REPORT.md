@@ -48,6 +48,7 @@ Means per case, one run per case. Wall time includes rate limiting at 12 request
 | Full adversarial | comprehensive | 47 | 290 | 116,152 | 2 |
 | Larger + smaller, judge reasons first | express | 11 | 340 | 64,306 | 34 |
 
+- **Final code (commit bf7407b), larger model, express:** 234 s and 38,899 tokens a case on the same sixteen cases, against 66 s and 20,608 tokens with semantic evidence verification switched off. The reasoning second reader is the difference.
 - **Hidden reasoning is the cost.** At the endpoint's default effort one express case took 497 s and 97,907 tokens (a single exploratory run); a trace showed 6,000 to 8,000 reasoning tokens on every call, at "low" as well as at the default, and answers cut off at the token limit. With reasoning off the same calls take 2 to 20 s. The preset therefore runs without it, re-asks a cut-off answer with a larger limit, and lets named agents reason (`NGJ_LLM_DEEP_AGENTS`).
 - **The second evidence reader reasons** and is the slowest part of a hosted run: in the demonstration 4 such readings took 134 s of 277 s.
 - **Demonstration, `04-commercial-supply`, larger model:** comprehensive 257 s, 34 model calls, 127,578 tokens; express 277 s, 19 calls, 47,584 tokens (express was slower because four second evidence readings reasoned; the comprehensive run had none). Loading the legal corpus into a fresh database took several minutes before that and is a one-time cost.
