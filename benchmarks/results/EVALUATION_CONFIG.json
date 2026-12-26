@@ -86,6 +86,13 @@
    "cases": "benchmarks/judge_cases_v2: D1-D6 development, U1-U10 untouched, written by a model acting as a separate case writer that was not shown the system; one summary was prefixed so the intake filter accepts it",
    "difference": "s2-A: stable express. s2-E: express with category verification, element-level attribution and targeted reassessment (stopped after two cases). s2-E2: the same plus elements limited to material facts. s2-D: judge-first with adaptive debate and the first three options (stopped after four cases). s2-D-pilot: two single-case pilots of judge-first. s2-A-untouched and s2-E2-untouched: the paired comparison, one run per case, run once. All s2 rows except the pilots ran with the second evidence reader NOT reasoning (NGJ_LLM_DEEP_AGENTS=none) to stay inside the token budget; the shipped default has it reasoning. The untouched runs were interrupted by a machine restart after two cases and resumed from the third; no case was run twice.",
    "tokens": "2,276,084 for the whole sprint, counted from every run database including stopped runs (2,202,865) plus the demonstration (73,219)"
+  },
+  {
+   "rows": "judge_eval.jsonl rows with config s3-*; benchmarks/results/symbolic.json",
+   "provider": "NVIDIA hosted endpoint, larger model only",
+   "code": "the commit in each row",
+   "difference": "Symbolic mode (experimental). s3-symbolic-dev to dev4: successive fixes on the six development cases, judge not reasoning. s3-symbolic-dev5-judge-reasons: the reviewing judge reasons. s3-symbolic-untouched: U1-U10 once at dd28e5b, judge not reasoning; these cases had been used once before for the Express comparison at verdict level and were not used to change the symbolic code. Rule templates are provisional and unreviewed.",
+   "tokens": "210,895, inside the 224,000 that remained of the approved 2.5 million"
   }
  ],
  "status_of_replay_material": "Two hand-written packets were replayed. The 229 rule-prepared candidates are unreviewed and none was run; they are exploratory material, not evaluation cases."

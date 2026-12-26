@@ -195,8 +195,26 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Passage-level citations | Cause found: agents were shown a page excerpt and no paragraph numbers. Retrieval now returns passages with ids; an agent cites an id, the id is resolved by rule, a paragraph number written by a model without an id is dropped, a judgment cited without a passage is marked unresolved. In this round's hosted benchmark runs 44 of 51 judgment citations carry a resolved passage (15 by paragraph number, 29 by page in reports without numbered paragraphs); none carried one before |
 | Adversarial value | Not established. Last round: adversarial 4 of 11 decidable cases against 2 of 11 for a single model, one run each. This round added no evidence either way |
 | Final demonstration | `04-commercial-supply`, standard mode, hosted model: 401 s, 29 calls, 73,219 tokens. Ten openings, ten challenges, ten rebuttals (2 conceded), section 74 cited, *Fateh Chand* cited at a verified page passage, 26 of 30 points downgraded by the checks, **no view taken** on the issue |
-| Resource failures | The machine restarted twice more during hosted runs with no local model loaded; cause not identified. Each case is written when it completes, so only the case in progress is lost; runs were resumed from the next case and no case ran twice |
+| Resource failures | The machine restarted once more during hosted runs with no local model loaded (earlier reported as twice; the system log shows one); cause not identified. Each case is written when it completes, so only the case in progress is lost; runs were resumed from the next case and no case ran twice |
 | Release | Feature freeze after this commit |
+
+## Sixth round: root-cause audit and symbolic reasoning proof of concept (26 December 2026)
+
+Development was reopened by the owner. This round used the 224,000 tokens left in the approved 2.5 million budget and nothing more: **210,895 used**, so the budget is spent. No hosted run was made beyond it.
+
+| Area | Status |
+|---|---|
+| Root-cause audit with failure dependency graph | Done: docs/ROOT_CAUSE_AUDIT.md. Abstentions trace to element construction and the judge's label, not to retrieval, parsing or intake |
+| Rule library | Five rule templates in a versioned, machine-readable file (`legal_data/rules/civil-rules-v1.json`): money due, return of money paid, failure to deliver or perform, agreed damages for delay, general contract claim. Each has provisions (checked to exist in the corpus), elements, defences, burdens, remedy condition and what is not formalised. **All provisional; none reviewed by a lawyer** (docs/LEGAL_RULES.md) |
+| Symbolic engine (`packages/ngj/symbolic/engine.py`) | Implemented, verified by tests: five-valued statuses, burdens applied by rule, every status tied to words located in the record, a party's own assertion never proves its own case, an asserted defence is not "disputed evidence" |
+| Issue compiler | Template chosen from the dispute's own words by keyword scoring, falling back to a general template marked provisional. A proof of concept, not a classifier |
+| Symbolic mode (experimental, not offered in the interface) | Reader, rule evaluation, independent judge review, a second reading of only the conditions in dispute, and no finding unless judge and rule evaluation agree. An abstention is never converted (test) |
+| **Untouched set (10 cases, one run, 3,882 tokens and 13 s a case)** | **Rule evaluation alone: 6 of 8 decidable cases correct, 1 wrong-side finding, 1 unnecessary abstention, 2 of 2 justified abstentions. After judge review (what the mode outputs): 2 correct, 0 wrong-side, 6 unnecessary abstentions, 2 justified.** Stable Express on the same cases: 1 correct, 7 unnecessary abstentions, at 32,154 tokens and 96 s |
+| What that shows | Fixing the structure in advance removes most of the over-abstention at about an eighth of the cost, but the unreviewed rules produced a finding for the wrong party once (a claim against an employee who had ordered for his company). The judge review removed that error and four correct findings with it: it answered "both partly supported" on 7 of 10 cases. One run per case |
+| Prompt defect found and fixed | The prompt-injection warning called evidence "untrusted"; the judge then refused documents both parties admitted. Reworded everywhere to concern instructions only. Its effect on the stable modes was **not re-measured** (no budget) |
+| Not adopted | Symbolic mode stays experimental: rules alone are unreviewed and made a wrong-side finding; with the judge review it is safe but still abstains on 6 of 8 |
+| Not done this round | Fact graph, argument graph, precedent structuring, retrieval work, counterfactual suite, new interface views, three new demonstrations, the six-arm ablation (only the two symbolic arms and stable Express were measured). Each needs either inference budget or legal review that was not available |
+| Machine restarts | Logs read: the 25 December restarts and 26 December 03:09 are consistent with memory exhaustion; the 26 December 14:41 one is not (ACPI thermal-management errors, no memory pressure recorded, machine off for two hours). Cause of that one not established |
 
 ## Phase 11 — Front end and security hardening
 

@@ -411,6 +411,22 @@ def markdown(r: dict) -> str:
                   f"{x['arguments_downgraded']} | {x['invented_dates_struck']} | {x['references_refused']} | {x['support_flags']} |" for x in rows]
         lines += ["", "The full comprehensive real-model proceeding is reported separately in REAL_MODEL_RUN.md; latency by mode in PERFORMANCE_REPORT.md.", ""]
     lines += judge_section()
+    sym = Path("benchmarks/results/symbolic.json")
+    if sym.exists():
+        lines += ["## Symbolic mode (experimental): rule evaluation and judge review", "",
+                  ("From `benchmarks/symbolic_score.py`. The rule templates are provisional and unreviewed (LEGAL_RULES.md). \"Rules alone\" "
+                   "is what the rule evaluation would give from the checked readings; the mode itself outputs the right-hand column, "
+                   "in which nothing is decided unless the independent judge reaches the same conclusion. Expected answers were written "
+                   "by a model acting as a separate case writer, not by a lawyer."), ""]
+        for run in json.loads(sym.read_text()):
+            lines += [f"### {run['label']}", "", f"Mean tokens a case: {run['mean_tokens']}. The judge's own conclusions: {run['judge_said']}.", "",
+                      "| Case | Expected | Rule | Rules alone | After judge review |", "|---|---|---|---|---|"]
+            lines += [f"| {c['case']} | {c['expected']} | {c['rule']} | {KIND[c['rules_alone']]} | {KIND[c['after_judge_review']]} |" for c in run["cases"]]
+            lines += ["", "| | " + " | ".join(COLS) + " |", "|---|" + "---:|" * len(COLS)]
+            for col, name in (("rules_alone", "Rules alone"), ("after_judge_review", "After judge review")):
+                n = Counter({KIND[k]: v for k, v in run[col].items()})
+                lines.append(f"| {name} | " + " | ".join(str(n[k]) for k in COLS) + " |")
+            lines.append("")
     lines += ["## Not measured", "",
               ("Citation applicability, statutory interpretation, precedent applicability, the quality of advocacy and rebuttal "
               "(countable debate outcomes are recorded, nobody graded an argument), contradiction detection on real case "

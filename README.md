@@ -22,6 +22,12 @@ neutral assessment.
 - Reports in JSON, Markdown, HTML and PDF with an integrity hash.
 - Historical replay of two reported judgments with the law frozen in time.
 
+## Experimental (off by default, measured in docs/BENCHMARK_REPORT.md)
+
+- **Symbolic mode**: provisional rule templates with burdens and defences (docs/LEGAL_RULES.md), statuses tied to passages, burdens applied by rule, reviewed by an independent judge. Unreviewed by any lawyer.
+- **Judge-first mode** and four assessment options: measured, not adopted.
+- Why they exist and what failed before: docs/ROOT_CAUSE_AUDIT.md.
+
 ## What it is not
 
 A small corpus, no State law, no High Court decisions, no overruling data, no lawyer's review, and no evaluation of reasoning quality. Read [docs/LEGAL_LIMITATIONS.md](docs/LEGAL_LIMITATIONS.md) and [docs/HACKATHON_READINESS.md](docs/HACKATHON_READINESS.md). [PROGRESS.md](PROGRESS.md) lists what is implemented and verified; nothing is claimed here that it does not back.

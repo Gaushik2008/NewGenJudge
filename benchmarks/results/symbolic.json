@@ -1,0 +1,140 @@
+[
+ {
+  "label": "untouched set (U1-U10), commit dd28e5b, judge not reasoning, run once",
+  "databases": [
+   "s3-symbolic-untouched.db"
+  ],
+  "cases": [
+   {
+    "case": "U1-a",
+    "expected": "A",
+    "rule": "IN-CIV-SUPPLY-001",
+    "rules_alone": "correct",
+    "after_judge_review": "unnecessary_abstention",
+    "judge_said": "both_partially_supported",
+    "agreement": false,
+    "resolution_steps": [
+     "second reading of the conditions in dispute"
+    ],
+    "tokens": 4683
+   },
+   {
+    "case": "U10-b",
+    "expected": "B",
+    "rule": "IN-CIV-DEBT-001",
+    "rules_alone": "unnecessary_abstention",
+    "after_judge_review": "unnecessary_abstention",
+    "judge_said": "insufficient_evidence",
+    "agreement": true,
+    "resolution_steps": [],
+    "tokens": 2991
+   },
+   {
+    "case": "U2-b",
+    "expected": "B",
+    "rule": "IN-CIV-REFUND-001",
+    "rules_alone": "correct",
+    "after_judge_review": "unnecessary_abstention",
+    "judge_said": "both_partially_supported",
+    "agreement": false,
+    "resolution_steps": [],
+    "tokens": 3206
+   },
+   {
+    "case": "U3-both",
+    "expected": "both",
+    "rule": "IN-CIV-SUPPLY-001",
+    "rules_alone": "correct",
+    "after_judge_review": "correct",
+    "judge_said": "both_partially_supported",
+    "agreement": true,
+    "resolution_steps": [],
+    "tokens": 3733
+   },
+   {
+    "case": "U4-insufficient",
+    "expected": "insufficient",
+    "rule": "IN-CIV-CONTRACT-000",
+    "rules_alone": "correct_abstention",
+    "after_judge_review": "correct_abstention",
+    "judge_said": "insufficient_evidence",
+    "agreement": true,
+    "resolution_steps": [],
+    "tokens": 4307
+   },
+   {
+    "case": "U5-a",
+    "expected": "A",
+    "rule": "IN-CIV-REFUND-001",
+    "rules_alone": "correct",
+    "after_judge_review": "unnecessary_abstention",
+    "judge_said": "both_partially_supported",
+    "agreement": false,
+    "resolution_steps": [],
+    "tokens": 3535
+   },
+   {
+    "case": "U6-b",
+    "expected": "B",
+    "rule": "IN-CIV-DEBT-001",
+    "rules_alone": "wrong_side",
+    "after_judge_review": "unnecessary_abstention",
+    "judge_said": "both_partially_supported",
+    "agreement": false,
+    "resolution_steps": [
+     "second reading of the conditions in dispute"
+    ],
+    "tokens": 5036
+   },
+   {
+    "case": "U7-both",
+    "expected": "both",
+    "rule": "IN-CIV-DEBT-001",
+    "rules_alone": "correct",
+    "after_judge_review": "correct",
+    "judge_said": "both_partially_supported",
+    "agreement": true,
+    "resolution_steps": [],
+    "tokens": 4448
+   },
+   {
+    "case": "U8-conflict",
+    "expected": "insufficient",
+    "rule": "IN-CIV-SUPPLY-001",
+    "rules_alone": "correct_abstention",
+    "after_judge_review": "correct_abstention",
+    "judge_said": "insufficient_evidence",
+    "agreement": true,
+    "resolution_steps": [],
+    "tokens": 3259
+   },
+   {
+    "case": "U9-a",
+    "expected": "A",
+    "rule": "IN-CIV-DEBT-001",
+    "rules_alone": "correct",
+    "after_judge_review": "unnecessary_abstention",
+    "judge_said": "both_partially_supported",
+    "agreement": false,
+    "resolution_steps": [],
+    "tokens": 3622
+   }
+  ],
+  "rules_alone": {
+   "correct": 6,
+   "correct_abstention": 2,
+   "wrong_side": 1,
+   "unnecessary_abstention": 1
+  },
+  "after_judge_review": {
+   "unnecessary_abstention": 6,
+   "correct": 2,
+   "correct_abstention": 2
+  },
+  "judge_said": {
+   "both_partially_supported": 7,
+   "insufficient_evidence": 3
+  },
+  "mean_tokens": 3882
+ }
+]

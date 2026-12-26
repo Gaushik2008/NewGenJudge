@@ -1,5 +1,5 @@
 {
- "commit": "c7238d0ceb3b84855040148328b811e2623478b9",
+ "commit": "dd28e5be730905574bd2ccf6bcfb87f354c7cf66",
  "uncommitted_changes": true,
  "seed": 20261225,
  "corpus": {
@@ -111,7 +111,7 @@
    "transitional_evidence_law": 4
   },
   "includes_observed_real_model_failure": true,
-  "result": "263 passed in 1.14s",
+  "result": "263 passed in 2.07s",
   "exit_code": 0
  },
  "evidence_support": {
@@ -2044,7 +2044,7 @@
   ]
  },
  "automated_tests": {
-  "summary_line": "528 passed, 2 warnings in 191.27s (0:03:11)",
+  "summary_line": "541 passed, 2 warnings in 412.31s (0:06:52)",
   "exit_code": 0
  }
 }

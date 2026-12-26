@@ -2,9 +2,9 @@
 
 Written by `benchmarks/run.py`; do not edit by hand. Raw results: `benchmarks/results/latest.json`.
 
-- Commit: `c7238d0ceb3b84855040148328b811e2623478b9` plus uncommitted changes
+- Commit: `dd28e5be730905574bd2ccf6bcfb87f354c7cf66` plus uncommitted changes
 - Corpus: 22 Acts, 1882 provisions, 619 judgments
-- Automated tests on this run: 528 passed, 2 warnings in 191.27s (0:03:11)
+- Automated tests on this run: 541 passed, 2 warnings in 412.31s (0:06:52)
 
 Most sections cover the deterministic parts. The sections marked "hosted models" and "real models" report what models did on synthetic material with a known answer: counts of right, wrong and withheld results, not a graded judgement of legal reasoning. See EVALUATION_METHODOLOGY.md for what was not measured.
 
@@ -50,7 +50,7 @@ Caveat: Hand-written set by the system's authors, who also wrote the rules. It m
 
 ## Temporal reasoning (deterministic)
 
-261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 1.14s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
+261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 2.07s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
 
 ## Evidence support checks (deterministic)
 
@@ -278,8 +278,40 @@ One run per case. Tokens and seconds are means per case. Cost is not shown: no p
 | s2-A-untouched | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | 1a45197 | 10 | 1 | 2 | 0 | 7 | 0 | 0 | 0 | 1 | 96 | 32154 | 14 (1 / 12) |
 | s2-E2-untouched | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | 1a45197 | 10 | 1 | 2 | 0 | 7 | 0 | 0 | 0 | 1 | 127 | 42865 | 17 (5 / 10) |
 | s2-D-pilot | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | judge_first | a4f605d | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 759 | 183395 | not recorded |
+| s3-symbolic-dev | nemotron-3.5-super-vl-120b-a12b | - | no | symbolic | c747f9f | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 20 | 3990 | 0 (0 / 0) |
+| s3-symbolic-dev2 | nemotron-3.5-super-vl-120b-a12b | - | no | symbolic | 5328072 | 6 | 0 | 1 | 0 | 5 | 0 | 0 | 0 | 0 | 17 | 4148 | 0 (0 / 0) |
+| s3-symbolic-dev3 | nemotron-3.5-super-vl-120b-a12b | - | no | symbolic | ce899c4 | 6 | 1 | 1 | 0 | 4 | 0 | 0 | 0 | 0 | 18 | 4120 | 0 (0 / 0) |
+| s3-symbolic-dev4 | nemotron-3.5-super-vl-120b-a12b | - | no | symbolic | a898b83 | 6 | 1 | 1 | 0 | 4 | 0 | 0 | 0 | 0 | 12 | 3973 | 0 (0 / 0) |
+| s3-symbolic-dev5-judge-reasons | nemotron-3.5-super-vl-120b-a12b | - | yes | symbolic | 934e38d | 6 | 1 | 1 | 0 | 4 | 0 | 0 | 0 | 1 | 177 | 15108 | 0 (0 / 0) |
+| s3-symbolic-untouched | nemotron-3.5-super-vl-120b-a12b | - | no | symbolic | dd28e5b | 10 | 2 | 2 | 0 | 6 | 0 | 0 | 0 | 0 | 13 | 3882 | 0 (0 / 0) |
 
 Rows at different commits are different code and are not a like-for-like comparison. A handful of cases per row is not a study.
+
+## Symbolic mode (experimental): rule evaluation and judge review
+
+From `benchmarks/symbolic_score.py`. The rule templates are provisional and unreviewed (LEGAL_RULES.md). "Rules alone" is what the rule evaluation would give from the checked readings; the mode itself outputs the right-hand column, in which nothing is decided unless the independent judge reaches the same conclusion. Expected answers were written by a model acting as a separate case writer, not by a lawyer.
+
+### untouched set (U1-U10), commit dd28e5b, judge not reasoning, run once
+
+Mean tokens a case: 3882. The judge's own conclusions: {'both_partially_supported': 7, 'insufficient_evidence': 3}.
+
+| Case | Expected | Rule | Rules alone | After judge review |
+|---|---|---|---|---|
+| U1-a | A | IN-CIV-SUPPLY-001 | correct | unnecessary abstention |
+| U10-b | B | IN-CIV-DEBT-001 | unnecessary abstention | unnecessary abstention |
+| U2-b | B | IN-CIV-REFUND-001 | correct | unnecessary abstention |
+| U3-both | both | IN-CIV-SUPPLY-001 | correct | correct |
+| U4-insufficient | insufficient | IN-CIV-CONTRACT-000 | justified abstention | justified abstention |
+| U5-a | A | IN-CIV-REFUND-001 | correct | unnecessary abstention |
+| U6-b | B | IN-CIV-DEBT-001 | wrong side | unnecessary abstention |
+| U7-both | both | IN-CIV-DEBT-001 | correct | correct |
+| U8-conflict | insufficient | IN-CIV-SUPPLY-001 | justified abstention | justified abstention |
+| U9-a | A | IN-CIV-DEBT-001 | correct | unnecessary abstention |
+
+| | correct | justified abstention | partly | unnecessary abstention | wrong side | incorrect (other) | run failed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Rules alone | 6 | 2 | 0 | 1 | 1 | 0 | 0 |
+| After judge review | 2 | 2 | 0 | 6 | 0 | 0 | 0 |
 
 ## Not measured
 

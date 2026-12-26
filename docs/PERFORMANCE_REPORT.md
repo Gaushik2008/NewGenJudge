@@ -73,13 +73,25 @@ Means per case, one run per case, second evidence reader not reasoning (to stay 
 - Final demonstration (`04-commercial-supply`, standard mode, shipped settings): 401 s, 29 calls, 73,219 tokens; the five reasoning second evidence readings took 256 s of it.
 - Adaptive debate in judge-first (debate only issues the preliminary assessment left open, at most three challenges a side, no call when there is nothing to challenge) roughly halved its cost in the one paired pilot; it is still more than twice an express proceeding.
 
+## Measured: symbolic mode (26 December 2026), hosted larger model
+
+| Run | Cases | Model calls | Wall s | Tokens |
+|---|---|---:|---:|---:|
+| Symbolic, judge not reasoning | 10 untouched | 2 to 3 | 13 | 3,882 |
+| Symbolic, judge not reasoning | 6 development (last such run) | 2 to 3 | 12 | 3,973 |
+| Symbolic, reviewing judge reasons | 6 development | 2 to 3 | 177 | 15,108 |
+| Stable Express, for comparison | 10 untouched | 14 | 96 | 32,154 |
+
+- A reasoning judge cost four times the tokens and ten times the time and changed no verdict on the development cases.
+- Tokens this round: 210,895, all inside the 224,000 left of the approved 2.5 million. Counted from the benchmark rows; every proceeding had its own limit (12,000 to 40,000).
+
 ## Memory: what failed and what was done
 
 - Twice on 25 December the machine (15 GB, no GPU) stopped responding and restarted during local-model runs. Both times other work was running beside the model: test suites, several benchmark processes, a browser.
 - The local model server's memory grows with use: 3.7 GB after loading, 7.0 GB about two hours later, 10.6 GB after four hours in an earlier run. Unloading the model returns it and costs a reload of a few seconds.
 - Controls: one local call at a time across all proceedings; a call is refused, and the proceeding halts at its checkpoint, when less than 1.5 GB is available; before refusing, the provider now asks the server to unload the model once and re-checks. During the last local runs a watchdog doing the same thing from outside fired twice (the first time at 1.5 GB available, freeing about 7 GB); the runs continued.
 - A proceeding that fails or halts does not stop the application or other proceedings (tests: provider failure, budget halt, resume). A machine restart still loses the case in progress, which restarts from its last checkpoint or from the beginning in the benchmark scripts.
-- 26 December, later: the machine restarted twice more during hosted benchmark runs, with no local model loaded and several gigabytes free at the last check. The cause was not identified. Benchmark rows are written as each case completes, so each restart cost only the case in progress; runs were resumed from the next case.
+- 26 December 14:41: the machine went down once during hosted benchmark runs, with no local model loaded and about 4 GB free at the last check, and stayed off for two hours. The system log's last lines are ACPI thermal-management errors; there is no record of memory pressure. Cause not established (see docs/ROOT_CAUSE_AUDIT.md). Benchmark rows are written as each case completes, so each restart cost only the case in progress; runs were resumed from the next case.
 - Not built: streaming of partial model output to the client (stage events stream; tokens do not), summarisation of long evidence (each document is capped at 2,500 characters in prompts and 6,000 in evidence readings).
 
 ## Where the time goes (comprehensive run, seconds per stage)

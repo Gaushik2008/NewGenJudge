@@ -55,6 +55,10 @@ The checks in the three layers above, masking, consent and the judge guards are 
 
 Reading tasks (facts, issues, questions) can be routed to a smaller model with `NGJ_LLM_MODEL_FAST`; argument, judgment and review always use the main model.
 
+## Symbolic layer (experimental)
+
+`packages/ngj/symbolic/engine.py` and `legal_data/rules/`. A rule template fixes, before any model is asked, what the claimant must show and what the respondent may show in answer, with the burden on each. One model call reads the record against those conditions (five statuses: established, not established, disputed, unknown, inapplicable) and must give the words it relies on; code locates those words in the record, downgrades anything resting on a disputed document or on a party's own assertion, and applies the burdens. An independent judge then reviews the table. Where its conclusion differs, the conditions it names are read again and nothing else; if they still differ the issue goes to review. Nothing a rule computes becomes a finding unless the judge reached it independently, and a judge's abstention always stands. Discretionary questions are listed on each rule as not formalised and are never decided. See docs/ROOT_CAUSE_AUDIT.md for why this layer exists and docs/LEGAL_RULES.md for the templates, all of which are provisional.
+
 ## Request path of a proceeding
 
 1. `POST /cases/{id}/proceedings` creates a `Proceeding` row (`queued`) and schedules `advance`.

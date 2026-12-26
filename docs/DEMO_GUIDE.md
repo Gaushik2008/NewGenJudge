@@ -75,6 +75,16 @@ Run it live with `uv run python scripts/demo.py 04-commercial-supply --mode expr
 NGJ_LLM_PROVIDER=nvidia NVIDIA_API_KEY=... uv run python scripts/demo.py 04-commercial-supply            # comprehensive; add --mode express for the short form
 ```
 
+## Symbolic mode (experimental; say so)
+
+Not in the interface. From the command line, with the hosted key in the environment:
+
+```bash
+NGJ_LLM_PROVIDER=nvidia NVIDIA_API_KEY=... uv run python scripts/demo.py 04-commercial-supply --mode symbolic --options '{}'
+```
+
+It takes about 15 seconds and 4,000 tokens: a rule template is chosen, each condition gets a status with the passage it rests on, burdens are applied by rule, and an independent judge reviews the table. Show the `symbolic` block of the finding in the JSON report. Say three things: the rule template is a provisional, unreviewed draft; a finding is given only where the judge independently reaches the same conclusion; on ten untouched cases that left 6 of 8 decidable cases undecided, and the rule evaluation on its own, which is not output, was right on 6 and wrong on 1. No recording of this mode on the demonstration case exists; do not present one.
+
 ## Historical replay demonstration (separate, 3 minutes)
 
 1. Historical Replay → *Maula Bux* → Start. The packet shows Party A and Party B, no names, no court, no result.

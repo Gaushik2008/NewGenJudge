@@ -24,6 +24,42 @@ Recalculated on 26 December 2026 against the same rubric and weights, after the 
 
 The score is not higher because the two things the brief cares most about, a judge that decides clear cases and evidence verification at 95%, are both measured and both short of their targets.
 
+## NewGenJudge 3.0 acceptance rubric (reported separately; not comparable with the score above)
+
+Scored by the authors on 26 December 2026 against the owner's new rubric, on measurements only. The original-rubric score above stays at **70**: nothing that is on by default changed this round.
+
+| Category | Points | Score | Evidence | What holds it back |
+|---|---:|---:|---|---|
+| Legal knowledge and applicability | 15 | 7 | 22 Acts and 13 Articles with checksums, commencement and amendment events; five versioned rule templates citing provisions verified to be in the corpus | Every rule is provisional and unreviewed; five templates cover a fraction of the twelve dispute categories; no earlier wording of amended sections; limitation not computed outside consumer complaints |
+| Historical precedent intelligence | 10 | 5 | 619 judgments pinned by citation and hash; passage ids resolved by rule; 44 of 51 citations resolved to a paragraph or page | No ratio or obiter separation; treatment known for 14 judgments; applicability is a rule, not a legal judgement; older reports have no paragraph numbers |
+| Evidence verification | 15 | 9 | Hybrid verifier 77 of 100 on a blind set, 1 of 65 unsupported claims accepted; symbolic statuses tied to words located in the record | Targets were 98% accuracy, 95% recall, 99% precision; labels by models, not lawyers; no confidence intervals worth stating at n=100 |
+| Judicial reasoning | 20 | 6 | No wrong-side finding in any default-mode hosted run; every abstention case handled correctly; symbolic mode with judge review 2 of 8, rules alone 6 of 8 with one wrong-side | The default decides 1 of 8 decidable untouched cases; the only configuration that decides most cases is unreviewed and was wrong once |
+| Adversarial intelligence | 10 | 2 | Dual advocacy works mechanically and its points are checked | No measured benefit over a single model or over rule evaluation; the argument graph was not built |
+| Reliability and security | 10 | 7 | Access control, uploads, injection and audit tests; CI on SQLite, PostgreSQL, browser and Docker; per-case checkpoints; token limits | Self-assessed; machine restarts lost runs in progress; one restart unexplained |
+| Performance | 5 | 3 | Symbolic mode 13 s and 3,900 tokens a case; Express 96 s; budgets enforced | Hosted only; the local fallback takes 15 to 30 minutes a case |
+| UI/UX | 5 | 3 | Existing interface, 36 browser tests | Nothing of the new reasoning layer is shown in the interface; no screen-reader testing |
+| Testing and evaluation | 5 | 3 | 541 tests; development and untouched sets kept apart; every row tied to a commit | No lawyer-reviewed labels; one run per case; untouched sets are small (10 cases) |
+| Documentation and deployment | 5 | 4 | Full document set regenerated from scripts; Docker stack built and restarted in CI | Nothing deployed |
+| **Total** | **100** | **49** | | |
+
+**Critical blockers under the new rubric (they override the number):**
+
+| Blocker | Present? |
+|---|---|
+| Fabricated legal authorities | No |
+| Unsupported decisive assessments | Not in default modes. Rule evaluation alone produced one wrong-side result; it is not output by any mode |
+| Materially unreliable legal rules | **Yes, until reviewed**: all five templates are unreviewed machine drafts |
+| Cross-user data exposure | None found |
+| Misrepresentation as an official court | No |
+| Fabricated benchmark results | No |
+| Missing professional validation for consequential legal use | **Yes** |
+
+Two blockers are present, so the system is not at 100 and cannot be claimed to be, whatever the number.
+
+**What is needed from outside to go further**
+1. A qualified Indian lawyer to review the five rule templates and the 26 expected answers (16 judge cases plus 10 untouched). Without this the rule layer cannot leave "provisional".
+2. Authorization for further hosted inference. The approved 2.5 million tokens are spent. Next measurements, with estimates: stable Express after the prompt fix on the untouched set (about 320,000 tokens); symbolic mode with advocates and the six-arm ablation (about 600,000); repeat runs for variance (about 120,000 for symbolic mode three times over both sets).
+
 ## Critical blockers named in the brief
 
 | Blocker | Present? | Basis |
