@@ -46,7 +46,7 @@ def _passages(session: Session, j: Judgment, hit: dict, words: set[str], k: int 
             "treatment": authority.treatment_of(session, j)["status"]}
     if not ranked:
         return [base | {"id": f"{j.key}@{hit['scr_page']}", "paragraph": None, "page": hit["scr_page"], "text": hit["excerpt"]}]
-    return [base | {"id": f"{j.key}#{p.number}", "paragraph": p.number, "page": p.page, "text": p.text[:1200]}
+    return [base | {"id": f"{j.key}#{p.number}", "paragraph": p.number, "page": p.page, "text": p.text[:700]}
             for p in sorted(ranked, key=lambda p: p.ordinal)]
 
 

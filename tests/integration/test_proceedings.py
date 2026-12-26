@@ -908,3 +908,14 @@ def test_element_level_attribution_counts_a_fact_only_when_burden_and_reading_bo
     f = p.state["assessment"]["findings"][0]
     assert f["facts"][0]["verification"].startswith(expected)
     assert (f["state"] == "a_better_supported") == (expected == "verified")       # the J2 failure (burden put on the wrong party) decides nothing
+
+
+def test_adaptive_judge_first_debates_only_issues_the_preliminary_assessment_left_open(ready_case, session, new_proceeding):
+    case_id, *_ = ready_case
+    llm = MockProvider()
+    p = advance(session, new_proceeding(case_id, mode="judge_first", adaptive=True), llm)
+    left_open = {f["issue_id"] for f in p.state["preliminary"]["findings"] if f["state"] not in ("a_better_supported", "b_better_supported", "both_partially_supported")}
+    challenged = {a.issue_id for a in session.scalars(select(Argument).where(Argument.proceeding_id == p.id, Argument.stage == "debate", Argument.kind == "challenge"))}
+    assert p.status == "completed" and challenged <= left_open
+    if not left_open:
+        assert p.state["debate_ended"]["reason"] == "no issue was left open for debate"

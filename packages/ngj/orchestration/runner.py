@@ -585,6 +585,11 @@ def s_debate(c: Ctx):
         other = "B" if side == "A" else "A"
         pool = c.arguments(side=other, kind="opening") if rnd == 1 else \
             [a for a in c.arguments(side=other, kind="rebuttal", round=rnd - 1) if a["outcome"] in ("refuted", "partially_refuted")]
+        if c.mode == "judge_first" and c.opt.get("adaptive"):
+            # Debate only where the preliminary assessment left an issue open; an issue it decided is contested in the next
+            # stage, where the finding itself is shown and can be challenged. At most three targets a side.
+            left_open = {f["issue_id"] for f in c.state["preliminary"]["findings"] if f["state"] not in SUPPORTED_STATES}
+            pool = [a for a in pool if a["issue_id"] in left_open][:3]
         targets[side] = pool
         view = c.view(side)
         target_refs = {a["ref"] for a in pool}
@@ -599,10 +604,15 @@ def s_debate(c: Ctx):
                            {"view": view.dict(), "side": side, "issues": c.state["issues"],
                             "research": c.state["research"][side], "targets": pool}))
     new = {"A": [], "B": []}
+    if not any(targets.values()):      # nothing to challenge: no model call is made
+        c.state["round"] = rnd
+        c.state["debate_ended"] = {"after_round": rnd - 1, "reason": "no issue was left open for debate" if c.opt.get("adaptive") else "no new challenges were raised"}
+        c.emit("debate.round_completed", round=rnd, challenges=0, contested=0)
+        return
     for side, out in zip("AB", c.ask_many(jobs), strict=True):
         valid = {a["ref"] for a in targets[side]}
         _repair(c, side, [ch.point for ch in out.challenges], _focus(c))
-        for n, ch in enumerate(out.challenges, 1):
+        for n, ch in enumerate(out.challenges[:3] if c.opt.get("adaptive") else out.challenges, 1):
             if ch.target_argument_id not in valid:
                 c.reject(f"Advocate{side}", ch.point.claim, [f"challenged unknown argument {ch.target_argument_id!r}"])
             elif any(_similar(ch.point.claim, e) for e in earlier):
@@ -1024,7 +1034,7 @@ def s_contest(c: Ctx):
     made = 0
     for side, out in zip("AB", c.ask_many(jobs), strict=True):
         _repair(c, side, [ch.point for ch in out.challenges], _focus(c))
-        for n, ch in enumerate(out.challenges, 1):
+        for n, ch in enumerate(out.challenges[:3], 1):
             if ch.target_argument_id not in valid:
                 c.reject(f"Advocate{side}", ch.point.claim, [f"challenged unknown finding {ch.target_argument_id!r}"])
                 continue
