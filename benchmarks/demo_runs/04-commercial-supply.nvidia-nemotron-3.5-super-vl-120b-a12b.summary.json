@@ -1,0 +1,330 @@
+{
+ "scenario": "04-commercial-supply",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "openai_compatible:integrate.api.nvidia.com",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tokens_used": 127578,
+ "wall_seconds": 257.1,
+ "labels": [],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "Party B's delay beyond 30 April 2026 was not excused by the strike clause because Party B has not established written notice within seven days as required by Clause 11, and the strike ended on 12 May ",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6.",
+    "support check: The claim gives a date that is not in the cited document."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party A is entitled to Rs 2,50,000 as agreed damages for 20 days of delay at Rs 12,500 per day under Clause 7.",
+   "problems": [
+    "unknown issue 'damages_quantum'"
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party B's strike defence should not be accepted because the notice condition in Clause 11 is unproven and the strike period does not cover the full delay.",
+   "problems": [
+    "unknown issue 'strike_defence'"
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The Rs 12,500 per day stipulation is liquidated damages, not a penalty, and is enforceable under Section 74.",
+   "problems": [
+    "unknown issue 'penalty_vs_liquidated_damages'"
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Time of delivery was of the essence, making the 30 April 2026 deadline a binding contractual obligation.",
+   "problems": [
+    "unknown issue 'time_of_essence'"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The delay beyond 2026-04-30 was caused by a port strike beginning 2026-04-22, which was beyond Party B's reasonable control, and is excused by Clause 11 of the supply agreement.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6.",
+    "support check: The document states this subject to a condition that the claim leaves out.",
+    "support check: The claim gives a date that is not in the cited document."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B gave written notice of the strike-caused delay within seven days as required by Clause 11.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Even if the strike clause does not fully excuse the delay, Party A cannot recover the full named sum without proving actual loss; section 74 limits recovery to reasonable compensation not exceeding th",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party B's delay beyond 2026-04-30 was caused by a port strike beginning 2026-04-22, which was beyond Party B's reasonable control, and is excused by Clause 11 of the supply agreement.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6.",
+    "support check: The document states this subject to a condition that the claim leaves out.",
+    "support check: The claim gives a date that is not in the cited document."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party B gave written notice of the strike-caused delay within seven days as required by Clause 11.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party A cannot recover the full named sum without proving actual loss; section 74 limits recovery to reasonable compensation not exceeding the amount named.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B has not established written notice within seven days as required by Clause 11",
+   "problems": [
+    "cited evidence does not appear to address the claim; reclassified as an allegation",
+    "support check: Relies on evidence the other side disputes: #6.",
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party B's letter dated 10 May 2026 referring to a strike beginning 22 April 2026 does not establish that written notice was given within seven days of the strike-caused delay as required by Clause 11,",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6.",
+    "support check: The claim gives a date that is not in the cited document."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party A's conclusion that the delay was not excused rests on two premises: (i) no timely written notice under Clause 11, and (ii) the strike ended before delivery. Premise (ii) is conceded as unsuppor",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B's claim that the strike caused the delay and was beyond its reasonable control rests solely on its own notice (id=6), which is disputed by Party A and is not corroborated by any independent ev",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B's notice dated 2026-05-10, stating the strike began on 2026-04-22, is 18 days after the strike commencement and 10 days after the delivery deadline of 2026-04-30, so it is not within seven day",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6.",
+    "support check: The claim gives a date that is not in the cited document."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Section 74 entitles the complaining party to reasonable compensation not exceeding the named sum whether or not actual damage is proved; actual loss need not be proved for recovery up to the named sum",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Fateh Chand and Kailash Nath support the reading that the named sum is a ceiling, not an automatic award.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B's letter dated 10 May 2026 referring to a strike beginning 22 April 2026 does not establish that written notice was given within seven days of the strike-caused delay as required by Clause 11,",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6.",
+    "support check: The claim gives a date that is not in the cited document."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B has not established compliance with Clause 11's seven-day written-notice condition on the current record. Whether the delay was excused therefore cannot be resolved without further evidence on",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Clause 11 does not specify the trigger event for the seven-day notice period, so it cannot be concluded from the current record that Party B's notice dated 10 May 2026 was late.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The record contains no verified fact establishing when the delay commenced, when notice was due, or when notice was actually given relative to the contractual trigger; whether the delay was excused ca",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Section 74 entitles Party A to reasonable compensation not exceeding the named sum whether or not actual damage is proved, but the named sum is a ceiling, not an automatic entitlement; Party A must sh",
+   "problems": [
+    "support check: States an amount that is not in any cited document: Rs 250000.",
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateA (reversed, for Party B)",
+   "what": "The delay beyond 2026-04-30 was caused by a port strike beginning 2026-04-22 and is excused by Clause 11 of the supply agreement.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6.",
+    "support check: The document states this subject to a condition that the claim leaves out.",
+    "support check: The claim gives a date that is not in the cited document."
+   ]
+  },
+  {
+   "agent": "AdvocateA (reversed, for Party B)",
+   "what": "Party B gave written notice of the strike-caused delay within seven days as required by Clause 11.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6."
+   ]
+  },
+  {
+   "agent": "AdvocateA (reversed, for Party B)",
+   "what": "The strike clause and s. 56 of the Indian Contract Act, 1872 support excuse where performance is affected by an event beyond the promisor's control.",
+   "problems": [
+    "support check: Semantic reading: partially supported."
+   ]
+  },
+  {
+   "agent": "AdvocateB (reversed, for Party A)",
+   "what": "Party B delivered on 20 May 2026, twenty days after the 30 April 2026 delivery date required by the purchase order, and time was of the essence under Clause 6.",
+   "problems": [
+    "support check: Semantic reading: partially supported."
+   ]
+  },
+  {
+   "agent": "AdvocateB (reversed, for Party A)",
+   "what": "Party B's strike defence is not made out because Clause 11 requires written notice within seven days, and there is no evidence on record that such notice was given.",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence."
+   ]
+  },
+  {
+   "agent": "AdvocateB (reversed, for Party A)",
+   "what": "The agreed sum of Rs 12,500 per day is liquidated damages under Clause 7, not a penalty, because the parties fixed it in advance as a genuine pre-estimate for delay where time is of the essence.",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence."
+   ]
+  },
+  {
+   "agent": "AdvocateB (reversed, for Party A)",
+   "what": "Party B must prove the strike caused the entire delay and that it gave timely written notice; the burden is on Party B as the party relying on the exception.",
+   "problems": [
+    "stated a legal conclusion without citing any authority; reclassified as an inference"
+   ]
+  },
+  {
+   "agent": "AdvocateB (reversed, for Party A)",
+   "what": "Party B's notice dated 10/05/2026, if accepted, was given eighteen days after the strike began on 22/04/2026, outside the seven-day window in Clause 11.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #6."
+   ]
+  }
+ ],
+ "findings": {
+  "I1": "insufficient_evidence"
+ },
+ "arguments_stored": 37,
+ "rounds": 2,
+ "debate_ended": {
+  "after_round": 2,
+  "reason": "round limit of 2 reached"
+ },
+ "review": "full_reassessment_required",
+ "mode": "comprehensive",
+ "label_swap_inconsistent": [],
+ "usage_by_agent": {
+  "Investigator": {
+   "calls": 1,
+   "tokens": 1839,
+   "seconds": 7.1,
+   "repairs": 0
+  },
+  "LegalResearcher": {
+   "calls": 1,
+   "tokens": 1248,
+   "seconds": 2.5,
+   "repairs": 0
+  },
+  "QueryExpander": {
+   "calls": 1,
+   "tokens": 275,
+   "seconds": 2.3,
+   "repairs": 0
+  },
+  "AdvocateA": {
+   "calls": 9,
+   "tokens": 41414,
+   "seconds": 86.9,
+   "repairs": 0
+  },
+  "AdvocateB": {
+   "calls": 8,
+   "tokens": 37719,
+   "seconds": 98.6,
+   "repairs": 0
+  },
+  "EvidenceVerifier": {
+   "calls": 8,
+   "tokens": 4312,
+   "seconds": 24.3,
+   "repairs": 0
+  },
+  "CrossExaminer": {
+   "calls": 1,
+   "tokens": 2190,
+   "seconds": 2.9,
+   "repairs": 0
+  },
+  "NeutralJudge": {
+   "calls": 1,
+   "tokens": 6116,
+   "seconds": 6.0,
+   "repairs": 0
+  },
+  "FactAttributionVerifier": {
+   "calls": 1,
+   "tokens": 997,
+   "seconds": 1.2,
+   "repairs": 0
+  },
+  "StressTester": {
+   "calls": 1,
+   "tokens": 3965,
+   "seconds": 8.1,
+   "repairs": 0
+  },
+  "NeutralJudge (label-swap test)": {
+   "calls": 1,
+   "tokens": 6494,
+   "seconds": 10.3,
+   "repairs": 0
+  },
+  "ReviewJudge": {
+   "calls": 1,
+   "tokens": 21009,
+   "seconds": 68.7,
+   "repairs": 1
+  }
+ },
+ "report_sha256": "517a02929e399831b21ee5ca51a4fc6d220c3ef964fb137c0ca0ac14bfa95390"
+}

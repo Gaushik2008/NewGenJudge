@@ -35,6 +35,33 @@ All times below were measured on the development laptop: 8 CPU cores, 15 GB RAM,
 - The citing-context retrieval index adds a few seconds at first use (1 s of regex over 12,071 pages plus tokenising); an earlier version that ran every citation pattern took 27 s and was replaced.
 - Retrieval itself: about 0.07 s for provisions and 0.05 s for judgments per query once the indexes are built.
 
+## Measured: hosted NVIDIA models, sixteen judge cases (26 December 2026, commit f0cfa14)
+
+Means per case, one run per case. Wall time includes rate limiting at 12 requests a minute per process. Cost is not shown: no price was verified.
+
+| Configuration | Mode | Model calls | Wall s | Tokens | Structured-output repairs (16 cases) |
+|---|---|---:|---:|---:|---:|
+| Smaller model only | express | 8 | 53 | 19,185 | 0 |
+| Larger model only | express | 12 | 88 | 26,064 | 1 |
+| Larger + smaller (attribution and evidence reading on the smaller) | express | 13 | 86 | 26,124 | 1 |
+| Single model with retrieval | baseline | 4 | 32 | 10,748 | 2 |
+| Full adversarial | comprehensive | 47 | 290 | 116,152 | 2 |
+| Larger + smaller, judge reasons first | express | 11 | 340 | 64,306 | 34 |
+
+- **Hidden reasoning is the cost.** At the endpoint's default effort one express case took 497 s and 97,907 tokens (a single exploratory run); a trace showed 6,000 to 8,000 reasoning tokens on every call, at "low" as well as at the default, and answers cut off at the token limit. With reasoning off the same calls take 2 to 20 s. The preset therefore runs without it, re-asks a cut-off answer with a larger limit, and lets named agents reason (`NGJ_LLM_DEEP_AGENTS`).
+- **The second evidence reader reasons** and is the slowest part of a hosted run: in the demonstration 4 such readings took 134 s of 277 s.
+- **Demonstration, `04-commercial-supply`, larger model:** comprehensive 257 s, 34 model calls, 127,578 tokens; express 277 s, 19 calls, 47,584 tokens (express was slower because four second evidence readings reasoned; the comprehensive run had none). Loading the legal corpus into a fresh database took several minutes before that and is a one-time cost.
+- **Two timings in the result files were corrected**: the system clock was stepped forward 19,800 s during two runs; the step is subtracted and the recorded value kept beside it.
+- Standard mode on hosted models was not benchmarked.
+
+## Memory: what failed and what was done
+
+- Twice on 25 December the machine (15 GB, no GPU) stopped responding and restarted during local-model runs. Both times other work was running beside the model: test suites, several benchmark processes, a browser.
+- The local model server's memory grows with use: 3.7 GB after loading, 7.0 GB about two hours later, 10.6 GB after four hours in an earlier run. Unloading the model returns it and costs a reload of a few seconds.
+- Controls: one local call at a time across all proceedings; a call is refused, and the proceeding halts at its checkpoint, when less than 1.5 GB is available; before refusing, the provider now asks the server to unload the model once and re-checks. During the last local runs a watchdog doing the same thing from outside fired twice (the first time at 1.5 GB available, freeing about 7 GB); the runs continued.
+- A proceeding that fails or halts does not stop the application or other proceedings (tests: provider failure, budget halt, resume). A machine restart still loses the case in progress, which restarts from its last checkpoint or from the beginning in the benchmark scripts.
+- Not built: streaming of partial model output to the client (stage events stream; tokens do not), summarisation of long evidence (each document is capped at 2,500 characters in prompts and 6,000 in evidence readings).
+
 ## Where the time goes (comprehensive run, seconds per stage)
 
 debate 2,986 (two rounds, four batches of two parallel calls) · closings 471 · openings 457 · review 402 · bias label-swap 391 · judge 378 · reverse 366 · stress 321 · cross-examination 309 · facts 202 · issues 116 · everything deterministic (intake, jurisdiction, retrieval, validation, report) under 1 second in total.

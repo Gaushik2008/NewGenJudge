@@ -10,7 +10,7 @@ PYTHONPATH=packages:apps/api:apps/worker NGJ_LLM_PROVIDER=<provider> NGJ_LLM_MOD
 cd apps/web && pnpm install && pnpm dev          # http://localhost:5173
 ```
 
-- **Live AI needs a fast provider.** Express mode makes four model calls. On a hosted OpenAI-compatible endpoint that is a few minutes; on this project's CPU-only laptop one call takes 2–15 minutes, so a live run there does not fit a 5-minute slot. See PERFORMANCE_REPORT.md for measured times.
+- **Live AI needs a fast provider.** Measured on the hosted NVIDIA models: an express proceeding takes about 1.5 minutes on the judge cases and 4.6 minutes on the demonstration case (the second evidence reader reasons and is the slow part). On this project's CPU-only laptop one call takes 2–15 minutes, so a live local run does not fit a 5-minute slot. See PERFORMANCE_REPORT.md.
 - With a hosted provider every party must tick "external AI provider" consent or the run halts at intake. That is itself worth showing.
 - **Fallback:** a recorded real-model proceeding is in `benchmarks/demo_runs/` (report, summary) and described in `docs/REAL_MODEL_RUN.md`. If you show it, say "this was recorded earlier with model X"; the report itself names the model and date. Never present it, or a MOCK run, as live inference. Mock runs carry a MOCK RUN notice on every screen and report.
 
@@ -51,7 +51,23 @@ Run it live with `uv run python scripts/demo.py 04-commercial-supply --mode expr
 **Recorded fallbacks, and what each one is.** Say which you are showing; the report names the model and date.
 - `benchmarks/demo_runs/01-freelance-payment.ngj-qwen3.5-4b-16k-latest.*`: a full comprehensive proceeding on the local model (recorded earlier, before the judge's element table existed).
 - `benchmarks/demo_runs/replay-*.express.ngj-qwen3.5-4b-16k-latest.*`: the two historical replays on the local model, recorded 25 December 2026.
-- `04-commercial-supply` has **no real-model recording**: only a MOCK run, which carries a MOCK RUN notice and shows plumbing, not reasoning. Do not present it as inference.
+- `benchmarks/demo_runs/04-commercial-supply.nvidia-nemotron-3.5-super-vl-120b-a12b.*`: **the recorded fallback for the primary demonstration.** Hosted NVIDIA model, comprehensive mode, recorded 26 December 2026: 257 s, 34 model calls, 127,578 tokens. Say "recorded earlier on a hosted model"; never show it as a live run.
+- `benchmarks/demo_runs/04-commercial-supply.express.nvidia-nemotron-3.5-super-vl-120b-a12b.*`: the same case in express mode on the hosted model: 277 s, 19 calls, 47,584 tokens. No debate rounds (express omits them).
+- `benchmarks/demo_runs/04-commercial-supply.express.ngj-qwen3.5-4b-16k-latest.*`: the same case on the local model (offline fallback), recorded the same day: 30 minutes on CPU.
+- `04-commercial-supply.mock-extractive-v1.*` is a MOCK run: it carries a MOCK RUN notice and shows plumbing, not reasoning. Do not present it as inference.
+
+**What the comprehensive hosted recording shows, and what it does not.** Checked against the report file:
+- Intake, fact reading, two independent advocates with separate retrieval, two debate rounds: 11 challenges each tied to a named argument (the first is A's challenge to B's strike point, `B-open-1`), 11 rebuttals, 5 points conceded, 3 refuted, 3 partly refuted; cross-examination questions, reverse trial, stress test, label-swap test and an independent review.
+- Retrieval reached sections 73 and 74 of the Contract Act and *Fateh Chand*, *Maula Bux* and *Kailash Nath* from the words of the dispute; the advocates cited section 74 and *Fateh Chand* and *Kailash Nath*.
+- Evidence verification read every point: none was accepted as directly supported, 20 were classed as insufficiently supported and 7 left for review; 19 of 27 arguments were downgraded. This is the checker being strict with argumentative points (it was validated on factual claims), and it is worth saying so.
+- **The assessment took no view** (insufficient evidence), and the independent review asked for a full reassessment. In the express recording the issue was referred for review because the model's label ("both partly supported") and its own element table (Party A's elements established, Party B's notice within 7 days not shown) disagreed and a second assessment did not settle it. Present both as the system declining to decide, not as a finding for either party.
+- **No paragraph-level citation**: the model cited judgments without paragraph numbers in both recordings, and the finding cites no authority. Show paragraph pinpoints in the Legal Library and the citation inspector instead, and do not claim the recorded arguments carry them.
+
+**Running it live on the hosted model** (four to five minutes once the corpus is loaded, in either mode; needs the key in the environment and external-AI consent, which the script gives for synthetic parties):
+
+```bash
+NGJ_LLM_PROVIDER=nvidia NVIDIA_API_KEY=... uv run python scripts/demo.py 04-commercial-supply            # comprehensive; add --mode express for the short form
+```
 
 ## Historical replay demonstration (separate, 3 minutes)
 

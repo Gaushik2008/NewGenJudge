@@ -24,6 +24,15 @@ Do not commit secrets, API keys or private case documents. `var/`, `storage/` an
 | Headers | `nosniff`, `X-Frame-Options: DENY`, `no-referrer`, `no-store`, restrictive CSP; CORS limited to configured origins |
 | Supply chain | CI actions pinned to commit SHAs; lockfiles committed |
 
+## Hosted model credentials and data (26 December 2026)
+
+- The NVIDIA key is read from `NGJ_LLM_API_KEY` or `NVIDIA_API_KEY` in the process environment. It is sent only as the Authorization header of calls to the configured endpoint, is never logged, and is not written to any file, report, trace or database by this code.
+- For the benchmarks of 26 December the key was read, with the owner's permission, from another local project's environment file into the benchmark processes' environment. It was not copied into this repository or its `.env`, and `gitleaks` on the final tree is clean.
+- Only synthetic cases and synthetic claims were sent to the hosted endpoint. For a real case, a hosted provider is blocked unless every party has given external-AI consent.
+- A model that does not answer fails the run; no weaker model is substituted. A local model is labelled as offline in every report.
+
+Scanner pass on the tree of 26 December (`secscan`): gitleaks clean, trivy clean; osv-scanner reports only the Pillow advisory assessed below. Findings not in the earlier recorded pass, none in code changed this round and none judged exploitable: `git rev-parse` started by name in two benchmark scripts (developer tools, fixed arguments); a non-cryptographic random generator used for sampling in two ingestion and audit scripts; a semgrep note that the nginx API location is not `internal` (it is the public reverse proxy, so it cannot be). These are the authors' readings, not an independent review.
+
 ## Security assessment (25 December 2026)
 
 `tests/security/test_security_regressions.py` attacks each control: SQL-injection strings in every free-text and path input; script in titles, statements and uploaded HTML (served as text/plain with `nosniff` and a sandbox CSP; escaped in the HTML report); expired, logged-out, malformed and guessed session tokens; forged, escalated (`party_a`, `administrator`), duplicate and expired invitations; reviewer, mediator and lawyer roles attempting party actions; ids from another case used against one's own; registration and proceeding-start floods; secrets, emails and document contents in prompts, audit data and error bodies; oversized fields; CORS from a foreign origin; and an OpenAPI scan confirming no route accepts a URL to fetch.

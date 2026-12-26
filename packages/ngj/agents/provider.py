@@ -159,6 +159,8 @@ class OpenAICompatible:
         # Hosted reasoning models spend output tokens on hidden reasoning before the answer (seen: 400 to 950 on a two-line
         # question, and an empty answer when the limit ran out first), so they get headroom on top of the answer's own limit.
         budget = max_tokens + 4000 if self.is_external else max_tokens
+        if agent in self.deep_agents:
+            budget += 8000      # a reasoning agent was cut off and re-asked on almost every call at +4000 (34 repairs in 16 cases)
         for _ in range(3):  # initial try + two repairs
             payload = {"model": usage.model, "messages": messages, "temperature": 0.2, "max_tokens": budget}
             if self.plain_json:

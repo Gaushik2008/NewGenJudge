@@ -6,8 +6,8 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 
 - Docker is not available to the development user, so PostgreSQL is verified in CI only
   (the `postgres` matrix job), not locally. Local development and tests use SQLite.
-- No hosted AI provider credentials are configured. Local Ollama and a labelled mock provider
-  are the only models available.
+- No hosted AI provider credentials are stored in this project. In the fourth round an NVIDIA key was
+  read from the owner's environment into the benchmark processes only (see SECURITY.md).
 
 ## Phase 1 — Repository foundation
 
@@ -164,6 +164,22 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Hosted model benchmarking | **Blocked**: no hosted credentials configured for this project. Provider-independent configuration exists and is tested; nothing was charged |
 | CI: SQLite, PostgreSQL, browser, Docker build, runtime and restart recovery | **Passing** on main. The restart-recovery step had been failing intermittently (nginx kept the API's old address); fixed |
 | Independent review of any label, holding or packet | **None** |
+
+## Fourth round: attribution, evidence verification, hosted models (25–26 December 2026)
+
+| Area | Status |
+|---|---|
+| Judge run on the local model (ten cases, then six more) | **Completed** after two interruptions (a session ending, then a machine restart when memory ran out). Model labels, result as run and result under the abstention safeguard are reported separately in BENCHMARK_REPORT.md. Sixteen cases under the safeguard: 1 correct finding, 5 justified abstentions, 8 unnecessary abstentions, 1 partly, 1 incorrect (a finding for each side), no finding for the wrong side. The model's own labels: 3 correct, 7 partly, 3 justified abstentions, 1 unnecessary abstention, 2 over-reaching findings. So the safeguards removed one wrong-side finding (as first run) and two over-reaches, and also withheld three "both" findings that were right |
+| FactAttributionGuard and judicial safeguards | Implemented and verified by tests in the third round (the exact J2 failure, party reversal, negation, conditional terms, part payment, several facts, contradictory documents); unchanged this round |
+| Evidence support by rule | Over-strict restatement rule relaxed. On two sets written by separate annotators who were not shown the rules: **38 of 100 and 36 of 100**; the rules cannot follow a paraphrase |
+| Hybrid evidence verification (`debate_engine/verify.py`) | Implemented, verified by tests. Exact checks are hard constraints; a model reading must quote a passage that is in the document; nothing is accepted beyond a restatement without a second, reasoning reading. Final validation set, scored once: **77 of 100, 1 of 65 unsupported claims accepted, 4 of 35 supported claims not passed. Target of 95% not met** |
+| NVIDIA hosted models | Both Nemotron models verified by real calls with a key held only in the process environment. 96 judge-case runs, 5 evidence-benchmark runs, 3 retrieval runs and the demonstration: about 6.6 million tokens. No price was verified |
+| Model roles, chosen from measurements | Larger model for advocacy, assessment, issue framing, attribution checks and evidence reading; smaller model only for document reading and question drafting. No hidden reasoning by default (6,000 to 8,000 reasoning tokens a call when on); the second evidence reader reasons. Local Qwen is the labelled offline fallback |
+| Six configurations on sixteen judge cases | **Completed** for the five hosted configurations and a sixth with a reasoning judge; the local model completed sixteen across several queue segments. Best hosted results: 5 of 11 decidable cases correct (reasoning judge) and 4 of 11 (larger model, express or comprehensive); single-model retrieval-augmented baseline 2 of 11. **No hosted run found for the wrong side; every configuration abstained on all 5 cases that call for it.** One run per case: differences of one or two cases are not conclusions |
+| Retrieval with hosted models | Query expansion by the larger model raised recall@10 on the frozen queries (statutes 0.56 to 0.62, judgments 0.45 to 0.57) and is used in hosted runs; reranking and the smaller model gave no consistent gain and are not used. Semantic retrieval measured on development queries: no gain, stays off |
+| Memory | Cause of the out-of-memory failures identified: the local model server grows (3.7 GB to 7 GB in about two hours) while other work runs beside it. The local model is now unloaded once when memory is short before a call is refused. The machine still restarted once this round before that was in place |
+| Demonstration on a hosted model | `04-commercial-supply` completed end to end in 257 s (comprehensive: 11 challenges, 11 rebuttals, 5 concessions) and 277 s (express). **Neither run decided the issue**: one took no view, the other was referred for review because the model's label and its own element table disagreed. No argument carried a paragraph-level citation. Recorded with the local model as well |
+| Independent human review of any label, holding, packet or output | **None** |
 
 ## Phase 11 — Front end and security hardening
 

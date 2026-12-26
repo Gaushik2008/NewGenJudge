@@ -64,7 +64,7 @@ def main() -> None:
                 "party_attribution": of(lambda g: g["type"] in ("party_attribution", "multi_party")),
                 "abstention_when_disputed": of(lambda g: g["label"] == V.REVIEW)}
     row = {"dataset": name, "items": len(got), "provider": llm.name, "first_model": llm.fast_model, "second_model": llm.model,
-           "reasoning_effort": llm.reasoning_effort, **stats, "seconds": round(time.time() - started, 1),
+           "reasoning_effort": llm.reasoning_effort, "second_reader_reasons": "EvidenceReviewer" in llm.deep_agents, **stats, "seconds": round(time.time() - started, 1),
            "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            **{col: score(col) for col in ("rules", "model", "hybrid")}, "answers": got}
     with Path("benchmarks/results/support_models.jsonl").open("a") as f:

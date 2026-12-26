@@ -1,0 +1,2046 @@
+{
+ "title": "NewGenJudge assessment report",
+ "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
+ "labels": [
+  "OFFLINE LOCAL MODEL (ngj-qwen3.5-4b-16k:latest): a small model run on this machine as a fallback. It has not shown reliable legal reasoning in this project's evaluations.",
+  "EXPRESS MODE: a shorter proceeding. Omitted: Model-based fact extraction (facts come from document stances and dates only); Cross-examination questions; Challenge and rebuttal rounds; ReverseTrial; Closings; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "generated_at": "2026-12-26T05:05:51Z",
+ "case": {
+  "id": "9f7e9ef47833431dba8c5c017dfb4a6d",
+  "title": "Late delivery under a supplier agreement",
+  "category": "contract",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-05-20",
+  "amount_claimed": "250000.00"
+ },
+ "proceeding": {
+  "id": "6c7bf5acfe844813bd08f35e34da0322",
+  "kind": "trial",
+  "parent_id": null,
+  "hypothetical": null
+ },
+ "scope": {
+  "status": "supported_civil",
+  "reasons": [
+   "Recognised as a contract dispute."
+  ]
+ },
+ "jurisdiction": {
+  "rules_version": "2026-12-25.1",
+  "as_of": "2026-12-26",
+  "forums": [
+   {
+    "forum": "Civil court",
+    "why": "Civil courts try all suits of a civil nature unless barred.",
+    "provisions": [
+     {
+      "act_key": "cpc-1908",
+      "number": "9",
+      "title": "Courts to try all civil suits unless barred.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527363"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "15",
+      "title": "Court in which suits to be instituted.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527369"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "20",
+      "title": "Other suits to be instituted where defendants reside or cause of action arises.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527375"
+     }
+    ],
+    "check": "Which court depends on the value of the claim and on where the defendant resides or the cause of action arose; value limits differ by State and change."
+   },
+   {
+    "forum": "Commercial Court",
+    "why": "The dispute may be a 'commercial dispute' of specified value.",
+    "provisions": [
+     {
+      "act_key": "commercial-courts-act-2015",
+      "number": "2",
+      "title": "Definitions.",
+      "act_title": "The Commercial Courts Act, 2015",
+      "source_url": "https://indiacode.gov.in/handle/123456789/547147"
+     },
+     {
+      "act_key": "commercial-courts-act-2015",
+      "number": "12A",
+      "title": "Pre-Institution Mediation and Settlement.",
+      "act_title": "The Commercial Courts Act, 2015",
+      "source_url": "https://indiacode.gov.in/handle/123456789/537608"
+     }
+    ],
+    "check": "Depends on the definition of commercial dispute and the specified value in force. Pre-institution mediation may be mandatory where no urgent interim relief is sought."
+   },
+   {
+    "forum": "Mediation",
+    "why": "Parties may agree to mediate at any stage.",
+    "provisions": [
+     {
+      "act_key": "mediation-act-2023",
+      "number": "5",
+      "title": "Pre-litigation mediation.",
+      "act_title": "The Mediation Act, 2023",
+      "source_url": "https://indiacode.gov.in/handle/123456789/544334"
+     }
+    ],
+    "check": null
+   }
+  ],
+  "limitation": [
+   {
+    "rule": "The period depends on the article of the Schedule to the Limitation Act that fits the claim",
+    "provision": {
+     "act_key": "limitation-act-1963",
+     "number": "3",
+     "title": "Bar of limitation.",
+     "act_title": "The Limitation Act, 1963",
+     "source_url": "https://indiacode.gov.in/handle/123456789/524548"
+    },
+    "status": "not_computed",
+    "assumption": "The Schedule to the Limitation Act is not in the verified corpus, so no period is computed."
+   }
+  ],
+  "flags": [
+   "Limitation has not been computed for this claim; have it checked before relying on the assessment."
+  ],
+  "requires_review": true,
+  "note": "Pointers only. Forum and limitation questions need review by a qualified lawyer."
+ },
+ "constitutional": {
+  "nature": "private_civil",
+  "state_actor_indicated": false,
+  "public_law_remedy_indicated": false,
+  "articles": [
+   {
+    "article": "141",
+    "relevance": "relevant",
+    "why": "The law declared by the Supreme Court binds all courts. This is why Supreme Court decisions in the corpus are treated as binding, and only their ratio.",
+    "requires_review": false
+   },
+   {
+    "article": "13",
+    "relevance": "not_applicable",
+    "why": "No law is being challenged as inconsistent with fundamental rights.",
+    "requires_review": false
+   },
+   {
+    "article": "136",
+    "relevance": "not_applicable",
+    "why": "A discretionary power of the Supreme Court to grant special leave to appeal; relevant only after other courts have decided.",
+    "requires_review": false
+   },
+   {
+    "article": "137",
+    "relevance": "not_applicable",
+    "why": "The Supreme Court's power to review its own judgments.",
+    "requires_review": false
+   },
+   {
+    "article": "14",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "142",
+    "relevance": "not_applicable",
+    "why": "A power of the Supreme Court alone to do complete justice in a matter before it. No other body, and not this system, has it.",
+    "requires_review": false
+   },
+   {
+    "article": "19",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "21",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "226",
+    "relevance": "not_applicable",
+    "why": "Writ jurisdiction is not ordinarily available against a private person in a private dispute.",
+    "requires_review": false
+   },
+   {
+    "article": "227",
+    "relevance": "not_applicable",
+    "why": "The High Court's superintendence over courts and tribunals can matter after a tribunal or subordinate court has decided; it is not a first remedy and not a ground of claim.",
+    "requires_review": false
+   },
+   {
+    "article": "300A",
+    "relevance": "not_applicable",
+    "why": "Article 300A protects against deprivation of property without authority of law by the State; a private party withholding money or property is a civil wrong, not a constitutional one.",
+    "requires_review": false
+   },
+   {
+    "article": "32",
+    "relevance": "not_applicable",
+    "why": "Article 32 enforces fundamental rights against the State.",
+    "requires_review": false
+   },
+   {
+    "article": "39A",
+    "relevance": "not_applicable",
+    "why": "A Directive Principle about legal aid; nothing described calls for it.",
+    "requires_review": false
+   }
+  ],
+  "requires_review": false,
+  "note": "Triage by fixed rules from the description. Whether a body is 'the State' and whether a constitutional remedy lies are questions for a lawyer. No constitutional Article is applied by this system to decide a private dispute."
+ },
+ "submissions": [
+  {
+   "side": "A",
+   "statement": "The purchase order required delivery by 30 April 2026. The goods arrived on 20 May 2026. The agreement fixes Rs 12,500 a day for delay, so Rs 2,50,000 is due for 20 days.",
+   "relief_sought": "Payment of Rs 2,50,000."
+  },
+  {
+   "side": "B",
+   "statement": "A port strike from 22 April to 12 May 2026 stopped all shipments. The agreement excuses delay caused by strikes. In any case the buyer has shown no loss, and the daily sum is a penalty.",
+   "relief_sought": "No payment, or only proved loss."
+  }
+ ],
+ "mode": "express",
+ "timeline": {
+  "events": [
+   {
+    "evidence_id": 1,
+    "title": "Supply agreement",
+    "raw": "10/02/2026",
+    "date": "2026-02-10",
+    "role": "execution",
+    "snippet": "SUPPLY AGREEMENT dated 10/02/2026. Clause 6: Time of delivery is of the essence. Clause 7: For each day of delay",
+    "problem": "ambiguous_day_month"
+   },
+   {
+    "evidence_id": 2,
+    "title": "Goods received note",
+    "raw": "15/03/2026",
+    "date": "2026-03-15",
+    "role": "execution",
+    "snippet": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+    "problem": null
+   },
+   {
+    "evidence_id": 3,
+    "title": "Notice of delay",
+    "raw": "22/04/2026",
+    "date": "2026-04-22",
+    "role": "unspecified",
+    "snippet": "ated 10/05/2026: shipment is held at the port owing to the strike that began on 22/04/2026.",
+    "problem": null
+   },
+   {
+    "evidence_id": 2,
+    "title": "Goods received note",
+    "raw": "30/04/2026",
+    "date": "2026-04-30",
+    "role": "delivery",
+    "snippet": "dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+    "problem": null
+   },
+   {
+    "evidence_id": 3,
+    "title": "Notice of delay",
+    "raw": "10/05/2026",
+    "date": "2026-05-10",
+    "role": "execution",
+    "snippet": "Letter from Supplier dated 10/05/2026: shipment is held at the port owing to the strike that began on 22/04/2026.",
+    "problem": null
+   },
+   {
+    "evidence_id": 2,
+    "title": "Goods received note",
+    "raw": "20/05/2026",
+    "date": "2026-05-20",
+    "role": "execution",
+    "snippet": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+    "problem": null
+   }
+  ],
+  "ambiguous": [
+   {
+    "evidence_id": 1,
+    "title": "Supply agreement",
+    "raw": "10/02/2026",
+    "date": "2026-02-10",
+    "role": "execution",
+    "snippet": "SUPPLY AGREEMENT dated 10/02/2026. Clause 6: Time of delivery is of the essence. Clause 7: For each day of delay",
+    "problem": "ambiguous_day_month",
+    "alternative": "2026-10-02"
+   }
+  ],
+  "contradictions": [],
+  "clarifications": [
+   "Evidence #1: the date '10/02/2026' is unclear (ambiguous day month): read as 2026-02-10 (day first); could also be 2026-10-02. Please confirm it."
+  ]
+ },
+ "facts": {
+  "facts": [
+   {
+    "statement": "Document 'Supply agreement' (agreement) was submitted by Party A.",
+    "evidence_ids": [
+     1
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Goods received note' (delivery_acknowledgement) was submitted by Party A.",
+    "evidence_ids": [
+     2
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Notice of delay' (notice) was submitted by Party B.",
+    "evidence_ids": [
+     3
+    ],
+    "status": "disputed"
+   }
+  ],
+  "contradictions": [],
+  "missing_evidence": [],
+  "chronology": [
+   {
+    "date": "2026-02-10",
+    "evidence_id": 1,
+    "snippet": "SUPPLY AGREEMENT dated 10/02/2026. Clause 6: Time of delivery is of the essence. Clause 7: For each day of delay"
+   },
+   {
+    "date": "2026-03-15",
+    "evidence_id": 2,
+    "snippet": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026."
+   },
+   {
+    "date": "2026-04-22",
+    "evidence_id": 3,
+    "snippet": "ated 10/05/2026: shipment is held at the port owing to the strike that began on 22/04/2026."
+   },
+   {
+    "date": "2026-04-30",
+    "evidence_id": 2,
+    "snippet": "dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026."
+   },
+   {
+    "date": "2026-05-10",
+    "evidence_id": 3,
+    "snippet": "Letter from Supplier dated 10/05/2026: shipment is held at the port owing to the strike that began on 22/04/2026."
+   },
+   {
+    "date": "2026-05-20",
+    "evidence_id": 2,
+    "snippet": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026."
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": 1,
+   "side": "A",
+   "title": "Supply agreement",
+   "kind": "agreement",
+   "sha256": "3a28e04003a91de196403e5e7f874f92def805a4264a7dfbee62f1df7b174ac3",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 2,
+   "side": "A",
+   "title": "Goods received note",
+   "kind": "delivery_acknowledgement",
+   "sha256": "ad6cc813cec021da7b95c61be1fa891cb335e2be8986d94d3bed7f324e6c602d",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 3,
+   "side": "B",
+   "title": "Notice of delay",
+   "kind": "notice",
+   "sha256": "9396c33d884e858162029a7297c9d154a05969b79e8893e26dcc7d0956f2eaa8",
+   "media_type": "text/plain",
+   "other_side_stance": "disputed",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "question": "Did the Supplier fail to deliver the goods by the date specified in the Purchase Order?",
+   "elements": [
+    "The Buyer must show that the Purchase Order required delivery on 2026-04-30.",
+    "The Buyer must show that the goods were actually received on 2026-05-20."
+   ]
+  },
+  {
+   "id": "I2",
+   "question": "Is the Supplier entitled to an exemption from liability for delay based on a port strike?",
+   "elements": [
+    "The Supplier must show that a port strike occurred between 2026-04-22 and 2026-05-12.",
+    "The Supplier must show that the agreement contains a clause exempting it from liability for delays caused by strikes or acts of government beyond its reasonable control.",
+    "The Supplier must show that it provided written notice of the strike within 7 days of becoming aware of it."
+   ]
+  },
+  {
+   "id": "I3",
+   "question": "Is the claimed sum of Rs 2,50,000 recoverable as agreed damages or is it a penalty?",
+   "elements": [
+    "The Buyer must show that the agreement fixes a specific daily rate for delay (Rs 12,500 per day)."
+   ]
+  }
+ ],
+ "law": {
+  "statutes": [
+   {
+    "act_key": "contract-act-1872",
+    "number": "56",
+    "title": "Agreement to do impossible act.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "An agreement to do an act impossible in itself is void.\nContract to do an act afterwards becoming impossible or unlawful.—A contract to do an act which, after the contract is made, becomes impossible, or, by reason of some event which the promisor could not prevent, unlawful, becomes void when the act becomes impossible or unlawful.1\nCompensation for loss through non-performance of act known to be",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531431",
+    "score": 0.025,
+    "matched_on": [
+     "wording",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "73",
+    "title": "Compensation for loss or damage caused by breach of contract.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531447",
+    "score": 0.047,
+    "matched_on": [
+     "wording",
+     "legal issue",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "74",
+    "title": "Compensation for breach of contract where penalty stipulated for.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531448",
+    "score": 0.049,
+    "matched_on": [
+     "wording",
+     "legal issue",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "interest-act-1978",
+    "number": "3",
+    "title": "Power of court to allow interest.",
+    "act_title": "The Interest Act, 1978",
+    "text": "(1) In any proceedings for the recovery of any debt or damages or in any proceedings in which a claim for interest in respect of any debt or damages already paid is made, the court may, if it thinks fit, allow interest to the person entitled to the debt or damages or to the person making such claim, as the case may be, at a rate not exceeding the current rate of interest, for the whole or part of ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/526600",
+    "score": 0.032,
+    "matched_on": [
+     "wording",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "sale-of-goods-act-1930",
+    "number": "61",
+    "title": "Interest by way of damages and special damages.",
+    "act_title": "The Sale of Goods Act, 1930",
+    "text": "(1) Nothing in this Act shall affect the right of the seller or the buyer to recover interest or special damages in any case where by law interest or special damages may be recoverable, or to recover the money paid where the consideration for the payment of it has failed.\n(2) In the absence of a contract to the contrary, the Court may award interest at such rate as it thinks fit on the amount of t",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524751",
+    "score": 0.03,
+    "matched_on": [
+     "wording",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "20",
+    "title": "Substituted performance of contract",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "1, 2[20. Substituted performance of contract.-- (1) Without prejudice to the generality of the provisions contained in the Indian Contract Act, 1872 (9 of 1872), and, except as otherwise agreed upon by the parties, where the contract is broken due to non-performance of promise by any party, the party who suffers by such breach shall have the option of substituted performance through a third party ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524842",
+    "score": 0.026,
+    "matched_on": [
+     "wording",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "specific-relief-act-1963",
+    "number": "28",
+    "title": "Rescission in certain circumstances of contracts for the sale or lease of immovable property, the specific performance of which has been decreed.",
+    "act_title": "The Specific Relief Act, 1963",
+    "text": "(1) Where in any suit a decree for specific performance of a contract for the sale or lease of immovable property has been made and the purchaser or lessee does not, within the period allowed by the decree or such further period as the court may allow, pay the purchase money or other sum which the court has ordered him to pay, the vendor or lessor may apply in the same suit in which the decree is ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524851",
+    "score": 0.029,
+    "matched_on": [
+     "wording",
+     "cited by courts on similar facts"
+    ]
+   }
+  ],
+  "judgments": [
+   {
+    "score": 0.03,
+    "key": "fateh-chand-1963",
+    "title": "FATEH CHAND v. BALKLSHAN DAS",
+    "citation": "1964 1 SCR 515",
+    "neutral_citation": "1963 INSC 1",
+    "court": "Supreme Court of India",
+    "decision_date": "1963-01-15",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "6877da8d028c822ee1a0ae981f6713eedd0dce32b2bd82457af4b3d3f1f405ec",
+    "scr_page": 531,
+    "excerpt": "1 S.C.R. SUPREME COUkT REPORTS 531 There is no evidence that the property had depre­ ciated in value since the date of the contract; nor was there evidence that any other special damage had resulted. The contract provided for forfeiture of Rs. 25,000/- consisting of Rs. 1000/-paid as earnest money and Rs. 24,000/- paid as part of the purchase price. The defendant has conceded that the plaintiff was entitled to forfeit the amount of Rs. 1,000/-which was paid as earnest money. We cannot however agree with the High Court that 10 per cent of the price may be regarded as reasonable compensa­ tion in relation to the value of the contract as a whole, as that in our opinion is assessed on arbitrary ",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "fateh-chand-1963",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 0.028,
+    "key": "maula-bux-1969",
+    "title": "MAULA BUX v. UNION OF INDIA",
+    "citation": "1970 1 SCR 928",
+    "neutral_citation": "1969 INSC 189",
+    "court": "Supreme Court of India",
+    "decision_date": "1969-08-19",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "b5384a90190a83e8ef056f5e5f62ffd493ab526804ba6be66c0cabf6a8e0f180",
+    "scr_page": 933,
+    "excerpt": "A B c D E F G H MAUI.A BUX v. UNION (Shah, Ag. C.l.) cinly to awa«J: reasonable compensation is statutorily imposed upon: courts by s. 74. In all cases,_ therefore, where there is a stipulation in the nature of penalty for forfeiture of an amount deposited pursuant to the terms of contract which expressly provides for forfeiture, the court has jurisdiction to award such sum only as it con­ siders reasonable but not exceeding the amount speci­ fied· in the c,ontract as liable to forfeiture.\", and that, \"There is no ground for holding that the expression \"contract contains any other stipulation by way of penalty\" is .limited to cases of stipulation in the nature of an agteement to pay money or",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "maula-bux-1969",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+      "The report itself uses treatment language ('disapproved', SCR p. 928); that may refer to other cases."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 0.031,
+    "key": "kailash-nath-2015",
+    "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+    "citation": "2015 1 SCR 627",
+    "neutral_citation": "2015 INSC 22",
+    "court": "Supreme Court of India",
+    "decision_date": "2015-01-09",
+    "bench": [
+     "RANJAN GOGOi",
+     "R.F. NARIMAN"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "812e25aaa64bc6c3dee8052e98422d872acc79fa0277ac91231c667ae54d01c0",
+    "scr_page": 661,
+    "excerpt": "KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT 661 AUTHORITY [R.F. NARIMAN, J.] parties have pre-estimated such loss after clear A understanding, it would be totally unjustified to arrive at the conclusion that the party who has committed breach of the contract is not liable to pay compensation. It would be against the specific provisions of Sections 73 and 74 of the Indian Contract Act. There was nothing on record B that compensation contemplated by the parties was in any way unreasonable. It has been specifically mentioned that it was an agreed genuine pre-estimate of damages duly agreed by the parties. It was also mentioned that the liquidated damages are not by way of penalty. It was also ",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "kailash-nath-2015",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [],
+     "requires_review": false
+    }
+   },
+   {
+    "score": 0.026,
+    "key": "emaar-mgf-2018",
+    "title": "M/S. EMAAR MGF LAND LIMITED v. AFTAB SINGH",
+    "citation": "2018 14 SCR 791",
+    "neutral_citation": "2018 INSC 1184",
+    "court": "Supreme Court of India",
+    "decision_date": "2018-12-10",
+    "bench": [
+     "UDAY UMESH LALIT",
+     "ASHOK BHUSHAN"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "e743f84680d283bcfad6523d3a28da1ea31fba98bbb330815021be38e60b10ef",
+    "scr_page": 796,
+    "excerpt": "A B C D E F G H 796 SUPREME COURT REPORTS [2018] 14 S.C.R. 3. Looking to the nature of the issue raised in these review petitions, we have heard learned counsel for the parties on 27.11.2018 in the review petitions after issuing notice on 17.09.2018. Delay in filing of review petitions is condoned. Learned counsel for the parties have made elaborate submissions, which we proceed to consider in these review petitions. 4. Brief facts giving rise to civil appeals and the review petitions need to be noted for appreciating the issues raised herein. The appellant is a company which has acquired and purchased land in District Mohali, Punjab with a view to set up and develop thereon an integrated to",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "emaar-mgf-2018",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "The report itself uses treatment language ('overruled', SCR p. 823); that may refer to other cases."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 0.028,
+    "key": "pioneer-urban-2019",
+    "title": "PIONEER URBAN LAND & INFRASTRUCTURE LTD. v. GOVINDAN RAGHAVAN",
+    "citation": "2019 5 SCR 1169",
+    "neutral_citation": "2019 INSC 458",
+    "court": "Supreme Court of India",
+    "decision_date": "2019-04-02",
+    "bench": [
+     "UDAY UMESH LALIT",
+     "INDU MALHOTRA"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "87ea22fbe49313759020251b870adf125bc77963b5c57638309c397eeb5a8216",
+    "scr_page": 1181,
+    "excerpt": "A B C D E F G H 1181 For instance, Clause 6.4 (ii) of the Agreement entitles the Appellant – Builder to charge Interest @18% p.a. on account of any delay in payment of installments from the Respondent – Flat Purchaser. Clause 6.4 (iii) of the Agreement entitles the Appellant – Builder to cancel the allotment and terminate the Agreement, if any installment remains in arrears for more than 30 days. On the other hand, as per Clause 11.5 of the Agreement, if the Appellant – Builder fails to deliver possession of the apartment within the stipulated period, the Respondent – Flat Purchaser has to wait for a period of 12 months after the end of the grace period, before serving a Termination Notice o",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "pioneer-urban-2019",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 0.028,
+    "key": "sc-2019-insc-682",
+    "title": "DLF HOMES PANCHKULA PVT. LTD v. D.S. DHANDA, ETC. ETC.",
+    "citation": "2019 7 SCR 1061",
+    "neutral_citation": "2019 INSC 682",
+    "court": "Supreme Court of India",
+    "decision_date": "2019-05-10",
+    "bench": [
+     "DR. DHANANJAYA Y CHANDRACHUD",
+     "HEMANT GUPTA"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "382e1fbc9721fabcb48e21e875ce67a86eee4d3746209583669a606a18631808",
+    "scr_page": 1073,
+    "excerpt": "A B C D E F G H 1073 injury suffered by the consumer due to the negligence of the opposite party including to grant punitive damages. But the forums under the Act cannot award interest and/or compensation by applying rule of thumb. The order to grant interest at the maximum of rate of interest charged by nationalised bank for advancing home loan is arbitrary and no nexus with the default committed. The appellant has agreed to deliver constructed flats. For delay in handing over possession, the consumer is entitled to the consequences agreed at the time of executing buyer’s agreement. There cannot be multiple heads to grant of damages and interest when the parties have agreed for payment of d",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "sc-2019-insc-682",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+     ],
+     "requires_review": true
+    }
+   },
+   {
+    "score": 0.027,
+    "key": "sc-2019-insc-889",
+    "title": "PIONEER URBAN LAND AND INFRASTRUCTURE LIMITED & ANR. v. UNION OF INDIA & ORS.",
+    "citation": "2019 10 SCR 381",
+    "neutral_citation": "2019 INSC 889",
+    "court": "Supreme Court of India",
+    "decision_date": "2019-08-09",
+    "bench": [
+     "R.F. NARIMAN",
+     "SANJIV KHANNA",
+     "SURYA KANT"
+    ],
+    "bench_strength": 3,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "b88c007151e60eb045b562086b4630480dc3aa0bd5e0d54028dc39d328dc6d97",
+    "scr_page": 388,
+    "excerpt": "A B C D E F G H 388 SUPREME COURT REPORTS [2019] 10 S.C.R. of an apartment, plot or building in accordance with the terms of the agreement for sale, he must return the amount received by him in respect of such apartment etc. with such interest as may be prescribed and must, in addition, compensate the allottee in case of any loss caused to him. Under Section 19, the allottee shall be entitled to claim possession of the apartment, plot or building, as the case may be, or refund of amount paid along with interest in accordance with the terms of the agreement for sale. In addition, all allottees are to be responsible for making necessary payments in instalments within the time specified in the ",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "sc-2019-insc-889",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+      "The report itself uses treatment language ('not a good law', SCR p. 405); that may refer to other cases."
+     ],
+     "requires_review": true
+    }
+   }
+  ],
+  "note": "Statute text is copied from India Code. Judgments are Supreme Court reports. Retrieval finds candidates; whether an authority truly governs this dispute needs a lawyer's review."
+ },
+ "advocates": {
+  "A": {
+   "position": "Party A seeks payment of Rs 2,50,000 as agreed damages for the delay in delivery, arguing that the clause fixing a specific daily rate constitutes a genuine pre-estimate of loss rather than an unenforceable penalty.",
+   "requested_resolution": "Award of Rs 2,50,000 to Party A based on the contractual stipulation for agreed damages.",
+   "known_weaknesses": [],
+   "adverse_authorities": [
+    {
+     "key": "pioneer-urban-2019",
+     "scr_page": 1181,
+     "paragraph": null,
+     "quote": null,
+     "proposition": "The judgment suggests that where a contract allows for termination after a grace period or specifies complex conditions for delay (like interest rates on installments), courts may scrutinize such clauses strictly if they appear disproportionate to the actual loss."
+    },
+    {
+     "key": "fateh-chand-1963",
+     "scr_page": 518,
+     "paragraph": null,
+     "quote": null,
+     "proposition": "The judgment highlights that even when a sum is named as damages, if it is excessive or not a genuine pre-estimate, it may be treated as a penalty and disallowed."
+    }
+   ],
+   "points_offered": 3,
+   "points_stored": 3,
+   "closing": null,
+   "arguments": [
+    {
+     "ref": "A-open-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The Supplier failed to deliver the goods by the date specified in the Purchase Order.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       1,
+       2
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "lexical_support",
+       "overlap": 0.5,
+       "flags": [],
+       "kinds": [],
+       "classification": "requires_human_review",
+       "note": "No rule found anything wrong, but the claim rewords the document rather than restating it; whether the document supports it needs a reader.",
+       "checked": {
+        "passage": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+        "passage_share": 0.38,
+        "amounts": [],
+        "dates": []
+       }
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Party A alleges that the Purchase Order required delivery on 2026-04-30 and that the goods were actually received on 2026-05-20, constituting a delay of 20 days.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-26T04:48:15.104092"
+    },
+    {
+     "ref": "A-open-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "The Supplier is not entitled to an exemption from liability for delay based on a port strike.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       1,
+       3
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "partial",
+       "overlap": 0.57,
+       "flags": [
+        "Relies on evidence the other side disputes: #3.",
+        "The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."
+       ],
+       "kinds": [
+        "disputed_evidence",
+        "negation_mismatch"
+       ],
+       "classification": "contradicted",
+       "note": "",
+       "checked": {
+        "passage": "Letter from Supplier dated 10/05/2026: shipment is held at the port owing to the strike that began on 22/04/2026.",
+        "passage_share": 0.43,
+        "amounts": [],
+        "dates": []
+       }
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Party A alleges that the Supplier provided no written notice of the strike within the 7-day window required by the agreement, and that the strike occurred after the agreed delivery date, meaning any potential exemption would have been time-barred or inapplicable.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-26T04:48:15.122539"
+    },
+    {
+     "ref": "A-open-3",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I3",
+     "claim": "The claimed sum of Rs 2,50,000 is recoverable as agreed damages and not a penalty.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       1
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": false,
+         "applicability_note": "Commenced on 1872-09-01; not marked repealed at source. Whether a particular section was amended after that date is answered by the section's as-of query. This section has been amended but the footnote gives no effective date for at least one change, so whether the corpus text applied on that date cannot be decided here."
+        }
+       }
+      ],
+      "judgments": [
+       {
+        "key": "kailash-nath-2015",
+        "scr_page": 661,
+        "paragraph": null,
+        "quote": null,
+        "proposition": null,
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "legally_applicable": true,
+         "authority": "binding",
+         "treatment": "treated_without_adverse_note",
+         "applicability_note": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+         "professionally_reviewed": false
+        }
+       },
+       {
+        "key": "maula-bux-1969",
+        "scr_page": null,
+        "paragraph": null,
+        "quote": null,
+        "proposition": null,
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": null,
+         "legally_applicable": true,
+         "authority": "binding",
+         "treatment": "treatment_unknown",
+         "applicability_note": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\" Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking. Subsequent treatment unknown: no later judgment in this corpus discusses it. The report itself uses treatment language ('disapproved', SCR p. 928); that may refer to other cases.",
+         "professionally_reviewed": false
+        }
+       }
+      ],
+      "support": {
+       "level": "partial",
+       "overlap": 0.4,
+       "flags": [
+        "The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."
+       ],
+       "kinds": [
+        "negation_mismatch"
+       ],
+       "classification": "contradicted",
+       "note": "",
+       "checked": {
+        "passage": "Clause 7: For each day of delay the Supplier shall pay the Buyer Rs. 12,500 as agreed damages.",
+        "passage_share": 0.4,
+        "amounts": [
+         "12500",
+         "250000"
+        ],
+        "dates": []
+       }
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Party A alleges that the agreement fixes a specific daily rate of Rs 12,500 for delay, which totals Rs 2,50,000 for 20 days. Party A argues this is a liquidated damage clause intended to compensate for the loss of business opportunity and storage costs, rather than a punitive penalty.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-26T04:48:15.163328"
+    }
+   ]
+  },
+  "B": {
+   "position": "Party B opposes the claim for Rs 2,50,000 on three grounds: (1) The delay was excused by a port strike; (2) The notice of strike was timely given; and (3) The claimed sum is not recoverable as it exceeds reasonable compensation.",
+   "requested_resolution": "Dismiss the claim for Rs 2,50,000 in full or reduce it to proven actual loss only.",
+   "known_weaknesses": [
+    "The agreement states 'Time of delivery is of the essence' (Clause 6), which may limit the applicability of the strike exemption clause unless the notice requirement was strictly met.",
+    "Party B has not produced independent evidence verifying that a port strike actually occurred between 2026-04-22 and 2026-05-12; the notice letter is disputed by Party A.",
+    "The calculation of 20 days of delay (from 30 April to 20 May) may be contested if the exact start date of the strike or the duration of the hold-up is not precisely proven beyond the supplier's assertion.",
+    "Party B has not provided evidence of actual loss incurred by Party A, whereas Section 74 allows recovery even without proof of loss if the sum is a genuine pre-estimate of damages."
+   ],
+   "adverse_authorities": [
+    {
+     "key": "kailash-nath-2015",
+     "scr_page": 661,
+     "paragraph": "It would be…",
+     "quote": null,
+     "proposition": null
+    },
+    {
+     "key": "sc-2019-insc-682",
+     "scr_page": 1063,
+     "paragraph": "compensation",
+     "quote": null,
+     "proposition": null
+    }
+   ],
+   "points_offered": 3,
+   "points_stored": 3,
+   "closing": null,
+   "arguments": [
+    {
+     "ref": "B-open-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The Supplier did not deliver by the agreed date.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       2
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "not_shown",
+       "overlap": 0.0,
+       "flags": [
+        "The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+       ],
+       "kinds": [
+        "citation_does_not_address_claim"
+       ],
+       "classification": "insufficient_evidence",
+       "note": "",
+       "checked": {
+        "passage": "",
+        "passage_share": 0.0,
+        "amounts": [],
+        "dates": []
+       }
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "While Party A alleges a breach, this is an allegation that must be weighed against the force majeure defense.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-26T04:48:15.170502"
+    },
+    {
+     "ref": "B-open-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I2",
+     "claim": "The Supplier is exempt from liability due to a port strike.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       1,
+       3
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "partial",
+       "overlap": 0.6,
+       "flags": [
+        "Relies on evidence the other side disputes: #3.",
+        "The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."
+       ],
+       "kinds": [
+        "disputed_evidence",
+        "negation_mismatch"
+       ],
+       "classification": "contradicted",
+       "note": "",
+       "checked": {
+        "passage": "Letter from Supplier dated 10/05/2026: shipment is held at the port owing to the strike that began on 22/04/2026.",
+        "passage_share": 0.6,
+        "amounts": [],
+        "dates": []
+       }
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Party B alleges the delay was caused by a strike and that written notice was given within 7 days as required by the agreement.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-26T04:48:15.176358"
+    },
+    {
+     "ref": "B-open-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I3",
+     "claim": "The claimed sum of Rs 2,50,000 is not recoverable.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       1
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": false,
+         "applicability_note": "Commenced on 1872-09-01; not marked repealed at source. Whether a particular section was amended after that date is answered by the section's as-of query. This section has been amended but the footnote gives no effective date for at least one change, so whether the corpus text applied on that date cannot be decided here."
+        }
+       }
+      ],
+      "judgments": [],
+      "support": {
+       "level": "not_shown",
+       "overlap": 0.0,
+       "flags": [
+        "States an amount that is not in any cited document: Rs 250000.",
+        "The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+       ],
+       "kinds": [
+        "unsupported_figure",
+        "citation_does_not_address_claim"
+       ],
+       "classification": "insufficient_evidence",
+       "note": "",
+       "checked": {
+        "passage": "",
+        "passage_share": 0.0,
+        "amounts": [
+         "250000"
+        ],
+        "dates": []
+       }
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Party B alleges the daily rate is a penalty and that no actual loss has been proven, arguing under Section 74 of the Contract Act that compensation should not exceed reasonable loss.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "ngj-qwen3.5-4b-16k:latest",
+     "at": "2026-12-26T04:48:15.190792"
+    }
+   ]
+  }
+ },
+ "source_coverage": {
+  "material_assertions": 6,
+  "with_validated_support": 5,
+  "share": 0.833,
+  "by_kind": {
+   "opening": {
+    "assertions": 6,
+    "supported": 5
+   }
+  },
+  "unsupported_refs": [
+   "B-open-1"
+  ],
+  "definition": "Supported = an evidence reference that passed the support check, or a verified statute or judgment. Unsupported points are kept, labelled as allegations or inferences, and never treated as established."
+ },
+ "repairs": {
+  "points_without_support": 0,
+  "given_support": 0,
+  "marked_unsupported": 0
+ },
+ "citation_levels": {
+  "statutes": {
+   "citations": 2,
+   "exists": {
+    "yes": 2,
+    "no": 0,
+    "not_determined": 0
+   },
+   "text_matches": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 2
+   },
+   "supports_proposition": {
+    "yes": 2,
+    "no": 0,
+    "not_determined": 0
+   },
+   "legally_applicable": {
+    "yes": 0,
+    "no": 2,
+    "not_determined": 0
+   },
+   "professionally_reviewed": {
+    "yes": 0,
+    "no": 2,
+    "not_determined": 0
+   }
+  },
+  "judgments": {
+   "citations": 2,
+   "exists": {
+    "yes": 2,
+    "no": 0,
+    "not_determined": 0
+   },
+   "text_matches": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 2
+   },
+   "supports_proposition": {
+    "yes": 1,
+    "no": 0,
+    "not_determined": 1
+   },
+   "legally_applicable": {
+    "yes": 2,
+    "no": 0,
+    "not_determined": 0
+   },
+   "professionally_reviewed": {
+    "yes": 0,
+    "no": 2,
+    "not_determined": 0
+   }
+  },
+  "note": "Five separate questions per citation. 'Supports' is a lexical screen and 'applicable' means nothing known rules it out; neither is a legal opinion. Only 'professionally reviewed' involves a person."
+ },
+ "recovered_evidence_mentions": 0,
+ "cross_examination": [],
+ "debate": {
+  "rounds": 0,
+  "ended": null,
+  "unanswered_challenges": [],
+  "repetitions_dropped": 0
+ },
+ "reverse_trial": null,
+ "assessment": {
+  "version": 1,
+  "by": "NeutralJudge",
+  "findings": [
+   {
+    "issue_id": "I1",
+    "elements": [
+     {
+      "element": "The Purchase Order required delivery on 2026-04-30.",
+      "burden_on": "A",
+      "status": "established",
+      "facts": [
+       {
+        "evidence_id": 2,
+        "passage": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+        "actor": "unknown",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "A"
+       }
+      ],
+      "evidence_for": [
+       2
+      ],
+      "evidence_against": []
+     },
+     {
+      "element": "The goods were actually received on 2026-05-20.",
+      "burden_on": "A",
+      "status": "established",
+      "facts": [
+       {
+        "evidence_id": 2,
+        "passage": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+        "actor": "unknown",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "A"
+       }
+      ],
+      "evidence_for": [
+       2
+      ],
+      "evidence_against": []
+     },
+     {
+      "element": "The delay was caused by a port strike excused under the agreement.",
+      "burden_on": "B",
+      "status": "not_shown",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     }
+    ],
+    "state": "legal_review_required",
+    "reasoning": "Party A has established that the delivery date was 2026-04-30 and actual receipt was 2026-05-20 based on admitted evidence #2. Party B has not shown that the delay was excused by a port strike, as their notice #3 is disputed and no other document confirms the strike's impact or validity.",
+    "evidence_ids": [
+     2,
+     3
+    ],
+    "argument_ids": [],
+    "statutes": [],
+    "judgments": [],
+    "burden": "not_discharged",
+    "unresolved": [
+     "Which party the record favours on this issue was assessed inconsistently."
+    ],
+    "guards": [
+     "conflicting assessments: label 'both_partially_supported', element table 'a_better_supported', second assessment 'insufficient_evidence'; referred for review",
+     "support check: Relies on evidence the other side disputes: #3."
+    ],
+    "facts": [
+     {
+      "fact_id": "I1-E1-F1",
+      "evidence_id": 2,
+      "passage": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+      "relevant_party": "unknown",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": "2026-05-20",
+      "amount": [],
+      "issue_id": "I1",
+      "element": "The Purchase Order required delivery on 2026-04-30.",
+      "burden_on": "A",
+      "favours": "A",
+      "verifier_favours": "A",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "verified"
+     },
+     {
+      "fact_id": "I1-E2-F1",
+      "evidence_id": 2,
+      "passage": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+      "relevant_party": "unknown",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": "2026-05-20",
+      "amount": [],
+      "issue_id": "I1",
+      "element": "The goods were actually received on 2026-05-20.",
+      "burden_on": "A",
+      "favours": "A",
+      "verifier_favours": "A",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "verified"
+     }
+    ],
+    "model_state": "both_partially_supported",
+    "basis_of_finding": "Party A established every element it had to show; Party B established none of its own.",
+    "support": {
+     "level": "partial",
+     "overlap": 0.26,
+     "flags": [
+      "Relies on evidence the other side disputes: #3."
+     ],
+     "kinds": [
+      "disputed_evidence"
+     ],
+     "classification": "requires_human_review",
+     "note": "",
+     "checked": {
+      "passage": "Notice of delay.",
+      "passage_share": 0.11,
+      "amounts": [],
+      "dates": [
+       "2026-04-30",
+       "2026-05-20"
+      ]
+     }
+    }
+   },
+   {
+    "issue_id": "I2",
+    "elements": [
+     {
+      "element": "The Supplier must show that a port strike occurred between 2026-04-22 and 2026-05-12.",
+      "burden_on": "B",
+      "status": "not_shown",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "The Supplier must show that the agreement contains a clause exempting it from liability for delays caused by strikes or acts of government beyond its reasonable control.",
+      "burden_on": "B",
+      "status": "established",
+      "facts": [
+       {
+        "evidence_id": 1,
+        "passage": "Clause 11: Neither party is liable for delay caused by strikes, lockouts or acts of government beyond its reasonable control, provided it gives written notice within 7 days.",
+        "actor": "unknown",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "B"
+       }
+      ],
+      "evidence_for": [
+       1
+      ],
+      "evidence_against": []
+     },
+     {
+      "element": "The Supplier must show that it provided written notice of the strike within 7 days of becoming aware of it.",
+      "burden_on": "B",
+      "status": "contested",
+      "facts": [
+       {
+        "evidence_id": 3,
+        "passage": "Letter from Supplier dated 10/05/2026: shipment is held at the port owing to the strike that began on 22/04/2026.",
+        "actor": "unknown",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "B"
+       }
+      ],
+      "evidence_for": [],
+      "evidence_against": []
+     }
+    ],
+    "state": "insufficient_evidence",
+    "reasoning": "Party B established both elements required for exemption: the existence of a strike clause in the agreement (evidence 1) and the provision of written notice within the statutory period (evidence 3). However, Party B failed to establish the factual element that a port strike actually occurred during the relevant window, as no document confirms the event itself.",
+    "evidence_ids": [
+     1,
+     3
+    ],
+    "argument_ids": [],
+    "statutes": [],
+    "judgments": [],
+    "burden": "not_discharged",
+    "unresolved": [],
+    "guards": [
+     "element not treated as established (it rests on a disputed document): The Supplier must show that it provided written notice of the strike within 7 da",
+     "finding withdrawn to match the element table: the label given was 'both_partially_supported', the table shows 'insufficient_evidence' (The burden is not discharged: not established: The Supplier must show that a port strike occurred between 2026-04-22 and 2026-05-12.; The Supplier must show that it provided written notice of the strike within 7 days of becoming aware of it.)",
+     "support check: Relies on evidence the other side disputes: #3."
+    ],
+    "facts": [
+     {
+      "fact_id": "I2-E2-F1",
+      "evidence_id": 1,
+      "passage": "Clause 11: Neither party is liable for delay caused by strikes, lockouts or acts of government beyond its reasonable control, provided it gives written notice within 7 days.",
+      "relevant_party": "unknown",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [],
+      "issue_id": "I2",
+      "element": "The Supplier must show that the agreement contains a clause exempting it from liability for delays caused by strikes or acts of government beyond its reasonable control.",
+      "burden_on": "B",
+      "favours": "B",
+      "verifier_favours": "B",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "verified"
+     },
+     {
+      "fact_id": "I2-E3-F1",
+      "evidence_id": 3,
+      "passage": "Letter from Supplier dated 10/05/2026: shipment is held at the port owing to the strike that began on 22/04/2026.",
+      "relevant_party": "unknown",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": "2026-05-10",
+      "amount": [],
+      "issue_id": "I2",
+      "element": "The Supplier must show that it provided written notice of the strike within 7 days of becoming aware of it.",
+      "burden_on": "B",
+      "favours": "B",
+      "verifier_favours": "B",
+      "relation": "supporting",
+      "status": "disputed",
+      "verification": "disputed: the other party disputes this document"
+     }
+    ],
+    "model_state": "both_partially_supported",
+    "basis_of_finding": "The burden is not discharged: not established: The Supplier must show that a port strike occurred between 2026-04-22 and 2026-05-12.; The Supplier must show that it provided written notice of the strike within 7 days of becoming aware of it.",
+    "support": {
+     "level": "partial",
+     "overlap": 0.21,
+     "flags": [
+      "Relies on evidence the other side disputes: #3."
+     ],
+     "kinds": [
+      "disputed_evidence"
+     ],
+     "classification": "requires_human_review",
+     "note": "",
+     "checked": {
+      "passage": "Clause 11: Neither party is liable for delay caused by strikes, lockouts or acts of government beyond its reasonable control, provided it gives written notice within 7 days.",
+      "passage_share": 0.14,
+      "amounts": [],
+      "dates": []
+     }
+    }
+   },
+   {
+    "issue_id": "I3",
+    "elements": [
+     {
+      "element": "The agreement fixes a specific daily rate for delay (Rs 12,500 per day).",
+      "burden_on": "A",
+      "status": "established",
+      "facts": [
+       {
+        "evidence_id": 1,
+        "passage": "Clause 7: For each day of delay the Supplier shall pay the Buyer Rs. 12,500 as agreed damages.",
+        "actor": "unknown",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "A"
+       }
+      ],
+      "evidence_for": [
+       1
+      ],
+      "evidence_against": []
+     },
+     {
+      "element": "The claimed sum is not a penalty but reasonable compensation.",
+      "burden_on": "B",
+      "status": "not_shown",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     }
+    ],
+    "state": "legal_review_required",
+    "reasoning": "Party A has established that the agreement fixes a specific daily rate of Rs 12,500 for delay under Clause 7 of the supply agreement (evidence id=1), which is admitted by the other side. Party B has not shown any fact to establish that this sum is unreasonable or constitutes a penalty. While Party B alleges the sum is a penalty and cites a strike as an excuse, no document establishes that the strike was valid or that the daily rate exceeds reasonable compensation.",
+    "evidence_ids": [
+     1
+    ],
+    "argument_ids": [],
+    "statutes": [],
+    "judgments": [],
+    "burden": "not_discharged",
+    "unresolved": [
+     "Which party the record favours on this issue was assessed inconsistently."
+    ],
+    "guards": [
+     "conflicting assessments: label 'both_partially_supported', element table 'a_better_supported', second assessment 'legal_review_required'; referred for review"
+    ],
+    "facts": [
+     {
+      "fact_id": "I3-E1-F1",
+      "evidence_id": 1,
+      "passage": "Clause 7: For each day of delay the Supplier shall pay the Buyer Rs. 12,500 as agreed damages.",
+      "relevant_party": "unknown",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [
+       "12500"
+      ],
+      "issue_id": "I3",
+      "element": "The agreement fixes a specific daily rate for delay (Rs 12,500 per day).",
+      "burden_on": "A",
+      "favours": "A",
+      "verifier_favours": "A",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "verified"
+     }
+    ],
+    "model_state": "both_partially_supported",
+    "basis_of_finding": "Party A established every element it had to show; Party B established none of its own.",
+    "support": {
+     "level": "partial",
+     "overlap": 0.14,
+     "flags": [],
+     "kinds": [],
+     "classification": "requires_human_review",
+     "note": "",
+     "checked": {
+      "passage": "Clause 11: Neither party is liable for delay caused by strikes, lockouts or acts of government beyond its reasonable control, provided it gives written notice within 7 days.",
+      "passage_share": 0.11,
+      "amounts": [
+       "12500"
+      ],
+      "dates": []
+     }
+    }
+   }
+  ],
+  "recommendation": "On I1, no view is taken (legal review required): Which party the record favours on this issue was assessed inconsistently. On I2, no view is taken (insufficient evidence): the record does not decide it On I3, no view is taken (legal review required): Which party the record favours on this issue was assessed inconsistently. Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+  "settlement_may_help": false
+ },
+ "assessment_history": [
+  {
+   "version": 1,
+   "by": "NeutralJudge",
+   "findings": [
+    {
+     "issue_id": "I1",
+     "elements": [
+      {
+       "element": "The Purchase Order required delivery on 2026-04-30.",
+       "burden_on": "A",
+       "status": "established",
+       "facts": [
+        {
+         "evidence_id": 2,
+         "passage": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+         "actor": "unknown",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "A"
+        }
+       ],
+       "evidence_for": [
+        2
+       ],
+       "evidence_against": []
+      },
+      {
+       "element": "The goods were actually received on 2026-05-20.",
+       "burden_on": "A",
+       "status": "established",
+       "facts": [
+        {
+         "evidence_id": 2,
+         "passage": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+         "actor": "unknown",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "A"
+        }
+       ],
+       "evidence_for": [
+        2
+       ],
+       "evidence_against": []
+      },
+      {
+       "element": "The delay was caused by a port strike excused under the agreement.",
+       "burden_on": "B",
+       "status": "not_shown",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      }
+     ],
+     "state": "legal_review_required",
+     "reasoning": "Party A has established that the delivery date was 2026-04-30 and actual receipt was 2026-05-20 based on admitted evidence #2. Party B has not shown that the delay was excused by a port strike, as their notice #3 is disputed and no other document confirms the strike's impact or validity.",
+     "evidence_ids": [
+      2,
+      3
+     ],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "not_discharged",
+     "unresolved": [
+      "Which party the record favours on this issue was assessed inconsistently."
+     ],
+     "guards": [
+      "conflicting assessments: label 'both_partially_supported', element table 'a_better_supported', second assessment 'insufficient_evidence'; referred for review",
+      "support check: Relies on evidence the other side disputes: #3."
+     ],
+     "facts": [
+      {
+       "fact_id": "I1-E1-F1",
+       "evidence_id": 2,
+       "passage": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+       "relevant_party": "unknown",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": "2026-05-20",
+       "amount": [],
+       "issue_id": "I1",
+       "element": "The Purchase Order required delivery on 2026-04-30.",
+       "burden_on": "A",
+       "favours": "A",
+       "verifier_favours": "A",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "verified"
+      },
+      {
+       "fact_id": "I1-E2-F1",
+       "evidence_id": 2,
+       "passage": "GOODS RECEIVED NOTE dated 20/05/2026 against purchase order dated 15/03/2026 requiring delivery by 30/04/2026.",
+       "relevant_party": "unknown",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": "2026-05-20",
+       "amount": [],
+       "issue_id": "I1",
+       "element": "The goods were actually received on 2026-05-20.",
+       "burden_on": "A",
+       "favours": "A",
+       "verifier_favours": "A",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "verified"
+      }
+     ],
+     "model_state": "both_partially_supported",
+     "basis_of_finding": "Party A established every element it had to show; Party B established none of its own.",
+     "support": {
+      "level": "partial",
+      "overlap": 0.26,
+      "flags": [
+       "Relies on evidence the other side disputes: #3."
+      ],
+      "kinds": [
+       "disputed_evidence"
+      ],
+      "classification": "requires_human_review",
+      "note": "",
+      "checked": {
+       "passage": "Notice of delay.",
+       "passage_share": 0.11,
+       "amounts": [],
+       "dates": [
+        "2026-04-30",
+        "2026-05-20"
+       ]
+      }
+     }
+    },
+    {
+     "issue_id": "I2",
+     "elements": [
+      {
+       "element": "The Supplier must show that a port strike occurred between 2026-04-22 and 2026-05-12.",
+       "burden_on": "B",
+       "status": "not_shown",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "The Supplier must show that the agreement contains a clause exempting it from liability for delays caused by strikes or acts of government beyond its reasonable control.",
+       "burden_on": "B",
+       "status": "established",
+       "facts": [
+        {
+         "evidence_id": 1,
+         "passage": "Clause 11: Neither party is liable for delay caused by strikes, lockouts or acts of government beyond its reasonable control, provided it gives written notice within 7 days.",
+         "actor": "unknown",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "B"
+        }
+       ],
+       "evidence_for": [
+        1
+       ],
+       "evidence_against": []
+      },
+      {
+       "element": "The Supplier must show that it provided written notice of the strike within 7 days of becoming aware of it.",
+       "burden_on": "B",
+       "status": "contested",
+       "facts": [
+        {
+         "evidence_id": 3,
+         "passage": "Letter from Supplier dated 10/05/2026: shipment is held at the port owing to the strike that began on 22/04/2026.",
+         "actor": "unknown",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "B"
+        }
+       ],
+       "evidence_for": [],
+       "evidence_against": []
+      }
+     ],
+     "state": "insufficient_evidence",
+     "reasoning": "Party B established both elements required for exemption: the existence of a strike clause in the agreement (evidence 1) and the provision of written notice within the statutory period (evidence 3). However, Party B failed to establish the factual element that a port strike actually occurred during the relevant window, as no document confirms the event itself.",
+     "evidence_ids": [
+      1,
+      3
+     ],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "not_discharged",
+     "unresolved": [],
+     "guards": [
+      "element not treated as established (it rests on a disputed document): The Supplier must show that it provided written notice of the strike within 7 da",
+      "finding withdrawn to match the element table: the label given was 'both_partially_supported', the table shows 'insufficient_evidence' (The burden is not discharged: not established: The Supplier must show that a port strike occurred between 2026-04-22 and 2026-05-12.; The Supplier must show that it provided written notice of the strike within 7 days of becoming aware of it.)",
+      "support check: Relies on evidence the other side disputes: #3."
+     ],
+     "facts": [
+      {
+       "fact_id": "I2-E2-F1",
+       "evidence_id": 1,
+       "passage": "Clause 11: Neither party is liable for delay caused by strikes, lockouts or acts of government beyond its reasonable control, provided it gives written notice within 7 days.",
+       "relevant_party": "unknown",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [],
+       "issue_id": "I2",
+       "element": "The Supplier must show that the agreement contains a clause exempting it from liability for delays caused by strikes or acts of government beyond its reasonable control.",
+       "burden_on": "B",
+       "favours": "B",
+       "verifier_favours": "B",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "verified"
+      },
+      {
+       "fact_id": "I2-E3-F1",
+       "evidence_id": 3,
+       "passage": "Letter from Supplier dated 10/05/2026: shipment is held at the port owing to the strike that began on 22/04/2026.",
+       "relevant_party": "unknown",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": "2026-05-10",
+       "amount": [],
+       "issue_id": "I2",
+       "element": "The Supplier must show that it provided written notice of the strike within 7 days of becoming aware of it.",
+       "burden_on": "B",
+       "favours": "B",
+       "verifier_favours": "B",
+       "relation": "supporting",
+       "status": "disputed",
+       "verification": "disputed: the other party disputes this document"
+      }
+     ],
+     "model_state": "both_partially_supported",
+     "basis_of_finding": "The burden is not discharged: not established: The Supplier must show that a port strike occurred between 2026-04-22 and 2026-05-12.; The Supplier must show that it provided written notice of the strike within 7 days of becoming aware of it.",
+     "support": {
+      "level": "partial",
+      "overlap": 0.21,
+      "flags": [
+       "Relies on evidence the other side disputes: #3."
+      ],
+      "kinds": [
+       "disputed_evidence"
+      ],
+      "classification": "requires_human_review",
+      "note": "",
+      "checked": {
+       "passage": "Clause 11: Neither party is liable for delay caused by strikes, lockouts or acts of government beyond its reasonable control, provided it gives written notice within 7 days.",
+       "passage_share": 0.14,
+       "amounts": [],
+       "dates": []
+      }
+     }
+    },
+    {
+     "issue_id": "I3",
+     "elements": [
+      {
+       "element": "The agreement fixes a specific daily rate for delay (Rs 12,500 per day).",
+       "burden_on": "A",
+       "status": "established",
+       "facts": [
+        {
+         "evidence_id": 1,
+         "passage": "Clause 7: For each day of delay the Supplier shall pay the Buyer Rs. 12,500 as agreed damages.",
+         "actor": "unknown",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "A"
+        }
+       ],
+       "evidence_for": [
+        1
+       ],
+       "evidence_against": []
+      },
+      {
+       "element": "The claimed sum is not a penalty but reasonable compensation.",
+       "burden_on": "B",
+       "status": "not_shown",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      }
+     ],
+     "state": "legal_review_required",
+     "reasoning": "Party A has established that the agreement fixes a specific daily rate of Rs 12,500 for delay under Clause 7 of the supply agreement (evidence id=1), which is admitted by the other side. Party B has not shown any fact to establish that this sum is unreasonable or constitutes a penalty. While Party B alleges the sum is a penalty and cites a strike as an excuse, no document establishes that the strike was valid or that the daily rate exceeds reasonable compensation.",
+     "evidence_ids": [
+      1
+     ],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "not_discharged",
+     "unresolved": [
+      "Which party the record favours on this issue was assessed inconsistently."
+     ],
+     "guards": [
+      "conflicting assessments: label 'both_partially_supported', element table 'a_better_supported', second assessment 'legal_review_required'; referred for review"
+     ],
+     "facts": [
+      {
+       "fact_id": "I3-E1-F1",
+       "evidence_id": 1,
+       "passage": "Clause 7: For each day of delay the Supplier shall pay the Buyer Rs. 12,500 as agreed damages.",
+       "relevant_party": "unknown",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [
+        "12500"
+       ],
+       "issue_id": "I3",
+       "element": "The agreement fixes a specific daily rate for delay (Rs 12,500 per day).",
+       "burden_on": "A",
+       "favours": "A",
+       "verifier_favours": "A",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "verified"
+      }
+     ],
+     "model_state": "both_partially_supported",
+     "basis_of_finding": "Party A established every element it had to show; Party B established none of its own.",
+     "support": {
+      "level": "partial",
+      "overlap": 0.14,
+      "flags": [],
+      "kinds": [],
+      "classification": "requires_human_review",
+      "note": "",
+      "checked": {
+       "passage": "Clause 11: Neither party is liable for delay caused by strikes, lockouts or acts of government beyond its reasonable control, provided it gives written notice within 7 days.",
+       "passage_share": 0.11,
+       "amounts": [
+        "12500"
+       ],
+       "dates": []
+      }
+     }
+    }
+   ],
+   "recommendation": "On I1, no view is taken (legal review required): Which party the record favours on this issue was assessed inconsistently. On I2, no view is taken (insufficient evidence): the record does not decide it On I3, no view is taken (legal review required): Which party the record favours on this issue was assessed inconsistently. Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+   "settlement_may_help": false
+  }
+ ],
+ "stress_test": null,
+ "review": null,
+ "bias_audit": null,
+ "calculations": [],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "The Supplier is not entitled to an exemption from liability for delay based on a port strike.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The claimed sum of Rs 2,50,000 is recoverable as agreed damages and not a penalty.",
+   "problems": [
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is.",
+    "maula-bux-1969: SCR page 929 does not appear to address the point; page reference dropped"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The Supplier did not deliver by the agreed date.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The Supplier is exempt from liability due to a port strike.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The claimed sum of Rs 2,50,000 is not recoverable.",
+   "problems": [
+    "support check: States an amount that is not in any cited document: Rs 250000.",
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  }
+ ],
+ "remaining_uncertainty": [
+  "Limitation has not been computed for this claim; have it checked before relying on the assessment.",
+  "Which party the record favours on this issue was assessed inconsistently."
+ ],
+ "settlement": "Settlement is voluntary. Proposals are recorded only when both parties approve them.",
+ "reconsideration": "Either party may ask for internal reconsideration on stated grounds (wrong facts, missed evidence, wrong law, unfairness, arithmetic, new evidence). It is not a judicial appeal.",
+ "provenance": {
+  "provider": "openai_compatible:localhost:11434",
+  "model": "ngj-qwen3.5-4b-16k:latest",
+  "mock": false,
+  "tokens_used": 32619,
+  "usage_by_agent": {
+   "LegalResearcher": {
+    "calls": 1,
+    "tokens": 1489,
+    "seconds": 119.4,
+    "repairs": 0
+   },
+   "AdvocateA": {
+    "calls": 1,
+    "tokens": 4193,
+    "seconds": 315.8,
+    "repairs": 0
+   },
+   "AdvocateB": {
+    "calls": 1,
+    "tokens": 4063,
+    "seconds": 628.0,
+    "repairs": 0
+   },
+   "NeutralJudge": {
+    "calls": 5,
+    "tokens": 20142,
+    "seconds": 1631.0,
+    "repairs": 0
+   },
+   "FactAttributionVerifier": {
+    "calls": 3,
+    "tokens": 2732,
+    "seconds": 139.5,
+    "repairs": 0
+   }
+  },
+  "legal_corpus": {
+   "statutes_lock_sha256": "b5078ea2d396d8f6282300b8c4f266a4634f86ed41264f330d83a59452cfbb9f",
+   "judgments_lock_sha256": "e0a0ca35f4b08ec5b11d6a95f1ee3b6693596b8211749f4b9b14f45c8e66d92c",
+   "jurisdiction_rules_version": "2026-12-25.1"
+  }
+ },
+ "integrity": {
+  "sha256": "eb9bc3765b39b35cd259258e9eb71b4dcc251f0d898b4d63155bd02164b465a8",
+  "covers": "every field of this report except 'integrity'"
+ }
+}

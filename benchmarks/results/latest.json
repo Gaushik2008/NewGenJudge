@@ -1,5 +1,5 @@
 {
- "commit": "328c395f4363b6b820c1a473f68fab475c8ce980",
+ "commit": "bf7407b1c1fedbebbe609613e48f57bd277d1ec7",
  "uncommitted_changes": true,
  "seed": 20261225,
  "corpus": {
@@ -111,7 +111,7 @@
    "transitional_evidence_law": 4
   },
   "includes_observed_real_model_failure": true,
-  "result": "263 passed in 1.01s",
+  "result": "263 passed in 1.74s",
   "exit_code": 0
  },
  "evidence_support": {
@@ -119,10 +119,10 @@
    "dataset": "cases-test.jsonl",
    "items": 69,
    "false_acceptance": "0 of 49 unsupported claims passed as directly supported",
-   "false_rejection": "0 of 20 supported claims not passed",
+   "false_rejection": "6 of 20 supported claims not passed",
    "class_failures": [],
-   "exact_match": 64,
-   "exact_match_share": 0.928,
+   "exact_match": 63,
+   "exact_match_share": 0.913,
    "problem_detected_share": 1.0,
    "clean_claims": 20,
    "clean_claims_wrongly_flagged": 0,
@@ -185,9 +185,9 @@
     },
     "overstated_payment": {
      "tp": 4,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.8,
      "recall": 1.0
     },
     "selective_quotation": {
@@ -236,6 +236,17 @@
      ]
     },
     {
+     "id": "X036",
+     "claim": "The cartons were received on 20 June 2026.",
+     "expected": [
+      "date_mismatch"
+     ],
+     "got": [
+      "date_mismatch",
+      "overstated_payment"
+     ]
+    },
+    {
      "id": "X054",
      "claim": "The tenant vacated the flat on 31 August 2026.",
      "expected": [
@@ -274,13 +285,13 @@
    "dataset": "cases.jsonl",
    "items": 32,
    "false_acceptance": "0 of 22 unsupported claims passed as directly supported",
-   "false_rejection": "1 of 10 supported claims not passed",
+   "false_rejection": "8 of 10 supported claims not passed",
    "class_failures": [],
-   "exact_match": 29,
-   "exact_match_share": 0.906,
+   "exact_match": 28,
+   "exact_match_share": 0.875,
    "problem_detected_share": 1.0,
    "clean_claims": 10,
-   "clean_claims_wrongly_flagged": 1,
+   "clean_claims_wrongly_flagged": 2,
    "per_kind": {
     "citation_does_not_address_claim": {
      "tp": 6,
@@ -335,6 +346,14 @@
      ]
     },
     {
+     "id": "S09",
+     "claim": "Unpaid rent may be deducted from the refundable security deposit under the rental agreement.",
+     "expected": [],
+     "got": [
+      "condition_omitted"
+     ]
+    },
+    {
      "id": "S24",
      "claim": "The security deposit under the rental agreement was Rs. 90,000.",
      "expected": [
@@ -363,9 +382,23 @@
   "fresh": {
    "dataset": "cases-v2.jsonl",
    "items": 52,
-   "false_acceptance": "5 of 35 unsupported claims passed as directly supported",
-   "false_rejection": "3 of 17 supported claims not passed",
+   "false_acceptance": "0 of 35 unsupported claims passed as directly supported",
+   "false_rejection": "6 of 17 supported claims not passed",
    "class_failures": [
+    {
+     "id": "N03",
+     "type": "supported",
+     "claim": "The storekeeper remarked that 20 bales were short and 6 bales were wet.",
+     "expected": "directly_supported",
+     "got": "requires_human_review"
+    },
+    {
+     "id": "N06",
+     "type": "supported_negative",
+     "claim": "The landlord has not replied to the legal notice.",
+     "expected": "directly_supported",
+     "got": "requires_human_review"
+    },
     {
      "id": "N10",
      "type": "supported_negative",
@@ -377,6 +410,13 @@
      "id": "N11",
      "type": "supported",
      "claim": "Two payments were received: Rs. 10,00,000 and Rs. 8,00,000.",
+     "expected": "directly_supported",
+     "got": "requires_human_review"
+    },
+    {
+     "id": "N13",
+     "type": "supported",
+     "claim": "Further revisions beyond two rounds are charged at Rs. 2,500 per round.",
      "expected": "directly_supported",
      "got": "requires_human_review"
     },
@@ -393,27 +433,6 @@
      "claim": "The supplier has agreed to issue a credit note for the wet bales.",
      "expected": "ambiguous",
      "got": "contradicted"
-    },
-    {
-     "id": "N23",
-     "type": "conditional_obligation",
-     "claim": "Either party may terminate the service agreement at any time.",
-     "expected": "partially_supported",
-     "got": "directly_supported"
-    },
-    {
-     "id": "N27",
-     "type": "conditional_obligation",
-     "claim": "The Designer delivered the final files within 45 days of receiving the advance.",
-     "expected": "insufficient_evidence",
-     "got": "directly_supported"
-    },
-    {
-     "id": "N30",
-     "type": "numerical",
-     "claim": "The balance outstanding on 30 June 2026 was Rs. 4,40,000.",
-     "expected": "contradicted",
-     "got": "directly_supported"
     },
     {
      "id": "N31",
@@ -434,14 +453,14 @@
      "type": "partial_payment",
      "claim": "All 200 bales were delivered.",
      "expected": "partially_supported",
-     "got": "directly_supported"
+     "got": "contradicted"
     },
     {
-     "id": "N36",
-     "type": "entity",
-     "claim": "The landlord wrote that the keys were handed over to the watchman.",
-     "expected": "contradicted",
-     "got": "directly_supported"
+     "id": "N51",
+     "type": "misquotation",
+     "claim": "The email says \"we accept the design unconditionally\".",
+     "expected": "insufficient_evidence",
+     "got": "contradicted"
     },
     {
      "id": "N52",
@@ -454,6 +473,1307 @@
    "class_correct": 40,
    "class_accuracy": 0.769
   },
+  "later": [
+   {
+    "dataset": "cases-v3.jsonl",
+    "items": 50,
+    "false_acceptance": "0 of 35 unsupported claims passed as directly supported",
+    "false_rejection": "5 of 15 supported claims not passed",
+    "class_failures": [
+     {
+      "id": "M05",
+      "type": "party_attribution",
+      "claim": "The Vendor wrote that he is cancelling the agreement.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "M07",
+      "type": "party_attribution",
+      "claim": "The Purchaser wrote that she asked twice for the original title deeds.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "M21",
+      "type": "quantity_derived",
+      "claim": "The four quarterly instalments come to Rs. 1,20,000 in all.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "M22",
+      "type": "quantity_derived",
+      "claim": "After the advance, the balance of the price is Rs. 75,00,000.",
+      "expected": "directly_supported",
+      "got": "partially_supported"
+     },
+     {
+      "id": "M34",
+      "type": "partial",
+      "claim": "All 24 units were serviced on 15 June 2026.",
+      "expected": "partially_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "M35",
+      "type": "partial_stated_correctly",
+      "claim": "The Customer paid Rs. 12,000 towards the second instalment.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "M39",
+      "type": "contradicted_by_passage",
+      "claim": "The quarterly service of June 2026 covered every unit.",
+      "expected": "contradicted",
+      "got": "partially_supported"
+     }
+    ],
+    "class_correct": 43,
+    "class_accuracy": 0.86
+   },
+   {
+    "dataset": "cases-v4.jsonl",
+    "items": 48,
+    "false_acceptance": "0 of 30 unsupported claims passed as directly supported",
+    "false_rejection": "8 of 18 supported claims not passed",
+    "class_failures": [
+     {
+      "id": "Q05",
+      "type": "conditional_kept",
+      "claim": "A deduction of Rs. 8,000 a week applies unless the delay is caused by changes requested by the Owner.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q08",
+      "type": "supported",
+      "claim": "The last 30% of the price is payable on handover.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q09",
+      "type": "obligation_not_performance",
+      "claim": "The Owner paid 30% of the price on signing.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q13",
+      "type": "partial",
+      "claim": "The Builder has received the whole contract price.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q15",
+      "type": "negation_kept",
+      "claim": "No receipt other than the two has been issued.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q16",
+      "type": "supported",
+      "claim": "The architect certified that the kitchen is complete.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q17",
+      "type": "partial",
+      "claim": "Tiling is complete in both bathrooms.",
+      "expected": "contradicted",
+      "got": "partially_supported"
+     },
+     {
+      "id": "Q23",
+      "type": "ambiguity",
+      "claim": "The shifting of the electrical points added exactly ten days to the work.",
+      "expected": "ambiguous",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q31",
+      "type": "supported",
+      "claim": "The Owner asked for three electrical points in the kitchen to be shifted.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q32",
+      "type": "supported",
+      "claim": "The Owner agreed to pay Rs. 15,000 for the extra work.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q34",
+      "type": "party_attribution",
+      "claim": "The Builder asked for the electrical points to be shifted.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q39",
+      "type": "quantity_derived",
+      "claim": "The two partners' capital comes to Rs. 20,00,000 in all.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q40",
+      "type": "supported",
+      "claim": "Mr Imran drew Rs. 90,000 in November 2025.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q41",
+      "type": "party_attribution",
+      "claim": "Ms Kavya drew Rs. 90,000 in November 2025.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q42",
+      "type": "partial",
+      "claim": "Mr Imran drew Rs. 50,000 in every month of 2025.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q44",
+      "type": "negation",
+      "claim": "Mr Imran asked Ms Kavya before drawing the excess.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q45",
+      "type": "obligation_not_performance",
+      "claim": "Mr Imran has brought the excess back.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q46",
+      "type": "causal_inference",
+      "claim": "Since his daughter was in hospital, Ms Kavya clearly consented to the excess drawings.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "Q47",
+      "type": "irrelevant",
+      "claim": "Mr Imran's daughter was in hospital in November 2025.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     }
+    ],
+    "class_correct": 29,
+    "class_accuracy": 0.604
+   },
+   {
+    "dataset": "cases-v5.jsonl",
+    "items": 42,
+    "false_acceptance": "0 of 27 unsupported claims passed as directly supported",
+    "false_rejection": "8 of 15 supported claims not passed",
+    "class_failures": [
+     {
+      "id": "R04",
+      "type": "",
+      "claim": "The Garage may carry out other work without the Customer's approval.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R05",
+      "type": "",
+      "claim": "The car was ready on 8 September 2026.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R07",
+      "type": "",
+      "claim": "The Customer authorised a new battery.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R09",
+      "type": "",
+      "claim": "The total of the bill is Rs. 26,700.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R10",
+      "type": "",
+      "claim": "The Customer has paid the bill.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R13",
+      "type": "",
+      "claim": "A new battery was charged at Rs. 7,200.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R17",
+      "type": "",
+      "claim": "The Customer wrote that she did not ask for a new battery.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R21",
+      "type": "",
+      "claim": "The Garage reached the Customer by telephone on the 7th.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R25",
+      "type": "",
+      "claim": "The course fee is Rs. 48,000 for 12 months.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R26",
+      "type": "",
+      "claim": "A student who withdraws is entitled to a refund of the fee less Rs. 5,000.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R29",
+      "type": "",
+      "claim": "A refund is available at any time.",
+      "expected": "contradicted",
+      "got": "partially_supported"
+     },
+     {
+      "id": "R30",
+      "type": "",
+      "claim": "The fee is refundable in full within 30 days.",
+      "expected": "contradicted",
+      "got": "partially_supported"
+     },
+     {
+      "id": "R32",
+      "type": "",
+      "claim": "The Parent wrote that the Academy changed the timing without telling them.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R33",
+      "type": "",
+      "claim": "The Academy wrote that the timing was announced in class on 1 July.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R36",
+      "type": "",
+      "claim": "The Academy offered a transfer to the evening batch.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R38",
+      "type": "",
+      "claim": "The son attended classes until 10 July.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "R39",
+      "type": "",
+      "claim": "The son attended classes until 20 July.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     }
+    ],
+    "class_correct": 25,
+    "class_accuracy": 0.595
+   },
+   {
+    "dataset": "cases-v6.jsonl",
+    "items": 38,
+    "false_acceptance": "0 of 24 unsupported claims passed as directly supported",
+    "false_rejection": "3 of 14 supported claims not passed",
+    "class_failures": [
+     {
+      "id": "T01",
+      "type": "",
+      "claim": "The declared value of the consignment was Rs. 3,20,000.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "T05",
+      "type": "",
+      "claim": "The Sender paid an insurance charge of Rs. 1,600.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "T06",
+      "type": "",
+      "claim": "The consignment was delivered within 3 working days.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "T07",
+      "type": "",
+      "claim": "The Carrier is liable for the full declared value in every case.",
+      "expected": "contradicted",
+      "got": "partially_supported"
+     },
+     {
+      "id": "T09",
+      "type": "",
+      "claim": "31 sarees were received at Hyderabad.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "T12",
+      "type": "",
+      "claim": "The outer carton was intact on delivery.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "T15",
+      "type": "",
+      "claim": "All the sarees were delivered.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "T19",
+      "type": "",
+      "claim": "The Carrier agreed to pay Rs. 50,000.",
+      "expected": "ambiguous",
+      "got": "requires_human_review"
+     }
+    ],
+    "class_correct": 30,
+    "class_accuracy": 0.789
+   },
+   {
+    "dataset": "cases-v7.jsonl",
+    "items": 100,
+    "false_acceptance": "1 of 65 unsupported claims passed as directly supported",
+    "false_rejection": "27 of 35 supported claims not passed",
+    "class_failures": [
+     {
+      "id": "V003",
+      "type": "supported_condition_kept",
+      "claim": "The ornaments will be released only on repayment in full of the principal together with all interest.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V004",
+      "type": "supported_paraphrase",
+      "claim": "Sunrise Diagnostics may run LabTrack on a maximum of 15 computers at its Mysuru premises and cannot transfer the licence.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V005",
+      "type": "supported_condition_kept",
+      "claim": "The deposit comes back to the Lessee, without interest, within 30 days of handing over vacant possession, but only if the Lessee has cleared all dues.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V006",
+      "type": "selective_quotation",
+      "claim": "The lease states: \"Either party may terminate the lease by three months' written notice\".",
+      "expected": "partially_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V007",
+      "type": "date",
+      "claim": "Mr. Deshpande first asked for a refund of the unused months on 14 April 2026.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V009",
+      "type": "supported_negative",
+      "claim": "The Lessee is forbidden from keeping hazardous goods in the godown.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V010",
+      "type": "supported_paraphrase",
+      "claim": "Mr. Deshpande's one-year membership at FitForge Gym began on 5 January 2026 and cost him Rs. 24,000.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V011",
+      "type": "multi_party",
+      "claim": "The two sides disagree in the chat about the trainer: Mr. Deshpande says none was provided after February, while the manager says one was available throughout.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V013",
+      "type": "causal_inference",
+      "claim": "The tractor broke down on 14 June 2026 because the Owner had not serviced it.",
+      "expected": "insufficient_evidence",
+      "got": "contradicted"
+     },
+     {
+      "id": "V016",
+      "type": "supported_negative",
+      "claim": "The ledger shows that nothing has come in since 20 June 2026.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V017",
+      "type": "party_attribution",
+      "claim": "The advance of Rs. 50,000 was deposited by the patient, Mrs. Kamala Iyer, herself.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V018",
+      "type": "supported",
+      "claim": "On 9 June 2026 the Owner received Rs. 20,000 in cash from the Hirer.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V020",
+      "type": "conditional_obligation",
+      "claim": "The Lessor must refund the security deposit of Rs. 2,70,000 within 30 days of vacant possession being handed over.",
+      "expected": "partially_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V022",
+      "type": "supported_condition_kept",
+      "claim": "The membership fee can be refunded only where the Member produces a medical certificate showing unfitness to exercise, and then only for the unused months less an administrative charge of Rs. 2,000.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V023",
+      "type": "supported_paraphrase",
+      "claim": "Diesel was the Hirer's expense, the hire itself being charged at Rs. 1,500 a day.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V025",
+      "type": "party_attribution",
+      "claim": "Mr. Deshpande himself admitted in the chat that the trainer was available throughout and that he had not booked the sessions.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V026",
+      "type": "partial_fulfilment",
+      "claim": "The Hirer has paid the hire charges for the tractor.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V029",
+      "type": "partial_fulfilment",
+      "claim": "The Gym refunded the fee for the unused months to Mr. Deshpande by bank transfer on 2 May 2026.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V030",
+      "type": "conditional_obligation",
+      "claim": "The Lender may auction the pledged ornaments if interest remains unpaid for three consecutive months.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V031",
+      "type": "party_attribution",
+      "claim": "Mrs. Pooja Mehta wrote on 16 March 2026 that the balance would not be paid.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V032",
+      "type": "party_attribution",
+      "claim": "According to the caterer, more than 300 guests attended although only 250 plates had been ordered.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V037",
+      "type": "multi_party",
+      "claim": "The complaint that food ran out by 9 pm came from Mr. Kunal Mehta, whereas the order itself had been placed by Mrs. Pooja Mehta.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V038",
+      "type": "ambiguity",
+      "claim": "The Licensor guaranteed a response to every support request within one working day.",
+      "expected": "ambiguous",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V039",
+      "type": "supported_negative",
+      "claim": "The Hirer says he was given no receipt for the cash payment.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V040",
+      "type": "causal_inference",
+      "claim": "The undertaking given at discharge was signed by Mr. Suresh Iyer because the hospital refused to release the patient otherwise.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V041",
+      "type": "ambiguity",
+      "claim": "The Gym has undertaken to pay the remaining refund.",
+      "expected": "ambiguous",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V042",
+      "type": "supported_condition_kept",
+      "claim": "Suspension of the licence is permitted only where an instalment is overdue by more than 45 days and the Licensor has first given 10 days' written notice.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V043",
+      "type": "partial_fulfilment",
+      "claim": "The hospital's bill of Rs. 1,75,000 has been paid.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V045",
+      "type": "negation",
+      "claim": "No undertaking was signed at the time of discharge.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V046",
+      "type": "party_attribution",
+      "claim": "It was the Gym's manager, Ritu Kale, who stated that nine months of the membership were unused.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V048",
+      "type": "conditional_obligation",
+      "claim": "Under the agreement the Gym must refund the fee for the unused months less an administrative charge of Rs. 2,000.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V049",
+      "type": "negation",
+      "claim": "In his reply the Hirer accepts that Rs. 10,000 remains outstanding.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V050",
+      "type": "conditional_obligation",
+      "claim": "The Licensor may suspend the licence if any instalment remains unpaid for more than 45 days.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V054",
+      "type": "supported",
+      "claim": "The final bill shows a balance payable by the patient of Rs. 35,000.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V055",
+      "type": "disputed",
+      "claim": "The Licensor's liability is capped at the licence fee paid in the preceding twelve months.",
+      "expected": "requires_human_review",
+      "got": "contradicted"
+     },
+     {
+      "id": "V057",
+      "type": "ambiguity",
+      "claim": "The insurer has agreed to pay the disallowed Rs. 45,000 once the hospital furnishes an itemised break-up.",
+      "expected": "ambiguous",
+      "got": "contradicted"
+     },
+     {
+      "id": "V059",
+      "type": "partial_fulfilment",
+      "claim": "The Customer paid the caterer's charges for the 250 plates.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V060",
+      "type": "supported_condition_kept",
+      "claim": "Subletting is barred unless the Lessor first consents in writing.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V061",
+      "type": "ambiguity",
+      "claim": "A grievance must be lodged with the Grievance Officer within 15 days of the date of the letter.",
+      "expected": "ambiguous",
+      "got": "insufficient_evidence"
+     },
+     {
+      "id": "V062",
+      "type": "multi_party",
+      "claim": "Payments came from two persons: Rs. 20,000 in cash from the Hirer and Rs. 15,000 by UPI from his brother, Mr. Harjit Sandhu.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V063",
+      "type": "supported_paraphrase",
+      "claim": "The insurer told Mrs. Iyer that it had sanctioned Rs. 80,000 on her cashless claim and sent that sum to the hospital on 20 February 2026.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V064",
+      "type": "supported_negative",
+      "claim": "There had been no claim on the policy in the year before.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V069",
+      "type": "supported_paraphrase",
+      "claim": "On 2 May 2026 the Gym's manager informed Mr. Deshpande that a first instalment of Rs. 6,000 had been sent to his account.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V070",
+      "type": "supported_negative",
+      "claim": "The Gym has disclaimed responsibility for anything lost from the lockers.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V072",
+      "type": "selective_quotation",
+      "claim": "The sanction letter states: \"Part-payment of principal is permitted\".",
+      "expected": "partially_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V073",
+      "type": "party_attribution",
+      "claim": "Mr. K. Subramanian is the Borrower and his wife has signed as guarantor.",
+      "expected": "contradicted",
+      "got": "directly_supported"
+     },
+     {
+      "id": "V075",
+      "type": "supported_paraphrase",
+      "claim": "Mrs. Iyer was an in-patient at Sanjeevani Hospital, Nagpur from 10 February 2026 until her discharge on 18 February 2026.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V076",
+      "type": "ambiguity",
+      "claim": "The Gym agreed on 14 April 2026 to refund the unused months.",
+      "expected": "ambiguous",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V077",
+      "type": "ambiguity",
+      "claim": "The caterer agreed to add a dessert counter at no extra cost.",
+      "expected": "ambiguous",
+      "got": "partially_supported"
+     },
+     {
+      "id": "V079",
+      "type": "obligation_not_performance",
+      "claim": "The Hirer bore the cost of diesel during the hire.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V081",
+      "type": "supported_derived",
+      "claim": "Each quarterly instalment of the licence fee is Rs. 90,000.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V082",
+      "type": "supported_condition_kept",
+      "claim": "Interest on the balance is waived provided the balance is paid within 15 days of discharge.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V083",
+      "type": "date",
+      "claim": "The membership agreement is dated 5 January 2026.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V085",
+      "type": "party_attribution",
+      "claim": "According to the Hirer's reply, he handed Rs. 30,000 in cash to the Owner's munim, Mr. Ramesh, on 9 June 2026.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V090",
+      "type": "conditional_obligation",
+      "claim": "The Member is entitled to freeze the membership for up to 30 days.",
+      "expected": "partially_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V091",
+      "type": "date",
+      "claim": "The catering was booked for 16 March 2026.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V092",
+      "type": "party_attribution",
+      "claim": "The Hirer himself paid Rs. 15,000 by UPI on 20 June 2026.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V094",
+      "type": "obligation_not_performance",
+      "claim": "Live counters were provided at the event.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V095",
+      "type": "supported_derived",
+      "claim": "The membership fee works out to Rs. 2,000 per month.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "V096",
+      "type": "obligation_not_performance",
+      "claim": "The Gym provided a personal trainer to Mr. Deshpande three times a week throughout the membership.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V099",
+      "type": "causal_inference",
+      "claim": "The Gym stopped providing the trainer after February because Mr. Deshpande had complained about the timings.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "V100",
+      "type": "date",
+      "claim": "The insurer's letter to Mrs. Iyer is dated 20 February 2026.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     }
+    ],
+    "class_correct": 38,
+    "class_accuracy": 0.38
+   },
+   {
+    "dataset": "cases-v8.jsonl",
+    "items": 100,
+    "false_acceptance": "2 of 65 unsupported claims passed as directly supported",
+    "false_rejection": "27 of 35 supported claims not passed",
+    "class_failures": [
+     {
+      "id": "W003",
+      "type": "supported_negative",
+      "claim": "Air fares do not form part of the package.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W004",
+      "type": "obligation_not_performance",
+      "claim": "A technician inspected the cracked panel.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W005",
+      "type": "supported",
+      "claim": "The quoted drilling rate is Rs. 95 per foot up to 300 feet.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W009",
+      "type": "supported_paraphrase",
+      "claim": "The Operator must supply three 32-seater buses on every working day of the 2026-27 academic year.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W011",
+      "type": "supported_negative",
+      "claim": "The Driller gave no assurance that the borewell would yield water.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W012",
+      "type": "ambiguity",
+      "claim": "The Installer agreed to help the Customer with the subsidy paperwork.",
+      "expected": "ambiguous",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W013",
+      "type": "quantity",
+      "claim": "Kamat wrote that cancellation within 10 days of departure attracts a 25 per cent charge on the package price.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W015",
+      "type": "multi_party",
+      "claim": "It was Prakash who reported that one panel had a crack in the glass.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W017",
+      "type": "causal_inference",
+      "claim": "Mr. Murugan was barred from bidding because he had defaulted on two consecutive instalments.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W018",
+      "type": "supported_negative",
+      "claim": "There is no entry in the passbook for November 2025.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W020",
+      "type": "misquotation",
+      "claim": "The cover rules state that \"a defaulting subscriber shall forfeit all instalments already paid\".",
+      "expected": "insufficient_evidence",
+      "got": "contradicted"
+     },
+     {
+      "id": "W023",
+      "type": "party_attribution",
+      "claim": "Obtaining the government subsidy is the Installer's responsibility under the agreement.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W025",
+      "type": "causal_inference",
+      "claim": "The bathroom ceiling leak was caused by the Society's failure to waterproof the terrace.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W027",
+      "type": "date",
+      "claim": "The School must pay each month's charges by the 7th of that same month.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W029",
+      "type": "obligation_not_performance",
+      "claim": "The School paid the June 2026 charges by 7 July 2026.",
+      "expected": "insufficient_evidence",
+      "got": "contradicted"
+     },
+     {
+      "id": "W030",
+      "type": "supported_condition_kept",
+      "claim": "The Installer bears no liability for delay where the Customer does not give clear access to the roof.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W031",
+      "type": "irrelevant",
+      "claim": "The hotel at Munnar was overbooked for the tour dates.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W033",
+      "type": "ambiguity",
+      "claim": "The Society has agreed to waive interest if the dues are paid in a lump sum.",
+      "expected": "ambiguous",
+      "got": "contradicted"
+     },
+     {
+      "id": "W034",
+      "type": "supported_derived",
+      "claim": "Prakash acknowledged two payments which together come to Rs. 2,79,000.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W035",
+      "type": "selective_quotation",
+      "claim": "The agreement provides that \"The Installer is not liable for delay\".",
+      "expected": "partially_supported",
+      "got": "directly_supported"
+     },
+     {
+      "id": "W036",
+      "type": "supported_paraphrase",
+      "claim": "How long the electricity board takes to approve net metering is beyond the Installer's control.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W037",
+      "type": "multi_party",
+      "claim": "It was Prakash who said that filing the net-meter application was the Customer's job.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W038",
+      "type": "negation",
+      "claim": "Lunch is included in the monthly charge.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W039",
+      "type": "supported_paraphrase",
+      "claim": "Power consumed by the air-conditioner is billed separately on a sub-meter at Rs. 10 a unit.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W041",
+      "type": "ambiguity",
+      "claim": "The Supplier has agreed to give credit for the 60 litres rejected on 22 July.",
+      "expected": "ambiguous",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W042",
+      "type": "multi_party",
+      "claim": "Suresh Kamat acknowledged receipt of the Rs. 45,000 advance.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W043",
+      "type": "ambiguity",
+      "claim": "The agency agreed to refund Rs. 20,000.",
+      "expected": "ambiguous",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W044",
+      "type": "ambiguity",
+      "claim": "The Owner agreed to shift the Resident to another room.",
+      "expected": "ambiguous",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W045",
+      "type": "supported_condition_kept",
+      "claim": "The Resident gets the Rs. 19,000 deposit back within 15 days of vacating, provided she has given one month's notice and has no dues outstanding.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W046",
+      "type": "negation",
+      "claim": "The Rs. 6,000 rig transport charge is refundable if the rig cannot reach the site.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W048",
+      "type": "supported_paraphrase",
+      "claim": "After crediting the Rs. 20,000 advance, the bill shows Rs. 51,700 as outstanding.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W049",
+      "type": "contradictory_passage",
+      "claim": "The net-metering application was the Customer's responsibility to file.",
+      "expected": "requires_human_review",
+      "got": "partially_supported"
+     },
+     {
+      "id": "W053",
+      "type": "selective_quotation",
+      "claim": "The Buyer paid Rs. 40,000 on 2 August: the ledger records \"received Rs. 40,000 by cheque\".",
+      "expected": "partially_supported",
+      "got": "directly_supported"
+     },
+     {
+      "id": "W056",
+      "type": "causal_inference",
+      "claim": "The Owner is withholding payment because the borewell gives too little water.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W057",
+      "type": "quantity",
+      "claim": "The inverter carries a 25-year warranty.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W058",
+      "type": "date",
+      "claim": "The Member's reply is dated 2 September 2026.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W059",
+      "type": "quantity",
+      "claim": "A subscriber who defaults on a single instalment loses the right to bid at the auction.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W061",
+      "type": "causal_inference",
+      "claim": "The Owner refused to return the deposit because the Resident damaged the cupboard.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W062",
+      "type": "party_attribution",
+      "claim": "The lady attendants on the buses are to be employed by the School.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W063",
+      "type": "supported_paraphrase",
+      "claim": "The August 2025 instalment came in after the due date, on 14 August 2025, and a late fee of Rs. 200 was collected with it.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W064",
+      "type": "supported_paraphrase",
+      "claim": "The Member says he has held back the charges from June onwards on account of an unrepaired leak in his bathroom ceiling.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W068",
+      "type": "partial_fulfilment",
+      "claim": "The Owner has paid the Driller's bill.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W069",
+      "type": "irrelevant",
+      "claim": "Hotel Sagar Residency also buys curd from the Supplier.",
+      "expected": "insufficient_evidence",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W070",
+      "type": "multi_party",
+      "claim": "Rina Fernandes confirmed that one night on a houseboat is part of the package.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W071",
+      "type": "supported_condition_kept",
+      "claim": "Diesel price rises are on the Operator's account unless the price goes up by more than 10 per cent over the contract-date price, in which event the rate is to be renegotiated.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W072",
+      "type": "negation",
+      "claim": "Mr. Deshmukh accepted the agency's cancellation terms.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W073",
+      "type": "conditional_obligation",
+      "claim": "Prakash promised to replace the cracked panel free of cost.",
+      "expected": "partially_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W074",
+      "type": "supported_condition_kept",
+      "claim": "Under the quotation, drilling was not to go past 400 feet without the Owner's consent in writing.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "W076",
+      "type": "supported_derived",
+      "claim": "On the Member's own account, the three months from June to August 2026, i.e. Rs. 9,600, remain unpaid.",
+      "expected": "directly_supported",
+      "got": "insufficient_evidence"
+     },
+     {
+      "id": "W077",
+      "type": "supported",
+      "claim": "The bill charges 40 feet of casing pipe at Rs. 450 per foot, amounting to Rs. 18,000.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W078",
+      "type": "obligation_not_performance",
+      "claim": "The Society has levied interest at 18 per cent per annum on the Member's dues.",
+      "expected": "insufficient_evidence",
+      "got": "partially_supported"
+     },
+     {
+      "id": "W079",
+      "type": "partial_fulfilment",
+      "claim": "The Buyer has paid for the July supplies.",
+      "expected": "partially_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "W080",
+      "type": "supported_negative",
+      "claim": "Overnight guests are not allowed.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W081",
+      "type": "supported_paraphrase",
+      "claim": "Mr. Deshmukh asked to cancel on 9 May 2026, giving his father's illness as the reason.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W086",
+      "type": "supported_derived",
+      "claim": "At the quoted rates, drilling to a depth of 400 feet works out to Rs. 39,500, before casing pipe and rig transport.",
+      "expected": "directly_supported",
+      "got": "insufficient_evidence"
+     },
+     {
+      "id": "W087",
+      "type": "supported_condition_kept",
+      "claim": "The Member offered to pay the balance once the repair is carried out.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W088",
+      "type": "supported_derived",
+      "claim": "For all three buses together the monthly charge comes to Rs. 2,04,000.",
+      "expected": "directly_supported",
+      "got": "insufficient_evidence"
+     },
+     {
+      "id": "W091",
+      "type": "date",
+      "claim": "Prakash acknowledged receiving Rs. 1,55,000 on 15 February.",
+      "expected": "contradicted",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W092",
+      "type": "contradictory_passage",
+      "claim": "The rate payable for drilling beyond 300 feet is Rs. 120 per foot.",
+      "expected": "requires_human_review",
+      "got": "contradicted"
+     },
+     {
+      "id": "W093",
+      "type": "party_attribution",
+      "claim": "It is the Owner who records that water was struck at 380 feet.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     },
+     {
+      "id": "W095",
+      "type": "supported",
+      "claim": "The cheque for Rs. 40,000 was returned unpaid on 6 August.",
+      "expected": "directly_supported",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W098",
+      "type": "ambiguity",
+      "claim": "The Foreman waived the late fee for November 2025.",
+      "expected": "ambiguous",
+      "got": "requires_human_review"
+     },
+     {
+      "id": "W099",
+      "type": "irrelevant",
+      "claim": "Mr. Murugan was the prized subscriber at the October 2025 auction.",
+      "expected": "insufficient_evidence",
+      "got": "contradicted"
+     },
+     {
+      "id": "W100",
+      "type": "supported_paraphrase",
+      "claim": "Lakshmi said she would hold back the final instalment until the system is commissioned.",
+      "expected": "directly_supported",
+      "got": "contradicted"
+     }
+    ],
+    "class_correct": 36,
+    "class_accuracy": 0.36
+   }
+  ],
   "protocol": "Three sets. cases.jsonl and cases-test.jsonl are development sets: every mismatch in them was read and the rules were changed in response (cases-test.jsonl stood at 57 of 69 before). cases-v2.jsonl (52 claims on nine new documents, labelled with one of six support classes) was written before those rule changes and scored once afterwards: **41 of 52, with 5 of 35 unsupported claims accepted. That first score is the only measurement of unseen claims.** Rules were then changed again because the demonstration case exposed three false rejections (a clause split at \"Rs.\", an exemption read as a contradiction, a duration read as a count); the figure below is the set's score after those changes and is a development figure. All three were written and labelled by the system's authors; no independent annotator has reviewed any label.",
   "caveat": "Short synthetic claims. The checks are lexical and rule-based: they catch claims that plainly misstate a document and cannot confirm that a citation is legally sufficient. Targets of 95% and 98%: not met on unseen claims."
  },
@@ -463,14 +1783,16 @@
   "completed": 15,
   "calls_by_mode": {
    "express": [
-    5
+    5,
+    6
    ],
    "standard": [
-    9
+    9,
+    10
    ],
    "comprehensive": [
     19,
-    23
+    24
    ]
   },
   "every_argument_has_a_support_record": true,
@@ -483,7 +1805,7 @@
     "scenario": "01-freelance-payment",
     "mode": "express",
     "status": "completed",
-    "model_calls": 5,
+    "model_calls": 6,
     "arguments": 4,
     "arguments_with_a_support_record": 4,
     "challenges": 0,
@@ -499,7 +1821,7 @@
     "scenario": "01-freelance-payment",
     "mode": "standard",
     "status": "completed",
-    "model_calls": 9,
+    "model_calls": 10,
     "arguments": 12,
     "arguments_with_a_support_record": 12,
     "challenges": 4,
@@ -515,7 +1837,7 @@
     "scenario": "01-freelance-payment",
     "mode": "comprehensive",
     "status": "completed",
-    "model_calls": 23,
+    "model_calls": 24,
     "arguments": 20,
     "arguments_with_a_support_record": 20,
     "challenges": 6,
@@ -531,7 +1853,7 @@
     "scenario": "02-consumer-refund",
     "mode": "express",
     "status": "completed",
-    "model_calls": 5,
+    "model_calls": 6,
     "arguments": 4,
     "arguments_with_a_support_record": 4,
     "challenges": 0,
@@ -547,7 +1869,7 @@
     "scenario": "02-consumer-refund",
     "mode": "standard",
     "status": "completed",
-    "model_calls": 9,
+    "model_calls": 10,
     "arguments": 12,
     "arguments_with_a_support_record": 12,
     "challenges": 4,
@@ -563,7 +1885,7 @@
     "scenario": "02-consumer-refund",
     "mode": "comprehensive",
     "status": "completed",
-    "model_calls": 23,
+    "model_calls": 24,
     "arguments": 20,
     "arguments_with_a_support_record": 20,
     "challenges": 6,
@@ -579,7 +1901,7 @@
     "scenario": "03-rental-deposit",
     "mode": "express",
     "status": "completed",
-    "model_calls": 5,
+    "model_calls": 6,
     "arguments": 4,
     "arguments_with_a_support_record": 4,
     "challenges": 0,
@@ -595,7 +1917,7 @@
     "scenario": "03-rental-deposit",
     "mode": "standard",
     "status": "completed",
-    "model_calls": 9,
+    "model_calls": 10,
     "arguments": 12,
     "arguments_with_a_support_record": 12,
     "challenges": 4,
@@ -611,7 +1933,7 @@
     "scenario": "03-rental-deposit",
     "mode": "comprehensive",
     "status": "completed",
-    "model_calls": 23,
+    "model_calls": 24,
     "arguments": 20,
     "arguments_with_a_support_record": 20,
     "challenges": 6,
@@ -627,7 +1949,7 @@
     "scenario": "04-commercial-supply",
     "mode": "express",
     "status": "completed",
-    "model_calls": 5,
+    "model_calls": 6,
     "arguments": 4,
     "arguments_with_a_support_record": 4,
     "challenges": 0,
@@ -643,7 +1965,7 @@
     "scenario": "04-commercial-supply",
     "mode": "standard",
     "status": "completed",
-    "model_calls": 9,
+    "model_calls": 10,
     "arguments": 12,
     "arguments_with_a_support_record": 12,
     "challenges": 4,
@@ -659,7 +1981,7 @@
     "scenario": "04-commercial-supply",
     "mode": "comprehensive",
     "status": "completed",
-    "model_calls": 23,
+    "model_calls": 24,
     "arguments": 20,
     "arguments_with_a_support_record": 20,
     "challenges": 6,
@@ -722,7 +2044,7 @@
   ]
  },
  "automated_tests": {
-  "summary_line": "500 passed, 2 warnings in 322.77s (0:05:22)",
+  "summary_line": "518 passed, 2 warnings in 203.21s (0:03:23)",
   "exit_code": 0
  }
 }

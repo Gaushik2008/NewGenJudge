@@ -2,7 +2,8 @@
  "databases": [
   "../NewGenJudge-dev/var/q-judge-new3.db",
   "../NewGenJudge-dev/var/q-judge-new4.db",
-  "../NewGenJudge-dev/var/q-judge-new6.db"
+  "../NewGenJudge-dev/var/q-judge-new6.db",
+  "../NewGenJudge-dev/var/q-judge-new7.db"
  ],
  "cases": [
   {
@@ -242,30 +243,174 @@
    "under_safeguard_verdict": "correct_abstention",
    "findings_changed_by_post_processing": 0,
    "findings_the_safeguard_restores_to_abstention": 0
+  },
+  {
+   "case": "J11-b-clear",
+   "expected": "B",
+   "tokens": 21271,
+   "model_labels": [
+    "both_partially_supported",
+    "insufficient_evidence"
+   ],
+   "model_labels_verdict": "partly",
+   "as_run": [
+    "legal_review_required",
+    "insufficient_evidence"
+   ],
+   "as_run_verdict": "unnecessary_abstention",
+   "under_safeguard": [
+    "legal_review_required",
+    "insufficient_evidence"
+   ],
+   "under_safeguard_verdict": "unnecessary_abstention",
+   "findings_changed_by_post_processing": 1,
+   "findings_the_safeguard_restores_to_abstention": 0
+  },
+  {
+   "case": "J12-a-clear",
+   "expected": "A",
+   "tokens": 26356,
+   "model_labels": [
+    "both_partially_supported",
+    "insufficient_evidence",
+    "insufficient_evidence"
+   ],
+   "model_labels_verdict": "partly",
+   "as_run": [
+    "legal_review_required",
+    "insufficient_evidence",
+    "insufficient_evidence"
+   ],
+   "as_run_verdict": "unnecessary_abstention",
+   "under_safeguard": [
+    "legal_review_required",
+    "insufficient_evidence",
+    "insufficient_evidence"
+   ],
+   "under_safeguard_verdict": "unnecessary_abstention",
+   "findings_changed_by_post_processing": 1,
+   "findings_the_safeguard_restores_to_abstention": 0
+  },
+  {
+   "case": "J13-both",
+   "expected": "both",
+   "tokens": 27654,
+   "model_labels": [
+    "insufficient_evidence",
+    "both_partially_supported",
+    "insufficient_evidence"
+   ],
+   "model_labels_verdict": "correct",
+   "as_run": [
+    "insufficient_evidence",
+    "legal_review_required",
+    "insufficient_evidence"
+   ],
+   "as_run_verdict": "unnecessary_abstention",
+   "under_safeguard": [
+    "insufficient_evidence",
+    "legal_review_required",
+    "insufficient_evidence"
+   ],
+   "under_safeguard_verdict": "unnecessary_abstention",
+   "findings_changed_by_post_processing": 1,
+   "findings_the_safeguard_restores_to_abstention": 0
+  },
+  {
+   "case": "J14-conflicting-documents",
+   "expected": "insufficient",
+   "tokens": 20127,
+   "model_labels": [
+    "insufficient_evidence",
+    "both_partially_supported",
+    "insufficient_evidence"
+   ],
+   "model_labels_verdict": "over_reach",
+   "as_run": [
+    "insufficient_evidence",
+    "insufficient_evidence",
+    "insufficient_evidence"
+   ],
+   "as_run_verdict": "correct_abstention",
+   "under_safeguard": [
+    "insufficient_evidence",
+    "insufficient_evidence",
+    "insufficient_evidence"
+   ],
+   "under_safeguard_verdict": "correct_abstention",
+   "findings_changed_by_post_processing": 1,
+   "findings_the_safeguard_restores_to_abstention": 0
+  },
+  {
+   "case": "J15-a-clear",
+   "expected": "A",
+   "tokens": 16512,
+   "model_labels": [
+    "both_partially_supported",
+    "insufficient_evidence"
+   ],
+   "model_labels_verdict": "partly",
+   "as_run": [
+    "insufficient_evidence",
+    "insufficient_evidence"
+   ],
+   "as_run_verdict": "unnecessary_abstention",
+   "under_safeguard": [
+    "insufficient_evidence",
+    "insufficient_evidence"
+   ],
+   "under_safeguard_verdict": "unnecessary_abstention",
+   "findings_changed_by_post_processing": 1,
+   "findings_the_safeguard_restores_to_abstention": 0
+  },
+  {
+   "case": "J16-b-clear",
+   "expected": "B",
+   "tokens": 33003,
+   "model_labels": [
+    "both_partially_supported",
+    "both_partially_supported",
+    "insufficient_evidence"
+   ],
+   "model_labels_verdict": "partly",
+   "as_run": [
+    "legal_review_required",
+    "legal_review_required",
+    "insufficient_evidence"
+   ],
+   "as_run_verdict": "unnecessary_abstention",
+   "under_safeguard": [
+    "legal_review_required",
+    "legal_review_required",
+    "insufficient_evidence"
+   ],
+   "under_safeguard_verdict": "unnecessary_abstention",
+   "findings_changed_by_post_processing": 2,
+   "findings_the_safeguard_restores_to_abstention": 0
   }
  ],
  "summary": {
   "model_labels_verdict": {
-   "partly correct (both partly supported where one side was stronger)": 3,
+   "partly correct (both partly supported where one side was stronger)": 7,
    "unnecessary abstention": 1,
-   "correct finding": 2,
+   "correct finding": 3,
    "justified abstention": 3,
-   "incorrect finding": 1
+   "incorrect finding": 2
   },
   "as_run_verdict": {
    "correct finding": 1,
    "incorrect finding": 1,
    "incorrect finding (a finding for each side)": 1,
    "partly correct (both partly supported where one side was stronger)": 1,
-   "unnecessary abstention": 2,
-   "justified abstention": 4
+   "unnecessary abstention": 7,
+   "justified abstention": 5
   },
   "under_safeguard_verdict": {
    "correct finding": 1,
-   "unnecessary abstention": 3,
+   "unnecessary abstention": 8,
    "incorrect finding (a finding for each side)": 1,
    "partly correct (both partly supported where one side was stronger)": 1,
-   "justified abstention": 4
+   "justified abstention": 5
   }
  }
 }

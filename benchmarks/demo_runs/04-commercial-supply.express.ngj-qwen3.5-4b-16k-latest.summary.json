@@ -1,0 +1,99 @@
+{
+ "scenario": "04-commercial-supply.express",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "openai_compatible:localhost:11434",
+ "model": "ngj-qwen3.5-4b-16k:latest",
+ "tokens_used": 32619,
+ "wall_seconds": 1826.5,
+ "labels": [
+  "OFFLINE LOCAL MODEL (ngj-qwen3.5-4b-16k:latest): a small model run on this machine as a fallback. It has not shown reliable legal reasoning in this project's evaluations.",
+  "EXPRESS MODE: a shorter proceeding. Omitted: Model-based fact extraction (facts come from document stances and dates only); Cross-examination questions; Challenge and rebuttal rounds; ReverseTrial; Closings; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "The Supplier is not entitled to an exemption from liability for delay based on a port strike.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The claimed sum of Rs 2,50,000 is recoverable as agreed damages and not a penalty.",
+   "problems": [
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is.",
+    "maula-bux-1969: SCR page 929 does not appear to address the point; page reference dropped"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The Supplier did not deliver by the agreed date.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The Supplier is exempt from liability due to a port strike.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The claimed sum of Rs 2,50,000 is not recoverable.",
+   "problems": [
+    "support check: States an amount that is not in any cited document: Rs 250000.",
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  }
+ ],
+ "findings": {
+  "I1": "legal_review_required",
+  "I2": "insufficient_evidence",
+  "I3": "legal_review_required"
+ },
+ "arguments_stored": 6,
+ "rounds": 0,
+ "debate_ended": null,
+ "review": null,
+ "mode": "express",
+ "label_swap_inconsistent": null,
+ "usage_by_agent": {
+  "LegalResearcher": {
+   "calls": 1,
+   "tokens": 1489,
+   "seconds": 119.4,
+   "repairs": 0
+  },
+  "AdvocateA": {
+   "calls": 1,
+   "tokens": 4193,
+   "seconds": 315.8,
+   "repairs": 0
+  },
+  "AdvocateB": {
+   "calls": 1,
+   "tokens": 4063,
+   "seconds": 628.0,
+   "repairs": 0
+  },
+  "NeutralJudge": {
+   "calls": 5,
+   "tokens": 20142,
+   "seconds": 1631.0,
+   "repairs": 0
+  },
+  "FactAttributionVerifier": {
+   "calls": 3,
+   "tokens": 2732,
+   "seconds": 139.5,
+   "repairs": 0
+  }
+ },
+ "report_sha256": "eb9bc3765b39b35cd259258e9eb71b4dcc251f0d898b4d63155bd02164b465a8"
+}

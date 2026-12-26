@@ -292,8 +292,9 @@ def markdown(r: dict) -> str:
         f"- Commit: `{r['commit']}`" + (" plus uncommitted changes" if r["uncommitted_changes"] else ""),
         f"- Corpus: {r['corpus']['acts']} Acts, {r['corpus']['provisions']} provisions, {r['corpus']['judgments']} judgments",
         f"- Automated tests on this run: {r['automated_tests']['summary_line']}", "",
-        ("These figures cover the deterministic parts only. Nothing here measures the quality of any model's legal "
-        "reasoning; see EVALUATION_METHODOLOGY.md for what was not measured."), "",
+        ("Most sections cover the deterministic parts. The sections marked \"hosted models\" and \"real models\" report "
+        "what models did on synthetic material with a known answer: counts of right, wrong and withheld results, not a "
+        "graded judgement of legal reasoning. See EVALUATION_METHODOLOGY.md for what was not measured."), "",
         "## Statute citation verification", "", sc["method"], "",
         "| | Count |", "|---|---:|",
         f"| Real citations | {sc['real_citations']} |", f"| Real citations accepted | {sc['real_accepted']} |",
@@ -360,12 +361,13 @@ def markdown(r: dict) -> str:
                   "cases-v7.jsonl was scored more than once and the design was changed after its first scoring (rows in order), so "
                   "it is a disclosed benchmark, not a clean test; cases-v8.jsonl was written by another separate annotator and scored "
                   "once, after the design was fixed."), "",
-                  ("| Set | First model | Second model | Method | Class agreed | Unsupported accepted | Supported not passed | Paraphrase recognised | "
-                  "Contradiction detected | Party attribution | Calls (failed) | Tokens | Seconds |"), "|---|---|---|---|---:|---|---|---|---|---|---:|---:|---:|"]
+                  ("| Set | First model | Second model (reasons?) | Run | Method | Class agreed | Unsupported accepted | Supported not passed | Paraphrase recognised | "
+                  "Contradiction detected | Party attribution | Calls (failed) | Tokens | Seconds |"), "|---|---|---|---|---|---:|---|---|---|---|---|---:|---:|---:|"]
         for x in runs:
             for col in ("rules", "model", "hybrid"):
                 d = x[col]
-                lines.append(f"| {x['dataset']} | {x['first_model'].split('/')[-1]} | {x['second_model'].split('/')[-1]} | {col} | "
+                lines.append(f"| {x['dataset']} | {x['first_model'].split('/')[-1]} | {x['second_model'].split('/')[-1]} ({'yes' if x.get('second_reader_reasons') else 'no'}) | "
+                             f"{x.get('note', '')} | {col} | "
                              f"{d['class_correct']} of {x['items']} | {d['unsupported_accepted']} | {d['supported_not_passed']} | "
                              f"{d['paraphrase_recognised']} | {d['contradiction_detected']} | {d['party_attribution']} | "
                              f"{x.get('calls', 0)} ({x.get('calls_failed', 0)}) | {x.get('tokens', 0)} | {x['seconds']:.0f} |")
@@ -406,8 +408,10 @@ def markdown(r: dict) -> str:
         lines += ["", "The full comprehensive real-model proceeding is reported separately in REAL_MODEL_RUN.md; latency by mode in PERFORMANCE_REPORT.md.", ""]
     lines += judge_section()
     lines += ["## Not measured", "",
-              ("Citation applicability, reasoning quality, contradiction detection on real case material, fairness across cases, "
-              "historical replay performance with a real model, hosted-provider latency and cost. See EVALUATION_METHODOLOGY.md."), ""]
+              ("Citation applicability, statutory interpretation, precedent applicability, the quality of advocacy and rebuttal "
+              "(countable debate outcomes are recorded, nobody graded an argument), contradiction detection on real case "
+              "material, fairness across cases, run-to-run variance (every case was run once per configuration), historical "
+              "replay with a hosted model, standard mode on a hosted model, and cost. See EVALUATION_METHODOLOGY.md."), ""]
     return "\n".join(lines)
 
 
