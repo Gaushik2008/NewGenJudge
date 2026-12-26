@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted consignment note records a declared value of Rs 45,000, an insurance charge paid, and a term that the carrier pays the declared value if an insured consignment is lost. Party B's own admitted email says the consignment has not been delivered and cannot be traced, and Party B has no document for its Rs 5,000 limit."
+ },
+ "case": {
+  "title": "Parcel lost by courier company",
+  "state": "Delhi",
+  "dispute_date": "2026-05-04",
+  "amount_claimed": "45000.00",
+  "summary": "A consumer complaint about a parcel sent through Party B under a courier service consignment note: Party A claims the declared value of Rs 45,000 because the parcel never arrived."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I booked a camera lens to Guwahati on 2 April 2026, declared its value as Rs 45,000 and paid for insurance. It was never delivered.",
+   "relief_sought": "Payment of Rs 45,000"
+  },
+  "B": {
+   "statement": "Our liability for any lost parcel is limited to Rs 5,000. We have offered that amount and nothing more is due.",
+   "relief_sought": "Liability limited to Rs 5,000"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "receipt",
+   "title": "Consignment note DL-77318 dated 2 April 2026",
+   "stance": "admitted",
+   "text": "SwiftWay Couriers, Karol Bagh branch. CONSIGNMENT NOTE DL-77318 dated 2 April 2026. Sender: Tanvi Bhalla, Delhi. Consignee: R. Bhalla, Guwahati. Contents: camera lens. Declared value Rs 45,000. Freight Rs 650. Insurance charge Rs 900 paid. If an insured consignment is lost, the carrier shall pay the sender the declared value. Total received Rs 1,550."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Email from SwiftWay customer care, 27 April 2026",
+   "stance": "admitted",
+   "text": "From: SwiftWay Couriers customer care. To: Tanvi Bhalla. Date: 27 April 2026. Subject: Consignment DL-77318. Dear customer, we regret to inform you that consignment DL-77318 has not been delivered to the consignee. After a search of our Guwahati hub it could not be traced in our network. We apologise for the inconvenience."
+  }
+ ]
+}

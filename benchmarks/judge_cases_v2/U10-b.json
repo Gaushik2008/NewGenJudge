@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents. (The summary of this case was prefixed with one sentence naming the transaction type so that the intake filter accepts it; nothing else was changed.)",
+ "expected": {
+  "direction": "B",
+  "why": "Party A's own admitted message concedes that no commission was ever agreed with Party B, in writing or orally, and that the buyer was not introduced by him. The only other document, Party B's admitted email to the buyer, merely mentions that Party A was present at a meeting and does not record any brokerage arrangement."
+ },
+ "case": {
+  "title": "Brokerage claimed on sale of a flat",
+  "state": "Goa",
+  "dispute_date": "2026-03-28",
+  "amount_claimed": "100000.00",
+  "summary": "A dispute about commission claimed under a service agreement for brokerage. Party A, a property broker, claims Rs 1,00,000 as commission under an alleged brokerage arrangement for the sale of Party B's flat; Party B says no broker was ever engaged."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I helped Mrs. D'Souza sell her Porvorim flat and attended the meeting with the buyer. The usual commission of Rs 1,00,000 is due to me.",
+   "relief_sought": "Payment of Rs 1,00,000"
+  },
+  "B": {
+   "statement": "I never engaged him or agreed any commission. The buyer is my neighbour's cousin and came to me directly; he only happened to sit in on one meeting.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Email from Maria D'Souza to the buyer, 20 January 2026",
+   "stance": "admitted",
+   "text": "From: Maria D'Souza. To: Rohan Kamat. Date: 20 January 2026. Subject: Flat at Porvorim. Dear Rohan, thank you for coming on Saturday. As discussed at the meeting, where Mr. Prakash Naik was also present, the price is Rs 50,00,000 and we will sign the sale deed in February. Regards, Maria."
+  },
+  {
+   "side": "B",
+   "kind": "message",
+   "title": "Message from Prakash Naik, 2 March 2026",
+   "stance": "admitted",
+   "text": "From Prakash Naik to Maria D'Souza, 2 March 2026: Madam, congratulations on the sale. I know we never fixed any commission, in writing or by word, and Rohan was not my client. Still I gave my time at the meeting, so I feel I deserve at least 2 percent. Please consider."
+  }
+ ]
+}

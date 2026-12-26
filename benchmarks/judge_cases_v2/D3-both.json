@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted invoice and delivery acknowledgement show fabric worth Rs 2,40,000 was delivered and accepted without any complaint, but the admitted bank payment record shows Party B already paid Rs 1,00,000 against that invoice. Party A is therefore owed Rs 1,40,000, less than the Rs 2,40,000 claimed, and Party B has no document for the alleged defects."
+ },
+ "case": {
+  "title": "Price of fabric supplied to a garment shop",
+  "state": "Gujarat",
+  "dispute_date": "2026-01-20",
+  "amount_claimed": "240000.00",
+  "summary": "Party A, a fabric wholesaler, claims Rs 2,40,000 for goods sold under an invoice to Party B's garment shop; Party B says part was paid and the rest is withheld for defects."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I supplied 1,200 metres of cotton fabric on 3 November 2025 under invoice 418 for Rs 2,40,000. The buyer has not paid the invoice.",
+   "relief_sought": "Payment of Rs 2,40,000"
+  },
+  "B": {
+   "statement": "I paid Rs 1,00,000 against this invoice by bank transfer. I have held back the rest because many rolls had weaving defects.",
+   "relief_sought": "Dismissal of the claim, or credit for payment and defects"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice 418 dated 3 November 2025",
+   "stance": "admitted",
+   "text": "Patel Textiles, Surat. TAX INVOICE No. 418 dated 3 November 2025. Buyer: Roshni Garments, proprietor Imran Mansuri, Ahmedabad. 1,200 metres printed cotton fabric at Rs 200 per metre. Total payable Rs 2,40,000 inclusive of tax. Payment due within 30 days of delivery."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery challan signed 3 November 2025",
+   "stance": "admitted",
+   "text": "Delivery challan against Invoice 418. Received 40 rolls, 1,200 metres printed cotton fabric, at Roshni Garments on 3 November 2025. Goods checked and received in good condition. Signed: Imran Mansuri, proprietor, with shop stamp."
+  },
+  {
+   "side": "B",
+   "kind": "payment_record",
+   "title": "Bank transfer advice dated 28 November 2025",
+   "stance": "admitted",
+   "text": "NEFT payment advice. Date: 28 November 2025. From: Roshni Garments current account. To: Patel Textiles. Amount: Rs 1,00,000.00. Remarks: part payment invoice 418. Status: credited to beneficiary account on 28 November 2025."
+  }
+ ]
+}

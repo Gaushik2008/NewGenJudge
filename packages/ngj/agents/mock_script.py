@@ -145,6 +145,9 @@ def default_script(agent: str, schema, ctx: dict) -> dict:
     if name == "Review":
         return {"outcome": "more_evidence_required" if ctx.get("new_evidence") else "maintained",
                 "reasons": ["[MOCK] Fixed rule: maintained unless new evidence was offered."], "changed_findings": []}
+    if name == "ElementReadings":   # the mock agrees with the burden it is given and reads every passage as showing its element
+        return {"facts": [{"fact_id": f["fact_id"], "shows": "true"} for f in ctx.get("facts", [])],
+                "elements": [{"element_id": k, "needed_by": v} for k, v in ctx.get("burden", {}).items()]}
     if name == "Expansion":
         return {}
     if name == "Reading":    # the mock cannot read: it never calls a claim supported

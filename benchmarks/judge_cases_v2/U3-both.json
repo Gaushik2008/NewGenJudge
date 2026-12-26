@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted contract prices flooring at Rs 1,80,000 and painting at Rs 70,000, each payable on completion of that item, and Party B's own admitted message confirms the flooring is complete. Party A's own admitted message concedes the painting was never taken up, so Party A is owed Rs 1,80,000 for flooring but nothing for painting."
+ },
+ "case": {
+  "title": "House renovation: flooring done, painting not done",
+  "state": "Kerala",
+  "dispute_date": "2026-04-18",
+  "amount_claimed": "250000.00",
+  "summary": "Party A, a contractor, claims Rs 2,50,000 under a renovation works contract for flooring and painting Party B's house; Party B says the work was left unfinished and nothing is payable."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I took up the renovation of his house for Rs 2,50,000 and he has not paid me a single rupee.",
+   "relief_sought": "Payment of Rs 2,50,000"
+  },
+  "B": {
+   "statement": "He abandoned the job halfway. Since the renovation was never finished, I do not have to pay anything.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Renovation works contract dated 10 February 2026",
+   "stance": "admitted",
+   "text": "WORKS CONTRACT dated 10 February 2026 between Biju Thomas (contractor) and Dr. Anil Menon (owner), house at Kakkanad, Kochi. Item 1: vitrified tile flooring, ground floor, Rs 1,80,000. Item 2: interior painting, all rooms, Rs 70,000. Total Rs 2,50,000. No advance. The price of each item is payable on completion of that item."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Message from Dr. Anil Menon, 22 March 2026",
+   "stance": "admitted",
+   "text": "From Dr. Anil Menon to Biju Thomas, 22 March 2026: Biju, I checked the house yesterday. The flooring is complete and I am happy with the tile work. But the painting has not even been started and your men have stopped coming. When will you do it?"
+  },
+  {
+   "side": "B",
+   "kind": "message",
+   "title": "Message from Biju Thomas, 29 March 2026",
+   "stance": "admitted",
+   "text": "From Biju Thomas to Dr. Anil Menon, 29 March 2026: Doctor, my painters have left for Dubai and we could not take up the painting work at your house. Please engage someone else for it. Kindly release my payment."
+  }
+ ]
+}

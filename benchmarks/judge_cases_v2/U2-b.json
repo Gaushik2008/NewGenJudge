@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted enrolment form allows a refund only if a written withdrawal request reaches the institute within 15 days of the course start date of 5 January 2026. Party A's own admitted email shows the first written request was sent on 14 February 2026 after six weeks of classes, so the condition for a refund was not met."
+ },
+ "case": {
+  "title": "Refund of coaching fee after withdrawal",
+  "state": "Rajasthan",
+  "dispute_date": "2026-03-20",
+  "amount_claimed": "85000.00",
+  "summary": "A consumer complaint about a refund: Party A claims return of Rs 85,000 paid as fee under an enrolment agreement with Party B's coaching institute after withdrawing from the course."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I paid Rs 85,000 for the one-year course and withdrew because the teaching did not suit me. The institute refuses to refund my fee.",
+   "relief_sought": "Refund of Rs 85,000"
+  },
+  "B": {
+   "statement": "Our form allows refunds only on a written request within 15 days of the course starting. He wrote to us after six weeks.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Enrolment form dated 28 December 2025",
+   "stance": "admitted",
+   "text": "Zenith Career Institute, Kota. ENROLMENT FORM dated 28 December 2025. Student: Kunal Meena. Course: one-year engineering entrance batch. Course start date: 5 January 2026. Fee Rs 85,000, received in full. Refund rule: the fee will be refunded only if the student's written withdrawal request reaches the institute office within 15 days of the course start date. No refund thereafter. Signed by student and parent."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Email from Kunal Meena, 14 February 2026",
+   "stance": "admitted",
+   "text": "From: Kunal Meena. To: Zenith Career Institute office. Date: 14 February 2026. Subject: Withdrawal. Respected Sir, I have attended classes for the last six weeks but I am unable to follow the pace. This is my first request to withdraw from the batch. Kindly refund my fee of Rs 85,000."
+  }
+ ]
+}

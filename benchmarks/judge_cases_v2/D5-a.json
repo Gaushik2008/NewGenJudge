@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted contract makes the balance of Rs 1,00,000 payable within seven days of the client's written acceptance of the final website, and Party B's own admitted email of 2 March 2026 gives that acceptance. Party B has filed nothing to show that any page was incomplete."
+ },
+ "case": {
+  "title": "Balance fee for website development",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-04-02",
+  "amount_claimed": "100000.00",
+  "summary": "Party A claims the balance of Rs 1,00,000 under a service contract for building a website for Party B's clinic; Party B says the work was incomplete."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I built and delivered the clinic website. The client accepted it in writing on 2 March 2026 but has not paid the balance of Rs 1,00,000.",
+   "relief_sought": "Payment of Rs 1,00,000"
+  },
+  "B": {
+   "statement": "The appointment page and the Tamil version were never finished properly, so the balance has not become due.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Website development contract dated 5 January 2026",
+   "stance": "admitted",
+   "text": "CONTRACT dated 5 January 2026 between Pixelkraft Studio (developer, proprietor Divya Raman) and Dr. S. Aravind, Aravind Dental Clinic (client). Total fee Rs 1,50,000. Rs 50,000 paid today as advance. The balance of Rs 1,00,000 becomes payable within 7 days after the client accepts the final website in writing. Until such acceptance no balance is payable."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Email from Dr. S. Aravind, 2 March 2026",
+   "stance": "admitted",
+   "text": "From: Dr. S. Aravind. To: Divya Raman. Date: 2 March 2026. Subject: Final website. Dear Divya, I have gone through all the pages with my staff. We accept the final website as delivered. Please make it live on our domain this week. Thank you for the good work. Regards, Dr. Aravind."
+  }
+ ]
+}

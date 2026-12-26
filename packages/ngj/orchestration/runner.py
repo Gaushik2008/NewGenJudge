@@ -59,7 +59,7 @@ class Ctx:
         self.state: dict = copy.deepcopy(p.state or {})
         self.opt = {**DEFAULTS, **(p.options or {})}
         self.mode = self.opt.get("mode", "comprehensive") if p.kind in ("trial", "replay") else "comprehensive"
-        if self.mode == "standard":
+        if self.mode in ("standard", "judge_first"):
             self.opt["max_rounds"] = 1
         if self.mode != "comprehensive":
             self.opt["label_swap_test"] = False
@@ -101,8 +101,11 @@ class Ctx:
         self.session.add(ProceedingEvent(proceeding_id=self.p.id, type=type_, payload=payload))
 
     def law(self, query: str) -> dict:
-        return research(self.session, f"{query} {self.expansion()}".strip(), self.case.category, self.case.state,
-                        decided_before=self.cutoff, exclude_judgments=self.excluded_judgments)
+        found = research(self.session, f"{query} {self.expansion()}".strip(), self.case.category, self.case.state,
+                         decided_before=self.cutoff, exclude_judgments=self.excluded_judgments)
+        shown = self.state.setdefault("passages_shown", [])     # the only passage ids an agent may cite
+        shown += [x["id"] for j in found["judgments"] for x in j["passages"] if x["id"] not in shown]
+        return found
 
     def expansion(self) -> str:
         """Search words a hosted main model adds to the issues: legal issues, statutory terms, likely provisions. They are
@@ -192,6 +195,37 @@ class Ctx:
                 return None     # no reading: the rule result stands, nothing is accepted on a failed call
         return verify.verify(claim, reasoning, cited, opposing, read)
 
+    def checked_by_category(self, point: S.Point, responds_to: str | None) -> tuple[dict, list[str]]:
+        """A point that is not an assertion of fact is not tested as a restatement of a document. It is tested for what
+        its kind needs: the provision, the judgment passage, the authority and reasoning, or the premises. Exact checks on
+        figures, dates and quotations still apply to every kind (a legal argument may not misstate a figure either)."""
+        rec = support.assess(point.claim, point.reasoning, self.evidence_rows(point.evidence_ids), self.evidence_rows(point.opposing_evidence_ids)) \
+            if point.evidence_ids else {"level": "category", "overlap": 0.0, "flags": [], "kinds": [], "classification": "not_tested_as_fact"}
+        hard = sorted(set(rec["kinds"]) & (verify.HARD - {"disputed_evidence"}))
+        sup = {**rec, "level": rec["level"] if hard else "category", "flags": rec["flags"] if hard else [],
+               "classification": rec["classification"] if hard else "not_tested_as_fact", "method": f"category: {point.category}",
+               "rules_classification": rec["classification"]}
+        problems, cat = [], point.category
+        authority, passage = bool(point.statutes or point.judgments), any(j.paragraph or j.scr_page for j in point.judgments)
+        reasoned = len(point.reasoning.split()) >= 12
+        if cat == "statutory_proposition" and not point.statutes:
+            problems.append("a statutory proposition needs the provision it states; none in the verified corpus was cited")
+        elif cat == "precedent_proposition" and not passage:
+            problems.append("a proposition about a judgment needs a retrieved passage of that judgment; none was cited")
+        elif cat == "legal_interpretation" and not (authority and reasoned):
+            problems.append("a legal interpretation needs an authority and reasoning that applies it; " +
+                            ("no authority was cited" if not authority else "the reasoning does not explain the application"))
+        elif cat == "argumentative_inference" and not (reasoned and (authority or point.evidence_ids or responds_to)):
+            problems.append("an inference needs its premises: reasoning that names them and the documents, authorities or argument they rest on")
+        elif cat == "hypothetical_proposition":
+            point.claim = point.claim if point.claim.lower().startswith(("hypothetical", "[hypothetical")) else f"[Hypothetical] {point.claim}"
+        if problems or cat == "hypothetical_proposition":
+            point.basis = "inference" if point.basis in ("evidence", "law") else point.basis      # never recorded as established
+        elif cat in ("statutory_proposition", "precedent_proposition", "legal_interpretation"):
+            point.basis = "law"
+        sup["category_check"] = "failed: " + problems[0] if problems else "met"
+        return sup, problems
+
     # ---- storing checked arguments ------------------------------------------------------
     def reject(self, agent: str, what: str, problems: list[str]) -> None:
         self.state.setdefault("rejected", []).append({"agent": agent, "what": what[:200], "problems": problems})
@@ -213,7 +247,7 @@ class Ctx:
             self.state["recovered_evidence_mentions"] += len(recovered)
             if point.basis in ("allegation", "inference"):
                 point.basis = "evidence"
-        keep, problems = check(self.corpus, point, citable)
+        keep, problems = check(self.corpus, point, citable, set(self.state.get("passages_shown", [])))
         if not keep:
             self.reject(agent, point.claim, problems)
             return False
@@ -222,8 +256,14 @@ class Ctx:
             setattr(point, field, cleaned)
             problems += bad_dates
         # Existence is settled above; now whether the cited material backs the claim.
-        sup = self.supported(point.claim, point.reasoning, point.evidence_ids, point.opposing_evidence_ids)
-        unbacked = sup["classification"] in ("insufficient_evidence", "contradicted") if sup.get("method") == "hybrid" else sup["level"] == "not_shown"
+        by_category = bool(self.opt.get("category_verification")) and point.category not in ("factual_assertion", "procedural_assertion")
+        if by_category:
+            sup, cat_problems = self.checked_by_category(point, responds_to)
+            problems += cat_problems
+        else:
+            sup = self.supported(point.claim, point.reasoning, point.evidence_ids, point.opposing_evidence_ids)
+        unbacked = not by_category and (sup["classification"] in ("insufficient_evidence", "contradicted") if sup.get("method") == "hybrid"
+                                        else sup["level"] == "not_shown")
         if unbacked and point.basis == "evidence":
             point.basis = "allegation"
             problems.append("cited evidence does not appear to address the claim; reclassified as an allegation" if sup["level"] == "not_shown"
@@ -301,8 +341,10 @@ def s_intake(c: Ctx):
     if c.p.kind == "what_if":
         labels.append("HYPOTHETICAL: a what-if scenario. The original case record is unchanged.")
     if c.mode != "comprehensive":
-        omits = BASELINE["omits"] if c.mode == "baseline" else MODES[c.mode]["omits"]
-        labels.append(("SINGLE-MODEL BASELINE (ablation control, not an adversarial proceeding). " if c.mode == "baseline"
+        omits = BASELINE["omits"] if c.mode == "baseline" else (MODES | EXPERIMENTAL)[c.mode]["omits"]
+        labels.append(("SINGLE-MODEL BASELINE (ablation control, not an adversarial proceeding). " if c.mode == "baseline" else
+                       "JUDGE-FIRST (experimental): a preliminary assessment is made before argument, challenged by both advocates, "
+                       "and a separate final assessment is made on the full record. " if c.mode == "judge_first"
                        else f"{c.mode.upper()} MODE: a shorter proceeding. ") + "Omitted: " + "; ".join(omits) + ".")
     c.state.update(one_sided="B" not in sides, labels=labels, mode=c.mode)
 
@@ -456,7 +498,7 @@ def _repair(c: Ctx, side: str, points: list[S.Point], focus: str) -> None:
             "\n\nThese points of yours cite nothing:\n" + listing +
             "\n\nTASK: for each index, give the evidence ids and/or the statutes or judgments from the lists above that "
             "actually support it. If nothing does, set unsupported=true. Do not cite a document that does not say it.")
-    out = c.ask(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Repairs,
+    out = c.ask(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other) + _categories(c), user, S.Repairs,
                 {"view": view.dict(), "side": side, "bare": [{"index": i, "claim": points[i].claim} for i in bare],
                  "research": c.state["research"][side]})
     for r in out.repairs:
@@ -484,7 +526,7 @@ def _opening_job(c: Ctx, side: str, persona: str | None = None) -> dict:
     user = (render(view, _focus(c)) + _issues_block(c) + prompts.law_block(law) +
             f"\n\nTASK: give Party {side}'s opening: position, one point per issue with its evidence and law, "
             "the resolution sought, the weaknesses of your own case, and any listed authority against you.")
-    return c._job(persona or f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Opening,
+    return c._job(persona or f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other) + _categories(c), user, S.Opening,
                   {"view": view.dict(), "side": side, "issues": c.state["issues"], "research": law})
 
 
@@ -553,7 +595,7 @@ def s_debate(c: Ctx):
                 "Challenge only what matters; return none if nothing does. Each challenge must name the document or authority "
                 "that shows the point is wrong or unsupported; if your ground is simply that the other side cites nothing, "
                 "say so and cite the document that would have had to exist.\nTARGETS: " + ", ".join(a["ref"] for a in pool))
-        jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Challenges,
+        jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other) + _categories(c), user, S.Challenges,
                            {"view": view.dict(), "side": side, "issues": c.state["issues"],
                             "research": c.state["research"][side], "targets": pool}))
     new = {"A": [], "B": []}
@@ -583,7 +625,7 @@ def s_debate(c: Ctx):
                 f"\n\nTASK (round {rnd}): answer every challenge listed. For each say whether you accept it, refute it, "
                 "partly refute it, concede the point, cannot resolve it, or need more evidence. Concede what you "
                 "cannot support.\nCHALLENGES TO ANSWER: " + ", ".join(a["ref"] for a in against))
-        jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Rebuttals,
+        jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other) + _categories(c), user, S.Rebuttals,
                            {"view": view.dict(), "side": side, "issues": c.state["issues"],
                             "research": c.state["research"][side], "targets": against}))
         order.append((side, against))
@@ -653,7 +695,7 @@ def s_closings(c: Ctx):
         user = (render(view, _focus(c)) + _issues_block(c) + prompts.transcript_block(c.arguments(), {a["ref"] for a in own}) +
                 f"\n\nTASK: close for Party {side}: strongest supported points, what you concede, what remains "
                 "disputed, the resolution sought, and how uncertain the case is.")
-        jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other), user, S.Closing,
+        jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other) + _categories(c), user, S.Closing,
                            {"view": view.dict(), "side": side, "own_arguments": own}))
     c.state["closings"] = {}
     for side, out in zip("AB", c.ask_many(jobs), strict=True):
@@ -695,6 +737,8 @@ def _attribution_votes(c: Ctx, findings: list[S.Finding], view: View) -> dict[st
     if not facts:
         return {}
     positions = "\n".join(f"Party {s['side']} says: {s['text'][:700]}" for s in view.statements)
+    if c.opt.get("attribution") == "element":
+        return _element_votes(c, findings, view, positions, questions)
     user = (positions + "\n\nPASSAGES:\n" + "\n".join(f"- {x['fact_id']} (issue: {x['issue']}) document #{x['evidence_id']}: \"{x['passage']}\""
                                                        for x in facts) +
             "\n\nTASK: for each passage, by its fact_id, say whose position on its issue it helps: A, B or neither.")
@@ -703,6 +747,45 @@ def _attribution_votes(c: Ctx, findings: list[S.Finding], view: View) -> dict[st
     except LLMError:
         return {}   # no independent reading: every fact stays unverified and decides nothing
     return {a.fact_id: a.favours for a in got.items}
+
+
+def _element_votes(c: Ctx, findings: list[S.Finding], view: View, positions: str, questions: dict) -> dict[str, str]:
+    """The same independent check asked at the level the assessor works at. Stored runs showed the issue-level question
+    disagreeing with the assessor by construction: a policy term that establishes an element the buyer needs ("a refund is
+    available within 10 days") helps the seller on the issue as a whole. Here the verifier is asked, without the assessor's
+    answers, (1) which party needs each element and (2) whether each passage shows its element true or false. A fact counts
+    for the party with the burden only if the verifier puts the burden on the same party and reads the passage as showing
+    the element true; a different burden is a disagreement, and the fact decides nothing."""
+    lines, burden, where = [], {}, {}
+    for f in findings:
+        lines.append(f"\nISSUE {f.issue_id}: {questions.get(f.issue_id, '')}")
+        for n, e in enumerate(f.elements, 1):
+            eid = f"{f.issue_id}-E{n}"
+            burden[eid] = e.burden_on
+            lines.append(f"  ELEMENT {eid}: {e.element}")
+            for k, x in enumerate(e.facts, 1):
+                where[attribution.fact_id(f.issue_id, n, k)] = eid
+                lines.append(f"    - {attribution.fact_id(f.issue_id, n, k)} document #{x.evidence_id}: \"{x.passage}\"")
+    user = positions + "\n" + "\n".join(lines) + "\n\nTASK: for each element_id say who needs it (needed_by); for each fact_id say what the passage shows about its element."
+    try:
+        got = c.ask("FactAttributionVerifier", prompts.ATTRIBUTION_ELEMENT, user, S.ElementReadings,
+                    {"view": view.dict(), "facts": [{"fact_id": k, "element_id": v} for k, v in where.items()], "burden": burden})
+    except LLMError:
+        return {}
+    need = {x.element_id: x.needed_by for x in got.elements}
+    votes = {}
+    for r in got.facts:
+        eid = where.get(r.fact_id)
+        if eid is None:
+            continue
+        side, needed = burden[eid], need.get(eid, "neither")
+        if needed in ("A", "B") and needed != side:
+            votes[r.fact_id] = attribution.OTHER[side]    # the verifier puts the burden on the other party: recorded as a disagreement
+        elif needed != side or r.shows == "neither":
+            votes[r.fact_id] = "neither"
+        else:
+            votes[r.fact_id] = side if r.shows == "true" else attribution.OTHER[side]
+    return votes
 
 
 def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str, second=None) -> list[dict]:
@@ -740,13 +823,26 @@ def _guard(c: Ctx, findings: list[S.Finding], view: View, who: str, second=None)
             # Seen with a real model: a fact against the buyer was listed as the buyer's element, marked established, and the
             # table then "showed" the buyer ahead although the assessment itself had abstained. A table may correct which side
             # a finding names or withdraw it; it never turns an abstention into a finding.
-            d["guards"].append(f"the element table would show '{derived}' but the assessment took no view; left as no view, for review")
+            # Never converted by rule. With `reassess`, a fresh assessment is asked whether anything is in fact missing; its
+            # finding is taken only if that assessment itself names the side and its own checked table agrees.
+            again = second(f.issue_id, prompts.REASSESS_ABSTAIN) if second and c.opt.get("reassess") else None
+            if again and again["state"] == derived and again["model_state"] == derived:
+                out.append({**again, "guards": [*again["guards"], ("a first assessment took no view although its table showed this result; this "
+                                                "separate reassessment found nothing missing and reached it independently")], "first_assessment": d})
+                continue
+            d["guards"].append(f"the element table would show '{derived}' but the assessment took no view; left as no view, for review" +
+                               (f" (a reassessment gave '{again['state']}')" if again else ""))
             d.setdefault("unresolved", []).append("The element table and the assessment disagree; a person should read both.")
         elif derived in sides and d["state"] in sides and derived != d["state"]:
             # The table and the label name different sides. Neither is adopted by rule: a fresh assessment is asked for,
             # and if that does not settle it the issue goes to review.
-            again = second(f.issue_id) if second else None
-            if again and again["state"] == derived and again["model_state"] == derived:
+            again = (second(f.issue_id, prompts.REASSESS_CONFLICT) if c.opt.get("reassess") else second(f.issue_id)) if second else None
+            flip = {"a_better_supported", "b_better_supported"}
+            # with `reassess`: a second assessment that is consistent with its own checked table is taken, unless it
+            # favours the party opposite to the first label or the first table (that goes to review)
+            consistent = bool(c.opt.get("reassess")) and again and again["state"] in sides and again["state"] == again["model_state"] \
+                and {again["state"], d["state"]} != flip and {again["state"], derived} != flip
+            if again and (consistent or (again["state"] == derived and again["model_state"] == derived)):
                 note = (f"a first assessment labelled this '{d['state']}' while its table showed '{derived}'; this second, "
                         "independent assessment agrees with the table")
                 out.append({**again, "guards": [*again["guards"], note], "first_assessment": d})
@@ -815,6 +911,10 @@ def _dossier(c: Ctx, issue: dict, view: View) -> str:
             sup = a["refs"].get("support", {})
             tag = {"lexical_support": "cited documents address it", "partial": "partly supported", "not_shown": "support NOT shown",
                    "no_evidence_cited": "no evidence cited"}.get(sup.get("level"), "")
+            if str(sup.get("method", "")).startswith("category"):     # a legal or argumentative point: say what it is and whether its own check was met
+                tag = f"{sup['method'].split(': ')[1].replace('_', ' ')}; check {sup.get('category_check', 'met')}"
+            elif sup.get("method") == "hybrid":
+                tag = f"evidence read as {sup['classification'].replace('_', ' ')}"
             fate = f"; in debate: {a['outcome']}" if a["outcome"] else ""
             lines.append(f"- {a['ref']} [{a['kind']}, {a['basis']}, evidence {a['refs']['evidence_ids'] or 'none'}; {tag}{fate}] {a['claim'][:300]}")
     lines.append("\nDocuments cited on this issue: " + ("; ".join(
@@ -884,15 +984,95 @@ def s_judge(c: Ctx):
     view = c.view("neutral")
     law = c.law(_issue_text(c))  # the judge's own retrieval, from the issues alone
     c.state["judge_research"] = law
-    def second(issue_id: str) -> dict | None:
+    def second(issue_id: str, note: str = "") -> dict | None:
         issue = next(i for i in c.state["issues"] if i["id"] == issue_id)
-        got = _guard(c, _assess(c, [issue], view, law), view, "NeutralJudge (second assessment)")
+        got = _guard(c, _assess(c, [issue], view, law, note), view, "NeutralJudge (second assessment)")
         return got[0] if got else None
     findings = _guard(c, _assess(c, c.state["issues"], view, law), view, "NeutralJudge", second)
     c.state["assessment"] = {"version": 1, "by": "NeutralJudge", "findings": findings,
                              "recommendation": _recommendation(c, findings),
                              "settlement_may_help": any(f["state"] in SUPPORTED_STATES for f in findings)}
     c.state["assessment_history"] = [copy.deepcopy(c.state["assessment"])]
+
+
+def s_preliminary(c: Ctx):
+    """Judge-first (experimental): an assessment made from the record and the law alone, before anyone has argued. It is
+    sealed: the advocates do not see it until they have argued and challenged each other, and the final judge never does."""
+    view = c.view("neutral")
+    law = c.law(_issue_text(c))
+    findings = _guard(c, _assess(c, c.state["issues"], view, law), view, "NeutralJudge (preliminary)")
+    c.state["preliminary"] = {"by": "NeutralJudge (preliminary; not authoritative, sealed until both sides had argued)", "findings": findings}
+
+
+def s_contest(c: Ctx):
+    """The preliminary findings are shown to both advocates, who may challenge them. Challenges are checked like any
+    other point and go into the record the final judge reads; the preliminary findings themselves do not."""
+    shown = "\n\nPRELIMINARY FINDINGS (made before any argument; not authoritative; you may challenge them):\n" + "\n".join(
+        f"- J-{f['issue_id']}: {f['state'].replace('_', ' ')}. {f.get('basis_of_finding', '')} {f['reasoning'][:500]}"
+        + (" Unresolved: " + "; ".join(f["unresolved"][:3]) if f.get("unresolved") else "") for f in c.state["preliminary"]["findings"])
+    valid = {f"J-{f['issue_id']}" for f in c.state["preliminary"]["findings"]}
+    jobs = []
+    for side in "AB":
+        other, view = ("B" if side == "A" else "A"), c.view(side)
+        user = (render(view, _focus(c)) + _issues_block(c) + prompts.law_block(c.state["research"][side]) +
+                prompts.transcript_block(c.arguments(), set()) + shown +
+                "\n\nTASK: challenge a preliminary finding only where a document or an authority shows it is wrong, incomplete, or "
+                "rests on a fact read against the wrong party. Name that document or authority. Return none if you have no such "
+                "ground. target_argument_id is the finding's id (" + ", ".join(sorted(valid)) + ").")
+        jobs.append(c._job(f"Advocate{side}", prompts.ADVOCATE.format(side=side, other=other) + _categories(c), user, S.Challenges,
+                           {"view": view.dict(), "side": side, "issues": c.state["issues"], "research": c.state["research"][side], "targets": []}))
+    made = 0
+    for side, out in zip("AB", c.ask_many(jobs), strict=True):
+        _repair(c, side, [ch.point for ch in out.challenges], _focus(c))
+        for n, ch in enumerate(out.challenges, 1):
+            if ch.target_argument_id not in valid:
+                c.reject(f"Advocate{side}", ch.point.claim, [f"challenged unknown finding {ch.target_argument_id!r}"])
+                continue
+            ch.point.issue_id = ch.target_argument_id.removeprefix("J-")
+            made += c.store(ref=f"{side}-find-{n}", agent=f"Advocate{side}", side=side, stage="contest", kind="challenge",
+                            point=ch.point, citable=c.view(side).citable_evidence_ids, responds_to=ch.target_argument_id, ground=ch.ground)
+    c.state["contest"] = {"findings_shown": sorted(valid), "challenges_stored": made}
+
+
+def s_compare(c: Ctx):
+    """Preliminary against final, by rule: what changed, which element statuses moved, which challenges were on the
+    record. Two independent assessments that favour opposite parties are a contradiction nobody resolved: review."""
+    pre = {f["issue_id"]: f for f in c.state["preliminary"]["findings"]}
+    contest = [a for a in c.arguments() if a["stage"] == "contest"]
+    rows = []
+    for f in c.state["assessment"]["findings"]:
+        p = pre.get(f["issue_id"])
+        if p is None:
+            continue
+        before = {e["element"][:80]: e["status"] for e in p.get("elements", [])}
+        moved = [f"{e['element'][:80]}: {before[e['element'][:80]]} -> {e['status']}" for e in f.get("elements", [])
+                 if e["element"][:80] in before and before[e["element"][:80]] != e["status"]]
+        on_issue = [a["ref"] for a in contest if a["issue_id"] == f["issue_id"]]
+        row = {"issue_id": f["issue_id"], "preliminary": p["state"], "final": f["state"], "changed": p["state"] != f["state"],
+               "elements_whose_status_changed": moved, "challenges_to_the_preliminary_finding": on_issue,
+               "arguments_on_the_issue": len([a for a in c.arguments() if a["issue_id"] == f["issue_id"]])}
+        if {p["state"], f["state"]} == {"a_better_supported", "b_better_supported"}:
+            f["guards"].append(f"the preliminary assessment favoured the other party ('{p['state']}'); two independent assessments "
+                               "contradict each other, so no finding is given; referred for review")
+            f.setdefault("unresolved", []).append("The preliminary and final assessments favoured opposite parties.")
+            f["model_state_final"], f["state"] = f["state"], "legal_review_required"
+            row["final_after_comparison"] = "legal_review_required"
+        row["explanation"] = ("No change." if not row["changed"] else
+                              f"The preliminary assessment, made before argument, was '{p['state']}'; the final assessment, made "
+                              f"independently on the full record, is '{row['final']}'. " +
+                              ("Element statuses that differ: " + "; ".join(moved) + ". " if moved else
+                               "The two assessments framed their elements differently, so no element can be matched one to one. ") +
+                              (f"Challenges to the preliminary finding on the record: {', '.join(on_issue)}." if on_issue else
+                               "No challenge to the preliminary finding was stored."))
+        rows.append(row)
+    c.state["comparison"] = rows
+    a = c.state["assessment"]
+    a.update(recommendation=_recommendation(c, a["findings"]), settlement_may_help=any(f["state"] in SUPPORTED_STATES for f in a["findings"]))
+    c.state["assessment_history"] = [copy.deepcopy(a)]
+
+
+def _categories(c: Ctx) -> str:
+    return prompts.CATEGORIES if c.opt.get("category_verification") else ""
 
 
 def s_stress(c: Ctx):
@@ -1032,6 +1212,12 @@ MODES = {
         "omits": [],
     },
 }
+# Experimental, not offered in the interface: the judge assesses first, the advocates argue and then challenge that
+# assessment, and a fresh judge decides. Compared with the stable modes in BENCHMARK_REPORT.md.
+EXPERIMENTAL = {"judge_first": {
+    "stages": ["intake", "jurisdiction", "facts", "issues", "research", "preliminary", "openings", "debate", "contest", "judge", "compare", "report"],
+    "omits": ["Model-based fact extraction", "Cross-examination questions", "Further debate rounds", "ReverseTrial", "Closings",
+              "Argument stress test", "Label-swap bias test", "Independent review"]}}
 # Not a product mode: the control arm for ablation studies (one model, retrieval, no advocates).
 BASELINE = {"stages": ["intake", "jurisdiction", "facts", "issues", "judge", "report"],
             "omits": ["Both advocates and everything that depends on them: this is a single model with retrieval"]}
@@ -1044,14 +1230,15 @@ PIPELINES["replay"] = PIPELINES["trial"]
 STAGE_FN = {"intake": s_intake, "jurisdiction": s_jurisdiction, "facts": s_facts, "issues": s_issues,
             "research": s_research, "openings": s_openings, "cross_exam": s_cross_exam, "debate": s_debate,
             "reverse": s_reverse, "closings": s_closings, "judge": s_judge, "stress": s_stress, "bias": s_bias,
-            "review": s_review, "report": s_report}
+            "review": s_review, "report": s_report,
+            "preliminary": s_preliminary, "contest": s_contest, "compare": s_compare}
 FINAL = ("completed", "cancelled", "halted")
 
 
 def stages_for(p: Proceeding) -> list[str]:
     if p.kind in ("trial", "replay"):
         mode = (p.options or {}).get("mode", "comprehensive")
-        return BASELINE["stages"] if mode == "baseline" else MODES[mode]["stages"]
+        return BASELINE["stages"] if mode == "baseline" else (MODES | EXPERIMENTAL)[mode]["stages"]
     return PIPELINES[p.kind]
 
 

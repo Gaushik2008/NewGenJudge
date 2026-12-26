@@ -821,3 +821,90 @@ def test_attribution_rules_one_by_one():
         {"evidence_id": 1, "passage": "Received Rs. 12,000 on 30 September 2026", "favours": "A"},
         {"evidence_id": 3, "passage": "Opened products are not refundable", "favours": "B"}]}], rows, {"I1-E1-F1": "A", "I1-E1-F2": "B"})
     assert els[0]["status"] == "contested" and [x["relation"] for x in facts] == ["supporting", "adverse"]     # several facts, both ways
+
+
+# ---- judge-first (experimental), passage citations, category checks, element-level attribution --------------------------------
+def test_judge_first_seals_a_preliminary_assessment_lets_both_sides_challenge_it_and_compares(ready_case, session, new_proceeding):
+    case_id, *_ = ready_case
+    llm = MockProvider()
+    p = advance(session, new_proceeding(case_id, mode="judge_first"), llm)
+    assert p.status == "completed" and "JUDGE-FIRST" in " ".join(p.state["labels"])
+    order = [c["agent"] for c in llm.calls]
+    first_judge, first_advocate = order.index("NeutralJudge"), order.index("AdvocateA")
+    assert first_judge < first_advocate and order.count("NeutralJudge") >= 2          # assessed before argument, and again after
+    assert p.state["preliminary"]["findings"] and p.state["comparison"] and "contest" in p.state
+    sealed = p.state["preliminary"]["findings"][0]["reasoning"]
+    advocate_prompts = [c["user"] for c in llm.calls if c["agent"].startswith("Advocate") and "PRELIMINARY FINDINGS" not in c["user"]]
+    final_judge = [c["user"] for c in llm.calls if c["agent"] == "NeutralJudge"][-1]
+    assert advocate_prompts and all(sealed not in u for u in advocate_prompts) and "PRELIMINARY FINDINGS" not in final_judge
+    assert all({"preliminary", "final", "changed", "explanation"} <= set(r) for r in p.state["comparison"])
+
+
+def test_opposite_preliminary_and_final_findings_go_to_review():
+    from types import SimpleNamespace
+
+    from ngj.orchestration import runner as R
+    c = SimpleNamespace(arguments=lambda **_: [], state={
+        "preliminary": {"findings": [{"issue_id": "I1", "state": "a_better_supported", "elements": []}]},
+        "assessment": {"findings": [{"issue_id": "I1", "state": "b_better_supported", "elements": [], "guards": [], "evidence_ids": [1]}]}})
+    R.s_compare(c)
+    f = c.state["assessment"]["findings"][0]
+    assert f["state"] == "legal_review_required" and f["model_state_final"] == "b_better_supported"
+    assert c.state["comparison"][0]["changed"] and "opposite" in f["unresolved"][-1]
+
+
+def test_a_passage_id_is_resolved_by_rule_and_an_invented_paragraph_is_dropped():
+    from ngj.debate_engine.schemas import JudgmentRef
+    from ngj.debate_engine.validate import resolve_passage
+    j = JudgmentRef(key="x", passage="kailash-nath-2015#43", paragraph="7")
+    assert resolve_passage(j, {"kailash-nath-2015#43"}) == [] and (j.key, j.paragraph) == ("kailash-nath-2015", "43")   # the id wins, not the model's number
+    j = JudgmentRef(key="maula-bux-1969", passage="maula-bux-1969@932")
+    assert resolve_passage(j, {"maula-bux-1969@932"}) == [] and (j.paragraph, j.scr_page) == (None, 932)             # no numbered paragraphs: a page
+    j = JudgmentRef(key="kailash-nath-2015", passage="kailash-nath-2015#99")
+    assert resolve_passage(j, {"kailash-nath-2015#43"}) and j.passage is None and j.paragraph is None                # not a retrieved passage
+    j = JudgmentRef(key="kailash-nath-2015", paragraph="12")
+    assert resolve_passage(j, set()) and j.paragraph is None                                                         # a number from memory
+
+
+def test_points_are_checked_by_category_when_the_option_is_on(ready_case, session, new_proceeding):
+    from ngj.debate_engine import schemas as S
+    from ngj.orchestration.runner import Ctx
+    case_id, *_ = ready_case
+    p = session.get(Proceeding, new_proceeding(case_id, mode="express", category_verification=True))
+    c = Ctx(session, p, MockProvider())
+    ev = sorted(c.view("A").citable_evidence_ids)[:1]
+    long = "The invoice shows the milestone amount and the agreement makes it payable on delivery, so the sum claimed follows from both documents read together."
+    ok, why = c.checked_by_category(S.Point(issue_id="I1", claim="Payment is therefore due.", basis="evidence", category="argumentative_inference",
+                                            evidence_ids=ev, reasoning=long), None)
+    assert why == [] and ok["classification"] == "not_tested_as_fact" and ok["category_check"] == "met"     # not rejected for not restating a document
+    bad = S.Point(issue_id="I1", claim="Section 73 entitles Party A to compensation.", basis="law", category="statutory_proposition", reasoning=long)
+    sup, why = c.checked_by_category(bad, None)
+    assert why and bad.basis == "inference" and sup["category_check"].startswith("failed")                   # a statutory point with no provision
+    hyp = S.Point(issue_id="I1", claim="Suppose the feature had been delivered late.", basis="evidence", category="hypothetical_proposition", reasoning=long)
+    c.checked_by_category(hyp, None)
+    assert hyp.claim.startswith("[Hypothetical]") and hyp.basis == "inference"                              # never an established fact
+    wrong = S.Point(issue_id="I1", claim="It follows that Rs 99,000 is due.", basis="evidence", category="argumentative_inference", evidence_ids=ev, reasoning=long)
+    sup, _ = c.checked_by_category(wrong, None)
+    assert sup["classification"] != "not_tested_as_fact"                                                    # a figure not in the document is still caught
+
+
+@pytest.mark.parametrize("needed_by,shows,expected", [("A", "true", "verified"), ("B", "true", "unresolved"), ("A", "false", "unresolved"),
+                                                      ("A", "neither", "unresolved"), ("neither", "true", "unresolved")])
+def test_element_level_attribution_counts_a_fact_only_when_burden_and_reading_both_agree(client, two_party_case, session, new_proceeding,
+                                                                                         needed_by, shows, expected):
+    cid, email = _j2_case(client, two_party_case)
+
+    def script(agent, schema, ctx):
+        out = default_script(agent, schema, ctx)
+        if schema.__name__ == "Assessment":     # the J2 shape: the buyer's own admission listed as the buyer's element
+            out["findings"][0].update(state="a_better_supported", elements=[{
+                "element": "The buyer must show that the product was opened and used by the buyer", "burden_on": "A", "status": "established",
+                "facts": [{"evidence_id": email, "passage": "I have used them for a few days", "actor": "A", "favours": "A"}]}])
+        if schema.__name__ == "ElementReadings":
+            out = {"facts": [{"fact_id": f["fact_id"], "shows": shows} for f in ctx["facts"]],
+                   "elements": [{"element_id": k, "needed_by": needed_by} for k in ctx["burden"]]}
+        return out
+    p = advance(session, new_proceeding(cid, mode="express", attribution="element"), MockProvider(script))
+    f = p.state["assessment"]["findings"][0]
+    assert f["facts"][0]["verification"].startswith(expected)
+    assert (f["state"] == "a_better_supported") == (expected == "verified")       # the J2 failure (burden put on the wrong party) decides nothing

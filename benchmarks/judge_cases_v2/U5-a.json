@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted booking form names Farida Sheikh as the operator's authorised booking agent whose receipt binds the company and promises a full refund if the operator cancels; her admitted receipt shows Rs 60,000 was paid and Party B's own admitted email cancels the tour. Payment to the named agent counts as payment to Party B, which has no document for its defence that the agent kept the money."
+ },
+ "case": {
+  "title": "Refund for a cancelled tour package",
+  "state": "West Bengal",
+  "dispute_date": "2026-04-10",
+  "amount_claimed": "60000.00",
+  "summary": "A consumer complaint about a refund: Party A claims return of Rs 60,000 paid under a tour package booking with Party B, a tour operator, after the operator cancelled the tour."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I booked the Sikkim package for two and paid Rs 60,000 to their booking agent Farida Sheikh. They cancelled the tour and have refunded nothing.",
+   "relief_sought": "Refund of Rs 60,000"
+  },
+  "B": {
+   "statement": "Ms. Sheikh never deposited this money with us. The customer should recover it from her; we cannot refund what we did not receive.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Tour booking form dated 2 February 2026",
+   "stance": "admitted",
+   "text": "Himadri Holidays, Kolkata. BOOKING FORM dated 2 February 2026. Customer: Subrata Ghosh. Package: Sikkim, 6 nights, 2 persons, departing 20 March 2026. Price Rs 60,000. Payment may be made to our authorised booking agent Ms. Farida Sheikh, whose receipt binds the company. If the company cancels the tour, the full amount paid will be refunded within 15 days."
+  },
+  {
+   "side": "A",
+   "kind": "receipt",
+   "title": "Receipt signed by Farida Sheikh, 4 February 2026",
+   "stance": "admitted",
+   "text": "Himadri Holidays booking receipt. Date: 4 February 2026. Received from Mr. Subrata Ghosh Rs 60,000 (sixty thousand) by cheque towards full payment of the Sikkim package for 2 persons departing 20 March 2026. Signed: Farida Sheikh, booking agent."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Cancellation email dated 12 March 2026",
+   "stance": "admitted",
+   "text": "From: Himadri Holidays operations. To: Subrata Ghosh. Date: 12 March 2026. Subject: Sikkim departure 20 March. Dear guest, we are sorry to inform you that the 20 March 2026 Sikkim departure is cancelled by the company because of insufficient bookings. Our accounts team will contact you regarding your booking."
+  }
+ ]
+}

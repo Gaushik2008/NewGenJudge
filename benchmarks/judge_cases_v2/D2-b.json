@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted rental agreement allows the landlord to deduct unpaid rent from the Rs 60,000 deposit, and Party A's own admitted message concedes that the August and September 2025 rents of Rs 30,000 each were not paid. The unpaid rent equals the whole deposit, so nothing is left to refund and Party A has no admitted document to the contrary."
+ },
+ "case": {
+  "title": "Refund of flat security deposit",
+  "state": "Karnataka",
+  "dispute_date": "2025-11-05",
+  "amount_claimed": "60000.00",
+  "summary": "Party A, a former tenant, claims refund of a Rs 60,000 security deposit under a rental agreement; Party B, the landlord, says the deposit was used up by unpaid rent."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I vacated the flat on 30 September 2025 and returned the keys. The landlord has not refunded my deposit of Rs 60,000.",
+   "relief_sought": "Refund of Rs 60,000"
+  },
+  "B": {
+   "statement": "The tenant did not pay rent for August and September 2025. Under the agreement I adjusted the two months' rent against the deposit and nothing remains.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Rental agreement dated 1 October 2024",
+   "stance": "admitted",
+   "text": "RENTAL AGREEMENT dated 1 October 2024 between Lakshmi Narayan Rao (owner) and Arjun Shetty (tenant) for Flat 204, Sai Residency, Bengaluru. Monthly rent Rs 30,000 payable by the 5th of each month. Security deposit Rs 60,000 received. The deposit shall be refunded within 15 days of vacating, after deducting any unpaid rent."
+  },
+  {
+   "side": "B",
+   "kind": "message",
+   "title": "Message from Arjun Shetty, 30 September 2025",
+   "stance": "admitted",
+   "text": "From Arjun Shetty to L. N. Rao, 30 September 2025: Sir, I have vacated today and left the keys with the watchman. I know I have not paid the rent for August and September because of my job situation. Kindly settle my deposit account and let me know."
+  }
+ ]
+}

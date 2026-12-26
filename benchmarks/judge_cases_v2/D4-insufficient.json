@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "Both parties agree on the rate and on the Rs 75,000 already paid, so the claim turns only on whether the borewell was drilled to 420 feet or 250 feet. The only two documents on depth contradict each other and each is disputed by the other side, so no admitted document decides the point."
+ },
+ "case": {
+  "title": "Balance for borewell drilling",
+  "state": "Telangana",
+  "dispute_date": "2026-03-12",
+  "amount_claimed": "51000.00",
+  "summary": "Party A claims a balance of Rs 51,000 under a service contract for drilling a borewell on Party B's farm; the parties disagree on the depth drilled."
+ },
+ "submissions": {
+  "A": {
+   "statement": "We agreed Rs 300 per foot. I drilled 420 feet, which comes to Rs 1,26,000. He paid Rs 75,000 and owes Rs 51,000.",
+   "relief_sought": "Payment of Rs 51,000"
+  },
+  "B": {
+   "statement": "The rate was Rs 300 per foot and I paid Rs 75,000. The bore is only 250 feet deep, so I have paid in full.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Driller's log sheet dated 18 February 2026",
+   "stance": "disputed",
+   "text": "Sri Venkateshwara Borewells. Drilling log. Site: farm of K. Narsimha Reddy, Shadnagar. Date: 18 February 2026. Drilling started 7:10 am, stopped 4:30 pm. Total depth drilled: 420 feet. Casing pipe: 40 feet. Rate Rs 300 per foot. Prepared and signed by rig operator Yadagiri. Customer signature: blank."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Depth measurement note dated 20 February 2026",
+   "stance": "disputed",
+   "text": "Measurement note. On 20 February 2026 I, Mallesh, pump mechanic of Shadnagar, lowered a weighted measuring rope into the new borewell on the farm of K. Narsimha Reddy at his request. The rope touched bottom at 250 feet. Signed: Mallesh. No representative of the drilling firm was present."
+  }
+ ]
+}

@@ -63,7 +63,25 @@ def check_passage(corpus: Corpus, j) -> list[str]:
     return problems
 
 
-def check(corpus: Corpus, item: Point | Finding, citable_evidence: set[int]) -> tuple[bool, list[str]]:
+def resolve_passage(j, shown: set[str] | None) -> list[str]:
+    """A passage id chosen from the list the agent was shown becomes the paragraph or page reference; the agent's own
+    paragraph number is never trusted. `shown` None means the caller does not track what was shown (older callers)."""
+    problems = []
+    if j.passage:
+        key, sep, where = j.passage.partition("#") if "#" in j.passage else j.passage.partition("@")
+        if shown is not None and j.passage not in shown or not where:
+            problems.append(f"{j.key}: passage {j.passage!r} is not one of the passages retrieved for this proceeding; reference dropped")
+            j.passage = j.paragraph = None
+        else:
+            j.key = key
+            j.paragraph, j.scr_page = (where, j.scr_page) if sep == "#" else (None, int(where) if where.isdigit() else j.scr_page)
+    elif shown is not None and j.paragraph and not j.quote:
+        problems.append(f"{j.key}: a paragraph number was given without a retrieved passage id; paragraph reference dropped")
+        j.paragraph = None
+    return problems
+
+
+def check(corpus: Corpus, item: Point | Finding, citable_evidence: set[int], passages: set[str] | None = None) -> tuple[bool, list[str]]:
     """Cleans `item` in place. Returns (keep?, problems)."""
     problems = []
     for attr in ("evidence_ids", "opposing_evidence_ids"):
@@ -80,6 +98,7 @@ def check(corpus: Corpus, item: Point | Finding, citable_evidence: set[int]) -> 
         item.statutes = [s for s in item.statutes if s not in bad]
     kept = []
     for j in item.judgments:
+        problems += resolve_passage(j, passages)
         pages = corpus.judgment_pages.get(j.key)
         if pages is None:
             problems.append(f"cited a judgment not in the verified corpus: {j.key}")

@@ -1,0 +1,576 @@
+{
+ "matrix-super.db": {
+  "findings_without_a_side_in_decidable_cases": 16,
+  "causes": {
+   "contradictory model outputs: the label and the model's own element table named different results": 6,
+   "fact attribution: the two readings of whom a fact favours disagreed": 5,
+   "model abstained although its own table showed a side (conservative label)": 2,
+   "element mapping: a required element was listed with no fact offered for it": 1,
+   "model found the burden not discharged, with nothing recorded against its table": 1,
+   "missing evidence: the finding cites no document": 1
+  },
+  "findings": [
+   {
+    "case": "J2-b-clear",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J2-b-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "both_partially_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J3-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "J3-both",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J6-a-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J7-b-clear",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J8-both",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "both_partially_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J11-b-clear",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J11-b-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "J11-b-clear",
+    "issue": "I3",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "J12-a-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model found the burden not discharged, with nothing recorded against its table"
+   },
+   {
+    "case": "J13-both",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "both_partially_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J15-a-clear",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J15-a-clear",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J16-b-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "missing evidence: the finding cites no document"
+   },
+   {
+    "case": "J16-b-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   }
+  ]
+ },
+ "matrix-deep.db": {
+  "findings_without_a_side_in_decidable_cases": 11,
+  "causes": {
+   "fact attribution: the two readings of whom a fact favours disagreed": 7,
+   "contradictory model outputs: the label and the model's own element table named different results": 4
+  },
+  "findings": [
+   {
+    "case": "J2-b-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "both_partially_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J3-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "a_better_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J3-both",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "b_better_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J6-a-clear",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "a_better_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J7-b-clear",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "b_better_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J8-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "a_better_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J8-both",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J12-a-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J12-a-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "a_better_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J16-b-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J16-b-clear",
+    "issue": "I3",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   }
+  ]
+ },
+ "matrix-full.db": {
+  "findings_without_a_side_in_decidable_cases": 15,
+  "causes": {
+   "fact attribution: the two readings of whom a fact favours disagreed": 6,
+   "contradictory model outputs: the label and the model's own element table named different results": 4,
+   "model abstained although its own table showed a side (conservative label)": 3,
+   "element mapping: a required element was listed with no fact offered for it": 1,
+   "model found the burden not discharged, with nothing recorded against its table": 1
+  },
+  "findings": [
+   {
+    "case": "J1-a-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "J2-b-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "both_partially_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J2-b-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J3-both",
+    "issue": "I3",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model found the burden not discharged, with nothing recorded against its table"
+   },
+   {
+    "case": "J6-a-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J7-b-clear",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J8-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "both_partially_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J8-both",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "both_partially_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J11-b-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "J11-b-clear",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J12-a-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "J13-both",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J15-a-clear",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J16-b-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J16-b-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   }
+  ]
+ },
+ "matrix-rag.db": {
+  "findings_without_a_side_in_decidable_cases": 18,
+  "causes": {
+   "element mapping: a required element was listed with no fact offered for it": 5,
+   "model abstained although its own table showed a side (conservative label)": 5,
+   "fact attribution: the two readings of whom a fact favours disagreed": 5,
+   "contradictory model outputs: the label and the model's own element table named different results": 3
+  },
+  "findings": [
+   {
+    "case": "J1-a-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "J2-b-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "J2-b-clear",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J3-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "J3-both",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J6-a-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "a_better_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J6-a-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J7-b-clear",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J8-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J11-b-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "J11-b-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "J11-b-clear",
+    "issue": "I3",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "J12-a-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "J12-a-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "J13-both",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J15-a-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "J16-b-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "J16-b-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   }
+  ]
+ },
+ "m-final.db": {
+  "findings_without_a_side_in_decidable_cases": 14,
+  "causes": {
+   "contradictory model outputs: the label and the model's own element table named different results": 6,
+   "fact attribution: the two readings of whom a fact favours disagreed": 4,
+   "element mapping: a required element was listed with no fact offered for it": 2,
+   "model abstained although its own table showed a side (conservative label)": 2
+  },
+  "findings": [
+   {
+    "case": "J1-a-clear",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "J2-b-clear",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J3-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J3-both",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "J6-a-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "a_better_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J7-b-clear",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J8-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "both_partially_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J8-both",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "J11-b-clear",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J11-b-clear",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J12-a-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "J13-both",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J15-a-clear",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "J16-b-clear",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   }
+  ]
+ }
+}

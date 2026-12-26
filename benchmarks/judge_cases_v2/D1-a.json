@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted loan agreement shows Rs 2,00,000 was lent and was repayable by 31 December 2025, and Party B's own admitted message of 15 January 2026 calls it a loan and says no part has been returned. Party B has filed no document supporting the story that the money was an investment in the shop."
+ },
+ "case": {
+  "title": "Unpaid personal loan of Rs 2,00,000",
+  "state": "Maharashtra",
+  "dispute_date": "2026-02-10",
+  "amount_claimed": "200000.00",
+  "summary": "Party A claims repayment of Rs 2,00,000 lent to Party B under a written loan agreement; Party B says the money was an investment in a shop and not a loan."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I lent Sandeep Rs 2,00,000 on 10 June 2025 under a signed loan agreement. He was to repay by 31 December 2025 and has paid nothing.",
+   "relief_sought": "Repayment of Rs 2,00,000"
+  },
+  "B": {
+   "statement": "The money was Meera's investment in my stationery shop, to be returned only from profits. The shop made no profit, so nothing is due.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Loan agreement dated 10 June 2025",
+   "stance": "admitted",
+   "text": "LOAN AGREEMENT dated 10 June 2025 between Meera Kulkarni (lender) and Sandeep Jagtap (borrower). The lender has today transferred Rs 2,00,000 to the borrower by bank transfer as an interest-free loan. The borrower shall repay the full Rs 2,00,000 on or before 31 December 2025. Signed by both parties."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "WhatsApp message from Sandeep Jagtap, 15 January 2026",
+   "stance": "admitted",
+   "text": "From Sandeep Jagtap to Meera Kulkarni, 15 January 2026, 9:42 pm: Meera tai, sorry for the delay. I have not been able to return any part of your loan of 2 lakh yet. The shop is slow these months. Please give me time till March, I will return the whole amount."
+  }
+ ]
+}

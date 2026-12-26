@@ -23,16 +23,22 @@ class StatuteRef(BaseModel):
 
 class JudgmentRef(BaseModel):
     key: str
+    passage: str | None = Field(None, max_length=120, description="The passage id from the JUDGMENTS list that you rely on")
     scr_page: int | None = None
     paragraph: str | None = Field(None, max_length=12, description="Paragraph number exactly as printed, e.g. 12 or 3.6")
     quote: str | None = Field(None, max_length=600, description="Exact words from the judgment relied on")
     proposition: str | None = Field(None, max_length=400, description="The legal proposition this authority is cited for")
 
 
+Category = Literal["factual_assertion", "statutory_proposition", "precedent_proposition", "legal_interpretation",
+                   "argumentative_inference", "hypothetical_proposition", "procedural_assertion", "requested_remedy"]
+
+
 class Point(BaseModel):
     issue_id: str
     claim: str = Field(max_length=700)
     basis: Basis
+    category: Category = Field("factual_assertion", description="What kind of point this is; it decides how the point is checked")
     evidence_ids: list[int] = []
     opposing_evidence_ids: list[int] = []
     statutes: list[StatuteRef] = []
@@ -129,6 +135,21 @@ class Attribution(BaseModel):
 
 class Attributions(BaseModel):
     items: list[Attribution] = Field(max_length=60)
+
+
+class FactReading(BaseModel):
+    fact_id: str
+    shows: Literal["true", "false", "neither"] = Field(description="Does the passage tend to show the element is true, false, or neither")
+
+
+class ElementNeed(BaseModel):
+    element_id: str
+    needed_by: Literal["A", "B", "neither"] = Field(description="Which party needs this element to be true to succeed on the issue")
+
+
+class ElementReadings(BaseModel):
+    facts: list[FactReading] = Field(max_length=60)
+    elements: list[ElementNeed] = Field(max_length=40)
 
 
 class Element(BaseModel):

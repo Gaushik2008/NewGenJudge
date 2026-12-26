@@ -5,10 +5,10 @@ from datetime import date
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ngj.legal_engine.search import issues, search_provisions
+from ngj.legal_engine.search import issues, search_provisions, tokens
 from ngj.precedent_engine import authority
 from ngj.precedent_engine.corpus import search_judgments
-from ngj.precedent_engine.models import Judgment
+from ngj.precedent_engine.models import Judgment, JudgmentParagraph
 
 ACTS_BY_CATEGORY = {
     "contract": ["contract-act-1872", "specific-relief-act-1963", "sale-of-goods-act-1930", "interest-act-1978"],
@@ -36,6 +36,20 @@ def acts_for(category: str, state: str | None) -> list[str] | None:
     return (base or []) + extra if base or extra else None
 
 
+def _passages(session: Session, j: Judgment, hit: dict, words: set[str], k: int = 2) -> list[dict]:
+    """The numbered paragraphs of this judgment that share most words with the query, as printed; an agent cites one by its
+    id and never writes a paragraph number itself. A report without numbered paragraphs gives its best page instead."""
+    paras = session.scalars(select(JudgmentParagraph).where(JudgmentParagraph.judgment_id == j.id)).all()
+    ranked = sorted(paras, key=lambda p: -len(words & set(tokens(p.text))))[:k]
+    base = {"judgment": j.key, "case_name": j.title, "court": j.court, "decision_date": str(j.decision_date),
+            "source": hit.get("source"), "pdf_sha256": hit.get("pdf_sha256"), "authority": hit["authority"]["status"],
+            "treatment": authority.treatment_of(session, j)["status"]}
+    if not ranked:
+        return [base | {"id": f"{j.key}@{hit['scr_page']}", "paragraph": None, "page": hit["scr_page"], "text": hit["excerpt"]}]
+    return [base | {"id": f"{j.key}#{p.number}", "paragraph": p.number, "page": p.page, "text": p.text[:1200]}
+            for p in sorted(ranked, key=lambda p: p.ordinal)]
+
+
 def research(session: Session, query: str, category: str, state: str | None = None, *,
              decided_before: date | None = None, exclude_judgments: frozenset[str] = frozenset(),
              k_statutes: int = 6, k_judgments: int = 4) -> dict:
@@ -48,6 +62,8 @@ def research(session: Session, query: str, category: str, state: str | None = No
     judgments = search_judgments(session, query, decided_before=decided_before,
                                  exclude_keys=set(exclude_judgments), k=k_judgments)
     by_key = {j.key: j for j in session.scalars(select(Judgment).where(Judgment.key.in_([h["key"] for h in judgments])))}
+    words = set(tokens(query))
     for h in judgments:
         h["authority"] = authority.classify(by_key[h["key"]], state, session).dict()
+        h["passages"] = _passages(session, by_key[h["key"]], h, words)
     return {"query": query[:500], "issues": [name for name, _ in issues(query)[:6]], "statutes": statutes, "judgments": judgments}

@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted sale agreement fixes the price at Rs 4,00,000 with Rs 2,50,000 paid at signing and Rs 1,50,000 due by 31 March 2026. Party B's own admitted message of 10 April 2026, written after the date of the alleged cash payment, says the remaining 1.5 lakh is still to be paid, and Party B has no receipt for any cash payment."
+ },
+ "case": {
+  "title": "Second instalment for a used tractor",
+  "state": "Bihar",
+  "dispute_date": "2026-06-01",
+  "amount_claimed": "150000.00",
+  "summary": "Party A claims the unpaid second instalment of Rs 1,50,000 under an agreement for sale of a used tractor to Party B; Party B says it was paid in cash."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I sold my tractor to Rajkishor for Rs 4,00,000. He paid Rs 2,50,000 at signing and never paid the second instalment of Rs 1,50,000.",
+   "relief_sought": "Payment of Rs 1,50,000"
+  },
+  "B": {
+   "statement": "I paid the remaining Rs 1,50,000 in cash at his house on 25 March 2026. He did not give me a receipt.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Tractor sale agreement dated 15 December 2025",
+   "stance": "admitted",
+   "text": "AGREEMENT FOR SALE dated 15 December 2025. Seller: Ramashish Yadav. Buyer: Rajkishor Prasad. One used 45 HP tractor, 2019 model. Price Rs 4,00,000. Rs 2,50,000 received today by bank transfer, and possession handed over. The balance of Rs 1,50,000 shall be paid on or before 31 March 2026. Signed by both with two witnesses."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Message from Rajkishor Prasad, 10 April 2026",
+   "stance": "admitted",
+   "text": "From Rajkishor Prasad to Ramashish Yadav, 10 April 2026: Bhaiya, pranam. Do not be angry. The remaining 1.5 lakh for the tractor I will pay after the wheat is sold. Give me time till the end of May, I will come home and pay the full amount."
+  }
+ ]
+}

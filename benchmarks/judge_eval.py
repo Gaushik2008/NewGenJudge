@@ -60,11 +60,11 @@ def main() -> None:
     client = TestClient(app)
     out = Path("benchmarks/results/judge_eval.jsonl")
     for name in names:
-        case = json.loads(Path(f"benchmarks/judge_cases/{name}.json").read_text())
+        case = json.loads(next(p for d in ("judge_cases", "judge_cases_v2") if (p := Path(f"benchmarks/{d}/{name}.json")).exists()).read_text())
         _limit.hits.clear()
         cid, _ = demo.build(client, case)
         with SessionLocal() as s:
-            p = Proceeding(case_id=cid, kind="trial", options={"skip_human": True, "mode": mode})
+            p = Proceeding(case_id=cid, kind="trial", options={"skip_human": True, "mode": mode, **json.loads(os.environ.get("NGJ_EVAL_OPTIONS", "{}"))})
             s.add(p)
             s.commit()
             started = time.time()

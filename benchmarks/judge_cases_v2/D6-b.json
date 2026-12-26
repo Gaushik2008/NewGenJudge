@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted order form says the price is payable only into the showroom's bank account or at its counter against a printed receipt and that no outside person may collect money, while the admitted handwritten receipt shows Party A paid the cash to Ramesh Pal, a carpenter, and it carries no showroom stamp. The payment therefore went to a third person and not to Party B, and Party A has no admitted document showing Party B received it."
+ },
+ "case": {
+  "title": "Sofa set order paid in cash to a carpenter",
+  "state": "Uttar Pradesh",
+  "dispute_date": "2026-02-25",
+  "amount_claimed": "80000.00",
+  "summary": "A consumer complaint about a furniture order: Party A claims delivery of a sofa set or refund of Rs 80,000 under an order form with Party B's showroom; Party B says it never received the price."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I ordered a sofa set from the showroom and paid Rs 80,000 in cash to their man Ramesh Pal when he came home to measure. They have neither delivered nor refunded.",
+   "relief_sought": "Delivery of the sofa set or refund of Rs 80,000"
+  },
+  "B": {
+   "statement": "We received no payment for this order. Ramesh Pal is an outside carpenter, not our staff, and our order form says nobody outside the counter may collect money.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "B",
+   "kind": "contract",
+   "title": "Order form no. 2291 dated 6 January 2026",
+   "stance": "admitted",
+   "text": "Awadh Furniture Showroom, Lucknow. ORDER FORM No. 2291 dated 6 January 2026. Customer: Sunita Verma. Item: seven-seater teak sofa set. Price Rs 80,000. Delivery within 30 days of full payment. Payment only by transfer to the showroom bank account or at the showroom counter against a printed numbered receipt. No carpenter, delivery person or other outside person is authorised to collect money. Signed by customer and manager."
+  },
+  {
+   "side": "A",
+   "kind": "receipt",
+   "title": "Handwritten receipt dated 9 January 2026",
+   "stance": "admitted",
+   "text": "9 January 2026. Received Rs 80,000 (eighty thousand) in cash from Mrs. Sunita Verma, Gomti Nagar, for sofa set. I will hand it over. Signed: Ramesh Pal, carpenter, mobile ending 4410. Written on a plain ruled page; no letterhead, receipt number or showroom stamp."
+  }
+ ]
+}

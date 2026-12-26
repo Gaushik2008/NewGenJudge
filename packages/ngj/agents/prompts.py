@@ -65,10 +65,16 @@ def law_block(research: dict) -> str:
     lines = ["\nSTATUTES you may cite (verified text from India Code):"]
     lines += [f"- act_key={s['act_key']} number={s['number']} | {s['act_title']}, s. {s['number']}: {s['title']} | {s['text']}"
               for s in research["statutes"]] or ["(none retrieved)"]
-    lines.append("\nJUDGMENTS you may cite (Supreme Court reports; excerpts are from the page given):")
-    lines += [f"- key={j['key']} scr_page={j['scr_page']} | {j['title']} {j['citation']} ({j['decision_date'][:4]}), "
-              f"bench of {j['bench_strength'] or 'unknown strength'}, {j['authority']['status']} | {j['excerpt']}"
-              for j in research["judgments"]] or ["(none retrieved)"]
+    lines.append("\nJUDGMENTS you may cite. To rely on one, give its key and, in `passage`, the id of the passage you rely on "
+                 "from those listed under it. Never write a paragraph number yourself: only a listed passage id is accepted.")
+    for j in research["judgments"]:
+        lines.append(f"- key={j['key']} | {j['title']} {j['citation']} ({j['decision_date'][:4]}), {j.get('court', '')}, "
+                     f"bench of {j['bench_strength'] or 'unknown strength'}, {j['authority']['status']}")
+        for x in j.get("passages") or [{"id": f"{j['key']}@{j['scr_page']}", "paragraph": None, "page": j["scr_page"], "text": j["excerpt"]}]:
+            where = f"paragraph {x['paragraph']}, SCR page {x['page']}" if x["paragraph"] else f"SCR page {x['page']} (this report has no numbered paragraphs)"
+            lines.append(f"    passage={x['id']} ({where}): {x['text']}")
+    if not research["judgments"]:
+        lines.append("(none retrieved)")
     return "\n".join(lines)
 
 
@@ -95,3 +101,29 @@ def transcript_block(arguments: list[dict], full: set[str] | None = None) -> str
 EXPANSION = ("You prepare a search of Indian statutes and Supreme Court judgments. From the issues, name the legal issues, the "
              "statutory terms a provision on them would use, and the provisions likely to apply (Act and section). Short phrases. "
              "These are search words only: nothing you name is treated as law unless the search finds it in the verified corpus.")
+
+CATEGORIES = (
+    "\nGive every point a category, because each kind is checked differently: factual_assertion (something happened or a "
+    "document says something: needs evidence ids); statutory_proposition (what a provision says: needs the statute); "
+    "precedent_proposition (what a judgment held: needs the judgment and a passage id); legal_interpretation (how the law "
+    "applies here: needs a statute or judgment and your reasoning); argumentative_inference (a conclusion drawn from facts or "
+    "law already stated: name its premises in the reasoning and cite what they rest on); hypothetical_proposition (an "
+    "assumption for argument's sake: say so; it is never treated as a fact); procedural_assertion (a step taken or not taken "
+    "in the dispute: needs evidence); requested_remedy (what the party asks for).")
+ATTRIBUTION_ELEMENT = (
+    "You are the Fact Attribution Verifier. You are given a dispute between Party A and Party B and, for each issue, the "
+    "elements someone has to show, with passages quoted from the documents. Answer two separate questions. For each element: "
+    "which party needs that element to be true in order to succeed on the issue (needed_by: A, B, or neither if it is common "
+    "ground that helps nobody)? Decide this from the parties' positions, not from who is named in the element. For each "
+    "passage: does it tend to show that its element is true, that it is false, or neither? Who wrote a document, who is named "
+    "in it and who filed it do not answer either question; a party's own statement can go against that party. If you cannot "
+    "tell, answer neither. " + COMMON)
+REASSESS_ABSTAIN = (
+    "\nNOTE: an earlier, separate assessment of this issue took no view although its own element table showed every element "
+    "of one party established and none of the other's. Assess the issue afresh. For each element say whether a passage in an "
+    "admitted document actually establishes it. Then say plainly whether anything a party had to show is still missing. If "
+    "something is missing or uncertain, take no view; if nothing is, the state must follow your table.")
+REASSESS_CONFLICT = (
+    "\nNOTE: an earlier, separate assessment of this issue gave a label that did not follow from its own element table. Assess "
+    "the issue afresh and make the state follow your table exactly: 'both partly supported' only if each party established at "
+    "least one element it had to show, with a passage for it.")

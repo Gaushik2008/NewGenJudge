@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted invoice is billed to Sunrise Agro Foods Pvt Ltd and the admitted delivery acknowledgement shows the brochures were received for that company; Nikhil Bhat appears only as its contact person and purchase executive. The admitted order email also asks for the bill to be raised on the company, so no admitted document makes Party B personally the customer."
+ },
+ "case": {
+  "title": "Printing bill claimed from a company's employee",
+  "state": "Madhya Pradesh",
+  "dispute_date": "2026-05-15",
+  "amount_claimed": "65000.00",
+  "summary": "Party A, a printing press, claims Rs 65,000 for brochures printed under a print order and invoice, from Party B personally; Party B says the customer was his employer company."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Nikhil Bhat placed the order for 5,000 brochures with me and collected my quotation. The bill of Rs 65,000 is unpaid, so he must pay it.",
+   "relief_sought": "Payment of Rs 65,000 by Nikhil Bhat"
+  },
+  "B": {
+   "statement": "I placed the order as purchase executive of Sunrise Agro Foods Pvt Ltd. The bill is on the company, and I have since left that job.",
+   "relief_sought": "Dismissal of the claim against him"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice 0932 dated 16 March 2026",
+   "stance": "admitted",
+   "text": "Narmada Offset Printers, Indore. TAX INVOICE No. 0932 dated 16 March 2026. Billed to: Sunrise Agro Foods Pvt Ltd, Dewas Road, Indore, with the company's GST number. Contact person: Nikhil Bhat, purchase executive. 5,000 eight-page colour brochures. Total payable Rs 65,000. Payment within 30 days."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery acknowledgement dated 16 March 2026",
+   "stance": "admitted",
+   "text": "Received 5,000 brochures in 25 cartons against Invoice 0932 of Narmada Offset Printers on 16 March 2026 at the Dewas Road store. Received for and on behalf of Sunrise Agro Foods Pvt Ltd. Signed: Mahesh Solanki, storekeeper, with company stamp."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Order email dated 9 March 2026",
+   "stance": "admitted",
+   "text": "From: Nikhil Bhat, purchase department, Sunrise Agro Foods Pvt Ltd (company email address). To: Narmada Offset Printers. Date: 9 March 2026. Please print 5,000 brochures for Sunrise Agro Foods as per the approved design. Raise the bill in the company's name with our GST number. Regards, Nikhil Bhat, Purchase Executive."
+  }
+ ]
+}

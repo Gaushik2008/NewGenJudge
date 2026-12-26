@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "The claim depends on whether the laptop screen was intact when it was handed in for repair, and the only two documents on that point are two versions of the same job card that say opposite things. Each version is disputed by the other side and nothing admitted settles which is genuine."
+ },
+ "case": {
+  "title": "Laptop screen cracked at or before repair",
+  "state": "Odisha",
+  "dispute_date": "2026-02-18",
+  "amount_claimed": "38000.00",
+  "summary": "A consumer complaint about a laptop given to Party B's shop under a repair service job card: Party A claims Rs 38,000 for a screen found cracked on return; Party B says it was already cracked."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I gave my laptop only for a keyboard repair and its screen was perfect. It came back with a cracked screen and the shop must pay Rs 38,000 for replacement.",
+   "relief_sought": "Payment of Rs 38,000"
+  },
+  "B": {
+   "statement": "The screen already had a crack when the laptop came to us and we noted it on the job card. We repaired the keyboard as asked.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "receipt",
+   "title": "Customer copy of job card 5512",
+   "stance": "disputed",
+   "text": "Kalinga Computer Care, Bhubaneswar. JOB CARD No. 5512, customer copy. Date: 19 January 2026. Customer: Ipsita Mohanty. Item: 14-inch laptop. Complaint: three keys not working. Condition on receipt: screen and body in good condition, no scratches or cracks. Estimated charge Rs 1,800. Signed: counter staff."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Shop copy of job card 5512",
+   "stance": "disputed",
+   "text": "Kalinga Computer Care, Bhubaneswar. JOB CARD No. 5512, shop copy. Date: 19 January 2026. Customer: Ipsita Mohanty. Item: 14-inch laptop. Complaint: three keys not working. Condition on receipt: hairline crack at lower left corner of screen, shown to customer. Estimated charge Rs 1,800. Customer signature: present."
+  }
+ ]
+}

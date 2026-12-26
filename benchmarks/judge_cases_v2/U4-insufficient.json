@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "The admitted contract and receipt show only that 300 plates were ordered and paid for, and that extra plates are charged according to a count sheet signed by both sides at the venue. No signed count sheet has been filed and the only document on extra plates is Party A's own kitchen tally, which is disputed, so nothing admitted shows whether any extra plates were served."
+ },
+ "case": {
+  "title": "Extra plates at a wedding reception",
+  "state": "Punjab",
+  "dispute_date": "2026-03-05",
+  "amount_claimed": "78000.00",
+  "summary": "Party A, a caterer, claims Rs 78,000 for 120 extra plates under a catering service contract for a wedding reception hosted by Party B; Party B says no extra guests were served."
+ },
+ "submissions": {
+  "A": {
+   "statement": "We served 420 guests against the 300 booked. The 120 extra plates at Rs 650 come to Rs 78,000, which the host has not paid.",
+   "relief_sought": "Payment of Rs 78,000"
+  },
+  "B": {
+   "statement": "About 300 guests came, as booked, and I paid for them in full. Nobody showed me or asked me to sign any count that night.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Catering contract dated 12 January 2026",
+   "stance": "admitted",
+   "text": "CATERING CONTRACT dated 12 January 2026 between Sher-e-Punjab Caterers (proprietor Gurpreet Sandhu) and Harjit Singh Gill for a wedding reception on 14 February 2026 at Ludhiana. 300 plates at Rs 650 per plate, total Rs 1,95,000. Extra plates beyond 300 will be charged at Rs 650 per plate as per the count sheet signed by both parties at the venue."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Receipt dated 13 February 2026",
+   "stance": "admitted",
+   "text": "Sher-e-Punjab Caterers. RECEIPT No. 164 dated 13 February 2026. Received from Harjit Singh Gill Rs 1,95,000 (one lakh ninety-five thousand) by cheque towards 300 plates for the reception on 14 February 2026. Booked plates paid in full. Signed: Gurpreet Sandhu."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Kitchen plate tally dated 14 February 2026",
+   "stance": "disputed",
+   "text": "Sher-e-Punjab Caterers, kitchen tally. Function: Gill reception, 14 February 2026. Plates issued from the counter as counted by head waiter Balli: first round 280, second round 140. Total 420 plates. Extra over booking: 120. Signed: Balli. Host's signature: not taken."
+  }
+ ]
+}

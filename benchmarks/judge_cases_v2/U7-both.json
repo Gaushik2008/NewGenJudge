@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (fourth set, written by a separate case writer who was not shown the system): invented parties, facts and documents; the supported direction is fixed by the documents.",
+ "expected": {
+  "direction": "both",
+  "why": "Party A's own admitted fee statement credits only three receipts totalling Rs 1,80,000 against the agreed fee of Rs 3,00,000, while the admitted bank record shows a further Rs 50,000 transfer on 20 February 2026 that the statement does not credit. Party B has no document for the alleged Rs 70,000 cash payment, so Party A is owed Rs 70,000 and not the Rs 1,20,000 claimed."
+ },
+ "case": {
+  "title": "Balance of architect's fee",
+  "state": "Haryana",
+  "dispute_date": "2026-04-25",
+  "amount_claimed": "120000.00",
+  "summary": "Party A, an architect, claims a balance fee of Rs 1,20,000 under a professional services agreement for designing Party B's house; Party B says the whole fee has been paid."
+ },
+ "submissions": {
+  "A": {
+   "statement": "My agreed fee was Rs 3,00,000. I have received only Rs 1,80,000 and the balance of Rs 1,20,000 is unpaid.",
+   "relief_sought": "Payment of Rs 1,20,000"
+  },
+  "B": {
+   "statement": "I have paid everything. Apart from the Rs 1,80,000, I transferred Rs 50,000 on 20 February 2026 and gave Rs 70,000 in cash at her office in March.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Architect's engagement letter dated 1 September 2025",
+   "stance": "admitted",
+   "text": "ENGAGEMENT LETTER dated 1 September 2025. Ar. Pooja Malhotra will prepare the design, working drawings and municipal submission drawings for the residence of Mr. Vikram Dahiya at Sector 46, Gurugram. Lump-sum professional fee Rs 3,00,000, payable in stages, the whole to be cleared on issue of final drawings. Signed by both."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Architect's fee statement dated 31 March 2026",
+   "stance": "admitted",
+   "text": "Ar. Pooja Malhotra. Fee statement for Mr. Vikram Dahiya as on 31 March 2026. Agreed fee Rs 3,00,000. Received: 5 September 2025 Rs 60,000; 10 November 2025 Rs 60,000; 15 January 2026 Rs 60,000. Total received Rs 1,80,000. Balance shown Rs 1,20,000. Final drawings issued 10 February 2026."
+  },
+  {
+   "side": "B",
+   "kind": "payment_record",
+   "title": "Bank transfer record dated 20 February 2026",
+   "stance": "admitted",
+   "text": "IMPS transaction record. Date: 20 February 2026. From: Vikram Dahiya savings account. To: Pooja Malhotra, account ending 3381. Amount: Rs 50,000.00. Remarks: architect fee. Status: success, credited to beneficiary on 20 February 2026."
+  }
+ ]
+}

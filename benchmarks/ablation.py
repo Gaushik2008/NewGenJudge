@@ -83,6 +83,18 @@ def measure(session, p: Proceeding, wall: float) -> dict:
         "references_refused": kinds(["not in the verified corpus", "does not exist or may not be cited"]),
         "support_flags": kinds(["support check", "does not appear to address"]),
         "states": {f["issue_id"]: f["state"] for f in findings},
+        # citations to judgments in stored arguments and findings: how many, and how many carry a paragraph or page passage
+        "judgment_citations": sum(len(a.refs.get("judgments", [])) for a in args) + sum(len(f["judgments"]) for f in findings),
+        "judgment_citations_with_paragraph": sum(bool(j.get("paragraph")) for a in args for j in a.refs.get("judgments", [])) +
+                                             sum(bool(j.get("paragraph")) for f in findings for j in f["judgments"]),
+        "judgment_citations_with_page_passage": sum(bool(not j.get("paragraph") and j.get("scr_page")) for a in args for j in a.refs.get("judgments", [])) +
+                                                sum(bool(not j.get("paragraph") and j.get("scr_page")) for f in findings for j in f["judgments"]),
+        "statute_citations": sum(len(a.refs.get("statutes", [])) for a in args) + sum(len(f["statutes"]) for f in findings),
+        "points_by_category_check": dict(__import__("collections").Counter(
+            (a.refs.get("support") or {}).get("category_check", "tested as fact")[:6] for a in args)),
+        "evidence_readings": dict(__import__("collections").Counter((a.refs.get("support") or {}).get("classification", "") for a in args)),
+        "preliminary_states": {f["issue_id"]: f["state"] for f in (st.get("preliminary") or {}).get("findings", [])},
+        "comparison": st.get("comparison"), "options": {k: v for k, v in (p.options or {}).items() if k not in ("skip_human",)},
     }
 
 
