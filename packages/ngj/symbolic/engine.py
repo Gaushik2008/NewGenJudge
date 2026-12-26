@@ -128,7 +128,8 @@ def check(readings: list[Reading], rule: dict, documents: dict[int, dict], state
             # where the words really are: the source named if they are there, otherwise wherever in the record they occur
             # (seen on the first pilot: right passage, source field left empty)
             places = {**{f"#{k}": v["text"] for k, v in documents.items()}, **{f"statement {k}": v for k, v in statements.items()}}
-            has = lambda text, p=_norm(r.passage): len(p.split()) >= 3 and p in _norm(text)
+            words = _norm(r.passage)
+            has = lambda text, p=words: len(p.split()) >= 3 and p in _norm(text)
             src = r.source if has(places.get(r.source, "")) else next((k for k, text in places.items() if has(text)), None)
             found, d["source"] = src is not None, src or r.source
             doc = int(src[1:]) if src and src.startswith("#") else None
