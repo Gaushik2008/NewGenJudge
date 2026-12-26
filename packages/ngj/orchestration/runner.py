@@ -411,7 +411,8 @@ def s_issues(c: Ctx):
                              for i in packets()[c.opt["replay_key"]]["issues"]]
         return
     view = c.view("neutral")
-    out = c.ask("LegalResearcher", prompts.RESEARCHER, render(view) + "\n\nTASK: frame the legal issues.",
+    out = c.ask("LegalResearcher", prompts.RESEARCHER + (prompts.FOCUSED_ISSUES if c.opt.get("focused_elements") else ""),
+                render(view) + "\n\nTASK: frame the legal issues.",
                 S.Issues, {"view": view.dict()})
     for i in out.issues:
         i.question = c.clean("LegalResearcher", i.question)
@@ -942,7 +943,7 @@ def _judge_job(c: Ctx, issue: dict, view: View, law: dict, extra: str = "", agen
                  "silence as admission." if c.state.get("one_sided") else "")
     user = (render(view, issue["question"]) + prompts.law_block(law) + _dossier(c, issue, view) +
             "\nJURISDICTION FLAGS: " + "; ".join(c.state.get("jurisdiction", {}).get("flags", []) or ["none"]) +
-            reverse + one_sided + extra +
+            reverse + one_sided + extra + (prompts.FOCUSED_ELEMENTS if c.opt.get("focused_elements") else "") +
             f"\n\nTASK: assess issue {issue['id']} only. Return exactly one finding with: elements (the table: each element, "
             "burden_on, status, and its facts: evidence_id, the passage in the document's exact words, actor, favours); state; reasoning in three or four sentences tied to document "
             "ids; burden; unresolved (what is missing, if anything). The state must follow from your table: every element a party "

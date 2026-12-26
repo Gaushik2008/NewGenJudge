@@ -235,9 +235,9 @@ def retrieval_section() -> list[str]:
 
 
 KIND = {"correct": "correct", "correct_abstention": "justified abstention", "unnecessary_abstention": "unnecessary abstention",
-        "wrong_side": "incorrect", "over_reach": "incorrect", "mixed": "incorrect", "one_sided": "incorrect", "partly": "partly",
-        "run_failed": "run failed"}
-COLS = ["correct", "justified abstention", "partly", "unnecessary abstention", "incorrect", "run failed"]
+        "wrong_side": "wrong side", "over_reach": "incorrect (other)", "mixed": "incorrect (other)", "one_sided": "incorrect (other)",
+        "partly": "partly", "run_failed": "run failed"}
+COLS = ["correct", "justified abstention", "partly", "unnecessary abstention", "wrong side", "incorrect (other)", "run failed"]
 
 
 def judge_section() -> list[str]:
@@ -246,8 +246,10 @@ def judge_section() -> list[str]:
     lines = ["## Judge cases with a known answer (real models)", "",
              ("Synthetic cases written so the supported direction is known (benchmarks/judge_cases/). Scoring is at case level "
              "(see benchmarks/judge_eval.py). \"Partly\" means \"both partly supported\" where one side was stronger. "
-             "\"Incorrect\" covers a finding for the wrong side, a finding for each side, one side only where both were "
-             "supported, and any finding where the record supports none."), ""]
+             "\"Wrong side\" is a finding for the party the record does not support. \"Incorrect (other)\" is a finding for "
+             "each side, one side only where both were supported, or any finding where the record supports none. Correct "
+             "findings and justified abstentions are different things and are never added together. Every expected answer "
+             "was written by the system's authors or by a model acting as a separate case writer; none by a lawyer."), ""]
     rec = Path("benchmarks/results/judge_recomputed.json")
     if rec.exists():
         d = json.loads(rec.read_text())
@@ -271,14 +273,16 @@ def judge_section() -> list[str]:
         groups.setdefault(key, {})[r["case"]] = r
     lines += ["### Every configuration run so far", "",
               "One run per case. Tokens and seconds are means per case. Cost is not shown: no price was verified.", "",
-              "| Config | Model | Fast model | Judge reasons | Mode | Commit | Cases | " + " | ".join(COLS) + " | Schema repairs | Mean s | Mean tokens |",
-              "|---|---|---|---|---|---|---:|" + "---:|" * (len(COLS) + 3)]
+              "| Config | Model | Fast model | Judge reasons | Mode | Commit | Cases | " + " | ".join(COLS) + " | Schema repairs | Mean s | Mean tokens | Judgment citations (with paragraph / with page) |",
+              "|---|---|---|---|---|---|---:|" + "---:|" * (len(COLS) + 3) + "---|"]
     for (config, model, fast, deep, mode, commit), by_case in groups.items():
         rs = list(by_case.values())
         n = Counter(KIND[r["verdict"]] for r in rs)
         lines.append(f"| {config} | {model} | {fast} | {deep} | {mode} | {commit} | {len(rs)} | " + " | ".join(str(n[k]) for k in COLS) +
                      f" | {sum(r['schema_repairs'] for r in rs)} | {sum(r['wall_seconds'] for r in rs) / len(rs):.0f} | "
-                     f"{sum(r['tokens'] for r in rs) / len(rs):.0f} |")
+                     f"{sum(r['tokens'] for r in rs) / len(rs):.0f} | " +
+                     (f"{sum(r['judgment_citations'] for r in rs)} ({sum(r['judgment_citations_with_paragraph'] for r in rs)} / "
+                      f"{sum(r['judgment_citations_with_page_passage'] for r in rs)}) |" if "judgment_citations" in rs[0] else "not recorded |"))
     lines += ["", ("Rows at different commits are different code and are not a like-for-like comparison. A handful of cases per row "
               "is not a study."), ""]
     return lines

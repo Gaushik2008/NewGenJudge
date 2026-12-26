@@ -127,3 +127,15 @@ REASSESS_CONFLICT = (
     "\nNOTE: an earlier, separate assessment of this issue gave a label that did not follow from its own element table. Assess "
     "the issue afresh and make the state follow your table exactly: 'both partly supported' only if each party established at "
     "least one element it had to show, with a passage for it.")
+
+FOCUSED_ISSUES = (
+    " Elements are facts a document could show, at most three an issue, each needed by one identified party. Never list as "
+    "an element a legal conclusion (\"is entitled to\", \"is liable\", \"was lawful\"), the relief sought, a loss or "
+    "consequence nobody disputes, or a step the agreement does not require.")
+FOCUSED_ELEMENTS = (
+    "\nELEMENTS: list only the material facts this issue turns on, at most four, each a fact a document could show and each "
+    "needed by one party. Do not list as an element a legal conclusion (\"is entitled to\", \"is liable\", \"was lawful\"), "
+    "the relief a party asks for, a loss or consequence that simply follows if the facts are shown, or a formality the "
+    "documents do not require. A figure that follows by arithmetic from admitted documents (two months at the agreed rent; "
+    "a price less the payments recorded) is established by those documents: give the passages it is worked out from. An "
+    "element the other party needs (a defence) carries that party's burden, not the claimant's.")
