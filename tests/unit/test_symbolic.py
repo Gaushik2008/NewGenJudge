@@ -55,6 +55,8 @@ def test_a_status_must_rest_on_words_that_are_in_the_record():
     assert got["D2"]["status"] == "not_established" and got["D3"]["status"] == "unknown" and got["D3"]["note"] == "not read"
     admission = E.check([R(id="E1", status="established", extent="whole", source="statement B", passage="I accept the loan was given")], DEBT, docs, said)
     assert admission["E1"]["status"] == "established"          # the other side's own words count against it
+    said_only = E.check([R(id="D2", status="disputed", extent="none", source="statement B", passage="I repaid everything")], DEBT, docs, said)
+    assert said_only["D2"]["status"] == "not_established"      # a defence that is only asserted is not "disputed evidence"
     located = E.check([R(id="E1", status="established", extent="whole", source="", passage="The Lender has lent Rs. 2,00,000 to the Borrower")], DEBT, docs, said)
     assert located["E1"]["status"] == "established" and located["E1"]["source"] == "#1"     # the words are found where they are, not where the model said
 

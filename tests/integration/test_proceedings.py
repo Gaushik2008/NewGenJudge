@@ -929,7 +929,7 @@ def test_symbolic_mode_never_turns_the_judges_abstention_into_a_finding(ready_ca
             doc = next(e for e in ctx["view"]["evidence"] if e["other_side_stance"] == "admitted")
             words = " ".join(doc["text"].split()[:6])
             return {"items": [{"id": x["id"], "status": "established", "extent": "whole", "source": f"#{doc['id']}", "passage": words} for x in ctx["rule"]["elements"]] +
-                             [{"id": x["id"], "status": "not_established"} for x in ctx["rule"]["defences"]]}
+                             [{"id": x["id"], "status": "not_established", "extent": "none"} for x in ctx["rule"]["defences"]]}
         return default_script(agent, schema, ctx)
     p = advance(session, new_proceeding(case_id, mode="symbolic"), MockProvider(script))
     f = p.state["assessment"]["findings"][0]

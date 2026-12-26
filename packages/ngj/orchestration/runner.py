@@ -1115,7 +1115,8 @@ def s_symbolic(c: Ctx):
                      E.TableReview, {"view": view.dict(), "rule": rule, "statuses": st, "symbolic": sym})
     rev, steps = review("NeutralJudge"), []
     ids = {x["id"] for x in rule["elements"] + rule["defences"]}
-    disputed_ids = sorted({d.id for d in rev.disagreements if d.id in ids})
+    # a real disagreement names a condition and a different status; a judge that merely repeats the table disagrees with nothing
+    disputed_ids = sorted({d.id for d in rev.disagreements if d.id in ids and d.should_be != st[d.id]["status"]})
     if rev.state != sym["state"] and disputed_ids:
         # the conflict is about named conditions: those alone are read again, by a reader that sees neither earlier answer
         again = E.check(read("\n".join(line for line in conditions.splitlines() if line.split(" ")[1] in disputed_ids), "ElementReader (second reading)"),
