@@ -1,0 +1,50 @@
+{
+ "label": "SYNTHETIC DEMONSTRATION SCENARIO: invented parties, facts and documents. A commercial supply dispute in which the order was placed by a representative of the buyer company.",
+ "case": {
+  "title": "Steel fasteners ordered by a company's purchase executive",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-09-15",
+  "amount_claimed": "420000.00",
+  "summary": "for goods sold under a purchase order: a fastener manufacturer claims the price of two consignments from a company whose purchase executive placed the order; the company says he had no authority and that part of the goods was rejected."
+ },
+ "submissions": {
+  "A": {
+   "statement": "We supplied two consignments of fasteners on the order of the company's purchase executive, Mr Vignesh. Rs 4,20,000 is unpaid.",
+   "relief_sought": "Payment of Rs 4,20,000."
+  },
+  "B": {
+   "statement": "Mr Vignesh had no authority to place this order. In any case the second consignment failed inspection and was rejected.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Authorisation letter",
+   "stance": "admitted",
+   "text": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company."
+  },
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Purchase order",
+   "stance": "admitted",
+   "text": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Goods receipt, first consignment",
+   "stance": "admitted",
+   "text": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Inspection note, second consignment",
+   "stance": "admitted",
+   "text": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier. Quality Control, Coromandel Pumps Pvt Ltd."
+  }
+ ]
+}

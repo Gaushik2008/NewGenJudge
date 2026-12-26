@@ -40,14 +40,24 @@ export interface Summary {
   error: string | null; provider: string | null; model: string | null; tokens_used: number; labels: string[]; round: number
   questions: Question[]; mode: Mode; created_at: string; updated_at: string; has_report: boolean
 }
+export interface Condition { status: string; extent: string; contradicted: boolean; source: string; passage: string; note: string; review?: { agreed: boolean; judge_status: string } }
+export interface Symbolic {
+  rule: string; rule_version: number; legal_review_status: string; provisional_template_choice: boolean
+  conditions: Record<string, Condition>; condition_text: Record<string, string>; burden: Record<string, string>
+  evaluation: { state: string; basis: string }; conflicts: string[]; unsettled: string[]
+  remedy: { eligibility: string; calculation: string }; procedural: string[]
+}
 export interface Finding extends Refs {
   issue_id: string; state: string; reasoning: string; burden: string; unresolved: string[]; guards: string[]; argument_ids: string[]
+  symbolic?: Symbolic
 }
+export interface ArgumentGraph { defensible: string[]; defeated: string[]; undecided: string[]; issues_with_material_disagreement: string[]; note: string }
 export interface Pointer { act_key: string; number: string; act_title: string; title: string }
 export interface Opening { position: string; requested_resolution: string; known_weaknesses: string[]; adverse_authorities: CaseRef[] }
 export interface Closing { summary: string; concessions: string[]; disputed_facts: string[]; requested_resolution: string; uncertainty: string }
 export interface Proceeding extends Summary {
   state: {
+    argument_graph?: null | ArgumentGraph
     timeline: null | { ambiguous: unknown[]; contradictions: string[]; clarifications: string[] }
     usage: null | Record<string, { calls: number; tokens: number; seconds: number; repairs?: number }>
     jurisdiction: null | {

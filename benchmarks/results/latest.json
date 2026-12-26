@@ -1,5 +1,5 @@
 {
- "commit": "dd28e5be730905574bd2ccf6bcfb87f354c7cf66",
+ "commit": "507616e832c4981a2f941791128df850fa54d8d2",
  "uncommitted_changes": true,
  "seed": 20261225,
  "corpus": {
@@ -111,7 +111,7 @@
    "transitional_evidence_law": 4
   },
   "includes_observed_real_model_failure": true,
-  "result": "263 passed in 2.07s",
+  "result": "263 passed in 1.64s",
   "exit_code": 0
  },
  "evidence_support": {
@@ -1779,8 +1779,8 @@
  },
  "pipeline_mock": {
   "provider": "mock-extractive-v1 (deterministic; measures plumbing, not reasoning)",
-  "runs": 15,
-  "completed": 15,
+  "runs": 18,
+  "completed": 18,
   "calls_by_mode": {
    "express": [
     5,
@@ -2040,11 +2040,59 @@
      "insufficient_evidence"
     ],
     "report_hash_present": true
+   },
+   {
+    "scenario": "09-supply-representative",
+    "mode": "express",
+    "status": "completed",
+    "model_calls": 6,
+    "arguments": 4,
+    "arguments_with_a_support_record": 4,
+    "challenges": 0,
+    "challenges_answered": 0,
+    "procedural_checks_passed": null,
+    "label_swap_inconsistent": null,
+    "states": [
+     "both_partially_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "09-supply-representative",
+    "mode": "standard",
+    "status": "completed",
+    "model_calls": 10,
+    "arguments": 12,
+    "arguments_with_a_support_record": 12,
+    "challenges": 4,
+    "challenges_answered": 4,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": null,
+    "states": [
+     "both_partially_supported"
+    ],
+    "report_hash_present": true
+   },
+   {
+    "scenario": "09-supply-representative",
+    "mode": "comprehensive",
+    "status": "completed",
+    "model_calls": 24,
+    "arguments": 20,
+    "arguments_with_a_support_record": 20,
+    "challenges": 6,
+    "challenges_answered": 6,
+    "procedural_checks_passed": true,
+    "label_swap_inconsistent": 0,
+    "states": [
+     "both_partially_supported"
+    ],
+    "report_hash_present": true
    }
   ]
  },
  "automated_tests": {
-  "summary_line": "541 passed, 2 warnings in 412.31s (0:06:52)",
+  "summary_line": "555 passed, 2 warnings in 399.35s (0:06:39)",
   "exit_code": 0
  }
 }

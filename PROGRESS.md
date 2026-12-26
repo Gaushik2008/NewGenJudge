@@ -216,6 +216,26 @@ Development was reopened by the owner. This round used the 224,000 tokens left i
 | Not done this round | Fact graph, argument graph, precedent structuring, retrieval work, counterfactual suite, new interface views, three new demonstrations, the six-arm ablation (only the two symbolic arms and stable Express were measured). Each needs either inference budget or legal review that was not available |
 | Machine restarts | Logs read: the 25 December restarts and 26 December 03:09 are consistent with memory exhaustion; the 26 December 14:41 one is not (ACPI thermal-management errors, no memory pressure recorded, machine off for two hours). Cause of that one not established |
 
+## Seventh round: NewGenJudge 3.1, non-inference work (26 December 2026)
+
+A further 1.5 million tokens were authorised "subject to verified pricing or explicit approval of financial exposure". Pricing could not be verified for this account (the endpoint returns no credit or price data; public forum posts describe the API catalog as a free, rate-limited trial with credits, which is not verification). **So no hosted call was made this round: 0 tokens used, 1,500,000 remaining, awaiting approval.** Everything below is built and tested without a model; none of it is measured on a real model yet.
+
+| Area | Status |
+|---|---|
+| Wrong-party finding (employee ordering for a company) | Cause: the first rule library treated "someone else is liable" as a defence for the respondent to prove. Fixed in library version 2: a separate who-is-bound rule (own name and capacity; personal undertaking or guarantee; bound through an authorised agent) that every rule depends on, grounded in sections 126, 128, 182, 186, 188, 226, 230, 233, 235 and 237 of the Contract Act. Shown not to be the contracting party and no personal undertaking: the claim fails; simply not shown: no finding. Verified by rule-level tests; six regression cases written (employee, director, guarantor, unauthorised agent, authorised agent, ambiguous identity). **Not yet run on a model** |
+| ElementReviewJudge | Replaces the free-form review. A second model assesses the same fixed conditions without seeing the reader's answers (status, passage, supporting and adverse facts, uncertainty). Conditions both agree on stand; a condition they differ on is read a third time, alone; if no two readings agree it goes to a person. The result follows from the conditions by rule, so no label can contradict them. Verified by tests with a scripted model. **Not yet measured** |
+| Rule library version 2 | Seven templates plus the who-is-bound rule; cause of action, elements, defences, exceptions, procedural conditions, remedy eligibility and remedy calculation are separate fields; two templates added (consumer complaint; Tamil Nadu tenancy deposit, used only in that State). All provisional (docs/LEGAL_RULES.md) |
+| Legal fact graph | Built for every symbolic evaluation: parties, documents, statements, conditions, facts with their passage, dates and amounts; edges for burden, support, contradiction, source and whom a fact helps, kept as separate attributes. Verified by tests |
+| Argument graph | In every report with arguments: premises, typed relations (rebuts, undercuts, qualifies, concedes) and standing by grounded semantics; an unsupported assertion defeats nothing. Verified by tests. Whether it improves outcomes is unmeasured |
+| Counterfactual suite | Rule-level tests (payment, part payment, removed or disputed document, company order, added guarantee, unmet condition, renamed parties). A case-variant runner with relationships that hold whatever the right answer is (other State, disputed document, dropped document), plumbing verified with the mock. **Not run on a model** |
+| Legal review package | docs/LEGAL_REVIEW_PACKAGE.md: 8 rules with the provision texts, 52 cases with documents and expected answers, and a review record format (name, qualification, enrolment number, date, version, one of five decisions). The library refuses an anonymous or incomplete review. **No review has been recorded** |
+| New untouched set | 14 cases by a separate case writer (benchmarks/judge_cases_v3), including the five capacity situations. Checked only to build; not run and not read for tuning |
+| Interface | The courtroom screen shows the rule evaluation (conditions grouped as who is bound, claimant must show, respondent may show; burden, status, passage, where readings differed, what needs human review) and the standing of arguments. Type-checks and builds; no browser test covers the new panel |
+| Demonstration scenarios | Freelance invoice and consumer refund existed; a commercial supply case with a company representative was added (`09-supply-representative`); the no-evidence case is the unresolved one. **No new recording**: needs inference |
+| Evidence verification | Errors on the final blind set tabulated by kind of claim (BENCHMARK_REPORT.md). No change to the verifier and no new measurement |
+| Restart of 26 December 14:41 | The system log shows an orderly shutdown, not a crash. A resource logger with temperatures was added |
+| Not done | Precedent structuring (ratio, obiter, treatment), retrieval work, six-arm ablation, repeat runs, hosted demonstrations, and every measurement of the items above |
+
 ## Phase 11 — Front end and security hardening
 
 | Item | Status |

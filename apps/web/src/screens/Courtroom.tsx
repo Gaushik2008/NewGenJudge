@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { api } from '../api'
 import { CaseCite, Cites, EvidenceCite, StatuteCite } from '../inspector'
-import type { Argument, Case, Evidence, Proceeding, ProceedingEvent, Report, Side, Summary } from '../types'
+import type { Argument, Case, Evidence, Proceeding, ProceedingEvent, Report, Side, Summary, Symbolic } from '../types'
 import { Act, Check, Empty, ErrorText, Exports, Field, Form, Load, Notice, ProceedingLink, RELEVANCE, STATE_TEXT, Skeleton, Table, Tabs, instant, isLive, isParty, sideOf, useGet, usePerCase, when, words } from '../ui'
 
 export function CourtroomList() {
@@ -303,6 +303,15 @@ function Bench({ p, c, show }: { p: Proceeding; c: Case | undefined; show: (ref:
         </>
       )}
 
+      {s.argument_graph && (
+        <section aria-label="Standing of arguments">
+          <h3>Standing of arguments after the challenges</h3>
+          <p className="text-sm">Still standing: {s.argument_graph.defensible.join(', ') || 'none'}. Defeated: {s.argument_graph.defeated.join(', ') || 'none'}. Undecided: {s.argument_graph.undecided.join(', ') || 'none'}.</p>
+          <p className="text-sm">Issues where the parties still materially disagree: {s.argument_graph.issues_with_material_disagreement.join(', ') || 'none'}.</p>
+          <p className="muted">{s.argument_graph.note}</p>
+        </section>
+      )}
+
       {s.assessment && (
         <section aria-label="Assessment by issue">
           <h3>Assessment by issue (version {s.assessment.version}, {s.assessment.by})</h3>
@@ -313,6 +322,7 @@ function Bench({ p, c, show }: { p: Proceeding; c: Case | undefined; show: (ref:
                 <p className={ABSTAIN.includes(f.state) ? 'font-semibold text-burgundy' : 'font-semibold'}>{STATE_TEXT[f.state] ?? words(f.state)}</p>
                 {f.support?.level === 'not_shown' && <p className="error">Evidence cited, support not shown</p>}
                 <p>{f.reasoning}</p>
+                {f.symbolic && <RuleEvaluation s={f.symbolic} />}
                 {f.burden && <p className="text-sm">Burden: {f.burden}</p>}
                 {f.unresolved.map((u, i) => <p key={i} className="text-sm">Unresolved: {u}</p>)}
                 {f.guards.map((g, i) => <p key={i} className="error">Safeguard applied: {g}</p>)}
@@ -481,5 +491,32 @@ function Actions({ p, c, party, final }: { p: Proceeding; c: Case | undefined; p
         </details>
       )}
     </>
+  )
+}
+
+// Symbolic mode (experimental): the rule's conditions, who bears each, what the record shows, and where the two readings differed.
+function RuleEvaluation({ s }: { s: Symbolic }) {
+  const group = (id: string) => (id.startsWith('P') ? 'Who is bound' : id.startsWith('E') ? 'Claimant must show' : 'Respondent may show')
+  return (
+    <section aria-label="Rule evaluation" className="my-2">
+      <h5 className="font-semibold">Rule evaluation: {s.rule} version {s.rule_version}</h5>
+      <p className="error">Provisional rule template, {s.legal_review_status}. Experimental; not a legal finding.</p>
+      <table className="text-sm w-full">
+        <thead><tr><th scope="col" className="text-left">Condition</th><th scope="col" className="text-left">Burden</th><th scope="col" className="text-left">Status</th><th scope="col" className="text-left">Passage relied on</th></tr></thead>
+        <tbody>
+          {Object.entries(s.conditions).map(([id, c]) => (
+            <tr key={id} className="align-top">
+              <td><span className="muted">{group(id)} {id}.</span> {s.condition_text[id]}</td>
+              <td>{s.burden[id] === 'claimant' ? 'Party A' : 'Party B'}</td>
+              <td>{words(c.status)}{c.status === 'established' && c.extent === 'part' ? ' (in part)' : ''}{c.contradicted ? ' (shown to be false)' : ''}{c.review && !c.review.agreed ? '; readings differed' : ''}</td>
+              <td>{c.passage ? `${c.source}: “${c.passage}”` : c.note || 'none'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="text-sm">What the conditions give by rule: {words(s.evaluation.state)} ({s.evaluation.basis}).</p>
+      {s.unsettled.length > 0 && <p className="font-semibold text-burgundy">For human review: conditions {s.unsettled.join(', ')} could not be settled.</p>}
+      <p className="muted">Remedy, if the claim is made out: {s.remedy.eligibility}. {s.procedural.join(' ')}</p>
+    </section>
   )
 }

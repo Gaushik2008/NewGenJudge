@@ -375,6 +375,16 @@ def markdown(r: dict) -> str:
                              f"{d['class_correct']} of {x['items']} | {d['unsupported_accepted']} | {d['supported_not_passed']} | "
                              f"{d['paraphrase_recognised']} | {d['contradiction_detected']} | {d['party_attribution']} | "
                              f"{x.get('calls', 0)} ({x.get('calls_failed', 0)}) | {x.get('tokens', 0)} | {x['seconds']:.0f} |")
+        last = runs[-1]
+        by_type: dict[str, list[int]] = {}
+        for x in last["answers"]:
+            t = by_type.setdefault(x["type"] or "untyped", [0, 0, 0])
+            t[0] += 1
+            t[1] += x["hybrid"] == x["label"]
+            t[2] += x["hybrid"] == "directly_supported" and x["label"] != "directly_supported"
+        lines += ["", f"Hybrid result by kind of claim on the last run above ({last['dataset']}): where the remaining errors are.", "",
+                  "| Kind of claim | Claims | Class agreed | Wrongly accepted |", "|---|---:|---:|---:|"]
+        lines += [f"| {k} | {n} | {ok} | {bad} |" for k, (n, ok, bad) in sorted(by_type.items(), key=lambda kv: kv[1][1] / kv[1][0])]
         lines.append("")
     lines += retrieval_section()
     rl = Path("benchmarks/results/retrieval_llm.jsonl")

@@ -38,9 +38,11 @@ Scored by the authors on 26 December 2026 against the owner's new rubric, on mea
 | Reliability and security | 10 | 7 | Access control, uploads, injection and audit tests; CI on SQLite, PostgreSQL, browser and Docker; per-case checkpoints; token limits | Self-assessed; machine restarts lost runs in progress; one restart unexplained |
 | Performance | 5 | 3 | Symbolic mode 13 s and 3,900 tokens a case; Express 96 s; budgets enforced | Hosted only; the local fallback takes 15 to 30 minutes a case |
 | UI/UX | 5 | 3 | Existing interface, 36 browser tests | Nothing of the new reasoning layer is shown in the interface; no screen-reader testing |
-| Testing and evaluation | 5 | 3 | 541 tests; development and untouched sets kept apart; every row tied to a commit | No lawyer-reviewed labels; one run per case; untouched sets are small (10 cases) |
+| Testing and evaluation | 5 | 3 | 555 tests; development and untouched sets kept apart; every row tied to a commit | No lawyer-reviewed labels; one run per case; untouched sets are small (10 cases) |
 | Documentation and deployment | 5 | 4 | Full document set regenerated from scripts; Docker stack built and restarted in CI | Nothing deployed |
 | **Total** | **100** | **49** | | |
+
+**Update after the 3.1 non-inference round: 50.** One row moved: UI/UX 3 to 4, because the rule evaluation, burdens, passages, review requirements and argument standing are now shown in the interface (it builds; the new panel has no browser test). Nothing else moved, deliberately: the who-is-bound rule, the element-level review, the fact and argument graphs and the counterfactual suite are built and tested with scripted models only, and a score is not raised on code that has not been measured on a real model. The original-rubric score stays at 70.
 
 **Critical blockers under the new rubric (they override the number):**
 
@@ -58,7 +60,7 @@ Two blockers are present, so the system is not at 100 and cannot be claimed to b
 
 **What is needed from outside to go further**
 1. A qualified Indian lawyer to review the five rule templates and the 26 expected answers (16 judge cases plus 10 untouched). Without this the rule layer cannot leave "provisional".
-2. Authorization for further hosted inference. The approved 2.5 million tokens are spent. Next measurements, with estimates: stable Express after the prompt fix on the untouched set (about 320,000 tokens); symbolic mode with advocates and the six-arm ablation (about 600,000); repeat runs for variance (about 120,000 for symbolic mode three times over both sets).
+2. Approval of financial exposure for hosted inference. 1,500,000 tokens are authorised subject to verified pricing; pricing could not be verified for this account, so none has been used. Planned use on approval: who-is-bound regression and development cases in symbolic mode with the element-level review (about 60,000); the new untouched set once (about 90,000); repeat runs for variance (about 120,000); stable Express after the prompt fix (about 320,000); counterfactual variants (about 100,000); six-arm comparison (about 600,000).
 
 ## Critical blockers named in the brief
 

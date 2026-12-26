@@ -2,9 +2,9 @@
 
 Written by `benchmarks/run.py`; do not edit by hand. Raw results: `benchmarks/results/latest.json`.
 
-- Commit: `dd28e5be730905574bd2ccf6bcfb87f354c7cf66` plus uncommitted changes
+- Commit: `507616e832c4981a2f941791128df850fa54d8d2` plus uncommitted changes
 - Corpus: 22 Acts, 1882 provisions, 619 judgments
-- Automated tests on this run: 541 passed, 2 warnings in 412.31s (0:06:52)
+- Automated tests on this run: 555 passed, 2 warnings in 399.35s (0:06:39)
 
 Most sections cover the deterministic parts. The sections marked "hosted models" and "real models" report what models did on synthetic material with a known answer: counts of right, wrong and withheld results, not a graded judgement of legal reasoning. See EVALUATION_METHODOLOGY.md for what was not measured.
 
@@ -50,7 +50,7 @@ Caveat: Hand-written set by the system's authors, who also wrote the rules. It m
 
 ## Temporal reasoning (deterministic)
 
-261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 2.07s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
+261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 1.64s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
 
 ## Evidence support checks (deterministic)
 
@@ -165,6 +165,31 @@ From `benchmarks/support/model_check.py`. "Rules" is the deterministic checker; 
 | cases-v8.jsonl | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b (yes) | final validation, same configuration as the row above; scored once | model | 74 of 100 | 9 of 65 | 0 of 35 | 24 of 24 | 17 of 19 | 9 of 11 | 124 (0) | 115483 | 830 |
 | cases-v8.jsonl | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b (yes) | final validation, same configuration as the row above; scored once | hybrid | 77 of 100 | 1 of 65 | 4 of 35 | 21 of 24 | 18 of 19 | 10 of 11 | 124 (0) | 115483 | 830 |
 
+Hybrid result by kind of claim on the last run above (cases-v8.jsonl): where the remaining errors are.
+
+| Kind of claim | Claims | Class agreed | Wrongly accepted |
+|---|---:|---:|---:|
+| partial_fulfilment | 3 | 0 | 0 |
+| ambiguity | 8 | 0 | 0 |
+| contradictory_passage | 4 | 1 | 0 |
+| supported_derived | 7 | 4 | 0 |
+| selective_quotation | 3 | 2 | 1 |
+| misquotation | 4 | 3 | 0 |
+| obligation_not_performance | 5 | 4 | 0 |
+| multi_party | 5 | 4 | 0 |
+| supported | 6 | 5 | 0 |
+| conditional_obligation | 6 | 5 | 0 |
+| party_attribution | 6 | 6 | 0 |
+| supported_negative | 4 | 4 | 0 |
+| supported_paraphrase | 8 | 8 | 0 |
+| quantity | 4 | 4 | 0 |
+| causal_inference | 4 | 4 | 0 |
+| disputed | 5 | 5 | 0 |
+| date | 4 | 4 | 0 |
+| supported_condition_kept | 5 | 5 | 0 |
+| irrelevant | 4 | 4 | 0 |
+| negation | 5 | 5 | 0 |
+
 ## Legal retrieval
 
 Labels nobody on this project wrote: the provisions a Supreme Court reporter's headnote names, and the earlier corpus judgments a report cites. Query: the headnote's account of the facts with Act names and section numbers removed (for held-out judgment queries, the opening paragraphs of the judgment without sentences naming a case). "bm25" is the retrieval before this work; "pipeline" is what the product now calls. The frozen set was never read or tuned against and was scored once per corpus build. Recall against proxy labels is a lower bound. Semantic retrieval stays off: on the first 50 queries it was worse than BM25 and nothing since has shown otherwise.
@@ -197,7 +222,7 @@ From `benchmarks/retrieval/llm_assist.py`; recall@10 / MRR. The queries are head
 
 ## Pipeline mechanics (mock provider)
 
-Provider: mock-extractive-v1 (deterministic; measures plumbing, not reasoning). 15 of 15 runs completed (5 synthetic scenarios × 3 modes). Model calls by mode: {'express': [5, 6], 'standard': [9, 10], 'comprehensive': [19, 24]}.
+Provider: mock-extractive-v1 (deterministic; measures plumbing, not reasoning). 18 of 18 runs completed (5 synthetic scenarios × 3 modes). Model calls by mode: {'express': [5, 6], 'standard': [9, 10], 'comprehensive': [19, 24]}.
 
 - Every stored argument carries a support record: True
 - Every challenge received an answer: True
