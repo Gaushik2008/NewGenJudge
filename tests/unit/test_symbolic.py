@@ -104,3 +104,34 @@ def test_a_review_is_never_assumed_and_an_incomplete_one_is_refused(tmp_path, mo
     monkeypatch.setattr(E, "REVIEWS", f)
     with pytest.raises(ValueError):
         E.recorded_reviews()
+
+
+# ---- counterfactuals on the rule evaluation: a legally material change moves the right condition, an immaterial one moves nothing
+def test_counterfactual_changes_move_the_result_only_when_they_are_material():
+    base = st(E1="established", E2="established")
+    assert E.evaluate(DEBT, base)["state"] == "a_better_supported"
+    change = lambda **o: E.evaluate(DEBT, {**base, **{k: {**base[k], **v} for k, v in o.items()}})["state"]
+    assert change(D1={"status": "established", "extent": "whole"}) == "b_better_supported"                 # full payment is shown
+    assert change(D1={"status": "established", "extent": "part"}) == "both_partially_supported"            # the payment is reduced to part
+    assert change(E2={"status": "not_established", "extent": "none"}) == "insufficient_evidence"           # the document showing delivery is removed
+    assert change(E2={"status": "disputed", "extent": "none"}) == "insufficient_evidence"                  # ... or disputed
+    assert change(P1={"status": "not_established", "contradicted": True, "extent": "none"}) == "b_better_supported"       # the order turns out to be the company's
+    assert change(P1={"status": "not_established", "contradicted": True, "extent": "none"}, P2={"status": "established", "extent": "whole"}) == "a_better_supported"   # a personal guarantee is added
+    assert change(D2={"status": "established", "extent": "whole"}) == "b_better_supported"                 # a condition of payment is shown unmet
+    renamed = {k: {**v, "passage": v["passage"].replace("Meera", "Latha"), "why": "names changed"} for k, v in base.items()}
+    assert E.evaluate(DEBT, renamed) == E.evaluate(DEBT, base)                                             # who the parties are called changes nothing
+
+
+def test_counterfactual_variants_and_the_relationships_they_must_keep():
+    import sys
+    sys.path.insert(0, "benchmarks")
+    import counterfactual as CF
+    case = {"case": {"state": "Kerala"}, "evidence": [{"side": "A", "title": "Invoice", "stance": "admitted"}, {"side": "B", "title": "Receipt", "stance": "disputed"}]}
+    kinds = [(k, i) for k, _, i in CF.variants(case)]
+    assert kinds == [("other_state", None), ("dispute_document", 0), ("drop_document", 0), ("drop_document", 1)]
+    base = {"state": "a_better_supported", "rule": "IN-CIV-DEBT-001", "sources": {}}
+    assert CF.holds("other_state", base, {**base}, None, None)[0] and not CF.holds("other_state", base, {**base, "state": "insufficient_evidence"}, None, None)[0]
+    still = {"state": "a_better_supported", "rule": "IN-CIV-DEBT-001", "sources": {"E1": ("established", "Invoice")}}
+    assert not CF.holds("dispute_document", base, still, "A", "Invoice")[0]                               # it may not still rest on the disputed document
+    assert not CF.holds("drop_document", {**base, "state": "insufficient_evidence"}, {**base, "sources": {}}, "A", "Invoice")[0]   # removing A's own document cannot help A
+    assert CF.holds("drop_document", base, {**base, "state": "insufficient_evidence", "sources": {}}, "A", "Invoice")[0]

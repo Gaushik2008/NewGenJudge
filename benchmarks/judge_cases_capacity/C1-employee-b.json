@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC REGRESSION CASE (who is bound; written by the system's authors for development, after the wrong-party finding on an untouched case): invented parties and documents. The expected answer is the authors', not a lawyer's.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted purchase order and invoice are in the company's name and the respondent signed only as its stores officer; nothing shows he undertook to pay personally."
+ },
+ "case": {
+  "title": "Price of safety gloves ordered by a stores officer",
+  "state": "Karnataka",
+  "dispute_date": "2026-08-10",
+  "amount_claimed": "64000.00",
+  "summary": "for goods sold under a purchase order: a supplier claims the price of safety gloves from the stores officer who placed the order."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Mr Prakash ordered 800 pairs of gloves from me and has not paid Rs 64,000.",
+   "relief_sought": "Payment of Rs 64000."
+  },
+  "B": {
+   "statement": "I placed the order for my employer, Deccan Foundries Pvt Ltd. The bill is the company's, not mine.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Purchase order",
+   "stance": "admitted",
+   "text": "PURCHASE ORDER No. 311 dated 02 June 2026. Buyer: Deccan Foundries Pvt Ltd, Hubballi. 800 pairs of safety gloves at Rs. 80 a pair. Signed: R. Prakash, Stores Officer, for Deccan Foundries Pvt Ltd."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice",
+   "stance": "admitted",
+   "text": "TAX INVOICE No. 77 dated 10 June 2026. Billed to: Deccan Foundries Pvt Ltd. 800 pairs safety gloves. Total Rs. 64,000. Payment within 30 days."
+  }
+ ]
+}

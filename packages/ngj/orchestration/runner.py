@@ -18,7 +18,7 @@ from ngj.agents import prompts
 from ngj.agents.contexts import View, build_view, render
 from ngj.agents.provider import BudgetExceeded, LLMError, get_provider
 from ngj.cases.models import Case, Submission, now
-from ngj.debate_engine import attribution, levels, support, verify
+from ngj.debate_engine import argument_graph, attribution, levels, support, verify
 from ngj.debate_engine import schemas as S
 from ngj.debate_engine.models import Argument, Proceeding, ProceedingEvent
 from ngj.debate_engine.validate import Corpus, check
@@ -1249,6 +1249,8 @@ def s_review(c: Ctx):
 
 
 def s_report(c: Ctx):
+    if c.arguments():      # which points still stand after the challenges, by rule (debate_engine/argument_graph.py)
+        c.state["argument_graph"] = argument_graph.build(c.arguments())
     from ngj.orchestration.report import build
     c.state["report"] = build(c)
 

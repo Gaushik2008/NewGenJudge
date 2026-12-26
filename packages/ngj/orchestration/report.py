@@ -103,6 +103,7 @@ def build(c) -> dict:
                     "rules it out; neither is a legal opinion. Only 'professionally reviewed' involves a person."},
         "recovered_evidence_mentions": st.get("recovered_evidence_mentions", 0),
         "cross_examination": st.get("questions", []),
+        "argument_graph": st.get("argument_graph"),
         "debate": {"rounds": st.get("round", 0), "ended": st.get("debate_ended"),
                    "unanswered_challenges": st.get("unanswered_challenges", []),
                    "repetitions_dropped": st.get("repetitions_dropped", 0)},

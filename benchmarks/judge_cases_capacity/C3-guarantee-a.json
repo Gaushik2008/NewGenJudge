@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC REGRESSION CASE (who is bound; written by the system's authors for development, after the wrong-party finding on an untouched case): invented parties and documents. The expected answer is the authors', not a lawyer's.",
+ "expected": {
+  "direction": "A",
+  "why": "The respondent's admitted personal guarantee covers the company's dues and the company's admitted email confirms the invoice is unpaid."
+ },
+ "case": {
+  "title": "Guarantor sued for a company's unpaid paper supplies",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-10-05",
+  "amount_claimed": "240000.00",
+  "summary": "under a supply agreement: a paper supplier claims a company's unpaid dues from the person who guaranteed them."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Mr Selvam guaranteed his company's dues in writing. The company has not paid Rs 2,40,000.",
+   "relief_sought": "Payment of Rs 240000."
+  },
+  "B": {
+   "statement": "The debt is the company's. I am only a shareholder.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Deed of guarantee",
+   "stance": "admitted",
+   "text": "DEED OF GUARANTEE dated 10 April 2026. I, K. Selvam, personally guarantee payment of all sums due from Selvam Printers Pvt Ltd to Noyyal Paper Mart up to Rs. 3,00,000, payable by me on demand if the company does not pay within 30 days of an invoice. Signed: K. Selvam, in my personal capacity."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice",
+   "stance": "admitted",
+   "text": "INVOICE No. 512 dated 01 July 2026 to Selvam Printers Pvt Ltd: paper reels, Rs. 2,40,000, due 31 July 2026."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Company's email",
+   "stance": "admitted",
+   "text": "Email from Selvam Printers Pvt Ltd dated 20 August 2026: We confirm invoice 512 for Rs. 2,40,000 is unpaid. We are unable to pay at present."
+  }
+ ]
+}

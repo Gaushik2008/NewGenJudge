@@ -42,7 +42,7 @@ def cause(f: dict, law: dict) -> str:
 
 def main() -> None:
     expected = {json.loads(f.read_text())["case"]["title"]: (f.stem, json.loads(f.read_text())["expected"]["direction"])
-                for d in ("benchmarks/judge_cases", "benchmarks/judge_cases_v2") for f in Path(d).glob("*.json")}
+                for f in Path("benchmarks").glob("judge_cases*/*.json")}
     out = {}
     for path in sys.argv[1:]:
         counts, rows, seen = Counter(), [], {}

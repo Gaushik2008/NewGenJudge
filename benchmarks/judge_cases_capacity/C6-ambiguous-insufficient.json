@@ -1,0 +1,33 @@
+{
+ "label": "SYNTHETIC REGRESSION CASE (who is bound; written by the system's authors for development, after the wrong-party finding on an untouched case): invented parties and documents. The expected answer is the authors', not a lawyer's.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "The only order document names neither the respondent nor his firm as buyer and each side's reading of who ordered rests on its own statement."
+ },
+ "case": {
+  "title": "Who ordered the banners",
+  "state": "Telangana",
+  "dispute_date": "2026-08-25",
+  "amount_claimed": "38000.00",
+  "summary": "under a service contract: a printer claims the price of banners from a man who says his club, not he, ordered them."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Mr Naveen ordered 20 banners from my shop for Rs 38,000 and has not paid.",
+   "relief_sought": "Payment of Rs 38000."
+  },
+  "B": {
+   "statement": "The youth club ordered them. I only collected them.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Job slip",
+   "stance": "disputed",
+   "text": "JOB SLIP dated 03 August 2026: 20 flex banners, Rs. 38,000. Customer: Naveen / Green Valley Youth Club. Collected by: Naveen."
+  }
+ ]
+}

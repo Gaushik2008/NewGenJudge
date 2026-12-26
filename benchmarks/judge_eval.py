@@ -60,7 +60,7 @@ def main() -> None:
     client = TestClient(app)
     out = Path("benchmarks/results/judge_eval.jsonl")
     for name in names:
-        case = json.loads(next(p for d in ("judge_cases", "judge_cases_v2") if (p := Path(f"benchmarks/{d}/{name}.json")).exists()).read_text())
+        case = json.loads(next(Path("benchmarks").glob(f"judge_cases*/{name}.json")).read_text())
         _limit.hits.clear()
         cid, _ = demo.build(client, case)
         with SessionLocal() as s:

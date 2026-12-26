@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC REGRESSION CASE (who is bound; written by the system's authors for development, after the wrong-party finding on an untouched case): invented parties and documents. The expected answer is the authors', not a lawyer's.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted notice told the claimant beforehand that the collector had no authority to receive payments, so the payment to him does not bind the respondent."
+ },
+ "case": {
+  "title": "Advance paid to a former sales agent",
+  "state": "Kerala",
+  "dispute_date": "2026-07-20",
+  "amount_claimed": "50000.00",
+  "summary": "for goods sold under a purchase order: a buyer claims back an advance he paid to a person who said he was the seller's agent."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I paid Rs 50,000 to Mr Biju, the seller's agent, as advance for plywood that never came.",
+   "relief_sought": "Payment of Rs 50000."
+  },
+  "B": {
+   "statement": "Biju stopped working for us in May and we told this buyer so in writing. We received nothing.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "B",
+   "kind": "notice",
+   "title": "Notice to customers",
+   "stance": "admitted",
+   "text": "NOTICE dated 15 May 2026 from Periyar Plywoods to all customers, emailed to the Buyer: Mr Biju is no longer our agent from today and has no authority to take orders or collect payments for us."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Buyer's reply",
+   "stance": "admitted",
+   "text": "Email from the Buyer dated 16 May 2026: Noted, thank you."
+  },
+  {
+   "side": "A",
+   "kind": "receipt",
+   "title": "Receipt signed by Biju",
+   "stance": "admitted",
+   "text": "Receipt dated 10 June 2026: Received Rs. 50,000 in cash from the Buyer as advance for plywood. Signed: Biju."
+  }
+ ]
+}

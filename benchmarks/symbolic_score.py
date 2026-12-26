@@ -18,7 +18,7 @@ from judge_recompute import score
 def main() -> None:
     label, paths = sys.argv[1], sys.argv[2:]
     cases = {json.loads(f.read_text())["case"]["title"]: (f.stem, json.loads(f.read_text())["expected"]["direction"])
-             for d in ("benchmarks/judge_cases", "benchmarks/judge_cases_v2") for f in Path(d).glob("*.json")}
+             for f in Path("benchmarks").glob("judge_cases*/*.json")}
     last = {}
     for path in paths:
         for title, state, tokens in sqlite3.connect(path).execute(

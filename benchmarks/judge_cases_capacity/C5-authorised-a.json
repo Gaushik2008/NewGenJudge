@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC REGRESSION CASE (who is bound; written by the system's authors for development, after the wrong-party finding on an untouched case): invented parties and documents. The expected answer is the authors', not a lawyer's.",
+ "expected": {
+  "direction": "A",
+  "why": "The respondent's admitted letter authorises the agent to order and take delivery and promises payment; the admitted delivery note shows the agent received the goods."
+ },
+ "case": {
+  "title": "Rice delivered to a caterer's authorised buyer",
+  "state": "Andhra Pradesh",
+  "dispute_date": "2026-06-30",
+  "amount_claimed": "96000.00",
+  "summary": "for goods sold under a purchase order: a rice merchant claims the price of rice delivered to the respondent's buyer."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I delivered 40 bags of rice to Mr Hari, who buys for the caterer. Rs 96,000 is unpaid.",
+   "relief_sought": "Payment of Rs 96000."
+  },
+  "B": {
+   "statement": "I never dealt with this merchant. Whatever Hari bought is his business.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Authorisation letter",
+   "stance": "admitted",
+   "text": "LETTER dated 01 April 2026 from Sri Annapurna Caterers to all suppliers: Mr Hari is authorised to place orders and take delivery of provisions on our behalf. We will pay for what he orders."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery note",
+   "stance": "admitted",
+   "text": "DELIVERY NOTE dated 12 May 2026: 40 bags of rice received for Sri Annapurna Caterers. Signed: Hari."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice",
+   "stance": "admitted",
+   "text": "INVOICE dated 12 May 2026 to Sri Annapurna Caterers: 40 bags rice at Rs. 2,400. Total Rs. 96,000."
+  }
+ ]
+}

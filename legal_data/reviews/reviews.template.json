@@ -1,0 +1,10 @@
+{
+ "_how_to_use": "Copy to reviews.json and add one entry per item reviewed. Only a qualified Indian lawyer may add entries, in their own name. The system never writes this file. An entry without every field below, or with any other decision, makes the rule library refuse to load.",
+ "_decisions": ["approved", "rejected", "corrected", "clarification_requested", "legally_indeterminate"],
+ "reviews": [
+  {"subject": "IN-CIV-DEBT-001", "subject_version": 2, "decision": "corrected",
+   "reviewer_name": "", "reviewer_qualification": "", "enrolment_or_bar_number": "", "review_date": "YYYY-MM-DD",
+   "comments": "What is wrong or missing, with the provision or authority relied on.",
+   "correction": "For a rule: the corrected text of the condition, burden or exception. For a case: the corrected expected answer and why."}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC REGRESSION CASE (who is bound; written by the system's authors for development, after the wrong-party finding on an untouched case): invented parties and documents. The expected answer is the authors', not a lawyer's.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted agreement is with the company and signed 'for and on behalf of' it by the director; no document contains a personal undertaking."
+ },
+ "case": {
+  "title": "Software subscription fee claimed from a director",
+  "state": "Maharashtra",
+  "dispute_date": "2026-09-01",
+  "amount_claimed": "180000.00",
+  "summary": "under a service contract: a software firm claims unpaid subscription fees from the director who signed the contract."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Ms Rao signed our subscription contract and Rs 1,80,000 is unpaid. She must pay.",
+   "relief_sought": "Payment of Rs 180000."
+  },
+  "B": {
+   "statement": "I signed as director of Brightline Logistics Pvt Ltd. I never agreed to pay personally.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Subscription agreement",
+   "stance": "admitted",
+   "text": "SUBSCRIPTION AGREEMENT dated 01 March 2026 between Cloudledger Systems and Brightline Logistics Pvt Ltd (the Customer). Annual fee Rs. 1,80,000 payable by 30 April 2026. Signed for and on behalf of Brightline Logistics Pvt Ltd: Anita Rao, Director."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice",
+   "stance": "admitted",
+   "text": "INVOICE dated 05 March 2026 to Brightline Logistics Pvt Ltd: annual subscription Rs. 1,80,000."
+  }
+ ]
+}
