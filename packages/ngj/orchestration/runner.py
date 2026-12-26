@@ -286,14 +286,19 @@ class Ctx:
                 if page is not None and not support.page_addresses_point(said, page.text):
                     problems.append(f"{j.key}: SCR page {j.scr_page} does not appear to address the point; page reference dropped")
                     j.scr_page = None
+        problems += [f"{j.key}: cited without a passage; what it is cited for is unresolved until a passage is selected"
+                     for j in point.judgments if not (j.paragraph or j.scr_page)]
         if problems:
             self.reject(agent, point.claim, problems)
         said = f"{point.claim} {point.reasoning}"
         refs = {"evidence_ids": point.evidence_ids, "opposing_evidence_ids": point.opposing_evidence_ids,
                 "statutes": [s.model_dump() | {"levels": levels.statute(self.session, s.act_key, s.number, said, self.case.dispute_date)}
                              for s in point.statutes],
-                "judgments": [j.model_dump() | {"levels": levels.judgment(self.session, j.model_dump(), said, self.case.state, self.cutoff)}
-                              for j in point.judgments],
+                # three separate things: the judgment exists (checked above), a passage of it was selected and resolved
+                # (here), and whether it applies in law (levels; rule-based, never a lawyer's view)
+                "judgments": [j.model_dump() | {"levels": levels.judgment(self.session, j.model_dump(), said, self.case.state, self.cutoff),
+                                                "passage_status": "verified passage" if j.paragraph or j.scr_page else
+                                                "unresolved: no retrieved passage of this judgment was selected"} for j in point.judgments],
                 "support": sup}
         self.session.add(Argument(
             proceeding_id=self.p.id, case_id=self.case.id, ref=ref, agent=agent, side=side, stage=stage, round=round_,

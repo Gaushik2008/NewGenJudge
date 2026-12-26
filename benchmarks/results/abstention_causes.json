@@ -572,5 +572,323 @@
     "cause": "element mapping: a required element was listed with no fact offered for it"
    }
   ]
+ },
+ "s2-A.db": {
+  "findings_without_a_side_in_decidable_cases": 7,
+  "causes": {
+   "element mapping: a required element was listed with no fact offered for it": 3,
+   "model abstained although its own table showed a side (conservative label)": 1,
+   "element mapping: the model's label took a side but its table left a required element unshown": 1,
+   "fact attribution: the two readings of whom a fact favours disagreed": 1,
+   "contradictory model outputs: the label and the model's own element table named different results": 1
+  },
+  "findings": [
+   {
+    "case": "D2-b",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "D3-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "both_partially_supported",
+    "cause": "element mapping: the model's label took a side but its table left a required element unshown"
+   },
+   {
+    "case": "D3-both",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "D5-a",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "D5-a",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "D6-b",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "D6-b",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   }
+  ]
+ },
+ "s2-E2.db": {
+  "findings_without_a_side_in_decidable_cases": 5,
+  "causes": {
+   "element mapping: a required element was listed with no fact offered for it": 3,
+   "contradictory model outputs: the label and the model's own element table named different results": 1,
+   "model abstained although its own table showed a side (conservative label)": 1
+  },
+  "findings": [
+   {
+    "case": "D3-both",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "D5-a",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "D5-a",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "D6-b",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "D6-b",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   }
+  ]
+ },
+ "s2-A-untouched.db": {
+  "findings_without_a_side_in_decidable_cases": 12,
+  "causes": {
+   "fact attribution: the two readings of whom a fact favours disagreed": 6,
+   "element mapping: a required element was listed with no fact offered for it": 3,
+   "contradictory model outputs: the label and the model's own element table named different results": 2,
+   "model abstained although its own table showed a side (conservative label)": 1
+  },
+  "findings": [
+   {
+    "case": "U1-a",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "a_better_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "U2-b",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "U2-b",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "U3-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "both_partially_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "U3-both",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "U5-a",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "U6-b",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "U7-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "U9-a",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "U9-a",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "a_better_supported",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "U10-b",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "U10-b",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   }
+  ]
+ },
+ "s2-E2-untouched.db": {
+  "findings_without_a_side_in_decidable_cases": 15,
+  "causes": {
+   "model abstained although its own table showed a side (conservative label)": 4,
+   "fact attribution: the two readings of whom a fact favours disagreed": 4,
+   "contradictory model outputs: the label and the model's own element table named different results": 3,
+   "verification: the passage given for a fact is not the document's exact words": 2,
+   "element mapping: a required element was listed with no fact offered for it": 2
+  },
+  "findings": [
+   {
+    "case": "U1-a",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "both_partially_supported",
+    "cause": "verification: the passage given for a fact is not the document's exact words"
+   },
+   {
+    "case": "U1-a",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "U2-b",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "U2-b",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "U3-both",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "U3-both",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "verification: the passage given for a fact is not the document's exact words"
+   },
+   {
+    "case": "U5-a",
+    "issue": "I1",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "U6-b",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "U6-b",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "U6-b",
+    "issue": "I3",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   },
+   {
+    "case": "U7-both",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "U9-a",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "model abstained although its own table showed a side (conservative label)"
+   },
+   {
+    "case": "U9-a",
+    "issue": "I2",
+    "state": "legal_review_required",
+    "model_state": "both_partially_supported",
+    "cause": "contradictory model outputs: the label and the model's own element table named different results"
+   },
+   {
+    "case": "U10-b",
+    "issue": "I1",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "fact attribution: the two readings of whom a fact favours disagreed"
+   },
+   {
+    "case": "U10-b",
+    "issue": "I2",
+    "state": "insufficient_evidence",
+    "model_state": "insufficient_evidence",
+    "cause": "element mapping: a required element was listed with no fact offered for it"
+   }
+  ]
  }
 }

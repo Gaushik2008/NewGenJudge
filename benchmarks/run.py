@@ -268,7 +268,7 @@ def judge_section() -> list[str]:
     rows = [json.loads(line) for line in Path("benchmarks/results/judge_eval.jsonl").read_text().splitlines()]
     groups: dict[tuple, dict[str, dict]] = {}
     for r in rows:      # the last run of each case in each configuration
-        key = (r.get("config") or "-", r["model"].split("/")[-1], (r.get("fast_model") or "-").split("/")[-1], "yes" if r.get("reasoning") else "no",
+        key = (r.get("config") or "-", r["model"].split("/")[-1], (r.get("fast_model") or "-").split("/")[-1], "yes" if "Judge" in (r.get("reasoning") or "") else "no",
                r["arm"], r.get("commit") or "900fd74 (earlier judge)")
         groups.setdefault(key, {})[r["case"]] = r
     lines += ["### Every configuration run so far", "",

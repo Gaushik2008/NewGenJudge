@@ -20,6 +20,8 @@ Recalculated on 26 December 2026 against the same rubric and weights, after the 
 | Testing and reproducibility | 5 | 4 | 4 | Every real-model row tied to a commit, model and configuration; two blind claim sets; frozen retrieval queries | Blind sets were written by a model; one run per case; no independent human annotator |
 | Deployment and documentation | 4 | 3 | 3 | Images built and the stack run and restarted in CI | Nothing deployed anywhere |
 
+**26 December, after the reasoning sprint: still 70.** No row changes. What the sprint added is evidence, not capability on by default: passage-level citations now work in real proceedings (44 of 51 judgment citations resolved to a retrieved paragraph or page), which supports the existing precedent score but, with paragraph numbers available only in newer reports and no lawyer's check of applicability, does not raise it; four experimental changes to reduce unnecessary abstention helped on six development cases and made no difference on ten untouched cases (7 of 8 decidable cases without a view in both arms), so the fairness and dual-agent rows stay where they are; judge-first cost two to four times an express proceeding with no measured benefit.
+
 The score is not higher because the two things the brief cares most about, a judge that decides clear cases and evidence verification at 95%, are both measured and both short of their targets.
 
 ## Critical blockers named in the brief

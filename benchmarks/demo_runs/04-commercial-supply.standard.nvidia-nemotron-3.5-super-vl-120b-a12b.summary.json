@@ -1,0 +1,277 @@
+{
+ "scenario": "04-commercial-supply.standard",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "openai_compatible:integrate.api.nvidia.com",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tokens_used": 73219,
+ "wall_seconds": 401.4,
+ "labels": [
+  "STANDARD MODE: a shorter proceeding. Omitted: Model-based fact extraction; Cross-examination questions; Further debate rounds; ReverseTrial; Closings; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "Party B's strike defence under Clause 11 fails because it has not proved written notice within 7 days of the strike beginning on 22 April 2026.",
+   "problems": [
+    "stated the date '29 April 2026', which does not appear in the record; the nearest date in the record is 2026-04-30",
+    "support check: Relies on evidence the other side disputes: #3."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The agreed sum of Rs 12,500 per day is liquidated damages, not a penalty, and is payable without proof of actual loss.",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Even if the strike is accepted as the cause, Party B must still show the strike was beyond its reasonable control and that it complied with the notice condition; mere assertion is insufficient.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B must show the delay was caused by a port strike beyond its reasonable control and that it gave written notice within 7 days as required by Clause 11.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Even if the strike defence fails, Party A cannot recover Rs 12,500 per day without proving actual loss; the named sum is subject to section 74 and may be treated as a penalty.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Clause 6 makes time of the essence, which under section 55 could make the contract voidable at Party A's option, but does not by itself entitle Party A to the stipulated daily sum.",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The strike may constitute supervening impossibility or unlawfulness under section 56 if it made performance impossible or unlawful by an event Party B could not prevent.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B's notice on 10 May 2026 may be late under Clause 11's 7-day requirement if measured from 22 April 2026.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party B must show the delay was caused by a port strike beyond its reasonable control and that it gave written notice within 7 days as required by Clause 11.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party A cannot recover Rs 12,500 per day without proving actual loss; the named sum is subject to section 74 and may be treated as a penalty.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it.",
+    "stated a legal conclusion without citing any authority; reclassified as an inference"
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Clause 6 makes time of the essence, which under section 55 could make the contract voidable at Party A's option, but does not by itself entitle Party A to the stipulated daily sum.",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence.",
+    "stated a legal conclusion without citing any authority; reclassified as an inference"
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The strike may constitute supervening impossibility or unlawfulness under section 56 if it made performance impossible or unlawful by an event Party B could not prevent.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it.",
+    "stated a legal conclusion without citing any authority; reclassified as an inference"
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party B's notice on 10 May 2026 may be late under Clause 11's 7-day requirement if measured from 22 April 2026.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B admitted the purchase order required delivery by 30 April 2026 and that goods were received on 20 May 2026.",
+   "problems": [
+    "the cited evidence was read as insufficient evidence; reclassified as an allegation",
+    "support check: Semantic reading: insufficient evidence."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B's notice dated 10 May 2026 was late under Clause 11's 7-day requirement measured from 22 April 2026.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Fateh Chand supports that section 74 eliminates common-law refinements between penalty and liquidated damages and caps compensation at the named amount.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it.",
+    "stated a legal conclusion without citing any authority; reclassified as an inference"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The strike's duration and whether it actually prevented shipment for the full period are not evidenced.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The purchase order required delivery by 30 April 2026 and the goods were received on 20 May 2026; Party B's admission of evidence 2 makes these facts established against it.",
+   "problems": [
+    "support check: Semantic reading: partially supported (the first reading says 'directly_supported', the rules 'requires_human_review', the second reading 'partially_supported')."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "Party B's strike defence under Clause 11 fails because the notice dated 10 May 2026 was outside the 7-day window measured from the strike beginning on 22 April 2026, and the strike's existence, durati",
+   "problems": [
+    "stated the date '29 April 2026', which does not appear in the record; the nearest date in the record is 2026-04-30",
+    "support check: Relies on evidence the other side disputes: #3."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The named sum of Rs 12,500 per day is payable under s. 74 of the Indian Contract Act, 1872 without proof of actual loss, capped at the amount named; Fateh Chand supports that s. 74 eliminates common-l",
+   "problems": [
+    "support check: States an amount that is not in any cited document: Rs 250000.",
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The strike's duration and whether it actually prevented shipment for the full period are not evidenced; Party B's notice is disputed and no admitted document establishes the strike's existence or caus",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B must show the delay was caused by a port strike beyond its reasonable control and that it gave written notice within 7 days as required by Clause 11.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party A cannot recover Rs 12,500 per day without proving actual loss; the named sum is subject to section 74 and may be treated as a penalty.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Clause 6 makes time of the essence, which under section 55 could make the contract voidable at Party A's option, but does not by itself entitle Party A to the stipulated daily sum.",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence.",
+    "fateh-chand-1963: SCR page 526 does not appear to address the point; page reference dropped",
+    "fateh-chand-1963: cited without a passage; what it is cited for is unresolved until a passage is selected"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The strike may constitute supervening impossibility or unlawfulness under section 56 if it made performance impossible or unlawful by an event Party B could not prevent.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3.",
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B's notice on 10 May 2026 may be late under Clause 11's 7-day requirement if measured from 22 April 2026.",
+   "problems": [
+    "support check: Relies on evidence the other side disputes: #3."
+   ]
+  }
+ ],
+ "findings": {
+  "I1": "insufficient_evidence"
+ },
+ "arguments_stored": 30,
+ "rounds": 1,
+ "debate_ended": {
+  "after_round": 1,
+  "reason": "round limit of 1 reached"
+ },
+ "review": null,
+ "mode": "standard",
+ "label_swap_inconsistent": null,
+ "usage_by_agent": {
+  "LegalResearcher": {
+   "calls": 1,
+   "tokens": 1265,
+   "seconds": 2.2,
+   "repairs": 0
+  },
+  "QueryExpander": {
+   "calls": 1,
+   "tokens": 381,
+   "seconds": 4.6,
+   "repairs": 0
+  },
+  "AdvocateA": {
+   "calls": 3,
+   "tokens": 18841,
+   "seconds": 58.8,
+   "repairs": 0
+  },
+  "AdvocateB": {
+   "calls": 3,
+   "tokens": 19182,
+   "seconds": 76.5,
+   "repairs": 0
+  },
+  "EvidenceVerifier": {
+   "calls": 14,
+   "tokens": 7786,
+   "seconds": 37.3,
+   "repairs": 0
+  },
+  "EvidenceReviewer": {
+   "calls": 5,
+   "tokens": 17768,
+   "seconds": 256.0,
+   "repairs": 0
+  },
+  "NeutralJudge": {
+   "calls": 1,
+   "tokens": 6938,
+   "seconds": 13.2,
+   "repairs": 0
+  },
+  "FactAttributionVerifier": {
+   "calls": 1,
+   "tokens": 1058,
+   "seconds": 3.8,
+   "repairs": 0
+  }
+ },
+ "report_sha256": "7cb6a86bfefe9f68044b06f891b09d90f99e822c029db096b790ff3c3e717ee6"
+}

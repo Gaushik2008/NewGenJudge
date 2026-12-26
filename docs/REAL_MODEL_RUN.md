@@ -357,3 +357,61 @@ Validation problems logged (9): support check flag: 8; judgment page reference d
 | I3 | legal_review_required | [1] | 0 | conflicting assessments: label 'both_partially_supported', element table 'a_better_supported', second assessment 'legal_review_required'; referred for review |
 
 Unresolved, as recorded: Which party the record favours on this issue was assessed inconsistently..
+
+## demo-final.db: trial proceeding `bd7dc4fb`
+
+- Provider `openai_compatible:integrate.api.nvidia.com`, model `nvidia/nemotron-3.5-super-vl-120b-a12b`, mode `standard`
+- Final status: **completed** at stage `report`
+- Wall time from first to last event: 6.7 minutes; time inside model calls: 7.5 minutes
+- Model calls: 29; tokens: 73219
+
+| Agent | Calls | Tokens | Seconds | Schema repairs |
+|---|---:|---:|---:|---:|
+| AdvocateA | 3 | 18841 | 59 | 0 |
+| AdvocateB | 3 | 19182 | 76 | 0 |
+| EvidenceReviewer | 5 | 17768 | 256 | 0 |
+| EvidenceVerifier | 14 | 7786 | 37 | 0 |
+| FactAttributionVerifier | 1 | 1058 | 4 | 0 |
+| LegalResearcher | 1 | 1265 | 2 | 0 |
+| NeutralJudge | 1 | 6938 | 13 | 0 |
+| QueryExpander | 1 | 381 | 5 | 0 |
+
+| Stage | Seconds |
+|---|---:|
+| intake | 0 |
+| jurisdiction | 0 |
+| facts | 0 |
+| issues | 2 |
+| research | 10 |
+| openings | 118 |
+| debate | 253 |
+| judge | 17 |
+| bias | 0 |
+| report | 0 |
+
+| Required element | In this run |
+|---|---|
+| Advocate A executed | yes |
+| Advocate B executed | yes |
+| Independent retrieval for each advocate and for the judge | yes |
+| Opening arguments stored for both sides | yes |
+| Challenges stored | yes |
+| Rebuttals stored | yes |
+| Cross-examination questions generated | no |
+| ReverseTrial | no |
+| NeutralJudge assessment | yes |
+| BiasGuard audit | yes |
+| Independent review | no |
+| Final report with integrity hash | yes |
+
+Arguments stored: A challenge 6, A opening 4, A rebuttal 4, B challenge 4, B opening 6, B rebuttal 6.
+Arguments downgraded by checks: 26 of 30. Conceded in rebuttal: 2.
+Debate: 1 round(s); ended because: round limit of 1 reached.
+
+Validation problems logged (43): support check flag: 34; legal conclusion without authority → inference: 4; date not in the record: 2; other: 2; judgment page reference dropped: 1.
+
+| Issue | Final state | Evidence cited | Authority cited | Safeguards applied |
+|---|---|---|---|---|
+| I1 | insufficient_evidence | [1, 2, 3] | 0 | the element table would show 'a_better_supported' but the assessment took no view; left as no view, for review; support check: Relies on evidence the other side disputes: #3.; support check: The claim draws a conclusion about intention, fault or waiver that the document does not state. |
+
+Unresolved, as recorded: The amount recoverable, if any; The element table and the assessment disagree; a person should read both.; Whether B's notice of 10 May 2026 was within 7 days of the strike beginning on 22 April 2026; Whether Rs 12,500 per day is liquidated damages or a penalty under section 74 and whether proof of actual loss is required; Whether the strike actually existed and prevented shipment for the relevant period.

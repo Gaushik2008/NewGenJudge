@@ -2,9 +2,9 @@
 
 Written by `benchmarks/run.py`; do not edit by hand. Raw results: `benchmarks/results/latest.json`.
 
-- Commit: `bf7407b1c1fedbebbe609613e48f57bd277d1ec7` plus uncommitted changes
+- Commit: `c7238d0ceb3b84855040148328b811e2623478b9` plus uncommitted changes
 - Corpus: 22 Acts, 1882 provisions, 619 judgments
-- Automated tests on this run: 518 passed, 2 warnings in 203.21s (0:03:23)
+- Automated tests on this run: 528 passed, 2 warnings in 191.27s (0:03:11)
 
 Most sections cover the deterministic parts. The sections marked "hosted models" and "real models" report what models did on synthetic material with a known answer: counts of right, wrong and withheld results, not a graded judgement of legal reasoning. See EVALUATION_METHODOLOGY.md for what was not measured.
 
@@ -50,7 +50,7 @@ Caveat: Hand-written set by the system's authors, who also wrote the rules. It m
 
 ## Temporal reasoning (deterministic)
 
-261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 1.74s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
+261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 1.14s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
 
 ## Evidence support checks (deterministic)
 
@@ -221,7 +221,7 @@ The full comprehensive real-model proceeding is reported separately in REAL_MODE
 
 ## Judge cases with a known answer (real models)
 
-Synthetic cases written so the supported direction is known (benchmarks/judge_cases/). Scoring is at case level (see benchmarks/judge_eval.py). "Partly" means "both partly supported" where one side was stronger. "Incorrect" covers a finding for the wrong side, a finding for each side, one side only where both were supported, and any finding where the record supports none.
+Synthetic cases written so the supported direction is known (benchmarks/judge_cases/). Scoring is at case level (see benchmarks/judge_eval.py). "Partly" means "both partly supported" where one side was stronger. "Wrong side" is a finding for the party the record does not support. "Incorrect (other)" is a finding for each side, one side only where both were supported, or any finding where the record supports none. Correct findings and justified abstentions are different things and are never added together. Every expected answer was written by the system's authors or by a model acting as a separate case writer; none by a lawyer.
 
 ### The model's own labels, the result as run, and the result under the abstention safeguard
 
@@ -230,46 +230,54 @@ No model was called to produce the third column: it applies one rule to the stor
 | Case | Expected | Model's own labels | As run | Under the safeguard |
 |---|---|---|---|---|
 | J1-a-clear | A | partly | correct | correct |
-| J2-b-clear | B | unnecessary abstention | incorrect | unnecessary abstention |
-| J6-a-clear | A | partly | incorrect | incorrect |
+| J2-b-clear | B | unnecessary abstention | wrong side | unnecessary abstention |
+| J6-a-clear | A | partly | incorrect (other) | incorrect (other) |
 | J7-b-clear | B | partly | partly | partly |
 | J8-both | both | correct | unnecessary abstention | unnecessary abstention |
 | J9-insufficient | insufficient | justified abstention | justified abstention | justified abstention |
-| J10-conflicting-documents | insufficient | incorrect | justified abstention | justified abstention |
+| J10-conflicting-documents | insufficient | incorrect (other) | justified abstention | justified abstention |
 | J3-both | both | correct | unnecessary abstention | unnecessary abstention |
 | J4-insufficient | insufficient | justified abstention | justified abstention | justified abstention |
 | J5-conflicting-documents | insufficient | justified abstention | justified abstention | justified abstention |
 | J11-b-clear | B | partly | unnecessary abstention | unnecessary abstention |
 | J12-a-clear | A | partly | unnecessary abstention | unnecessary abstention |
 | J13-both | both | correct | unnecessary abstention | unnecessary abstention |
-| J14-conflicting-documents | insufficient | incorrect | justified abstention | justified abstention |
+| J14-conflicting-documents | insufficient | incorrect (other) | justified abstention | justified abstention |
 | J15-a-clear | A | partly | unnecessary abstention | unnecessary abstention |
 | J16-b-clear | B | partly | unnecessary abstention | unnecessary abstention |
 
-| Column | correct | justified abstention | partly | unnecessary abstention | incorrect | run failed |
-|---|---:|---:|---:|---:|---:|---:|
-| Model's own labels | 3 | 3 | 7 | 1 | 2 | 0 |
-| As run | 1 | 5 | 1 | 7 | 2 | 0 |
-| Under the safeguard | 1 | 5 | 1 | 8 | 1 | 0 |
+| Column | correct | justified abstention | partly | unnecessary abstention | wrong side | incorrect (other) | run failed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Model's own labels | 3 | 3 | 7 | 1 | 0 | 2 | 0 |
+| As run | 1 | 5 | 1 | 7 | 1 | 1 | 0 |
+| Under the safeguard | 1 | 5 | 1 | 8 | 0 | 1 | 0 |
 
 ### Every configuration run so far
 
 One run per case. Tokens and seconds are means per case. Cost is not shown: no price was verified.
 
-| Config | Model | Fast model | Judge reasons | Mode | Commit | Cases | correct | justified abstention | partly | unnecessary abstention | incorrect | run failed | Schema repairs | Mean s | Mean tokens |
-|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| - | ngj-qwen3.5-4b-16k:latest | - | no | express | 900fd74 (earlier judge) | 5 | 1 | 2 | 1 | 1 | 0 | 0 | 0 | 1318 | 20637 |
-| - | ngj-qwen3.5-4b-16k:latest | - | no | express | 5fb97d3 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 825 | 25054 |
-| - | ngj-qwen3.5-4b-16k:latest | - | no | express | 3b1b459 | 4 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 855 | 19373 |
-| qwen | ngj-qwen3.5-4b-16k:latest | - | no | express | eb13320 | 12 | 0 | 5 | 0 | 7 | 0 | 0 | 0 | 1197 | 22366 |
-| lightning | nemotron-3.5-lightning-30b-a3b | nemotron-3.5-lightning-30b-a3b | no | express | f0cfa14 | 16 | 1 | 5 | 0 | 10 | 0 | 0 | 0 | 53 | 19185 |
-| super | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | express | f0cfa14 | 16 | 4 | 5 | 0 | 6 | 1 | 0 | 1 | 88 | 26064 |
-| rag | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | baseline | f0cfa14 | 16 | 2 | 5 | 0 | 9 | 0 | 0 | 2 | 32 | 10748 |
-| hybrid | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | f0cfa14 | 16 | 1 | 5 | 1 | 9 | 0 | 0 | 1 | 86 | 26124 |
-| full | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | comprehensive | f0cfa14 | 16 | 4 | 5 | 0 | 7 | 0 | 0 | 2 | 290 | 116152 |
-| deep | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | yes | express | f0cfa14 | 16 | 5 | 5 | 1 | 4 | 1 | 0 | 34 | 340 | 64306 |
-| final-rules-only | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | bf7407b | 16 | 1 | 5 | 1 | 9 | 0 | 0 | 0 | 66 | 20608 |
-| final | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | bf7407b | 16 | 2 | 5 | 3 | 6 | 0 | 0 | 10 | 234 | 38899 |
+| Config | Model | Fast model | Judge reasons | Mode | Commit | Cases | correct | justified abstention | partly | unnecessary abstention | wrong side | incorrect (other) | run failed | Schema repairs | Mean s | Mean tokens | Judgment citations (with paragraph / with page) |
+|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| - | ngj-qwen3.5-4b-16k:latest | - | no | express | 900fd74 (earlier judge) | 5 | 1 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 1318 | 20637 | not recorded |
+| - | ngj-qwen3.5-4b-16k:latest | - | no | express | 5fb97d3 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 825 | 25054 | not recorded |
+| - | ngj-qwen3.5-4b-16k:latest | - | no | express | 3b1b459 | 4 | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 0 | 855 | 19373 | not recorded |
+| qwen | ngj-qwen3.5-4b-16k:latest | - | no | express | eb13320 | 12 | 0 | 5 | 0 | 7 | 0 | 0 | 0 | 0 | 1197 | 22366 | not recorded |
+| lightning | nemotron-3.5-lightning-30b-a3b | nemotron-3.5-lightning-30b-a3b | no | express | f0cfa14 | 16 | 1 | 5 | 0 | 10 | 0 | 0 | 0 | 0 | 53 | 19185 | not recorded |
+| super | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | express | f0cfa14 | 16 | 4 | 5 | 0 | 6 | 0 | 1 | 0 | 1 | 88 | 26064 | not recorded |
+| rag | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | baseline | f0cfa14 | 16 | 2 | 5 | 0 | 9 | 0 | 0 | 0 | 2 | 32 | 10748 | not recorded |
+| hybrid | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | f0cfa14 | 16 | 1 | 5 | 1 | 9 | 0 | 0 | 0 | 1 | 86 | 26124 | not recorded |
+| full | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | comprehensive | f0cfa14 | 16 | 4 | 5 | 0 | 7 | 0 | 0 | 0 | 2 | 290 | 116152 | not recorded |
+| deep | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | yes | express | f0cfa14 | 16 | 5 | 5 | 1 | 4 | 0 | 1 | 0 | 34 | 340 | 64306 | not recorded |
+| final-rules-only | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | bf7407b | 16 | 1 | 5 | 1 | 9 | 0 | 0 | 0 | 0 | 66 | 20608 | not recorded |
+| final | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | bf7407b | 16 | 2 | 5 | 3 | 6 | 0 | 0 | 0 | 10 | 234 | 38899 | not recorded |
+| s2-D-pilot | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | judge_first | e262efc | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 434 | 88665 | 0 (0 / 0) |
+| s2-A | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | e262efc | 6 | 1 | 1 | 0 | 4 | 0 | 0 | 0 | 3 | 134 | 39701 | 5 (4 / 1) |
+| s2-D | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | judge_first | e262efc | 4 | 1 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 257 | 106870 | 2 (2 / 0) |
+| s2-E | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | e262efc | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 84 | 33747 | 6 (3 / 3) |
+| s2-E2 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | 1a45197 | 6 | 2 | 1 | 1 | 2 | 0 | 0 | 0 | 0 | 94 | 37496 | 7 (0 / 3) |
+| s2-A-untouched | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | 1a45197 | 10 | 1 | 2 | 0 | 7 | 0 | 0 | 0 | 1 | 96 | 32154 | 14 (1 / 12) |
+| s2-E2-untouched | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | 1a45197 | 10 | 1 | 2 | 0 | 7 | 0 | 0 | 0 | 1 | 127 | 42865 | 17 (5 / 10) |
+| s2-D-pilot | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | judge_first | a4f605d | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 759 | 183395 | not recorded |
 
 Rows at different commits are different code and are not a like-for-like comparison. A handful of cases per row is not a study.
 

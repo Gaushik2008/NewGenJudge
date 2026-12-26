@@ -55,12 +55,31 @@ Means per case, one run per case. Wall time includes rate limiting at 12 request
 - **Two timings in the result files were corrected**: the system clock was stepped forward 19,800 s during two runs; the step is subtracted and the recorded value kept beside it.
 - Standard mode on hosted models was not benchmarked.
 
+## Measured: reasoning sprint (26 December 2026), hosted larger model, new cases
+
+Means per case, one run per case, second evidence reader not reasoning (to stay in budget).
+
+| Configuration | Cases | Model calls | Wall s | Tokens |
+|---|---|---:|---:|---:|
+| Stable express | 10 untouched | 14 | 96 | 32,154 |
+| Express with the four experimental options | 10 untouched | 20 | 127 | 42,865 |
+| Stable express | 6 development | 18 | 134 | 39,701 |
+| Express with the four options | 6 development | 18 | 94 | 37,496 |
+| Judge-first, adaptive debate, three options | 4 development | 41 | 257 | 106,870 |
+| Judge-first pilot, no adaptive debate, evidence reader reasoning | 1 | 52 | 759 | 183,395 |
+| Judge-first pilot, adaptive debate, evidence reader reasoning | 1 | 25 | 434 | 88,665 |
+
+- Sprint total: 2,276,084 tokens against a cap of 2,500,000, counted from every run database including runs that were stopped.
+- Final demonstration (`04-commercial-supply`, standard mode, shipped settings): 401 s, 29 calls, 73,219 tokens; the five reasoning second evidence readings took 256 s of it.
+- Adaptive debate in judge-first (debate only issues the preliminary assessment left open, at most three challenges a side, no call when there is nothing to challenge) roughly halved its cost in the one paired pilot; it is still more than twice an express proceeding.
+
 ## Memory: what failed and what was done
 
 - Twice on 25 December the machine (15 GB, no GPU) stopped responding and restarted during local-model runs. Both times other work was running beside the model: test suites, several benchmark processes, a browser.
 - The local model server's memory grows with use: 3.7 GB after loading, 7.0 GB about two hours later, 10.6 GB after four hours in an earlier run. Unloading the model returns it and costs a reload of a few seconds.
 - Controls: one local call at a time across all proceedings; a call is refused, and the proceeding halts at its checkpoint, when less than 1.5 GB is available; before refusing, the provider now asks the server to unload the model once and re-checks. During the last local runs a watchdog doing the same thing from outside fired twice (the first time at 1.5 GB available, freeing about 7 GB); the runs continued.
 - A proceeding that fails or halts does not stop the application or other proceedings (tests: provider failure, budget halt, resume). A machine restart still loses the case in progress, which restarts from its last checkpoint or from the beginning in the benchmark scripts.
+- 26 December, later: the machine restarted twice more during hosted benchmark runs, with no local model loaded and several gigabytes free at the last check. The cause was not identified. Benchmark rows are written as each case completes, so each restart cost only the case in progress; runs were resumed from the next case.
 - Not built: streaming of partial model output to the client (stage events stream; tokens do not), summarisation of long evidence (each document is capped at 2,500 characters in prompts and 6,000 in evidence readings).
 
 ## Where the time goes (comprehensive run, seconds per stage)

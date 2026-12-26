@@ -30,7 +30,7 @@ Prepare two browser profiles signed in as two users, with the case, statements a
 | 4:00 | Legal Library → Check citations: paste `Section 12 of the Digital Contracts Enforcement Act, 2021 and [2031] 4 SCR 1` | "Invented law is caught." |
 | 4:30 | Export PDF, verify integrity | "Non-binding, hashed, and it lists its own limits." |
 
-If the live run is still going at 2:00, switch to the recorded comprehensive proceeding for the argument and bench steps, and say so.
+If the live run is still going at 2:00, switch to the recorded standard-mode proceeding for the argument and bench steps, and say so.
 
 ## Primary demonstration: the late delivery (`04-commercial-supply`)
 
@@ -51,7 +51,13 @@ Run it live with `uv run python scripts/demo.py 04-commercial-supply --mode expr
 **Recorded fallbacks, and what each one is.** Say which you are showing; the report names the model and date.
 - `benchmarks/demo_runs/01-freelance-payment.ngj-qwen3.5-4b-16k-latest.*`: a full comprehensive proceeding on the local model (recorded earlier, before the judge's element table existed).
 - `benchmarks/demo_runs/replay-*.express.ngj-qwen3.5-4b-16k-latest.*`: the two historical replays on the local model, recorded 25 December 2026.
-- `benchmarks/demo_runs/04-commercial-supply.nvidia-nemotron-3.5-super-vl-120b-a12b.*`: **the recorded fallback for the primary demonstration.** Hosted NVIDIA model, comprehensive mode, recorded 26 December 2026: 257 s, 34 model calls, 127,578 tokens. Say "recorded earlier on a hosted model"; never show it as a live run.
+- `benchmarks/demo_runs/04-commercial-supply.standard.nvidia-nemotron-3.5-super-vl-120b-a12b.*`: **the final recorded demonstration (26 December 2026, release code).** Hosted NVIDIA model, standard mode, shipped settings: 401 s, 29 model calls, 73,219 tokens. Say "recorded earlier on a hosted model"; never show it as a live run. What it contains, checked against the report file:
+  - Case registration, two parties, consent, documents with hashes and one disputed document.
+  - Ten opening points, ten challenges each tied to a named argument (for example `A-chal-1-1` against `B-open-1`), ten rebuttals: 2 conceded, 3 accepted, 2 refuted, 3 partly refuted.
+  - Section 74 of the Contract Act cited five times, sections 55 and 56 twice each. *Fateh Chand* cited four times through a retrieved passage id resolved to SCR page 526 (that 1963 report has no numbered paragraphs, so the passage is a page); a fifth citation of it without a passage is marked unresolved. Open the citation inspector on one of these.
+  - Unsupported assertions rejected: 26 of 30 points downgraded, among them a date not in the record (struck), claims resting on the disputed notice, and points the evidence reading classed as insufficiently supported.
+  - **No view taken.** The judge's element table shows Party A's two elements established and Party B's strike and notice elements not shown or contested, but the judge itself labelled the issue "insufficient evidence", and a rule never turns an abstention into a finding. Present it as a justified refusal to decide on an inconsistent assessment, and say that the system over-abstains (LEGAL_LIMITATIONS.md, 14a and 14d).
+- `benchmarks/demo_runs/04-commercial-supply.nvidia-nemotron-3.5-super-vl-120b-a12b.*`: an earlier recording in comprehensive mode, made before passage-level citations existed. Hosted NVIDIA model, comprehensive mode, recorded 26 December 2026: 257 s, 34 model calls, 127,578 tokens. Say "recorded earlier on a hosted model"; never show it as a live run.
 - `benchmarks/demo_runs/04-commercial-supply.express.nvidia-nemotron-3.5-super-vl-120b-a12b.*`: the same case in express mode on the hosted model: 277 s, 19 calls, 47,584 tokens. No debate rounds (express omits them).
 - `benchmarks/demo_runs/04-commercial-supply.express.ngj-qwen3.5-4b-16k-latest.*`: the same case on the local model (offline fallback), recorded the same day: 30 minutes on CPU.
 - `04-commercial-supply.mock-extractive-v1.*` is a MOCK run: it carries a MOCK RUN notice and shows plumbing, not reasoning. Do not present it as inference.
@@ -61,7 +67,7 @@ Run it live with `uv run python scripts/demo.py 04-commercial-supply --mode expr
 - Retrieval reached sections 73 and 74 of the Contract Act and *Fateh Chand*, *Maula Bux* and *Kailash Nath* from the words of the dispute; the advocates cited section 74 and *Fateh Chand* and *Kailash Nath*.
 - Evidence verification read every point: none was accepted as directly supported, 20 were classed as insufficiently supported and 7 left for review; 19 of 27 arguments were downgraded. This is the checker being strict with argumentative points (it was validated on factual claims), and it is worth saying so.
 - **The assessment took no view** (insufficient evidence), and the independent review asked for a full reassessment. In the express recording the issue was referred for review because the model's label ("both partly supported") and its own element table (Party A's elements established, Party B's notice within 7 days not shown) disagreed and a second assessment did not settle it. Present both as the system declining to decide, not as a finding for either party.
-- **No paragraph-level citation**: the model cited judgments without paragraph numbers in both recordings, and the finding cites no authority. Show paragraph pinpoints in the Legal Library and the citation inspector instead, and do not claim the recorded arguments carry them.
+- **No passage-level citation in these two earlier recordings**: they predate passage ids. Use the final standard-mode recording above to show a resolved passage.
 
 **Running it live on the hosted model** (four to five minutes once the corpus is loaded, in either mode; needs the key in the environment and external-AI consent, which the script gives for synthetic parties):
 

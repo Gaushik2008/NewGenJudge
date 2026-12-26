@@ -182,6 +182,22 @@ Only verified status goes here. "Verified" means a test or check in this reposit
 | Demonstration on a hosted model | `04-commercial-supply` completed end to end in 257 s (comprehensive: 11 challenges, 11 rebuttals, 5 concessions) and 277 s (express). **Neither run decided the issue**: one took no view, the other was referred for review because the model's label and its own element table disagreed. No argument carried a paragraph-level citation. Recorded with the local model as well |
 | Independent human review of any label, holding, packet or output | **None** |
 
+## Fifth round: reasoning sprint and release freeze (26 December 2026)
+
+| Area | Status |
+|---|---|
+| Token budget | Cap of 2.5 million set before any hosted run; **2,276,084 used** (previous round about 6.6 million). 200,000-token limit per proceeding. No credit or price information is exposed by the endpoint; whether usage is charged was not verified |
+| Causes of unnecessary abstention, read from stored runs | Classified by `benchmarks/abstention_causes.py`. Largest: the judge's label contradicting its own element table; the attribution verifier answering an issue-level question while the judge works element by element; elements that are legal conclusions or relief and that no document can show. Missing retrieval was not a cause in any stored run |
+| Experimental options (off by default) | Element-level attribution check, category-specific checking of points (eight categories), targeted reassessment, elements limited to material facts. Implemented, verified by tests |
+| Development result (6 new cases) | Express with the four options: 2 correct, 1 partly, 2 unnecessary abstentions, 1 justified abstention, 0 incorrect. Stable express: 1 correct, 4 unnecessary abstentions, 1 justified abstention |
+| **Untouched result (10 new cases, paired, run once)** | **No difference.** Both configurations: 1 correct, 0 partly, 0 wrong-side, 0 other incorrect, 2 justified abstentions, 7 unnecessary abstentions. The options cost 33% more tokens (42,865 against 32,154 a case) and 32% more time (127 s against 96 s). **The stable configuration is retained; the options stay experimental** |
+| Judge-first (experimental mode) | Implemented, verified by tests: sealed preliminary assessment, advocacy, challenges to the findings, a separate final assessment that never sees the preliminary one, comparison, opposite results sent to review. Six runs over four development cases: one case correct in all three of its runs, two cases left without a view, one justified abstention, at 77,000 to 183,000 tokens a case against about 40,000 for express. Challenges to the preliminary findings were stored in two of the six runs (6 and 5 challenges) and the final assessment did not differ from the preliminary one in either; in both pilots the final assessment decided one issue fewer than the preliminary one **Not adopted**: no evidence of benefit, two to four times the cost. Not run on the untouched set (budget) |
+| Passage-level citations | Cause found: agents were shown a page excerpt and no paragraph numbers. Retrieval now returns passages with ids; an agent cites an id, the id is resolved by rule, a paragraph number written by a model without an id is dropped, a judgment cited without a passage is marked unresolved. In this round's hosted benchmark runs 44 of 51 judgment citations carry a resolved passage (15 by paragraph number, 29 by page in reports without numbered paragraphs); none carried one before |
+| Adversarial value | Not established. Last round: adversarial 4 of 11 decidable cases against 2 of 11 for a single model, one run each. This round added no evidence either way |
+| Final demonstration | `04-commercial-supply`, standard mode, hosted model: 401 s, 29 calls, 73,219 tokens. Ten openings, ten challenges, ten rebuttals (2 conceded), section 74 cited, *Fateh Chand* cited at a verified page passage, 26 of 30 points downgraded by the checks, **no view taken** on the issue |
+| Resource failures | The machine restarted twice more during hosted runs with no local model loaded; cause not identified. Each case is written when it completes, so only the case in progress is lost; runs were resumed from the next case and no case ran twice |
+| Release | Feature freeze after this commit |
+
 ## Phase 11 — Front end and security hardening
 
 | Item | Status |

@@ -78,6 +78,14 @@
    "code": "bf7407b",
    "provider": "NVIDIA hosted endpoint, larger model for everything except document reading and question drafting",
    "difference": "final: evidence verification by rule and by the larger model, second evidence reader reasons, query expansion on. final-rules-only: the same with NGJ_SEMANTIC_SUPPORT=off. Compare these two with each other; f0cfa14 rows are earlier code."
+  },
+  {
+   "rows": "judge_eval.jsonl rows with config s2-*",
+   "provider": "NVIDIA hosted endpoint, larger model; smaller model for document reading and question drafting only",
+   "code": "the commit in each row",
+   "cases": "benchmarks/judge_cases_v2: D1-D6 development, U1-U10 untouched, written by a model acting as a separate case writer that was not shown the system; one summary was prefixed so the intake filter accepts it",
+   "difference": "s2-A: stable express. s2-E: express with category verification, element-level attribution and targeted reassessment (stopped after two cases). s2-E2: the same plus elements limited to material facts. s2-D: judge-first with adaptive debate and the first three options (stopped after four cases). s2-D-pilot: two single-case pilots of judge-first. s2-A-untouched and s2-E2-untouched: the paired comparison, one run per case, run once. All s2 rows except the pilots ran with the second evidence reader NOT reasoning (NGJ_LLM_DEEP_AGENTS=none) to stay inside the token budget; the shipped default has it reasoning. The untouched runs were interrupted by a machine restart after two cases and resumed from the third; no case was run twice.",
+   "tokens": "2,276,084 for the whole sprint, counted from every run database including stopped runs (2,202,865) plus the demonstration (73,219)"
   }
  ],
  "status_of_replay_material": "Two hand-written packets were replayed. The 229 rule-prepared candidates are unreviewed and none was run; they are exploratory material, not evaluation cases."
