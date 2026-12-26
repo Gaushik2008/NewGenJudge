@@ -119,10 +119,14 @@ def check(readings: list[Reading], rule: dict, documents: dict[int, dict], state
         item, d = by_id[r.id], r.model_dump()
         d["note"] = ""
         if r.status == "established" or r.contradicted:
-            doc = int(r.source[1:]) if re.fullmatch(r"#\d+", r.source) else None
-            side = r.source[-1] if r.source in ("statement A", "statement B") else None
-            text = documents.get(doc, {}).get("text") if doc is not None else statements.get(side or "", "")
-            found = bool(text) and len(_norm(r.passage).split()) >= 3 and _norm(r.passage) in _norm(text)
+            # where the words really are: the source named if they are there, otherwise wherever in the record they occur
+            # (seen on the first pilot: right passage, source field left empty)
+            places = {**{f"#{k}": v["text"] for k, v in documents.items()}, **{f"statement {k}": v for k, v in statements.items()}}
+            has = lambda text: len(_norm(r.passage).split()) >= 3 and _norm(r.passage) in _norm(text)      # noqa: E731
+            src = r.source if has(places.get(r.source, "")) else next((k for k, text in places.items() if has(text)), None)
+            found, d["source"] = src is not None, src or r.source
+            doc = int(src[1:]) if src and src.startswith("#") else None
+            side = src[-1] if src and src.startswith("statement") else None
             helped = ("A" if item["burden"] == "claimant" else "B") if not r.contradicted else ("B" if item["burden"] == "claimant" else "A")
             if not found:
                 d.update(status="unknown", contradicted=False, note="the passage given is not in the source named")
