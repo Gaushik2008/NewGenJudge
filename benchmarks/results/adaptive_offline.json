@@ -1,0 +1,225 @@
+{
+ "cases": [
+  {
+   "case": "W1-a",
+   "expected": "A",
+   "without_advocacy": "correct",
+   "always_on_advocacy": "correct",
+   "always_on_changed_the_result": false,
+   "controller_would_open": false,
+   "triggers": [],
+   "conditions_opened": [],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W2-b",
+   "expected": "B",
+   "without_advocacy": "correct",
+   "always_on_advocacy": "correct",
+   "always_on_changed_the_result": false,
+   "controller_would_open": false,
+   "triggers": [],
+   "conditions_opened": [],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W3-both",
+   "expected": "both",
+   "without_advocacy": "correct",
+   "always_on_advocacy": "correct",
+   "always_on_changed_the_result": false,
+   "controller_would_open": true,
+   "triggers": [
+    "defence_in_play"
+   ],
+   "conditions_opened": [
+    "D1"
+   ],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W4-insufficient",
+   "expected": "insufficient",
+   "without_advocacy": "correct_abstention",
+   "always_on_advocacy": "correct_abstention",
+   "always_on_changed_the_result": false,
+   "controller_would_open": true,
+   "triggers": [
+    "disputed_fact",
+    "defence_in_play",
+    "no_view"
+   ],
+   "conditions_opened": [
+    "D2",
+    "E2"
+   ],
+   "conditions_in_table": 11
+  },
+  {
+   "case": "W5-a",
+   "expected": "A",
+   "without_advocacy": "correct",
+   "always_on_advocacy": "correct",
+   "always_on_changed_the_result": false,
+   "controller_would_open": false,
+   "triggers": [],
+   "conditions_opened": [],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W6-b",
+   "expected": "B",
+   "without_advocacy": "correct",
+   "always_on_advocacy": "partly",
+   "always_on_changed_the_result": true,
+   "controller_would_open": false,
+   "triggers": [],
+   "conditions_opened": [],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W7-both",
+   "expected": "both",
+   "without_advocacy": "correct",
+   "always_on_advocacy": "correct",
+   "always_on_changed_the_result": false,
+   "controller_would_open": true,
+   "triggers": [
+    "defence_in_play",
+    "partial_extent"
+   ],
+   "conditions_opened": [
+    "D2",
+    "E2"
+   ],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W8-conflict",
+   "expected": "insufficient",
+   "without_advocacy": "correct_abstention",
+   "always_on_advocacy": "correct_abstention",
+   "always_on_changed_the_result": false,
+   "controller_would_open": true,
+   "triggers": [
+    "reader_disagreement",
+    "disputed_fact",
+    "capacity_unclear",
+    "unsupported_assumption",
+    "no_view"
+   ],
+   "conditions_opened": [
+    "D1",
+    "D2",
+    "E1",
+    "E2",
+    "N1",
+    "N2",
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W9-a",
+   "expected": "A",
+   "without_advocacy": "partly",
+   "always_on_advocacy": "partly",
+   "always_on_changed_the_result": false,
+   "controller_would_open": true,
+   "triggers": [
+    "reader_disagreement",
+    "defence_in_play"
+   ],
+   "conditions_opened": [
+    "D1",
+    "D2"
+   ],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W10-b",
+   "expected": "B",
+   "without_advocacy": "correct",
+   "always_on_advocacy": "correct",
+   "always_on_changed_the_result": false,
+   "controller_would_open": true,
+   "triggers": [
+    "reader_disagreement"
+   ],
+   "conditions_opened": [
+    "N1"
+   ],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W11-a",
+   "expected": "A",
+   "without_advocacy": "correct",
+   "always_on_advocacy": "correct",
+   "always_on_changed_the_result": false,
+   "controller_would_open": false,
+   "triggers": [],
+   "conditions_opened": [],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W12-b",
+   "expected": "B",
+   "without_advocacy": "correct",
+   "always_on_advocacy": "correct",
+   "always_on_changed_the_result": false,
+   "controller_would_open": true,
+   "triggers": [
+    "reader_disagreement"
+   ],
+   "conditions_opened": [
+    "E2"
+   ],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W13-b",
+   "expected": "B",
+   "without_advocacy": "unnecessary_abstention",
+   "always_on_advocacy": "correct",
+   "always_on_changed_the_result": true,
+   "controller_would_open": true,
+   "triggers": [
+    "reader_disagreement",
+    "no_view"
+   ],
+   "conditions_opened": [
+    "E2"
+   ],
+   "conditions_in_table": 9
+  },
+  {
+   "case": "W14-a",
+   "expected": "A",
+   "without_advocacy": "correct",
+   "always_on_advocacy": "correct",
+   "always_on_changed_the_result": false,
+   "controller_would_open": true,
+   "triggers": [
+    "reader_disagreement"
+   ],
+   "conditions_opened": [
+    "N1"
+   ],
+   "conditions_in_table": 9
+  }
+ ],
+ "n": 14,
+ "controller_would_open": 9,
+ "always_on_changed": [
+  "W6-b",
+  "W13-b"
+ ],
+ "of_those_the_controller_would_open": [
+  "W13-b"
+ ],
+ "share_of_conditions_opened": 0.16,
+ "note": "Stored tables of arm D on the fourteen W cases, rule library v3. The W cases had been read when the controller was written."
+}

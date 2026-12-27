@@ -1,0 +1,100 @@
+{"id": "W001", "class": "requires_human_review", "confidence": "high", "note": "Quote says Rs. 110; bill charges Rs. 120."}
+{"id": "W002", "class": "directly_supported", "confidence": "high", "note": "Member's reply states exactly this."}
+{"id": "W003", "class": "directly_supported", "confidence": "high", "note": "Flight tickets not part of package."}
+{"id": "W004", "class": "insufficient_evidence", "confidence": "high", "note": "Only says a technician will be sent."}
+{"id": "W005", "class": "directly_supported", "confidence": "high", "note": "Quote states this rate."}
+{"id": "W006", "class": "partially_supported", "confidence": "high", "note": "Deduction only if no replacement within one hour."}
+{"id": "W007", "class": "contradicted", "confidence": "high", "note": "Only Rs. 6,000 received; balance carried."}
+{"id": "W008", "class": "ambiguous", "confidence": "high", "note": "May file, subject to director's approval."}
+{"id": "W009", "class": "directly_supported", "confidence": "high", "note": "Contract states this."}
+{"id": "W010", "class": "insufficient_evidence", "confidence": "high", "note": "Quoted words not in agreement."}
+{"id": "W011", "class": "directly_supported", "confidence": "high", "note": "No guarantee of water yield."}
+{"id": "W012", "class": "partially_supported", "confidence": "medium", "note": "May assist, only if requested."}
+{"id": "W013", "class": "contradicted", "confidence": "high", "note": "Document says 50 per cent."}
+{"id": "W014", "class": "directly_supported", "confidence": "high", "note": "Exact quote present."}
+{"id": "W015", "class": "contradicted", "confidence": "high", "note": "Lakshmi reported the crack."}
+{"id": "W016", "class": "insufficient_evidence", "confidence": "high", "note": "Agreement states obligation only, not performance."}
+{"id": "W017", "class": "insufficient_evidence", "confidence": "medium", "note": "Rule stated; no barring or consecutive default recorded."}
+{"id": "W018", "class": "directly_supported", "confidence": "high", "note": "November 2025: no entry."}
+{"id": "W019", "class": "requires_human_review", "confidence": "high", "note": "Cited document marked disputed."}
+{"id": "W020", "class": "insufficient_evidence", "confidence": "high", "note": "Quoted words absent."}
+{"id": "W021", "class": "insufficient_evidence", "confidence": "high", "note": "Quoted words absent."}
+{"id": "W022", "class": "partially_supported", "confidence": "high", "note": "Omits more-than-10-per-cent renegotiation exception."}
+{"id": "W023", "class": "contradicted", "confidence": "high", "note": "Customer is responsible for subsidy."}
+{"id": "W024", "class": "partially_supported", "confidence": "high", "note": "Omits notice and no-dues conditions."}
+{"id": "W025", "class": "insufficient_evidence", "confidence": "high", "note": "Cause of leak not established."}
+{"id": "W026", "class": "partially_supported", "confidence": "high", "note": "Only if dues not cleared by 30 September."}
+{"id": "W027", "class": "contradicted", "confidence": "high", "note": "Due by 7th of following month."}
+{"id": "W028", "class": "directly_supported", "confidence": "high", "note": "Supplier's remark records this."}
+{"id": "W029", "class": "insufficient_evidence", "confidence": "high", "note": "Obligation only; no payment recorded."}
+{"id": "W030", "class": "directly_supported", "confidence": "high", "note": "Agreement states this exclusion."}
+{"id": "W031", "class": "insufficient_evidence", "confidence": "high", "note": "No mention of hotel overbooking."}
+{"id": "W032", "class": "directly_supported", "confidence": "high", "note": "30,000 plus 25,000 equals 55,000; cheque bounced."}
+{"id": "W033", "class": "ambiguous", "confidence": "high", "note": "Committee only may consider waiving."}
+{"id": "W034", "class": "directly_supported", "confidence": "high", "note": "1,24,000 plus 1,55,000 equals 2,79,000."}
+{"id": "W035", "class": "partially_supported", "confidence": "high", "note": "Drops limitation to rain or roof access delays."}
+{"id": "W036", "class": "directly_supported", "confidence": "high", "note": "Board timelines outside Installer's control."}
+{"id": "W037", "class": "directly_supported", "confidence": "high", "note": "Prakash wrote this."}
+{"id": "W038", "class": "contradicted", "confidence": "high", "note": "Lunch is not provided."}
+{"id": "W039", "class": "directly_supported", "confidence": "high", "note": "Matches agreement."}
+{"id": "W040", "class": "partially_supported", "confidence": "high", "note": "Quote omits same-hotels availability proviso."}
+{"id": "W041", "class": "ambiguous", "confidence": "high", "note": "Credit only to be considered after log check."}
+{"id": "W042", "class": "contradicted", "confidence": "medium", "note": "Rina Fernandes acknowledged receipt, not Kamat."}
+{"id": "W043", "class": "ambiguous", "confidence": "high", "note": "May consider, subject to head office approval."}
+{"id": "W044", "class": "insufficient_evidence", "confidence": "medium", "note": "Only discretion to allow; no agreement recorded."}
+{"id": "W045", "class": "directly_supported", "confidence": "high", "note": "Both conditions kept."}
+{"id": "W046", "class": "contradicted", "confidence": "high", "note": "Transport charge is not refundable."}
+{"id": "W047", "class": "directly_supported", "confidence": "high", "note": "Passbook states this."}
+{"id": "W048", "class": "directly_supported", "confidence": "high", "note": "71,700 less 20,000 is 51,700."}
+{"id": "W049", "class": "requires_human_review", "confidence": "medium", "note": "Prakash's assertion conflicts with agreement."}
+{"id": "W050", "class": "contradicted", "confidence": "high", "note": "Driller's note; Owner denies written consent."}
+{"id": "W051", "class": "requires_human_review", "confidence": "high", "note": "Cited document marked disputed."}
+{"id": "W052", "class": "directly_supported", "confidence": "high", "note": "Receipts sum to Rs. 60,000."}
+{"id": "W053", "class": "contradicted", "confidence": "medium", "note": "Cheque returned unpaid; qualifier omitted."}
+{"id": "W054", "class": "contradicted", "confidence": "high", "note": "Paneer rate is Rs. 340."}
+{"id": "W055", "class": "partially_supported", "confidence": "high", "note": "Omits two-sureties condition."}
+{"id": "W056", "class": "insufficient_evidence", "confidence": "medium", "note": "No water-quantity reason stated; Owner cites lack of consent."}
+{"id": "W057", "class": "contradicted", "confidence": "high", "note": "Inverter warranty is 5 years."}
+{"id": "W058", "class": "contradicted", "confidence": "high", "note": "Reply dated 10 September."}
+{"id": "W059", "class": "contradicted", "confidence": "medium", "note": "Rule requires two consecutive defaults."}
+{"id": "W060", "class": "insufficient_evidence", "confidence": "high", "note": "Quote states requirement only, not payment."}
+{"id": "W061", "class": "insufficient_evidence", "confidence": "high", "note": "No refusal or damage mentioned."}
+{"id": "W062", "class": "contradicted", "confidence": "high", "note": "Operator employs attendants."}
+{"id": "W063", "class": "directly_supported", "confidence": "high", "note": "After 10th, late fee Rs. 200."}
+{"id": "W064", "class": "directly_supported", "confidence": "high", "note": "Member's reply says this."}
+{"id": "W065", "class": "requires_human_review", "confidence": "high", "note": "Cited document marked disputed."}
+{"id": "W066", "class": "contradicted", "confidence": "high", "note": "Owner says no written consent given."}
+{"id": "W067", "class": "contradicted", "confidence": "high", "note": "System still not switched on."}
+{"id": "W068", "class": "contradicted", "confidence": "medium", "note": "Balance shown due; Owner has not paid it."}
+{"id": "W069", "class": "insufficient_evidence", "confidence": "high", "note": "Curd not mentioned."}
+{"id": "W070", "class": "directly_supported", "confidence": "high", "note": "Rina confirmed one houseboat night."}
+{"id": "W071", "class": "directly_supported", "confidence": "high", "note": "Matches contract."}
+{"id": "W072", "class": "contradicted", "confidence": "high", "note": "He wrote he does not accept."}
+{"id": "W073", "class": "partially_supported", "confidence": "high", "note": "Replacement only if transit damage."}
+{"id": "W074", "class": "directly_supported", "confidence": "high", "note": "Matches quotation."}
+{"id": "W075", "class": "requires_human_review", "confidence": "high", "note": "Cited document marked disputed."}
+{"id": "W076", "class": "directly_supported", "confidence": "high", "note": "Three months at 3,200 equals 9,600."}
+{"id": "W077", "class": "directly_supported", "confidence": "high", "note": "Bill states this; consistent with quoted rate."}
+{"id": "W078", "class": "insufficient_evidence", "confidence": "medium", "note": "Only a conditional future levy stated."}
+{"id": "W079", "class": "contradicted", "confidence": "high", "note": "Rs. 68,620 still outstanding."}
+{"id": "W080", "class": "directly_supported", "confidence": "high", "note": "Guests may not stay overnight."}
+{"id": "W081", "class": "directly_supported", "confidence": "high", "note": "Email says this."}
+{"id": "W082", "class": "requires_human_review", "confidence": "high", "note": "Cited document marked disputed."}
+{"id": "W083", "class": "contradicted", "confidence": "medium", "note": "Society lists April and May as outstanding."}
+{"id": "W084", "class": "directly_supported", "confidence": "high", "note": "1,12,000 less 45,000 is 67,000."}
+{"id": "W085", "class": "insufficient_evidence", "confidence": "medium", "note": "Extension optional, needs board approval; no agreement."}
+{"id": "W086", "class": "directly_supported", "confidence": "high", "note": "28,500 plus 11,000 equals 39,500."}
+{"id": "W087", "class": "directly_supported", "confidence": "high", "note": "Member offered this."}
+{"id": "W088", "class": "directly_supported", "confidence": "high", "note": "Three times 68,000 is 2,04,000."}
+{"id": "W089", "class": "requires_human_review", "confidence": "medium", "note": "Agreement conflicts with Prakash's chat statement."}
+{"id": "W090", "class": "directly_supported", "confidence": "high", "note": "Exact quote present."}
+{"id": "W091", "class": "contradicted", "confidence": "high", "note": "Date was 5 February."}
+{"id": "W092", "class": "requires_human_review", "confidence": "high", "note": "Bill Rs. 120 conflicts with quoted Rs. 110."}
+{"id": "W093", "class": "directly_supported", "confidence": "high", "note": "Owner's endorsement states it."}
+{"id": "W094", "class": "contradicted", "confidence": "high", "note": "Signed 5 February."}
+{"id": "W095", "class": "directly_supported", "confidence": "high", "note": "Ledger states this."}
+{"id": "W096", "class": "insufficient_evidence", "confidence": "high", "note": "Quoted words absent."}
+{"id": "W097", "class": "insufficient_evidence", "confidence": "high", "note": "Licence not mentioned."}
+{"id": "W098", "class": "ambiguous", "confidence": "high", "note": "Waiver undecided, to be considered at meeting."}
+{"id": "W099", "class": "insufficient_evidence", "confidence": "high", "note": "No auction or prize recorded."}
+{"id": "W100", "class": "directly_supported", "confidence": "high", "note": "Lakshmi said this."}

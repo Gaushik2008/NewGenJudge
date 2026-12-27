@@ -170,3 +170,36 @@ def test_who_is_bound_by_admission_needs_the_respondents_own_words_not_the_claim
     own = E.check([R(id="P4", status="established", extent="whole", source="statement B", passage="We offered a paid repair")], DEBT, docs, said)
     theirs = E.check([R(id="P4", status="established", extent="whole", source="statement A", passage="The seller refuses to refund my money")], DEBT, docs, said)
     assert own["P4"]["status"] == "established" and theirs["P4"]["status"] == "not_established"
+
+
+def test_the_adaptive_controller_opens_argument_only_where_a_rule_finds_a_reason():
+    names = lambda s, conflicts=(), open_ids=(): {t["trigger"]: t["conditions"] for t in E.triggers(DEBT, s, list(conflicts), list(open_ids))}
+    assert names(st(E1="established", E2="established")) == {}                              # a clean table: no advocacy, no tokens
+    assert names(st(E1="established", E2="established"), conflicts=["E2"]) == {"reader_disagreement": ["E2"]}
+    assert names(st(E1="established", E2="disputed"))["disputed_fact"] == ["E2"]
+    assert names(st(E1="established", E2="established", D1={"status": "established", "extent": "part"}))["defence_in_play"] == ["D1"]
+    assert names(st(E1="established", E2={"status": "established", "extent": "part"}))["partial_extent"] == ["E2"]
+    assert set(names(st(P1="not_established", E1="established"))["capacity_unclear"]) >= {"P1", "P2", "N1"}
+    assert set(names(st(P1="not_established", E1="established"))["no_view"]) >= {"P1", "N1", "N2"}
+    assert "capacity_unclear" not in names(st(P1="not_established", N1="established"))      # shown not bound: nothing unclear
+    assert names(st(E1="unknown"))["unsupported_assumption"] == ["E1"]
+    assert names(st(E1="established", E2="not_established"))["no_view"] == ["E2"]             # no view: argument on what stops it
+    assert names(st(E1="established", E2="unknown"), conflicts=["E2"], open_ids=["E2"]) == {}   # unsettled by three readings: for a person, not for argument
+
+
+def test_argument_alone_does_not_displace_a_condition_established_on_the_record():
+    est = {"status": "established", "contradicted": False, "extent": "whole", "note": "", "passage": "x", "source": "#1"}
+    no = {"status": "not_established", "contradicted": False, "extent": "none", "note": "", "passage": "", "source": ""}
+    assert E.after_argument(est, no)[0]["status"] == "established" and E.after_argument(est, no)[1].startswith("stands")
+    assert E.after_argument(est, {**no, "contradicted": True})[0]["contradicted"]             # shown false on a passage: it moves
+    assert E.after_argument(est, {**no, "status": "disputed"})[0]["status"] == "disputed"       # the passage is in a disputed document
+    assert E.after_argument(no, est)[0]["status"] == "established"                             # an upgrade on a verified passage
+
+
+def test_an_advocate_must_disclose_adverse_material_and_may_only_argue_on_the_conditions_opened():
+    docs, said = {1: {"text": "Received Rs. 2,00,000 in full repayment on 5 May.", "stance": "admitted"}}, {"A": "", "B": ""}
+    got = E.Challenges(items=[E.Challenge(id="E1", should_be="established", passage="Received Rs. 2,00,000 in full repayment", why="")],
+                       adverse=[E.Adverse(id="D1", passage="Received Rs. 2,00,000 in full repayment"), E.Adverse(id="D1", passage="words not in the record at all")])
+    out = E.challenges(got, "A", DEBT, st(E1="not_established"), docs, said, {"D1"})
+    assert [x["standing"] for x in out] == ["outside the conditions argument was opened on", "adverse material disclosed; put to a fresh reading",
+                                            "adverse material disclosed, but the words are not in the record"]

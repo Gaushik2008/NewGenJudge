@@ -1,0 +1,38 @@
+[
+ {
+  "dataset": "cases-v8.jsonl",
+  "items": 100,
+  "labels_agree": 93,
+  "cohens_kappa": 0.91,
+  "accept_or_not_agree": 100,
+  "disagreements": {
+   "partially_supported / contradicted": 4,
+   "ambiguous / partially_supported": 1,
+   "ambiguous / insufficient_evidence": 2
+  },
+  "verifier_run": "2026-12-26T04:20:23Z",
+  "hybrid_vs_first_labels": "77 of 100",
+  "hybrid_vs_second_labels": "82 of 100",
+  "hybrid_on_claims_both_annotators_agree": "77 of 93",
+  "unsupported_accepted_where_both_say_unsupported": "0 of 58",
+  "supported_not_passed_where_both_say_supported": "4 of 35"
+ },
+ {
+  "dataset": "cases-v9.jsonl",
+  "items": 100,
+  "labels_agree": 96,
+  "cohens_kappa": 0.949,
+  "accept_or_not_agree": 100,
+  "disagreements": {
+   "partially_supported / contradicted": 2,
+   "ambiguous / partially_supported": 1,
+   "ambiguous / insufficient_evidence": 1
+  },
+  "verifier_run": "2026-12-27T22:41:37Z",
+  "hybrid_vs_first_labels": "89 of 100",
+  "hybrid_vs_second_labels": "91 of 100",
+  "hybrid_on_claims_both_annotators_agree": "88 of 96",
+  "unsupported_accepted_where_both_say_unsupported": "1 of 61",
+  "supported_not_passed_where_both_say_supported": "4 of 35"
+ }
+]

@@ -1113,30 +1113,37 @@ def s_symbolic(c: Ctx):
     st, conflicts = E.reconcile(rule, first, second)
     open_ids = E.settle(rule, st, first, second, read("ElementReader (fresh reading)", E.READER, E.ConditionReadings, conflicts), conflicts) if conflicts else []
     advocacy = None
-    if c.opt.get("advocacy"):
+    mode_adv = c.opt.get("advocacy")          # True: both advocates on the whole table; "adaptive": only where the controller finds a trigger
+    trig = E.triggers(rule, st, conflicts, open_ids) if mode_adv == "adaptive" else \
+        [{"trigger": "user_requested", "why": E.TRIGGERS["user_requested"], "conditions": sorted(set(st) - set(open_ids))}] if mode_adv else []
+    if mode_adv:
+        advocacy = {"mode": "adaptive" if mode_adv == "adaptive" else "always", "triggers": trig, "challenges": [], "conditions_reread": [],
+                    "state_before_argument": E.evaluate(rule, st)["state"]}
+    if trig:
         # Dual advocacy on the table: Advocate A for Party A against B, Advocate B for Party B against A. A challenge is argument,
         # never evidence: it only sends a condition to a fresh reading, and the fresh reading passes the same record check.
-        before = E.evaluate(rule, st)["state"]
-        table = E.table(rule, st)
+        opened = {i for t in trig for i in t["conditions"]}
+        sub = {**rule, **{k: [x for x in rule.get(k, []) if x["id"] in opened] for k in ("capacity", "elements", "defences")}}
+        table = E.table(sub, st)
         asked = c.ask_many([c._job(f"Advocate {side}", E.ADVOCATE.format(side=side, other="B" if side == "A" else "A"),
-                                   render(c.view(side)) + f"\n\nTABLE:\n{table}\n\nTASK: challenge what is wrong against Party {side}, if anything.",
-                                   E.Challenges, {"view": c.view(side).dict(), "rule": rule}) for side in ("A", "B")])
-        raised = [x for side, got in zip(("A", "B"), asked, strict=True) for x in E.challenges(got, side, rule, st, docs, said)]
-        put = sorted({x["id"] for x in raised if x["standing"] == "put to a fresh reading"})
+                                   render(c.view(side)) + f"\n\nTABLE (the conditions argument is opened on):\n{table}\n\nTASK: challenge what is wrong "
+                                   f"against Party {side}, if anything, and disclose what goes against Party {side}.",
+                                   E.Challenges, {"view": c.view(side).dict(), "rule": sub}) for side in ("A", "B")])
+        raised = [x for side, got in zip(("A", "B"), asked, strict=True) for x in E.challenges(got, side, rule, st, docs, said, opened)]
+        put = sorted({x["id"] for x in raised if "put to a fresh reading" in x["standing"]})
         if put:
             sub = {**rule, **{k: [x for x in rule.get(k, []) if x["id"] in put] for k in ("capacity", "elements", "defences")}}
-            points = "\n".join(f"- Advocate {x['by']} on {x['id']}: should be {x['should_be']}; relies on \"{x['passage']}\"; {x['why']}" for x in raised if x["id"] in put)
+            points = "\n".join(f"- Advocate {x['by']} on {x['id']}: " + (f"should be {x['should_be']}; " if x["should_be"] else "discloses against its own client; ") +
+                               f"relies on \"{x['passage']}\"; {x['why']}" for x in raised if x["id"] in put and "put to a fresh reading" in x["standing"])
             got = c.ask("ElementReader (after argument)", E.READER, record + f"\n\nCONDITIONS:\n{E.listing(sub)}\n\nARGUMENT OF THE ADVOCATES (argument, not "
                         f"evidence; check every passage against the record yourself):\n{points}\n\nTASK: assess each condition, by its id.",
                         E.ConditionReadings, {"view": view.dict(), "rule": sub})
             for i, r in E.check(got.items, sub, docs, said).items():
-                moved = (r["status"], r["contradicted"]) != (st[i]["status"], st[i]["contradicted"])
+                st[i], outcome = E.after_argument(st[i], r)
                 for x in raised:
                     if x["id"] == i:
-                        x["after"] = r["status"]
-                if moved and r["note"] != "not read":
-                    st[i] = {**r, "note": f"was {st[i]['status']} before argument; read again after the advocates' challenge", "review": st[i].get("review", {})}
-        advocacy = {"challenges": raised, "state_before_argument": before, "conditions_reread": put}
+                        x["after"], x["outcome"] = r["status"], outcome
+        advocacy.update(challenges=raised, conditions_reread=put)
     sym = E.evaluate(rule, st)
     if advocacy:
         advocacy["state_after_argument"] = sym["state"]

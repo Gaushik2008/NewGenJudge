@@ -973,3 +973,26 @@ def test_symbolic_advocacy_sends_a_condition_to_a_fresh_reading_only_on_words_th
     assert {c["agent"] for c in llm.calls} >= {"Advocate A", "Advocate B"}                 # both sides are heard
     assert ("ElementReader (after argument)" in [c["agent"] for c in llm.calls]) == words_in_record
     assert adv["challenges"][0]["standing"] == ("put to a fresh reading" if words_in_record else "unsupported premise: the words are not in the record")
+
+
+@pytest.mark.parametrize("reader_e2,advocates", [("established", False), ("not_established", True)])
+def test_adaptive_advocacy_calls_the_advocates_only_when_the_controller_finds_a_trigger(ready_case, session, new_proceeding, reader_e2, advocates):
+    case_id, *_ = ready_case
+
+    def script(agent, schema, ctx):
+        if schema.__name__ not in ("ConditionReadings", "ElementReview"):
+            return default_script(agent, schema, ctx)
+        doc = next(e for e in ctx["view"]["evidence"] if e["other_side_stance"] == "admitted")
+        yes = {"status": "established", "extent": "whole", "source": f"#{doc['id']}", "passage": " ".join(doc["text"].split()[:6])}
+        e2 = reader_e2 if agent == "ElementReader" else "established"          # the judge, and any third reading, find it established
+        return {"items": [{"id": x["id"], **(yes if x["id"] in ("P1", "E1") or (x["id"] == "E2" and e2 == "established") else {"status": "not_established", "extent": "none"})}
+                          for x in [*ctx["rule"].get("capacity", []), *ctx["rule"]["elements"], *ctx["rule"]["defences"]]]}
+    llm = MockProvider(script)
+    p = advance(session, new_proceeding(case_id, mode="symbolic", advocacy="adaptive"), llm)
+    adv = p.state["assessment"]["findings"][0]["symbolic"]["advocacy"]
+    assert p.status == "completed" and adv["mode"] == "adaptive"
+    assert ([t["trigger"] for t in adv["triggers"]] == ["reader_disagreement"]) == advocates
+    assert any(c["agent"].startswith("Advocate") for c in llm.calls) == advocates            # no trigger, no advocate call, no tokens
+    if advocates:
+        prompt = next(c["user"] for c in llm.calls if c["agent"] == "Advocate A")
+        assert "- E2:" in prompt.split("TABLE")[1] and "- E1:" not in prompt.split("TABLE")[1]      # only the conditions argument was opened on

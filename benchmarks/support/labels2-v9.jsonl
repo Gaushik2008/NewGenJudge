@@ -1,0 +1,100 @@
+{"id": "X001", "class": "contradicted", "confidence": "high", "note": "Additional plates are Rs. 350."}
+{"id": "X002", "class": "insufficient_evidence", "confidence": "high", "note": "Staff stacking cause not stated."}
+{"id": "X003", "class": "insufficient_evidence", "confidence": "high", "note": "No alteration by Press stated."}
+{"id": "X004", "class": "contradicted", "confidence": "high", "note": "Personal training not included."}
+{"id": "X005", "class": "insufficient_evidence", "confidence": "high", "note": "Quoted words absent."}
+{"id": "X006", "class": "directly_supported", "confidence": "high", "note": "43,500 plus 30,000 is 73,500."}
+{"id": "X007", "class": "requires_human_review", "confidence": "high", "note": "Contract says two coats; chat says one."}
+{"id": "X008", "class": "insufficient_evidence", "confidence": "high", "note": "Cause of injury not stated."}
+{"id": "X009", "class": "directly_supported", "confidence": "high", "note": "Director's reply says this."}
+{"id": "X010", "class": "contradicted", "confidence": "high", "note": "Period is 25 days."}
+{"id": "X011", "class": "directly_supported", "confidence": "high", "note": "20 hours at 1,100 is 22,000."}
+{"id": "X012", "class": "contradicted", "confidence": "high", "note": "Imran said it, not Neelam."}
+{"id": "X013", "class": "directly_supported", "confidence": "high", "note": "Final head count due 18 August."}
+{"id": "X014", "class": "ambiguous", "confidence": "high", "note": "May drop if balance cleared this week."}
+{"id": "X015", "class": "directly_supported", "confidence": "high", "note": "Warranty excludes seepage peeling."}
+{"id": "X016", "class": "partially_supported", "confidence": "high", "note": "Quote drops scaffolding condition."}
+{"id": "X017", "class": "insufficient_evidence", "confidence": "high", "note": "Obligation only, no arrival recorded."}
+{"id": "X018", "class": "contradicted", "confidence": "high", "note": "Price includes labour and material."}
+{"id": "X019", "class": "ambiguous", "confidence": "high", "note": "Management only may consider credit."}
+{"id": "X020", "class": "directly_supported", "confidence": "high", "note": "Matches note."}
+{"id": "X021", "class": "insufficient_evidence", "confidence": "high", "note": "Parking not mentioned."}
+{"id": "X022", "class": "partially_supported", "confidence": "high", "note": "Only 500 of 800 calendars delivered."}
+{"id": "X023", "class": "ambiguous", "confidence": "high", "note": "May be allowed if no other booking."}
+{"id": "X024", "class": "insufficient_evidence", "confidence": "high", "note": "Quoted words absent."}
+{"id": "X025", "class": "requires_human_review", "confidence": "high", "note": "Bill charges drink; order includes it."}
+{"id": "X026", "class": "partially_supported", "confidence": "high", "note": "Omits 30 days' written notice condition."}
+{"id": "X027", "class": "contradicted", "confidence": "high", "note": "Only Rs. 40,000 paid of Rs. 73,300."}
+{"id": "X028", "class": "insufficient_evidence", "confidence": "high", "note": "Harvester hire not mentioned."}
+{"id": "X029", "class": "partially_supported", "confidence": "high", "note": "Drops scaffolding condition."}
+{"id": "X030", "class": "contradicted", "confidence": "high", "note": "Broke on 7 June."}
+{"id": "X031", "class": "directly_supported", "confidence": "high", "note": "5,000 at 2.40 is 12,000."}
+{"id": "X032", "class": "contradicted", "confidence": "high", "note": "Hirer supplies diesel."}
+{"id": "X033", "class": "directly_supported", "confidence": "high", "note": "Customer's remark."}
+{"id": "X034", "class": "requires_human_review", "confidence": "high", "note": "Cited document marked disputed."}
+{"id": "X035", "class": "insufficient_evidence", "confidence": "high", "note": "Quoted words absent."}
+{"id": "X036", "class": "ambiguous", "confidence": "high", "note": "Reprint only may be considered."}
+{"id": "X037", "class": "requires_human_review", "confidence": "high", "note": "Chat claim conflicts with contract."}
+{"id": "X038", "class": "contradicted", "confidence": "high", "note": "Only bedrooms finished."}
+{"id": "X039", "class": "contradicted", "confidence": "high", "note": "Ms. Sheikh claimed it, not Vyas."}
+{"id": "X040", "class": "partially_supported", "confidence": "high", "note": "Omits early-cancellation refund and rebooking exception."}
+{"id": "X041", "class": "insufficient_evidence", "confidence": "high", "note": "Obligation only, no payment recorded."}
+{"id": "X042", "class": "contradicted", "confidence": "high", "note": "Proof approved 10 March."}
+{"id": "X043", "class": "partially_supported", "confidence": "high", "note": "Quote omits condition that Owner corrects log."}
+{"id": "X044", "class": "contradicted", "confidence": "high", "note": "Alok Jha wrote that, not Mrs. Sinha."}
+{"id": "X045", "class": "directly_supported", "confidence": "high", "note": "Delivery not guaranteed."}
+{"id": "X046", "class": "directly_supported", "confidence": "medium", "note": "Matches freeze clause with certificate condition."}
+{"id": "X047", "class": "directly_supported", "confidence": "high", "note": "Insurance not opted."}
+{"id": "X048", "class": "directly_supported", "confidence": "high", "note": "Matches agreement."}
+{"id": "X049", "class": "insufficient_evidence", "confidence": "high", "note": "Marks not mentioned."}
+{"id": "X050", "class": "directly_supported", "confidence": "high", "note": "Caterer's note says this."}
+{"id": "X051", "class": "directly_supported", "confidence": "high", "note": "14,000 less 1,000 is 13,000."}
+{"id": "X052", "class": "directly_supported", "confidence": "high", "note": "Declared value matches."}
+{"id": "X053", "class": "insufficient_evidence", "confidence": "high", "note": "Due date stated; no payment recorded."}
+{"id": "X054", "class": "requires_human_review", "confidence": "high", "note": "Order includes drink; bill charges it."}
+{"id": "X055", "class": "contradicted", "confidence": "high", "note": "Advance forfeited after 15 August."}
+{"id": "X056", "class": "directly_supported", "confidence": "high", "note": "No charge for breakdown hours."}
+{"id": "X057", "class": "directly_supported", "confidence": "high", "note": "Matches terms."}
+{"id": "X058", "class": "contradicted", "confidence": "high", "note": "Order is 800 calendars."}
+{"id": "X059", "class": "ambiguous", "confidence": "high", "note": "Maybe free, after supervisor sees it."}
+{"id": "X060", "class": "requires_human_review", "confidence": "high", "note": "Cited document marked disputed."}
+{"id": "X061", "class": "directly_supported", "confidence": "high", "note": "Condition retained."}
+{"id": "X062", "class": "insufficient_evidence", "confidence": "high", "note": "Only due date; no payment recorded."}
+{"id": "X063", "class": "partially_supported", "confidence": "high", "note": "Omits Hirer's negligence exception."}
+{"id": "X064", "class": "requires_human_review", "confidence": "high", "note": "Cited document marked disputed."}
+{"id": "X065", "class": "directly_supported", "confidence": "high", "note": "Catering and decoration not included."}
+{"id": "X066", "class": "contradicted", "confidence": "high", "note": "Registration fee is Rs. 2,000."}
+{"id": "X067", "class": "directly_supported", "confidence": "high", "note": "Matches Rule 6."}
+{"id": "X068", "class": "directly_supported", "confidence": "high", "note": "Matches terms."}
+{"id": "X069", "class": "directly_supported", "confidence": "high", "note": "Consignee signed that remark."}
+{"id": "X070", "class": "directly_supported", "confidence": "high", "note": "Variation up to 5 per cent not rejectable."}
+{"id": "X071", "class": "contradicted", "confidence": "high", "note": "Wedding is 14 November."}
+{"id": "X072", "class": "directly_supported", "confidence": "high", "note": "Final set issued after full payment."}
+{"id": "X073", "class": "insufficient_evidence", "confidence": "high", "note": "Press made no admission."}
+{"id": "X074", "class": "directly_supported", "confidence": "high", "note": "Waterproofing not included."}
+{"id": "X075", "class": "directly_supported", "confidence": "high", "note": "Tables and chairs not included."}
+{"id": "X076", "class": "directly_supported", "confidence": "high", "note": "Owner provides water and electricity free."}
+{"id": "X077", "class": "directly_supported", "confidence": "high", "note": "Hirer's remark."}
+{"id": "X078", "class": "insufficient_evidence", "confidence": "high", "note": "Quoted words absent."}
+{"id": "X079", "class": "directly_supported", "confidence": "high", "note": "1,80,000 less 1,20,000 is 60,000."}
+{"id": "X080", "class": "partially_supported", "confidence": "high", "note": "Free only if Press's own error."}
+{"id": "X081", "class": "partially_supported", "confidence": "medium", "note": "Up to 60 days, needs medical certificate."}
+{"id": "X082", "class": "directly_supported", "confidence": "high", "note": "64,000 received; 32,000 unpaid of 96,000."}
+{"id": "X083", "class": "contradicted", "confidence": "high", "note": "Due 2 June."}
+{"id": "X084", "class": "directly_supported", "confidence": "high", "note": "Bill shows it; order excludes tables from price."}
+{"id": "X085", "class": "requires_human_review", "confidence": "high", "note": "Cited document marked disputed."}
+{"id": "X086", "class": "insufficient_evidence", "confidence": "high", "note": "Obligation only in order; no confirmation recorded."}
+{"id": "X087", "class": "contradicted", "confidence": "high", "note": "Loud music not permitted."}
+{"id": "X088", "class": "directly_supported", "confidence": "high", "note": "Matches transfer clause."}
+{"id": "X089", "class": "insufficient_evidence", "confidence": "high", "note": "GST not mentioned."}
+{"id": "X090", "class": "requires_human_review", "confidence": "high", "note": "Cited document marked disputed."}
+{"id": "X091", "class": "partially_supported", "confidence": "high", "note": "Quote omits unless-insured qualifier."}
+{"id": "X092", "class": "contradicted", "confidence": "high", "note": "Freight marked paid."}
+{"id": "X093", "class": "directly_supported", "confidence": "high", "note": "Job card says so."}
+{"id": "X094", "class": "ambiguous", "confidence": "high", "note": "Only may offer, subject to approval."}
+{"id": "X095", "class": "directly_supported", "confidence": "high", "note": "250 at 320 is 80,000."}
+{"id": "X096", "class": "directly_supported", "confidence": "high", "note": "Joining fee non-refundable."}
+{"id": "X097", "class": "contradicted", "confidence": "high", "note": "The Hall, not Client, books another function."}
+{"id": "X098", "class": "contradicted", "confidence": "high", "note": "Delivery sheet dated 9 September."}
+{"id": "X099", "class": "insufficient_evidence", "confidence": "high", "note": "Illness not mentioned."}
+{"id": "X100", "class": "partially_supported", "confidence": "high", "note": "Omits seepage exclusion."}
