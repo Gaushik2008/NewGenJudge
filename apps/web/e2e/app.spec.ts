@@ -680,9 +680,3 @@ test('symbolic mode shows the rule evaluation, who is bound, what needs review a
   }
   await page.screenshot({ path: `${SHOTS}/courtroom-rule-evaluation.png`, fullPage: true })
 })
-  await page.goto(`/proceedings/${full.proceedingId}`)
-  const standing = page.getByRole('region', { name: 'Standing of arguments' })
-  await expect(standing.getByText(/Still standing: /)).toBeVisible()
-  await expect(standing.getByText(/Defeated: /)).toBeVisible()
-  await expect(standing.getByText(/It is not a finding and says nothing about legal correctness/)).toBeVisible()
-})
