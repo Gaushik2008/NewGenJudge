@@ -501,6 +501,7 @@ function RuleEvaluation({ s }: { s: Symbolic }) {
     <section aria-label="Rule evaluation" className="my-2">
       <h5 className="font-semibold">Rule evaluation: {s.rule} version {s.rule_version}</h5>
       <p className="error">Provisional rule template, {s.legal_review_status}. Experimental; not a legal finding.</p>
+      <div className="overflow-x-auto">
       <table className="text-sm w-full">
         <thead><tr><th scope="col" className="text-left">Condition</th><th scope="col" className="text-left">Burden</th><th scope="col" className="text-left">Status</th><th scope="col" className="text-left">Passage relied on</th></tr></thead>
         <tbody>
@@ -514,6 +515,7 @@ function RuleEvaluation({ s }: { s: Symbolic }) {
           ))}
         </tbody>
       </table>
+      </div>
       <p className="text-sm">What the conditions give by rule: {words(s.evaluation.state)} ({s.evaluation.basis}).</p>
       {s.unsettled.length > 0 && <p className="font-semibold text-burgundy">For human review: conditions {s.unsettled.join(', ')} could not be settled.</p>}
       <p className="muted">Remedy, if the claim is made out: {s.remedy.eligibility}. {s.procedural.join(' ')}</p>

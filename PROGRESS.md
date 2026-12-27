@@ -236,6 +236,18 @@ A further 1.5 million tokens were authorised "subject to verified pricing or exp
 | Restart of 26 December 14:41 | The system log shows an orderly shutdown, not a crash. A resource logger with temperatures was added |
 | Not done | Precedent structuring (ratio, obiter, treatment), retrieval work, six-arm ablation, repeat runs, hosted demonstrations, and every measurement of the items above |
 
+## Eighth round: 3.2, stopped early at the owner's request (28 December 2026)
+
+Hosted inference stayed on hold: it was authorised only after an explicit confirmation of free-tier availability or acceptance of the exposure, and neither was given. **0 hosted tokens used; 1,500,000 remain.**
+
+| Area | Status |
+|---|---|
+| Courtroom panel for the rule evaluation | Browser test added and passing locally at laptop, tablet and phone widths: provisional-rule warning, who is bound, burden, passage relied on, readings that differed, the condition left for human review, no percentages, no sideways scroll |
+| Argument-standing panel | Shown in the interface and now returned by the API. **Its browser assertions failed locally and were removed; the cause was not found in the time available.** Not browser-tested |
+| Symbolic mode through the API | Can be started through the API (experimental); not listed among the modes the interface offers |
+| Capacity cases on the local model | Started and produced no output before the session was interrupted; **not run** |
+| Everything else in the 3.2 brief | **Not done**: capacity validation on the hosted model, ElementReviewJudge measurement, the 14-case untouched run, variance, evidence-verifier work, precedent structuring, rule-driven retrieval, six-arm comparison, counterfactual runs, three recorded demonstrations |
+
 ## Phase 11 — Front end and security hardening
 
 | Item | Status |

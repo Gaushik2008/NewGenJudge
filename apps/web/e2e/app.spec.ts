@@ -656,3 +656,33 @@ test.describe('provider failure', () => {
     expect((await read()).error).toMatch(/provider|127\.0\.0\.1:9/i)
   })
 })
+
+test('symbolic mode shows the rule evaluation, who is bound, what needs review and that the rule is provisional', async ({ page, request }) => {
+  test.setTimeout(120_000)
+  const s = await parties(request)
+  const p = await (await request.post(`${API}/cases/${s.caseId}/proceedings`, { headers: s.a.headers, data: { skip_human: true, mode: 'symbolic' } })).json()
+  await expect.poll(async () => (await get(request, s.a, `/proceedings/${p.id}`)).status, { timeout: 30_000 }).toBe('completed')
+  await as(page, s.a, `/proceedings/${p.id}`)
+  for (const width of [1440, 820, 390]) {      // laptop, tablet, phone
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto(`/proceedings/${p.id}`)
+    const rule = page.getByRole('region', { name: 'Rule evaluation' })
+    await expect(rule).toBeVisible()
+    await expect(rule.getByText(/Provisional rule template, not reviewed by a lawyer/)).toBeVisible()
+    await expect(rule.getByText('Who is bound P1.')).toBeVisible()                           // party relationships come first
+    await expect(rule.getByRole('row', { name: /Claimant must show E1\./ })).toContainText('Party A')      // burden
+    await expect(rule.getByRole('row', { name: /Claimant must show E1\./ })).toContainText('INVOICE 17 dated 1 March 2026')   // the passage relied on
+    await expect(rule.getByRole('row', { name: /Claimant must show E2\./ })).toContainText('readings differed')
+    await expect(rule.getByText(/For human review: conditions E2 could not be settled/)).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Assessment by issue' })).toContainText(/legal review requi/)
+    await expect(rule.getByText(/%/)).toHaveCount(0)                                         // no confidence figures
+    expect(await noOverflow(page), `overflow at ${width}px`).toBe(true)
+  }
+  await page.screenshot({ path: `${SHOTS}/courtroom-rule-evaluation.png`, fullPage: true })
+})
+  await page.goto(`/proceedings/${full.proceedingId}`)
+  const standing = page.getByRole('region', { name: 'Standing of arguments' })
+  await expect(standing.getByText(/Still standing: /)).toBeVisible()
+  await expect(standing.getByText(/Defeated: /)).toBeVisible()
+  await expect(standing.getByText(/It is not a finding and says nothing about legal correctness/)).toBeVisible()
+})

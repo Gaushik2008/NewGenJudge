@@ -48,7 +48,9 @@ def summary(p: Proceeding) -> dict:
 
 
 class Start(BaseModel):
-    mode: str = Field("comprehensive", pattern="^(express|standard|comprehensive)$")
+    # "symbolic" is experimental: it can be started through the API and its result is shown in the courtroom, but it is not
+    # listed among the modes the interface offers (GET /modes)
+    mode: str = Field("comprehensive", pattern="^(express|standard|comprehensive|symbolic)$")
     max_rounds: int = Field(2, ge=1, le=4)
     skip_human: bool = False
     label_swap_test: bool = True
@@ -89,7 +91,7 @@ def list_proceedings(case_id: str, user: User = Depends(current_user), session: 
 def get(proceeding_id: str, user: User = Depends(current_user), session: Session = Depends(get_session)):
     p, _ = _load(session, proceeding_id, user)
     st = p.state or {}
-    return {**summary(p), "state": {k: st.get(k) for k in (
+    return {**summary(p), "state": {k: st.get(k) for k in ("argument_graph", 
         "jurisdiction", "constitutional", "facts", "timeline", "usage", "issues", "openings", "closings", "debate_ended", "reverse_trial", "assessment",
         "assessment_history", "stress_test", "bias_audit", "review", "rejected", "one_sided")}}
 
