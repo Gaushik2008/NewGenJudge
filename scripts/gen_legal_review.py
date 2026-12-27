@@ -44,7 +44,7 @@ def main() -> None:
         out += [f"### {r['id']} version {r['version']}: {r['title']}", "", f"Review status: {status(r['id'], r['version'])}", "",
                 f"Jurisdiction: {r['jurisdiction']}. Effective from {r['effective_from']}. Depends on: {', '.join(r['dependencies']) or 'nothing'}.", "",
                 "| Id | Condition | Burden |", "|---|---|---|"]
-        out += [f"| {x['id']} | {x['text']} | {x['burden']} |" for x in [*r.get("any_of", []), *r.get("elements", []), *r.get("defences", [])]]
+        out += [f"| {x['id']} | {x['text']} | {x['burden']} |" for x in [*r.get("any_of", []), *r.get("answers", []), *r.get("elements", []), *r.get("defences", [])]]
         if r.get("any_of"):
             out += ["", "At least one of these must be shown by the claimant. Notes: " + " ".join(f"({n + 1}) {t}." for n, t in enumerate(r["notes"]))]
         if r.get("remedy"):

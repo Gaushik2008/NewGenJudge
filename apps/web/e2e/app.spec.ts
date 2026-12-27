@@ -2,7 +2,7 @@ import { expect, test, type APIRequestContext, type Browser, type Page } from '@
 import { execSync, spawn, type ChildProcess } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 
-const API = 'http://localhost:8765'
+const API = `http://localhost:${process.env.NGJ_E2E_PORT ?? '8765'}`
 const SHOTS = '../../var/shots'
 type User = { token: string; email: string; headers: { Authorization: string } }
 
@@ -315,6 +315,24 @@ test('a comprehensive run shows ReverseTrial and the bias audit', async ({ page,
   const own = page.getByRole('region', { name: 'Advocate A', exact: true })
   await expect(own.getByRole('heading', { name: /^ReverseTrial: this case as prepared by the other advocate/ })).toBeVisible()
   await expect(own.getByRole('heading', { name: 'Opening' }).locator('..').getByText(/^R[AB]-open/)).toHaveCount(0)
+})
+
+// The argument graph exists only where advocates argued: the symbolic mode has none, which is why these assertions
+// failed when they were first written inside the symbolic test.
+test('an adversarial run shows which arguments still stand after the challenges, at three widths', async ({ page, request }) => {
+  const s = await seed(request)
+  await as(page, s.a, `/proceedings/${s.proceedingId}`)
+  const graph = (await (await request.get(`${API}/proceedings/${s.proceedingId}`, { headers: s.a.headers })).json()).state.argument_graph
+  expect(graph.defensible.length + graph.defeated.length + graph.undecided.length).toBeGreaterThan(0)
+  for (const width of [1440, 820, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    const panel = page.getByRole('region', { name: 'Standing of arguments' })
+    await expect(panel.getByRole('heading', { name: 'Standing of arguments after the challenges' })).toBeVisible()
+    await expect(panel).toContainText(`Still standing: ${graph.defensible.join(', ') || 'none'}.`)
+    await expect(panel).toContainText(`Defeated: ${graph.defeated.join(', ') || 'none'}.`)
+    await expect(panel).toContainText('Issues where the parties still materially disagree:')
+    expect(await noOverflow(page), `overflow at ${width}px`).toBe(true)
+  }
 })
 
 test('what-if without the only document is hypothetical and takes no view', async ({ page, request }) => {

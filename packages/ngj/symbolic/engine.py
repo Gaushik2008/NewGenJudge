@@ -69,7 +69,7 @@ def load_rules() -> list[dict]:
         if missing or not r["elements"] or any(x["burden"] not in ("claimant", "respondent") for x in r["elements"] + r["defences"]):
             raise ValueError(f"rule {r.get('id')} is malformed: missing {missing}")
         deps = [by_id[d] for d in r["dependencies"]]
-        r["capacity"] = [x for d in deps for x in d.get("any_of", [])]
+        r["capacity"] = [x for d in deps for x in [*d.get("any_of", []), *d.get("answers", [])]]
         r["capacity_rule"] = deps[0]["id"] if deps else None
         r["library_version"] = lib["version"]
         rules.append(r)
@@ -105,7 +105,7 @@ class Reading(BaseModel):
 
 
 class ConditionReadings(BaseModel):
-    items: list[Reading] = Field(max_length=12)
+    items: list[Reading] = Field(max_length=16)
 
 
 class Disagreement(BaseModel):
@@ -167,13 +167,20 @@ def check(readings: list[Reading], rule: dict, documents: dict[int, dict], state
             # where the words really are: the source named if they are there, otherwise wherever in the record they occur
             # (seen on the first pilot: right passage, source field left empty)
             places = {**{f"#{k}": v["text"] for k, v in documents.items()}, **{f"statement {k}": v for k, v in statements.items()}}
-            words = _norm(r.passage)
-            has = lambda text, p=words: len(p.split()) >= 3 and p in _norm(text)
-            src = r.source if has(places.get(r.source, "")) else next((k for k, text in places.items() if has(text)), None)
-            found, d["source"] = src is not None, src or r.source
+            has = lambda text, p: len(p.split()) >= 3 and p in _norm(text)
+            where = lambda p, first="": first if has(places.get(first, ""), p) else next((k for k, text in places.items() if has(text, p)), None)
+            helped = ("A" if item["burden"] == "claimant" else "B") if not r.contradicted else ("B" if item["burden"] == "claimant" else "A")
+            srcs = [where(_norm(r.passage), r.source)]
+            if srcs[0] is None:      # seen on the hosted model: sentences of two admitted documents copied into one passage
+                parts = [_norm(x) for x in re.split(r"(?<=[.;:!?])\s+|\n+", r.passage) if len(_norm(x).split()) >= 3]
+                srcs = [where(x) for x in parts] or [None]
+            found = None not in srcs
+            # the weakest source decides: a disputed document, then the helped party's own statement, then the first
+            weak = lambda k: (k.startswith("#") and documents[int(k[1:])].get("stance") == "disputed", k == f"statement {helped}")
+            src = max(srcs, key=weak) if found else None
+            d["source"] = src or r.source
             doc = int(src[1:]) if src and src.startswith("#") else None
             side = src[-1] if src and src.startswith("statement") else None
-            helped = ("A" if item["burden"] == "claimant" else "B") if not r.contradicted else ("B" if item["burden"] == "claimant" else "A")
             if not found:
                 d.update(status="unknown", contradicted=False, note="the passage given is not in the source named")
             elif doc is not None and documents[doc].get("stance") == "disputed":
@@ -196,10 +203,12 @@ def evaluate(rule: dict, st: dict[str, dict]) -> dict:
     live = lambda items: [x for x in items if st[x["id"]]["status"] != "inapplicable"]
     els, defs = live(rule["elements"]), live(rule["defences"])
     s = lambda x: st[x["id"]]
-    cap = [x for x in rule.get("capacity", []) if st[x["id"]]["status"] != "inapplicable"]
+    cap = [x for x in rule.get("capacity", []) if st[x["id"]]["status"] != "inapplicable" and x["burden"] == "claimant"]
     if cap and not any(s(x)["status"] == "established" for x in cap):
-        # who is bound comes first: a claim against a person who only acted for another fails whatever else is shown
-        against = [x["id"] for x in cap if s(x)["contradicted"]]
+        # who is bound comes first: a claim against a person who only acted for another fails whatever else is shown.
+        # Shown not bound = a P condition shown false, or one of the respondent's answers on who is bound (N) established.
+        against = [x["id"] for x in cap if s(x)["contradicted"]] + \
+                  [x["id"] for x in rule["capacity"] if x["burden"] == "respondent" and s(x)["status"] == "established"]
         if against:
             return {"state": "b_better_supported", "blocking": [],
                     "basis": f"the respondent is shown not to be the person bound ({', '.join(against)}) and no personal undertaking or authority is shown"}
@@ -226,7 +235,7 @@ def evaluate(rule: dict, st: dict[str, dict]) -> dict:
 
 def listing(rule: dict) -> str:
     """The conditions as a reader or reviewing judge is shown them: text and burden, no statuses."""
-    return "\n".join(f"- {x['id']} ({'one of the P conditions must be shown by A' if x['id'].startswith('P') else 'A must show' if x['burden'] == 'claimant' else 'B may show in answer'}): {x['text']}"
+    return "\n".join(f"- {x['id']} ({'one of the P conditions must be shown by A' if x['id'].startswith('P') else 'B may show in answer on who is bound' if x['id'].startswith('N') else 'A must show' if x['burden'] == 'claimant' else 'B may show in answer'}): {x['text']}"
                      for x in conditions(rule))
 
 
@@ -237,7 +246,7 @@ def table(rule: dict, st: dict[str, dict]) -> str:
         lines.append(head)
         for x in items:
             r = st[x["id"]]
-            lines.append(f"- {x['id']}: {x['text']} -> {r['status']}" + (f" ({r['extent']})" if r["status"] == "established" else "") +
+            lines.append(f"- {x['id']}{' (B may show in answer)' if x['id'].startswith('N') else ''}: {x['text']} -> {r['status']}" + (f" ({r['extent']})" if r["status"] == "established" else "") +
                          (" [shown to be FALSE]" if r["contradicted"] else "") + (f" | {r['source']}: \"{r['passage']}\"" if r["passage"] else "") +
                          (f" | note: {r['note']}" if r["note"] else ""))
     return "\n".join(lines)
@@ -256,7 +265,7 @@ class ElementAssessment(BaseModel):
 
 
 class ElementReview(BaseModel):
-    items: list[ElementAssessment] = Field(max_length=14)
+    items: list[ElementAssessment] = Field(max_length=16)
 
 
 ELEMENT_JUDGE = (
@@ -267,7 +276,7 @@ ELEMENT_JUDGE = (
     " An ADMITTED document proves what it says, including what it recites as done; do not ask for further proof of it. A point "
     "the other party merely asserts does not unsettle a condition an admitted document establishes. On the P conditions (who is "
     "bound), look at whose name the agreement, order or invoice is in: a person who orders or signs for a named company or "
-    "employer is not personally bound unless he personally undertook the obligation.")
+    "employer is not personally bound unless he personally undertook the obligation. The N conditions are the respondent's answers on who is bound: mark one established, with the passage, when an admitted document shows it.")
 
 
 def reconcile(rule: dict, first: dict[str, dict], second: dict[str, dict]) -> tuple[dict[str, dict], list[str]]:
@@ -321,7 +330,7 @@ def fact_graph(rule: dict, st: dict[str, dict], documents: dict[int, dict], stat
     edges = []
     for x in conditions(rule):
         r = st[x["id"]]
-        kind = "capacity" if x["id"].startswith("P") else "element" if x["burden"] == "claimant" else "defence"
+        kind = "capacity" if x["id"][0] in "PN" else "element" if x["burden"] == "claimant" else "defence"
         holder = "A" if x["burden"] == "claimant" else "B"
         nodes.append({"id": f"cond:{x['id']}", "type": "condition", "kind": kind, "text": x["text"], "status": r["status"],
                       "shown_false": r["contradicted"], "extent": r["extent"]})

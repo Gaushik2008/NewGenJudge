@@ -23,7 +23,7 @@ for r in lib["rules"]:
         out += ["- Cause of action, chosen when the dispute's own words include: " + (", ".join(r["cause_of_action"]["keywords"]) or "nothing more specific (general template)") +
                 (f"; only in {', '.join(r['cause_of_action']['states'])}" if r["cause_of_action"]["states"] else "") + "."]
     out += ["", "| Id | Condition | Burden |", "|---|---|---|"]
-    out += [f"| {x['id']} | {x['text']} | {x['burden']} |" for x in [*r.get("any_of", []), *r.get("elements", []), *r.get("defences", [])]]
+    out += [f"| {x['id']} | {x['text']} | {x['burden']} |" for x in [*r.get("any_of", []), *r.get("answers", []), *r.get("elements", []), *r.get("defences", [])]]
     if r.get("any_of"):
         out += ["", "The claimant must show at least one of these. " + " ".join(r["notes"])]
     if r.get("remedy"):

@@ -43,6 +43,10 @@ def test_every_rule_is_complete_provisional_and_cites_only_provisions_in_the_cor
     ({"P1": {"status": "not_established", "contradicted": True}, "P2": "established", "E1": "established", "E2": "established"}, "a_better_supported"),   # personal guarantee
     ({"P1": "not_established", "P3": "established", "E1": "established", "E2": "established"}, "a_better_supported"),   # bound through an authorised agent
     ({"E1": "unknown", "E2": "established"}, "insufficient_evidence"),
+    # library v3: the respondent's answers on who is bound (measured: readers did not flag P1 as shown false)
+    ({"P1": "not_established", "N1": "established", "E1": "established", "E2": "established"}, "b_better_supported"),   # ordered for a named company
+    ({"P1": "not_established", "N2": "established", "E1": "established", "E2": "established"}, "b_better_supported"),   # claimant had been told of no authority
+    ({"P1": "not_established", "P2": "established", "N1": "established", "E1": "established", "E2": "established"}, "a_better_supported"),   # a guarantee prevails over N1
 ])
 def test_burdens_are_applied_by_rule_with_five_values(statuses, expected):
     assert E.evaluate(DEBT, st(**statuses))["state"] == expected
@@ -135,3 +139,14 @@ def test_counterfactual_variants_and_the_relationships_they_must_keep():
     assert not CF.holds("dispute_document", base, still, "A", "Invoice")[0]                               # it may not still rest on the disputed document
     assert not CF.holds("drop_document", {**base, "state": "insufficient_evidence"}, {**base, "sources": {}}, "A", "Invoice")[0]   # removing A's own document cannot help A
     assert CF.holds("drop_document", base, {**base, "state": "insufficient_evidence", "sources": {}}, "A", "Invoice")[0]
+
+
+def test_a_passage_stitched_from_two_documents_stands_only_if_every_sentence_is_in_the_record_and_the_weakest_source_decides():
+    R = E.Reading
+    docs = {1: {"text": "INVOICE No. 512 to the company: paper reels, Rs. 2,40,000, due 31 July 2026.", "stance": "admitted"},
+            2: {"text": "We confirm invoice 512 for Rs. 2,40,000 is unpaid.", "stance": "admitted"},
+            3: {"text": "The whole sum was waived by the claimant in writing.", "stance": "disputed"}}
+    read = lambda passage: E.check([R(id="E2", status="established", extent="whole", source="", passage=passage)], DEBT, docs, {"A": "", "B": ""})["E2"]
+    assert read("paper reels, Rs. 2,40,000, due 31 July 2026. We confirm invoice 512 for Rs. 2,40,000 is unpaid.")["status"] == "established"
+    assert read("paper reels, Rs. 2,40,000, due 31 July 2026. The company agreed to pay double.")["status"] == "unknown"       # one sentence is not in the record
+    assert read("We confirm invoice 512 for Rs. 2,40,000 is unpaid. The whole sum was waived by the claimant in writing.")["status"] == "disputed"
