@@ -1,0 +1,2329 @@
+{
+ "title": "NewGenJudge assessment report",
+ "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
+ "labels": [
+  "EXPRESS MODE: a shorter proceeding. Omitted: Model-based fact extraction (facts come from document stances and dates only); Cross-examination questions; Challenge and rebuttal rounds; ReverseTrial; Closings; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "generated_at": "2026-12-27T23:16:14Z",
+ "case": {
+  "id": "5544d14cccb54028b221ce1050a9b585",
+  "title": "Unpaid final milestone for a website build",
+  "category": "money_recovery",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-03-15",
+  "amount_claimed": "30000.00"
+ },
+ "proceeding": {
+  "id": "6cad2a5ba1154a3f8b331d54f0832d32",
+  "kind": "trial",
+  "parent_id": null,
+  "hypothetical": null
+ },
+ "scope": {
+  "status": "supported_civil",
+  "reasons": [
+   "Recognised as a money recovery dispute."
+  ]
+ },
+ "jurisdiction": {
+  "rules_version": "2026-12-25.1",
+  "as_of": "2026-12-28",
+  "forums": [
+   {
+    "forum": "Civil court",
+    "why": "Civil courts try all suits of a civil nature unless barred.",
+    "provisions": [
+     {
+      "act_key": "cpc-1908",
+      "number": "9",
+      "title": "Courts to try all civil suits unless barred.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527363"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "15",
+      "title": "Court in which suits to be instituted.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527369"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "20",
+      "title": "Other suits to be instituted where defendants reside or cause of action arises.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527375"
+     }
+    ],
+    "check": "Which court depends on the value of the claim and on where the defendant resides or the cause of action arose; value limits differ by State and change."
+   },
+   {
+    "forum": "Mediation",
+    "why": "Parties may agree to mediate at any stage.",
+    "provisions": [
+     {
+      "act_key": "mediation-act-2023",
+      "number": "5",
+      "title": "Pre-litigation mediation.",
+      "act_title": "The Mediation Act, 2023",
+      "source_url": "https://indiacode.gov.in/handle/123456789/544334"
+     }
+    ],
+    "check": null
+   }
+  ],
+  "limitation": [
+   {
+    "rule": "The period depends on the article of the Schedule to the Limitation Act that fits the claim",
+    "provision": {
+     "act_key": "limitation-act-1963",
+     "number": "3",
+     "title": "Bar of limitation.",
+     "act_title": "The Limitation Act, 1963",
+     "source_url": "https://indiacode.gov.in/handle/123456789/524548"
+    },
+    "status": "not_computed",
+    "assumption": "The Schedule to the Limitation Act is not in the verified corpus, so no period is computed."
+   }
+  ],
+  "flags": [
+   "Limitation has not been computed for this claim; have it checked before relying on the assessment."
+  ],
+  "requires_review": true,
+  "note": "Pointers only. Forum and limitation questions need review by a qualified lawyer."
+ },
+ "constitutional": {
+  "nature": "private_civil",
+  "state_actor_indicated": false,
+  "public_law_remedy_indicated": false,
+  "articles": [
+   {
+    "article": "141",
+    "relevance": "relevant",
+    "why": "The law declared by the Supreme Court binds all courts. This is why Supreme Court decisions in the corpus are treated as binding, and only their ratio.",
+    "requires_review": false
+   },
+   {
+    "article": "13",
+    "relevance": "not_applicable",
+    "why": "No law is being challenged as inconsistent with fundamental rights.",
+    "requires_review": false
+   },
+   {
+    "article": "136",
+    "relevance": "not_applicable",
+    "why": "A discretionary power of the Supreme Court to grant special leave to appeal; relevant only after other courts have decided.",
+    "requires_review": false
+   },
+   {
+    "article": "137",
+    "relevance": "not_applicable",
+    "why": "The Supreme Court's power to review its own judgments.",
+    "requires_review": false
+   },
+   {
+    "article": "14",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "142",
+    "relevance": "not_applicable",
+    "why": "A power of the Supreme Court alone to do complete justice in a matter before it. No other body, and not this system, has it.",
+    "requires_review": false
+   },
+   {
+    "article": "19",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "21",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "226",
+    "relevance": "not_applicable",
+    "why": "Writ jurisdiction is not ordinarily available against a private person in a private dispute.",
+    "requires_review": false
+   },
+   {
+    "article": "227",
+    "relevance": "not_applicable",
+    "why": "The High Court's superintendence over courts and tribunals can matter after a tribunal or subordinate court has decided; it is not a first remedy and not a ground of claim.",
+    "requires_review": false
+   },
+   {
+    "article": "300A",
+    "relevance": "not_applicable",
+    "why": "Article 300A protects against deprivation of property without authority of law by the State; a private party withholding money or property is a civil wrong, not a constitutional one.",
+    "requires_review": false
+   },
+   {
+    "article": "32",
+    "relevance": "not_applicable",
+    "why": "Article 32 enforces fundamental rights against the State.",
+    "requires_review": false
+   },
+   {
+    "article": "39A",
+    "relevance": "not_applicable",
+    "why": "A Directive Principle about legal aid; nothing described calls for it.",
+    "requires_review": false
+   }
+  ],
+  "requires_review": false,
+  "note": "Triage by fixed rules from the description. Whether a body is 'the State' and whether a constitutional remedy lies are questions for a lawyer. No constitutional Article is applied by this system to decide a private dispute."
+ },
+ "submissions": [
+  {
+   "side": "A",
+   "statement": "I delivered the complete website on 1 March 2026 as the contract required. The client confirmed by email that the site was live and working. The final invoice of Rs 30,000 has been unpaid since 15 March 2026.",
+   "relief_sought": "Payment of Rs 30,000 with interest at the contract rate."
+  },
+  {
+   "side": "B",
+   "statement": "The contract required a discount-coupon feature at checkout. It was never delivered, so the final milestone has not fallen due. I told the developer this before the invoice date.",
+   "relief_sought": "No payment until the coupon feature is delivered, or a reduced payment."
+  }
+ ],
+ "mode": "express",
+ "timeline": {
+  "events": [
+   {
+    "evidence_id": 37,
+    "title": "Website development contract",
+    "raw": "05/01/2026",
+    "date": "2026-01-05",
+    "role": "execution",
+    "snippet": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client. Scope: online shop with product catalogue",
+    "problem": "ambiguous_day_month"
+   },
+   {
+    "evidence_id": 38,
+    "title": "Final invoice no. 17",
+    "raw": "05/01/2026",
+    "date": "2026-01-05",
+    "role": "payment",
+    "snippet": "milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026.",
+    "problem": null
+   },
+   {
+    "evidence_id": 40,
+    "title": "Chat message about coupons",
+    "raw": "20/01/2026",
+    "date": "2026-01-20",
+    "role": "notice",
+    "snippet": "Message from Client to Developer on 20/01/2026: Don't forget coupons at checkout, we discussed it on the call. Reply from Deve",
+    "problem": null
+   },
+   {
+    "evidence_id": 40,
+    "title": "Chat message about coupons",
+    "raw": "20/01/2026",
+    "date": "2026-01-20",
+    "role": "unspecified",
+    "snippet": "orget coupons at checkout, we discussed it on the call. Reply from Developer on 20/01/2026: Noted, will look at it.",
+    "problem": null
+   },
+   {
+    "evidence_id": 38,
+    "title": "Final invoice no. 17",
+    "raw": "01/03/2026",
+    "date": "2026-03-01",
+    "role": "execution",
+    "snippet": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 recei",
+    "problem": null
+   },
+   {
+    "evidence_id": 39,
+    "title": "Client email after launch",
+    "raw": "02/03/2026",
+    "date": "2026-03-02",
+    "role": "unspecified",
+    "snippet": "From: Client. Date: 02/03/2026. The site is live and orders are coming through, thanks. One thing: we still ne",
+    "problem": "ambiguous_day_month"
+   },
+   {
+    "evidence_id": 38,
+    "title": "Final invoice no. 17",
+    "raw": "15/03/2026",
+    "date": "2026-03-15",
+    "role": "due",
+    "snippet": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026.",
+    "problem": null
+   }
+  ],
+  "ambiguous": [
+   {
+    "evidence_id": 37,
+    "title": "Website development contract",
+    "raw": "05/01/2026",
+    "date": "2026-01-05",
+    "role": "execution",
+    "snippet": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client. Scope: online shop with product catalogue",
+    "problem": "ambiguous_day_month",
+    "alternative": "2026-05-01"
+   },
+   {
+    "evidence_id": 39,
+    "title": "Client email after launch",
+    "raw": "02/03/2026",
+    "date": "2026-03-02",
+    "role": "unspecified",
+    "snippet": "From: Client. Date: 02/03/2026. The site is live and orders are coming through, thanks. One thing: we still ne",
+    "problem": "ambiguous_day_month",
+    "alternative": "2026-02-03"
+   }
+  ],
+  "contradictions": [
+   "Evidence #38 records a payment on 2026-01-05, before the earliest execution date in the record (2026-03-01)."
+  ],
+  "clarifications": [
+   "Evidence #37: the date '05/01/2026' is unclear (ambiguous day month): read as 2026-01-05 (day first); could also be 2026-05-01. Please confirm it.",
+   "Evidence #39: the date '02/03/2026' is unclear (ambiguous day month): read as 2026-03-02 (day first); could also be 2026-02-03. Please confirm it."
+  ]
+ },
+ "facts": {
+  "facts": [
+   {
+    "statement": "Document 'Website development contract' (contract) was submitted by Party A.",
+    "evidence_ids": [
+     37
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Final invoice no. 17' (invoice) was submitted by Party A.",
+    "evidence_ids": [
+     38
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Client email after launch' (email) was submitted by Party A.",
+    "evidence_ids": [
+     39
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Chat message about coupons' (message) was submitted by Party B.",
+    "evidence_ids": [
+     40
+    ],
+    "status": "disputed"
+   }
+  ],
+  "contradictions": [],
+  "missing_evidence": [],
+  "chronology": [
+   {
+    "date": "2026-01-05",
+    "evidence_id": 37,
+    "snippet": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client. Scope: online shop with product catalogue"
+   },
+   {
+    "date": "2026-01-05",
+    "evidence_id": 38,
+    "snippet": "milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026."
+   },
+   {
+    "date": "2026-01-20",
+    "evidence_id": 40,
+    "snippet": "Message from Client to Developer on 20/01/2026: Don't forget coupons at checkout, we discussed it on the call. Reply from Deve"
+   },
+   {
+    "date": "2026-01-20",
+    "evidence_id": 40,
+    "snippet": "orget coupons at checkout, we discussed it on the call. Reply from Developer on 20/01/2026: Noted, will look at it."
+   },
+   {
+    "date": "2026-03-01",
+    "evidence_id": 38,
+    "snippet": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 recei"
+   },
+   {
+    "date": "2026-03-02",
+    "evidence_id": 39,
+    "snippet": "From: Client. Date: 02/03/2026. The site is live and orders are coming through, thanks. One thing: we still ne"
+   },
+   {
+    "date": "2026-03-15",
+    "evidence_id": 38,
+    "snippet": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026."
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": 37,
+   "side": "A",
+   "title": "Website development contract",
+   "kind": "contract",
+   "sha256": "87f700fcffcd06027773eecd0fb9c4b253d2960e942d22727c6999a9ab24a2fb",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 38,
+   "side": "A",
+   "title": "Final invoice no. 17",
+   "kind": "invoice",
+   "sha256": "cabe39e0742a23fac83991228f09dda0d923ec85ec337628ffbd015538a1aecf",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 39,
+   "side": "A",
+   "title": "Client email after launch",
+   "kind": "email",
+   "sha256": "0e15c2839a4485fce3e669e2dcc35f4cdf4d232b3a4db4f024f5b8005ca4fe47",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 40,
+   "side": "B",
+   "title": "Chat message about coupons",
+   "kind": "message",
+   "sha256": "94b459e819635c31f0285d4e75e4830a640cffe9db0464103b2261e3024745ef",
+   "media_type": "text/plain",
+   "other_side_stance": "disputed",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "question": "Whether Party A delivered the complete working website as required by the contract, including the discount-coupon feature at checkout.",
+   "elements": [
+    "Party A must show that the delivered website included all features listed in the contract scope, including checkout with online payment and order emails, and that the discount-coupon feature was either part of the agreed scope or not required to be delivered before the final milestone fell due."
+   ]
+  }
+ ],
+ "law": {
+  "statutes": [
+   {
+    "act_key": "contract-act-1872",
+    "number": "73",
+    "title": "Compensation for loss or damage caused by breach of contract.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be ",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531447",
+    "score": 0.044,
+    "matched_on": [
+     "wording",
+     "legal issue",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "74",
+    "title": "Compensation for breach of contract where penalty stipulated for.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531448",
+    "score": 0.027,
+    "matched_on": [
+     "wording",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "sale-of-goods-act-1930",
+    "number": "12",
+    "title": "Condition and warranty.",
+    "act_title": "The Sale of Goods Act, 1930",
+    "text": "(1) A stipulation in a contract of sale with reference to goods which are the subject thereof may be a condition or a warranty.\n(2) A condition is a stipulation essential to the main purpose of the contract, the breach of which gives rise to a right to treat the contract as repudiated.\n(3) A warranty is a stipulation collateral to the main purpose of the contract, the breach of which gives rise to",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524697",
+    "score": 0.031,
+    "matched_on": [
+     "wording",
+     "legal issue"
+    ]
+   },
+   {
+    "act_key": "sale-of-goods-act-1930",
+    "number": "13",
+    "title": "When condition to be treated as warranty.",
+    "act_title": "The Sale of Goods Act, 1930",
+    "text": "(1) Where a contract of sale is subject to any condition to be fulfilled by the seller, the buyer may waive the condition or elect to treat the breach of the condition as a breach of warranty and not as a ground for treating the contract as repudiated.\n(2) Where a contract of sale is not severable and the buyer has accepted the goods or part thereof, 1*** the breach of any condition to be fulfille",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524698",
+    "score": 0.029,
+    "matched_on": [
+     "wording",
+     "legal issue"
+    ]
+   },
+   {
+    "act_key": "sale-of-goods-act-1930",
+    "number": "16",
+    "title": "Implied conditions as to quality or fitness.",
+    "act_title": "The Sale of Goods Act, 1930",
+    "text": "Subject to the provisions of this Act and of any other law for the time being in force, there is no implied warranty or condition as to the quality or fitness for any particular purpose of goods supplied under a contract of sale, except as follows:—\n(1) Where the buyer, expressly or by implication, makes known to the seller the particular purpose for which the goods are required, so as to show tha",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524701",
+    "score": 0.028,
+    "matched_on": [
+     "wording",
+     "legal issue"
+    ]
+   },
+   {
+    "act_key": "sale-of-goods-act-1930",
+    "number": "23",
+    "title": "Sale of unascertained goods and appropriation.",
+    "act_title": "The Sale of Goods Act, 1930",
+    "text": "(1) Where there is a contract for the sale of unascertained or future goods by description and goods of that description and in a deliverable state are unconditionally appropriated to the contract, either by the seller with the assent of the buyer or by the buyer with the assent of the seller, the property in the goods thereupon passes to the buyer. Such assent may be express or implied, and may b",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524709",
+    "score": 0.026,
+    "matched_on": [
+     "wording",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "sale-of-goods-act-1930",
+    "number": "59",
+    "title": "Remedy for breach of warranty.",
+    "act_title": "The Sale of Goods Act, 1930",
+    "text": "(1) Where there is a breach of warranty by file seller, or where the buyer elects or is compelled to treat any breach of a condition on the part of the seller as a breach of warranty, the buyer is not by reason only of such breach of warranty entitled to reject the goods; but he may—\n(a) set up against the seller the breach of warranty in diminution or extinction of the price; or\n(b) sue the selle",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524749",
+    "score": 0.029,
+    "matched_on": [
+     "wording",
+     "legal issue"
+    ]
+   }
+  ],
+  "judgments": [
+   {
+    "score": 0.032,
+    "key": "murlidhar-chiranjilal-1961",
+    "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+    "citation": "1962 1 SCR 653",
+    "neutral_citation": "1961 INSC 125",
+    "court": "Supreme Court of India",
+    "decision_date": "1961-03-29",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "cd0d45e8fdb891a53415f2779efe9908dff4ec666384498a92153192743212d6",
+    "scr_page": 653,
+    "excerpt": "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delive",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "murlidhar-chiranjilal-1961",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "murlidhar-chiranjilal-1961",
+      "case_name": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+      "court": "Supreme Court of India",
+      "decision_date": "1961-03-29",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "cd0d45e8fdb891a53415f2779efe9908dff4ec666384498a92153192743212d6",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "murlidhar-chiranjilal-1961@653",
+      "paragraph": null,
+      "page": 653,
+      "text": "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delive"
+     }
+    ]
+   },
+   {
+    "score": 0.028,
+    "key": "fateh-chand-1963",
+    "title": "FATEH CHAND v. BALKLSHAN DAS",
+    "citation": "1964 1 SCR 515",
+    "neutral_citation": "1963 INSC 1",
+    "court": "Supreme Court of India",
+    "decision_date": "1963-01-15",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "6877da8d028c822ee1a0ae981f6713eedd0dce32b2bd82457af4b3d3f1f405ec",
+    "scr_page": 526,
+    "excerpt": "1963 Fat1h Ch4rsr/ v. Bal.AUh(UI f)OJ Sh.Ii, J. 526 SUPREME COURT REPORTS [1964] VOL. named in the contract as the amount to be paid in case of such breach, or if the contract con­ tains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the ,party who has broken the contract reasona­ ble compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\"· The section is clearly an attempt to eliminate the somewhat elaborate refinements made under the English common law in distinguishing between stipu­ lations providing for payment",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "fateh-chand-1963",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "fateh-chand-1963",
+      "case_name": "FATEH CHAND v. BALKLSHAN DAS",
+      "court": "Supreme Court of India",
+      "decision_date": "1963-01-15",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "6877da8d028c822ee1a0ae981f6713eedd0dce32b2bd82457af4b3d3f1f405ec",
+      "authority": "binding",
+      "treatment": "treated_without_adverse_note",
+      "id": "fateh-chand-1963@526",
+      "paragraph": null,
+      "page": 526,
+      "text": "1963 Fat1h Ch4rsr/ v. Bal.AUh(UI f)OJ Sh.Ii, J. 526 SUPREME COURT REPORTS [1964] VOL. named in the contract as the amount to be paid in case of such breach, or if the contract con­ tains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the ,party who has broken the contract reasona­ ble compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\"· The section is clearly an attempt to eliminate the somewhat elaborate refinements made under the English common law in distinguishing between stipu­ lations providing for payment"
+     }
+    ]
+   },
+   {
+    "score": 0.026,
+    "key": "maula-bux-1969",
+    "title": "MAULA BUX v. UNION OF INDIA",
+    "citation": "1970 1 SCR 928",
+    "neutral_citation": "1969 INSC 189",
+    "court": "Supreme Court of India",
+    "decision_date": "1969-08-19",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "b5384a90190a83e8ef056f5e5f62ffd493ab526804ba6be66c0cabf6a8e0f180",
+    "scr_page": 928,
+    "excerpt": "928 MAULABUX v. UNION OF INDIA August 19, 1969 A [J.C. SHAH, ACTING C.J., V. RAMASWAMI AND A. N. GROVER, JJ.) B Indian Contract A ct (9 of 1872), s. 14-Deposit of money a.r guarantee for due performance of contract for mpply of goods­ Breach of contract-Forfeiture of deposit-Proo/ of Joss suffered when necessary-Scope of :'iection-\"Whether or not actual damage or loss is proved to have been caused thereby'', meaning of-Earnest money, lvhat is. The appellant entered into a contract with the respondent to supply some goods and deposited a certain amount as security for due perfor­ mance of the contract. It was stipulated that the amounts were to stand forfeited in case the appellant neglected ",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "maula-bux-1969",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+      "The report itself uses treatment language ('disapproved', SCR p. 928); that may refer to other cases."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "maula-bux-1969",
+      "case_name": "MAULA BUX v. UNION OF INDIA",
+      "court": "Supreme Court of India",
+      "decision_date": "1969-08-19",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "b5384a90190a83e8ef056f5e5f62ffd493ab526804ba6be66c0cabf6a8e0f180",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "maula-bux-1969@928",
+      "paragraph": null,
+      "page": 928,
+      "text": "928 MAULABUX v. UNION OF INDIA August 19, 1969 A [J.C. SHAH, ACTING C.J., V. RAMASWAMI AND A. N. GROVER, JJ.) B Indian Contract A ct (9 of 1872), s. 14-Deposit of money a.r guarantee for due performance of contract for mpply of goods­ Breach of contract-Forfeiture of deposit-Proo/ of Joss suffered when necessary-Scope of :'iection-\"Whether or not actual damage or loss is proved to have been caused thereby'', meaning of-Earnest money, lvhat is. The appellant entered into a contract with the respondent to supply some goods and deposited a certain amount as security for due perfor­ mance of the contract. It was stipulated that the amounts were to stand forfeited in case the appellant neglected "
+     }
+    ]
+   },
+   {
+    "score": 0.016,
+    "key": "sc-2017-insc-475",
+    "title": "MIS ARIHANT UDHYOG v. STATE OF RAJASTHAN & ORS.",
+    "citation": "2017 7 SCR 157",
+    "neutral_citation": "2017 INSC 475",
+    "court": "Supreme Court of India",
+    "decision_date": "2017-06-09",
+    "bench": [],
+    "bench_strength": null,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "5cf050a0ad11d7b520a73b47834e6152eac4b61dd3c8e12ec30319041b81ba31",
+    "scr_page": 167,
+    "excerpt": "MIS ARIHANT UDHYOG v. STATE OF RAJASTHAN & ORS. 167 [A. K. STKRI, J.] the time at which the property in the goods shall be treated to A have passed to the buyer. Both Sections 19 and 20 apply to the sale of \"specific\" or \"ascertained\" goods. 39. Section 20, which contains the first rule for ascertaining the intention of the parties, provides that where there is an unconditional contract for the sale of \"specific goods\" in a .B \"deliverable state\", the property in the goods passes to the buyer when the contract is made. This indicates that as soon as a contract is made in respect of specific goods which are in a deliverable state, the title in the goods passes to the purchaser. The passing of",
+    "matched_on": [
+     "wording"
+    ],
+    "authority": {
+     "key": "sc-2017-insc-475",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "sc-2017-insc-475",
+      "case_name": "MIS ARIHANT UDHYOG v. STATE OF RAJASTHAN & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2017-06-09",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "5cf050a0ad11d7b520a73b47834e6152eac4b61dd3c8e12ec30319041b81ba31",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2017-insc-475@167",
+      "paragraph": null,
+      "page": 167,
+      "text": "MIS ARIHANT UDHYOG v. STATE OF RAJASTHAN & ORS. 167 [A. K. STKRI, J.] the time at which the property in the goods shall be treated to A have passed to the buyer. Both Sections 19 and 20 apply to the sale of \"specific\" or \"ascertained\" goods. 39. Section 20, which contains the first rule for ascertaining the intention of the parties, provides that where there is an unconditional contract for the sale of \"specific goods\" in a .B \"deliverable state\", the property in the goods passes to the buyer when the contract is made. This indicates that as soon as a contract is made in respect of specific goods which are in a deliverable state, the title in the goods passes to the purchaser. The passing of"
+     }
+    ]
+   },
+   {
+    "score": 0.027,
+    "key": "sc-2018-insc-33",
+    "title": "MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LTD. v. M/S. DATAR SWITCHGEAR LIMITED & ORS.",
+    "citation": "2018 1 SCR 733",
+    "neutral_citation": "2018 INSC 33",
+    "court": "Supreme Court of India",
+    "decision_date": "2018-01-18",
+    "bench": [
+     "A. K. SIKRI",
+     "ASHOK BHUSHAN"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "3b8c9be4b920112fd80bb315a75e79005b04545472e450a3fc406d738b313067",
+    "scr_page": 763,
+    "excerpt": "A B C D E F G H 763 He pointed out that since it was a contract for operating these devices on lease basis, entire investment was to be made by respondent No.2 and the appellant was only to give the lease rent, that too on the condition that contract objects were working satisfactorily. Further, the contract being a ‘lease’ contract, the ownership of the equipment had to remain with respondent No.2 and was never to be transferred to the appellant. In the aforesaid scenario, argued the learned senior counsel for respondent No.2, respondent No.2 could perform its part of the contract of installation of objects only on furnishing the DTC locations. He argued that the appellant failed to dischar",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "sc-2018-insc-33",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "sc-2018-insc-33",
+      "case_name": "MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LTD. v. M/S. DATAR SWITCHGEAR LIMITED & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2018-01-18",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "3b8c9be4b920112fd80bb315a75e79005b04545472e450a3fc406d738b313067",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2018-insc-33#13",
+      "paragraph": "13",
+      "page": 743,
+      "text": "13. Before adverting to the arguments that are advanced by Mr.\nVikas Singh, learned senior counsel appearing for the appellant and reply\nthereto of Mr. Rafique Dada, learned senior counsel who appeared for\nthe respondent, it would be wise to scan through the impugned judgment\nof the Division Bench in order to understand and appreciate the line of\nMAHARASHTRA STATE ELECTRICITY DISTRIBUTION CO.\nLTD. v. M/S. DATAR SWITCHGEAR LTD. [A. K. SIKRI, J.]\nA\nB\nC\nD\nE\nF\nG\nH\n744 SUPREME COURT REPORTS [2018] 1 S.C.R.\nreasoning which is the basis of justifying and upholding the order of the\nlearned Single Judge and dismissing the objections of the appellant to the\naward rendered by the Arbitral Tribunal.  In"
+     },
+     {
+      "judgment": "sc-2018-insc-33",
+      "case_name": "MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LTD. v. M/S. DATAR SWITCHGEAR LIMITED & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2018-01-18",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "3b8c9be4b920112fd80bb315a75e79005b04545472e450a3fc406d738b313067",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2018-insc-33#14",
+      "paragraph": "14",
+      "page": 745,
+      "text": "14. After narrating the scope of the work and the gist of the dispute\nwhich led to initiation of arbitration proceedings, the High Court noted\nthat respondent filed its claims under various heads aggregating to\nRs.1053,06,78,342/-  and the counter claims of the appellant were to the\ntune of Rs.1273,70,26,669/- crores approximately.  Appellant had\nexamined as many as 26 witnesses in support of its case whereas the\nrespondent had examined its Managing Director who was in charge of\nthe project. After conclusion of the evidence and hearing the arguments,\nthe Arbitral Tribunal partly allowed the claims of the respondent, holding\nthat respondent was entitled to a sum of Rs. 1,79,15,87,009/- (Rs.\n1"
+     }
+    ]
+   },
+   {
+    "score": 0.016,
+    "key": "sc-2018-insc-939",
+    "title": "SUSHIL KUMAR AGARWAL v. MEENAKSHI SADHU & ORS.",
+    "citation": "2018 12 SCR 756",
+    "neutral_citation": "2018 INSC 939",
+    "court": "Supreme Court of India",
+    "decision_date": "2018-10-09",
+    "bench": [
+     "A. M. KHANWILKAR",
+     "DR. D. Y. CHANDRACHUD"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "7dc3132e184639783444123a7a474668881f7ca286cf5a7db55653c636d4db52",
+    "scr_page": 778,
+    "excerpt": "A B C D E F G H 778 SUPREME COURT REPORTS [2018] 12 S.C.R. only after completion of the building on receiving the possession. However, the exact amount of remuneration payable by the owner to the contractor is not to be found in the agreement. The agreement between the parties is vague.The court cannot determine the exact nature of the building or work. The first condition in Section 14(3)(c)(i) is not fulfilled. 27. Another condition under Section 14(3)(c)(ii) is that the plaintiff has a substantial interest in the performance of the contract and the interest is of such a nature that compensation in money for non- performance of the contract is not an adequate relief. The intent of the sect",
+    "matched_on": [
+     "wording"
+    ],
+    "authority": {
+     "key": "sc-2018-insc-939",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [],
+     "requires_review": false
+    },
+    "passages": [
+     {
+      "judgment": "sc-2018-insc-939",
+      "case_name": "SUSHIL KUMAR AGARWAL v. MEENAKSHI SADHU & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2018-10-09",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "7dc3132e184639783444123a7a474668881f7ca286cf5a7db55653c636d4db52",
+      "authority": "binding",
+      "treatment": "treated_without_adverse_note",
+      "id": "sc-2018-insc-939#11",
+      "paragraph": "11",
+      "page": 765,
+      "text": "11. Section 14 provides thus:\n“14. Contracts not specifically enforceable-\n(1) The following contracts cannot be specifically enforced,\nnamely -\n(a) a contract for the non-performance of which compensation\nin money is an adequate relief;\n(b) a contract which runs into such minute or numerous details\nor which is so dependent on the personal qualifications or volition\nof the parties, or otherwise from its nature is such, that the court\ncannot enforce specific performance of its material terms;\n(c) a contract which is in its nature determinable;\n(d) a contract the performance of which involves the performance\nof a continuous duty which the court cannot supervise.\n(2) Save as provided by the Arb"
+     },
+     {
+      "judgment": "sc-2018-insc-939",
+      "case_name": "SUSHIL KUMAR AGARWAL v. MEENAKSHI SADHU & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2018-10-09",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "7dc3132e184639783444123a7a474668881f7ca286cf5a7db55653c636d4db52",
+      "authority": "binding",
+      "treatment": "treated_without_adverse_note",
+      "id": "sc-2018-insc-939#27",
+      "paragraph": "27",
+      "page": 778,
+      "text": "27. Another condition under Section 14(3)(c)(ii) is that the plaintiff\nhas a substantial interest in the performance of the contract and the\ninterest is of such a nature that compensation in money for non-\nperformance of the contract is not an adequate relief. The intent of the\nsection is to make a distinction between cases where a breach of an\nagreement can be remedied by means of compensation in terms of money\nand those cases where no other remedy other than specific performance\nwill afford adequate relief. Therefore, before granting the remedy of\nspecific performance, we need to analyse the extent of the alleged harm\nor injury suffered by the developer and whether compensation in money\nwi"
+     }
+    ]
+   },
+   {
+    "score": 0.016,
+    "key": "sc-2019-insc-357",
+    "title": "RAGHWENDRA SHARAN SINGH v. RAM PRASANNA SINGH (DEAD) BY LRS",
+    "citation": "2019 4 SCR 1069",
+    "neutral_citation": "2019 INSC 357",
+    "court": "Supreme Court of India",
+    "decision_date": "2019-03-13",
+    "bench": [
+     "L. NAGESWARA RAO",
+     "M. R. SHAH"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "8dbb9c8093bb881185bc4c8a93c2f9a11525a08021cc6b5baabfa667b5afaa65",
+    "scr_page": 1069,
+    "excerpt": "A B C D E F G H 1069 RAGHWENDRA SHARAN SINGH v. RAM PRASANNA SINGH (DEAD) BY LRS (Civil Appeal No.2960 of 2019) MARCH 13, 2019 [L. NAGESWARA RAO AND M. R. SHAH, JJ.] Code of Civil Procedure, 1908 – Or.7, r.11 – Father of the appellant (original plaintiff) and his brother jointly purchased the land in question and executed registered gift deed dtd. 06.03.1981 in favour of the appellant – Appellant instituted partition suit in 2001 against his brothers and others for partition of the joint Hindu family properties – Original plaintiff was joined as defendant no.10 in the 2001 suit – Original plaintiff filed Title Suit in 2003 against the appellant inter alia for declaration that the gift deed e",
+    "matched_on": [
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "sc-2019-insc-357",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [],
+     "requires_review": false
+    },
+    "passages": [
+     {
+      "judgment": "sc-2019-insc-357",
+      "case_name": "RAGHWENDRA SHARAN SINGH v. RAM PRASANNA SINGH (DEAD) BY LRS",
+      "court": "Supreme Court of India",
+      "decision_date": "2019-03-13",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "8dbb9c8093bb881185bc4c8a93c2f9a11525a08021cc6b5baabfa667b5afaa65",
+      "authority": "binding",
+      "treatment": "treated_without_adverse_note",
+      "id": "sc-2019-insc-357#6.1",
+      "paragraph": "6.1",
+      "page": 1077,
+      "text": "6.1 At the outset, it is required to be noted that the plaintiff has\ninstituted the suit against the defendant for a declaration that the defendant\nhas acquired no title and possession on the basis of the deed of gift dated\n06.03.1981 and that the plaintiff has got title and possession in the said\nproperty.  In the suit, the plaintiff has prayed for the following reliefs:\n“A That on adjudication of the facts stated above, it be declared\nthat the defendant acquired no title and possession on the basis\nof the said showy deed of gift dated 06.03.1981 and the plaintiff\nhas got title and possession in the said property.\nB. That it be declared that the said showy Deed of Gift dated\n06.03.1981 is n"
+     },
+     {
+      "judgment": "sc-2019-insc-357",
+      "case_name": "RAGHWENDRA SHARAN SINGH v. RAM PRASANNA SINGH (DEAD) BY LRS",
+      "court": "Supreme Court of India",
+      "decision_date": "2019-03-13",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "8dbb9c8093bb881185bc4c8a93c2f9a11525a08021cc6b5baabfa667b5afaa65",
+      "authority": "binding",
+      "treatment": "treated_without_adverse_note",
+      "id": "sc-2019-insc-357#6.6",
+      "paragraph": "6.6",
+      "page": 1079,
+      "text": "6.6  In the case of Sopan Sukhdeo Sable (supra) in paras 11 and\n12, this Court has observed as under:\n“11. In I.T.C. Ltd. v. Debts Recovery Appellate Tribunal [(1998)\n2 SCC 70] it was held that the basic question to be decided while\ndealing with an application filed under Order 7 Rule 11 of the\nCode is whether a real cause of action has been set out in the\n       RAGHWENDRA SHARAN SINGH  v.  RAM PRASANNA\n                  SINGH (DEAD) BY LRS. [M. R. SHAH, J.]\nA\nB\nC\nD\nE\nF\nG\nH\n1080 SUPREME COURT REPORTS [2019] 4 S.C.R.\nplaint or something purely illusory has been stated with a view to\nget out of Order 7 Rule 11 of the Code.\n12. The trial court must remember that if on a meaningful and not\nform"
+     }
+    ]
+   },
+   {
+    "score": 0.016,
+    "key": "sc-2019-insc-892",
+    "title": "MADHUKAR NIVRUTTI JAGTAP & ORS. v. SMT. PRAMILABAI CHANDULAL PARANDEKAR & ORS.",
+    "citation": "2019 10 SCR 31",
+    "neutral_citation": "2019 INSC 892",
+    "court": "Supreme Court of India",
+    "decision_date": "2019-08-13",
+    "bench": [
+     "ABHAY MANOHAR SAPRE",
+     "DINESH MAHESHWARI"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "84ceaea954344eab6801db4d6743567d97c8f6f1fb9ba4f804bd5028d619b0e6",
+    "scr_page": 69,
+    "excerpt": "A B C D E F G H 69 omitted to examine if the alternative mode of relief would meet the ends of justice. 16.2 In our view, after it was found that granting the decree for specific performance in the very terms of the agreement/s in question may not be appropriate because of myriad factors, the matter ought to have been examined with reference to the stand of the parties and the provisions of Sections 21 and 22 of the Act of 1963. For ready reference, we may extract the said provisions as were existing at the time of filing of the suit in question as under:- “21. Power to award compensation in certain cases.— (1) In a suit for specific performance of a contract, the plaintiff may also claim co",
+    "matched_on": [
+     "wording"
+    ],
+    "authority": {
+     "key": "sc-2019-insc-892",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+      "The report itself uses treatment language ('disapproved', SCR p. 61); that may refer to other cases."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "sc-2019-insc-892",
+      "case_name": "MADHUKAR NIVRUTTI JAGTAP & ORS. v. SMT. PRAMILABAI CHANDULAL PARANDEKAR & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2019-08-13",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "84ceaea954344eab6801db4d6743567d97c8f6f1fb9ba4f804bd5028d619b0e6",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2019-insc-892#13.5",
+      "paragraph": "13.5",
+      "page": 64,
+      "text": "13.5. So far the period between the year 1966 to the year 1968 is\nconcerned, when the plaintiffs had the limitation of three years for filing\nthe suit for specific performance, it cannot be said that during the\naforesaid period, the plaintiffs were required to show overt act by them\nin furtherance of the agreement in question. The principles stated in the\ndecisions in Azhar Sultana, Veerayee Ammal and Pushparani S.\nSundaram  (supra), as relied upon by the learned counsel for the\nappellants, are not of any doubt or debate but each of the said cases had\nproceeded on its own facts. We may also observe that in the case of\nAzhar Sultana, the Court found that as against the agreement dated\n04.12.1"
+     },
+     {
+      "judgment": "sc-2019-insc-892",
+      "case_name": "MADHUKAR NIVRUTTI JAGTAP & ORS. v. SMT. PRAMILABAI CHANDULAL PARANDEKAR & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2019-08-13",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "84ceaea954344eab6801db4d6743567d97c8f6f1fb9ba4f804bd5028d619b0e6",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2019-insc-892#16.2",
+      "paragraph": "16.2",
+      "page": 69,
+      "text": "16.2 In our view, after it was found that granting the decree for\nspecific performance in the very terms of the agreement/s in question\nmay not be appropriate because of myriad factors, the matter ought to\nhave been examined with reference to the stand of the parties and the\nprovisions of Sections 21 and 22 of the Act of 1963. For ready reference,\nwe may extract the said provisions as were existing at the time of filing\nof the suit in question as under:-\n“21. Power to award compensation in certain cases.—\n(1) In a suit for specific performance of a contract, the plaintiff\nmay also claim compensation for its breach, [either in addition\nto, or in substitution of] 7, such performance.\n(2) If, i"
+     }
+    ]
+   }
+  ],
+  "note": "Statute text is copied from India Code. Judgments are Supreme Court reports. Retrieval finds candidates; whether an authority truly governs this dispute needs a lawyer's review."
+ },
+ "advocates": {
+  "A": {
+   "position": "Party A seeks payment of the admitted final milestone of Rs 30,000 under the admitted contract, with simple interest at 12% per annum from the due date. Party B's defence that the discount-coupon feature was never delivered does not defeat payment because the admitted contract scope does not list a discount-coupon feature; any feature not listed is a change request to be agreed in writing, and the admitted client email of 02/03/2026 confirms the site was live and orders were coming through while merely noting that coupons were still needed before the sale on the 20th.",
+   "requested_resolution": "Direct Party B to pay Rs 30,000 with simple interest at 12% per annum from 2026-03-15 until realisation.",
+   "known_weaknesses": [],
+   "adverse_authorities": [
+    {
+     "key": "fateh-chand-1963",
+     "passage": "fateh-chand-1963@526",
+     "scr_page": 526,
+     "paragraph": null,
+     "quote": null,
+     "proposition": "Where a contract names a sum to be paid on breach or contains a penalty stipulation, the complaining party is entitled to reasonable compensation not exceeding the amount named or the penalty stipulated; the section eliminates common-law refinements distinguishing penalty stipulations."
+    },
+    {
+     "key": "maula-bux-1969",
+     "passage": "maula-bux-1969@933",
+     "scr_page": 933,
+     "paragraph": null,
+     "quote": null,
+     "proposition": "Reasonable compensation is statutorily imposed by s. 74; where there is a stipulation in the nature of penalty, the court may award only such sum as it considers reasonable but not exceeding the amount specified in the contract as liable to forfeiture."
+    }
+   ],
+   "points_offered": 2,
+   "points_stored": 1,
+   "closing": null,
+   "arguments": [
+    {
+     "ref": "A-open-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "Party A delivered the complete working website as required by the admitted contract scope (product catalogue, cart, checkout with online payment, and order emails); the discount-coupon feature was not part of the agreed scope and, under the contract, any unlisted feature is a change request to be agreed in writing.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       37,
+       38,
+       39
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "lexical_support",
+       "overlap": 0.74,
+       "flags": [],
+       "kinds": [],
+       "classification": "directly_supported",
+       "note": "No rule found anything wrong, but the claim rewords the document rather than restating it; whether the document supports it needs a reader.",
+       "checked": {
+        "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails.",
+        "passage_share": 0.35,
+        "amounts": [
+         "30000"
+        ],
+        "dates": []
+       },
+       "rules_classification": "requires_human_review",
+       "method": "hybrid",
+       "readings": [
+        {
+         "classification": "directly_supported",
+         "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site. Late payment carries simple interest at 12% per annum. Any feature not listed in the Scope is a change request to be agreed in writing.",
+         "attributed_to": "Developer and Client",
+         "uncertainty": "None",
+         "passage_verified": true
+        },
+        {
+         "classification": "directly_supported",
+         "passage": "The site is live and orders are coming through, thanks.",
+         "attributed_to": "Client",
+         "uncertainty": "The scope definition and change-request rule are in Document #37 and the final milestone invoice is in #38; 'Party A' is not named (documents use Developer/Client), and the discount coupon was requested but not shown as an agreed written change request.",
+         "passage_verified": true
+        }
+       ],
+       "passages": [
+        "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site. Late payment carries simple interest at 12% per annum. Any feature not listed in the Scope is a change request to be agreed in writing.",
+        "The site is live and orders are coming through, thanks."
+       ],
+       "uncertainty": "two independent readings agree; None",
+       "rule_flags": []
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "The admitted contract fixes the scope and does not include a discount-coupon feature; it expressly provides that any feature not listed in the Scope is a change request to be agreed in writing. The admitted final invoice shows the final milestone of Rs 30,000 fell due within 14 days of delivery of the working site, i.e. on 2026-03-15. The admitted client email of 2026-03-02 confirms the site was live and orders were coming through, while only noting that coupons were still needed before the sale on the 20th, which is consistent with a post-delivery change request rather than non-delivery of the contracted scope.",
+     "weaknesses": [
+      "Party A's own statement that the complete website was delivered on 1 March 2026 is a bare allegation not independently evidenced beyond the admitted invoice and email.",
+      "The disputed chat message of 2026-01-20, if accepted, could show the parties discussed coupons before delivery, but because it is disputed and Party A's reply is only 'will look at it', it does not establish an agreed change to the written scope.",
+      "Party B's allegation that the coupon feature was never delivered is unproven because evidence 40 is disputed and does not establish non-delivery; however, if the tribunal treats coupons as part of the scope, Party A's failure to deliver it could support a set-off or diminution claim under the principles reflected in the listed Sale of Goods Act provisions by analogy."
+     ],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:15:59.117950"
+    }
+   ]
+  },
+  "B": {
+   "position": "Party B admits the written contract and the Rs 20,000 advance, but contends that the final milestone of Rs 30,000 has not fallen due because the discount-coupon feature at checkout was not delivered. Party B does not dispute that the site is live and orders are coming through, but says the coupon feature was part of the agreed checkout functionality and its absence means the working site was not delivered as required.",
+   "requested_resolution": "No payment of the final milestone until the discount-coupon feature is delivered; alternatively, a reduced payment reflecting the missing feature.",
+   "known_weaknesses": [],
+   "adverse_authorities": [
+    {
+     "key": "sc-2018-insc-33",
+     "passage": "sc-2018-insc-33#13",
+     "scr_page": 743,
+     "paragraph": null,
+     "quote": null,
+     "proposition": null
+    },
+    {
+     "key": "sc-2018-insc-33",
+     "passage": "sc-2018-insc-33#14",
+     "scr_page": 745,
+     "paragraph": null,
+     "quote": null,
+     "proposition": null
+    }
+   ],
+   "points_offered": 5,
+   "points_stored": 5,
+   "closing": null,
+   "arguments": [
+    {
+     "ref": "B-open-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The contract scope required an online shop with product catalogue, cart, checkout with online payment, and order emails; it did not list a discount-coupon feature, and any feature not listed in the scope is a change request to be agreed in writing.",
+     "basis": "evidence",
+     "refs": {
+      "evidence_ids": [
+       37
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "partial",
+       "overlap": 0.79,
+       "flags": [
+        "The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is.",
+        "Semantic reading: requires human review (the model called it supported but the passage it gave is not in the documents)."
+       ],
+       "kinds": [
+        "negation_mismatch"
+       ],
+       "classification": "requires_human_review",
+       "note": "",
+       "checked": {
+        "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails.",
+        "passage_share": 0.47,
+        "amounts": [],
+        "dates": []
+       },
+       "rules_classification": "contradicted",
+       "method": "hybrid",
+       "readings": [
+        {
+         "classification": "directly_supported",
+         "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. ... Any feature not listed in the Scope is a change request to be agreed in writing.",
+         "attributed_to": "the Developer and the Client",
+         "uncertainty": "",
+         "passage_verified": false
+        }
+       ],
+       "passages": [],
+       "uncertainty": "the model called it supported but the passage it gave is not in the documents"
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Because the coupon feature is not listed in the admitted contract scope, Party B cannot establish from the contract alone that it was a required deliverable before the final milestone fell due.",
+     "weaknesses": [
+      "The admitted contract scope does not include a discount-coupon feature, so Party B cannot point to a contractual term requiring it before payment.",
+      "The admitted client email of 02/03/2026 says the site is live and orders are coming through, which supports substantial performance of the core scope.",
+      "The disputed chat message of 20/01/2026 cannot be relied upon as proof because Party A has not admitted it."
+     ],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:16:01.515710"
+    },
+    {
+     "ref": "B-open-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "Party B raised the coupon requirement before the invoice date, by telling the developer before 01/03/2026 that the feature was missing.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       40
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "not_shown",
+       "overlap": 0.1,
+       "flags": [
+        "Relies on evidence the other side disputes: #40.",
+        "The claim gives a date that is not in the cited document.",
+        "The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+       ],
+       "kinds": [
+        "disputed_evidence",
+        "date_mismatch",
+        "citation_does_not_address_claim"
+       ],
+       "classification": "insufficient_evidence",
+       "note": "",
+       "checked": {
+        "passage": "Message from Client to Developer on 20/01/2026: Don't forget coupons at checkout, we discussed it on the call.",
+        "passage_share": 0.1,
+        "amounts": [],
+        "dates": [
+         "2026-03-01"
+        ]
+       },
+       "rules_classification": "insufficient_evidence",
+       "method": "rules: hard constraint",
+       "uncertainty": "decided by an exact check (date_mismatch, disputed_evidence)"
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Party B's statement that it told the developer before the invoice date is a party allegation and is not supported by any admitted or cited document.",
+     "weaknesses": [
+      "No evidence id supports the claim that Party B notified Party A before the invoice date; the only documentary notice is the disputed chat message of 20/01/2026, which Party A has not admitted."
+     ],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:16:01.518295"
+    },
+    {
+     "ref": "B-open-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "Even if the coupon feature is treated as a collateral obligation rather than a condition essential to the main purpose, Party B may set up the breach in diminution of the price rather than withhold the entire final milestone.",
+     "basis": "law",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "sale-of-goods-act-1930",
+        "number": "12",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": true,
+         "applicability_note": "Commenced on 1930-07-01; not marked repealed at source. Whether a particular section was amended after that date is answered by the section's as-of query. India Code prints no amendment footnote for this section, so its text is taken as unchanged since enactment. Footnotes can be incomplete; check if the point is critical."
+        }
+       },
+       {
+        "act_key": "sale-of-goods-act-1930",
+        "number": "59",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": true,
+         "applicability_note": "Commenced on 1930-07-01; not marked repealed at source. Whether a particular section was amended after that date is answered by the section's as-of query. India Code prints no amendment footnote for this section, so its text is taken as unchanged since enactment. Footnotes can be incomplete; check if the point is critical."
+        }
+       }
+      ],
+      "judgments": [],
+      "support": {
+       "level": "no_evidence_cited",
+       "overlap": 0.0,
+       "flags": [],
+       "kinds": [],
+       "classification": "insufficient_evidence",
+       "rules_classification": "insufficient_evidence",
+       "method": "rules"
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Under s. 12, a warranty is a stipulation collateral to the main purpose; under s. 59, breach of warranty entitles the buyer to set up the breach in diminution or extinction of the price rather than reject the goods. This supports a reduced payment rather than total non-payment if the coupon feature is a warranty.",
+     "weaknesses": [
+      "The Sale of Goods Act applies to contracts of sale of goods, and a website development contract may not fall within it; its application here is an inference, not a settled point.",
+      "The admitted contract treats unlisted features as change requests to be agreed in writing, which cuts against implying a coupon obligation into the scope."
+     ],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:16:01.521225"
+    },
+    {
+     "ref": "B-open-4",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "If Party A is held to have breached by non-delivery of the coupon feature, Party B's claim for any reduction must be proved as loss or damage that naturally arose or was within the parties' knowledge.",
+     "basis": "law",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "73",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": true,
+         "applicability_note": "Commenced on 1872-09-01; not marked repealed at source. Whether a particular section was amended after that date is answered by the section's as-of query. India Code prints no amendment footnote for this section, so its text is taken as unchanged since enactment. Footnotes can be incomplete; check if the point is critical."
+        }
+       }
+      ],
+      "judgments": [
+       {
+        "key": "murlidhar-chiranjilal-1961",
+        "passage": "murlidhar-chiranjilal-1961@653",
+        "scr_page": 653,
+        "paragraph": null,
+        "quote": null,
+        "proposition": null,
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "legally_applicable": true,
+         "authority": "binding",
+         "treatment": "treatment_unknown",
+         "applicability_note": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\" Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking. Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+         "professionally_reviewed": false
+        },
+        "passage_status": "verified passage"
+       }
+      ],
+      "support": {
+       "level": "no_evidence_cited",
+       "overlap": 0.0,
+       "flags": [],
+       "kinds": [],
+       "classification": "insufficient_evidence",
+       "rules_classification": "insufficient_evidence",
+       "method": "rules"
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Section 73 limits compensation to loss or damage naturally arising in the usual course of things or known to the parties as likely to result from the breach; the cited Supreme Court passage addresses foreseeable consequences of breach.",
+     "weaknesses": [
+      "Party B has not quantified any loss or damage from the missing coupon feature, so any reduction under s. 73 would be unproved."
+     ],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:16:01.529184"
+    },
+    {
+     "ref": "B-open-5",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The contract's late-payment interest clause at 12% per annum is a stipulation by way of penalty; if Party A is held entitled to payment, any interest must be reasonable compensation not exceeding the stipulated amount and requires proof of loss.",
+     "basis": "law",
+     "refs": {
+      "evidence_ids": [
+       37
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "contract-act-1872",
+        "number": "74",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": false,
+         "applicability_note": "Commenced on 1872-09-01; not marked repealed at source. Whether a particular section was amended after that date is answered by the section's as-of query. This section has been amended but the footnote gives no effective date for at least one change, so whether the corpus text applied on that date cannot be decided here."
+        }
+       }
+      ],
+      "judgments": [
+       {
+        "key": "fateh-chand-1963",
+        "passage": "fateh-chand-1963@526",
+        "scr_page": 526,
+        "paragraph": null,
+        "quote": null,
+        "proposition": null,
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "legally_applicable": true,
+         "authority": "binding",
+         "treatment": "treated_without_adverse_note",
+         "applicability_note": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\" Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+         "professionally_reviewed": false
+        },
+        "passage_status": "verified passage"
+       }
+      ],
+      "support": {
+       "level": "partial",
+       "overlap": 0.2,
+       "flags": [
+        "The claim draws a conclusion about intention, fault or waiver that the document does not state."
+       ],
+       "kinds": [
+        "unsupported_inference"
+       ],
+       "classification": "insufficient_evidence",
+       "note": "",
+       "checked": {
+        "passage": "Late payment carries simple interest at 12% per annum.",
+        "passage_share": 0.2,
+        "amounts": [],
+        "dates": []
+       },
+       "rules_classification": "insufficient_evidence",
+       "method": "hybrid",
+       "readings": [
+        {
+         "classification": "insufficient_evidence",
+         "passage": "",
+         "attributed_to": "",
+         "uncertainty": "The document states the 12% interest clause but does not address whether it is a penalty, whether proof of loss is required, or whether interest must be reasonable compensation.",
+         "passage_verified": false
+        }
+       ],
+       "passages": [],
+       "uncertainty": "The document states the 12% interest clause but does not address whether it is a penalty, whether proof of loss is required, or whether interest must be reasonable compensation."
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Section 74 and the cited Supreme Court passage provide that where a contract names an amount payable on breach, the complaining party is entitled to reasonable compensation not exceeding the stipulated amount, whether or not actual damage is proved.",
+     "weaknesses": [
+      "This point only becomes relevant if Party A establishes entitlement to the principal; it does not help Party B avoid the principal payment."
+     ],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:16:02.844178"
+    }
+   ]
+  }
+ },
+ "source_coverage": {
+  "material_assertions": 6,
+  "with_validated_support": 5,
+  "share": 0.833,
+  "by_kind": {
+   "opening": {
+    "assertions": 6,
+    "supported": 5
+   }
+  },
+  "unsupported_refs": [
+   "B-open-2"
+  ],
+  "definition": "Supported = an evidence reference that passed the support check, or a verified statute or judgment. Unsupported points are kept, labelled as allegations or inferences, and never treated as established."
+ },
+ "repairs": {
+  "points_without_support": 1,
+  "given_support": 1,
+  "marked_unsupported": 0
+ },
+ "citation_levels": {
+  "statutes": {
+   "citations": 4,
+   "exists": {
+    "yes": 4,
+    "no": 0,
+    "not_determined": 0
+   },
+   "text_matches": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 4
+   },
+   "supports_proposition": {
+    "yes": 4,
+    "no": 0,
+    "not_determined": 0
+   },
+   "legally_applicable": {
+    "yes": 3,
+    "no": 1,
+    "not_determined": 0
+   },
+   "professionally_reviewed": {
+    "yes": 0,
+    "no": 4,
+    "not_determined": 0
+   }
+  },
+  "judgments": {
+   "citations": 2,
+   "exists": {
+    "yes": 2,
+    "no": 0,
+    "not_determined": 0
+   },
+   "text_matches": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 2
+   },
+   "supports_proposition": {
+    "yes": 2,
+    "no": 0,
+    "not_determined": 0
+   },
+   "legally_applicable": {
+    "yes": 2,
+    "no": 0,
+    "not_determined": 0
+   },
+   "professionally_reviewed": {
+    "yes": 0,
+    "no": 2,
+    "not_determined": 0
+   }
+  },
+  "note": "Five separate questions per citation. 'Supports' is a lexical screen and 'applicable' means nothing known rules it out; neither is a legal opinion. Only 'professionally reviewed' involves a person."
+ },
+ "recovered_evidence_mentions": 0,
+ "cross_examination": [],
+ "argument_graph": {
+  "nodes": [
+   {
+    "id": "A-open-1",
+    "side": "A",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "Party A delivered the complete working website as required by the admitted contract scope (product catalogue, cart, checkout with online payment, and order emails); the discount-coupon feature was not part of the agreed scope and, under the contract, any unlisted feature is a change request to be agreed in writing.",
+    "premises": {
+     "evidence": [
+      37,
+      38,
+      39
+     ],
+     "statutes": [],
+     "judgment_passages": [],
+     "evidence_reading": "directly_supported"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "B-open-1",
+    "side": "B",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "The contract scope required an online shop with product catalogue, cart, checkout with online payment, and order emails; it did not list a discount-coupon feature, and any feature not listed in the scope is a change request to be agreed in writing.",
+    "premises": {
+     "evidence": [
+      37
+     ],
+     "statutes": [],
+     "judgment_passages": [],
+     "evidence_reading": "requires_human_review"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "B-open-2",
+    "side": "B",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "Party B raised the coupon requirement before the invoice date, by telling the developer before 01/03/2026 that the feature was missing.",
+    "premises": {
+     "evidence": [
+      40
+     ],
+     "statutes": [],
+     "judgment_passages": [],
+     "evidence_reading": "insufficient_evidence"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "B-open-3",
+    "side": "B",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "Even if the coupon feature is treated as a collateral obligation rather than a condition essential to the main purpose, Party B may set up the breach in diminution of the price rather than withhold the entire final milestone.",
+    "premises": {
+     "evidence": [],
+     "statutes": [
+      "sale-of-goods-act-1930 s.12",
+      "sale-of-goods-act-1930 s.59"
+     ],
+     "judgment_passages": [],
+     "evidence_reading": "insufficient_evidence"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "B-open-4",
+    "side": "B",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "If Party A is held to have breached by non-delivery of the coupon feature, Party B's claim for any reduction must be proved as loss or damage that naturally arose or was within the parties' knowledge.",
+    "premises": {
+     "evidence": [],
+     "statutes": [
+      "contract-act-1872 s.73"
+     ],
+     "judgment_passages": [
+      "murlidhar-chiranjilal-1961@653"
+     ],
+     "evidence_reading": "insufficient_evidence"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "B-open-5",
+    "side": "B",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "The contract's late-payment interest clause at 12% per annum is a stipulation by way of penalty; if Party A is held entitled to payment, any interest must be reasonable compensation not exceeding the stipulated amount and requires proof of loss.",
+    "premises": {
+     "evidence": [
+      37
+     ],
+     "statutes": [
+      "contract-act-1872 s.74"
+     ],
+     "judgment_passages": [
+      "fateh-chand-1963@526"
+     ],
+     "evidence_reading": "insufficient_evidence"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   }
+  ],
+  "edges": [],
+  "defensible": [
+   "A-open-1",
+   "B-open-1",
+   "B-open-2",
+   "B-open-3",
+   "B-open-4",
+   "B-open-5"
+  ],
+  "defeated": [],
+  "undecided": [],
+  "challenges_conceded_by_the_other_side": [],
+  "issues_with_material_disagreement": [
+   "I1"
+  ],
+  "note": "Standing is computed from the recorded challenges and answers. It is not a finding and says nothing about legal correctness."
+ },
+ "debate": {
+  "rounds": 0,
+  "ended": null,
+  "unanswered_challenges": [],
+  "repetitions_dropped": 0
+ },
+ "reverse_trial": null,
+ "assessment": {
+  "version": 1,
+  "by": "NeutralJudge",
+  "findings": [
+   {
+    "issue_id": "I1",
+    "elements": [
+     {
+      "element": "Party A delivered the complete working website as required by the contract scope",
+      "burden_on": "A",
+      "status": "established",
+      "facts": [
+       {
+        "evidence_id": 37,
+        "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails.",
+        "actor": "A",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "A"
+       },
+       {
+        "evidence_id": 39,
+        "passage": "The site is live and orders are coming through, thanks.",
+        "actor": "B",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "A"
+       }
+      ],
+      "evidence_for": [
+       37,
+       39
+      ],
+      "evidence_against": []
+     },
+     {
+      "element": "The discount-coupon feature was part of the agreed scope or required before the final milestone fell due",
+      "burden_on": "A",
+      "status": "not_shown",
+      "facts": [
+       {
+        "evidence_id": 37,
+        "passage": "Any feature not listed in the Scope is a change request to be agreed in writing.",
+        "actor": "A",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "A"
+       },
+       {
+        "evidence_id": 40,
+        "passage": "Don't forget coupons at checkout, we discussed it on the call.",
+        "actor": "B",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "B"
+       },
+       {
+        "evidence_id": 40,
+        "passage": "Noted, will look at it.",
+        "actor": "A",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "B"
+       }
+      ],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "Party B raised the coupon requirement before the invoice date",
+      "burden_on": "B",
+      "status": "contested",
+      "facts": [
+       {
+        "evidence_id": 40,
+        "passage": "Don't forget coupons at checkout, we discussed it on the call.",
+        "actor": "B",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "B"
+       },
+       {
+        "evidence_id": 40,
+        "passage": "Noted, will look at it.",
+        "actor": "A",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "B"
+       }
+      ],
+      "evidence_for": [],
+      "evidence_against": []
+     }
+    ],
+    "state": "insufficient_evidence",
+    "reasoning": "The admitted contract (37) and the client's email (39) establish that Party A delivered a live working site matching the listed scope. Whether the discount-coupon feature was required before the final milestone fell due is not established: the contract treats unlisted features as change requests (37), and the chat message (40) is disputed by Party A, so it cannot be relied upon until the dispute is resolved. Party B therefore has not discharged its burden of showing the coupon feature was a required part of the milestone, while Party A has not shown the feature was outside the parties' understanding. The issue cannot be finally resolved on the current record.",
+    "evidence_ids": [
+     37,
+     39
+    ],
+    "argument_ids": [],
+    "statutes": [],
+    "judgments": [],
+    "burden": "Party A must show delivery of the complete contracted website including any required coupon feature; Party B must show the coupon feature was required before the final milestone fell due. Neither burden is fully discharged on the admitted evidence.",
+    "unresolved": [
+     "Whether the discount-coupon feature was part of the agreed scope or a change request requiring written agreement",
+     "Whether Party B's chat message (40) is accepted as evidence given Party A's dispute",
+     "Whether the final milestone fell due despite the alleged missing feature"
+    ],
+    "guards": [],
+    "facts": [
+     {
+      "fact_id": "I1-E1-F1",
+      "evidence_id": 37,
+      "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails.",
+      "relevant_party": "A",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [],
+      "issue_id": "I1",
+      "element": "Party A delivered the complete working website as required by the contract scope",
+      "burden_on": "A",
+      "favours": "A",
+      "verifier_favours": "A",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "verified"
+     },
+     {
+      "fact_id": "I1-E1-F2",
+      "evidence_id": 39,
+      "passage": "The site is live and orders are coming through, thanks.",
+      "relevant_party": "B",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [],
+      "issue_id": "I1",
+      "element": "Party A delivered the complete working website as required by the contract scope",
+      "burden_on": "A",
+      "favours": "A",
+      "verifier_favours": "A",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "verified"
+     },
+     {
+      "fact_id": "I1-E2-F1",
+      "evidence_id": 37,
+      "passage": "Any feature not listed in the Scope is a change request to be agreed in writing.",
+      "relevant_party": "A",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [],
+      "issue_id": "I1",
+      "element": "The discount-coupon feature was part of the agreed scope or required before the final milestone fell due",
+      "burden_on": "A",
+      "favours": "A",
+      "verifier_favours": "B",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "unresolved: the assessor read it as favouring A, the verifier as favouring B"
+     },
+     {
+      "fact_id": "I1-E2-F2",
+      "evidence_id": 40,
+      "passage": "Don't forget coupons at checkout, we discussed it on the call.",
+      "relevant_party": "B",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [],
+      "issue_id": "I1",
+      "element": "The discount-coupon feature was part of the agreed scope or required before the final milestone fell due",
+      "burden_on": "A",
+      "favours": "B",
+      "verifier_favours": "B",
+      "relation": "adverse",
+      "status": "disputed",
+      "verification": "disputed: the other party disputes this document"
+     },
+     {
+      "fact_id": "I1-E2-F3",
+      "evidence_id": 40,
+      "passage": "Noted, will look at it.",
+      "relevant_party": "A",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [],
+      "issue_id": "I1",
+      "element": "The discount-coupon feature was part of the agreed scope or required before the final milestone fell due",
+      "burden_on": "A",
+      "favours": "B",
+      "verifier_favours": "B",
+      "relation": "adverse",
+      "status": "disputed",
+      "verification": "disputed: the other party disputes this document"
+     },
+     {
+      "fact_id": "I1-E3-F1",
+      "evidence_id": 40,
+      "passage": "Don't forget coupons at checkout, we discussed it on the call.",
+      "relevant_party": "B",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [],
+      "issue_id": "I1",
+      "element": "Party B raised the coupon requirement before the invoice date",
+      "burden_on": "B",
+      "favours": "B",
+      "verifier_favours": "B",
+      "relation": "supporting",
+      "status": "disputed",
+      "verification": "disputed: the other party disputes this document"
+     },
+     {
+      "fact_id": "I1-E3-F2",
+      "evidence_id": 40,
+      "passage": "Noted, will look at it.",
+      "relevant_party": "A",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [],
+      "issue_id": "I1",
+      "element": "Party B raised the coupon requirement before the invoice date",
+      "burden_on": "B",
+      "favours": "B",
+      "verifier_favours": "B",
+      "relation": "supporting",
+      "status": "disputed",
+      "verification": "disputed: the other party disputes this document"
+     }
+    ],
+    "model_state": "insufficient_evidence",
+    "basis_of_finding": "The burden is not discharged: not established: The discount-coupon feature was part of the agreed scope or required before the final milestone fell due; Party B raised the coupon requirement before the invoice date",
+    "support": {
+     "level": "lexical_support",
+     "overlap": 0.26,
+     "flags": [],
+     "kinds": [],
+     "classification": "requires_human_review",
+     "note": "No rule found anything wrong, but the claim rewords the document rather than restating it; whether the document supports it needs a reader.",
+     "checked": {
+      "passage": "Any feature not listed in the Scope is a change request to be agreed in writing.",
+      "passage_share": 0.09,
+      "amounts": [],
+      "dates": []
+     }
+    }
+   }
+  ],
+  "recommendation": "On I1, no view is taken (insufficient evidence): Whether the discount-coupon feature was part of the agreed scope or a change request requiring written agreement; Whether Party B's chat message (40) is accepted as evidence given Party A's dispute Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+  "settlement_may_help": false
+ },
+ "assessment_history": [
+  {
+   "version": 1,
+   "by": "NeutralJudge",
+   "findings": [
+    {
+     "issue_id": "I1",
+     "elements": [
+      {
+       "element": "Party A delivered the complete working website as required by the contract scope",
+       "burden_on": "A",
+       "status": "established",
+       "facts": [
+        {
+         "evidence_id": 37,
+         "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails.",
+         "actor": "A",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "A"
+        },
+        {
+         "evidence_id": 39,
+         "passage": "The site is live and orders are coming through, thanks.",
+         "actor": "B",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "A"
+        }
+       ],
+       "evidence_for": [
+        37,
+        39
+       ],
+       "evidence_against": []
+      },
+      {
+       "element": "The discount-coupon feature was part of the agreed scope or required before the final milestone fell due",
+       "burden_on": "A",
+       "status": "not_shown",
+       "facts": [
+        {
+         "evidence_id": 37,
+         "passage": "Any feature not listed in the Scope is a change request to be agreed in writing.",
+         "actor": "A",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "A"
+        },
+        {
+         "evidence_id": 40,
+         "passage": "Don't forget coupons at checkout, we discussed it on the call.",
+         "actor": "B",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "B"
+        },
+        {
+         "evidence_id": 40,
+         "passage": "Noted, will look at it.",
+         "actor": "A",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "B"
+        }
+       ],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "Party B raised the coupon requirement before the invoice date",
+       "burden_on": "B",
+       "status": "contested",
+       "facts": [
+        {
+         "evidence_id": 40,
+         "passage": "Don't forget coupons at checkout, we discussed it on the call.",
+         "actor": "B",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "B"
+        },
+        {
+         "evidence_id": 40,
+         "passage": "Noted, will look at it.",
+         "actor": "A",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "B"
+        }
+       ],
+       "evidence_for": [],
+       "evidence_against": []
+      }
+     ],
+     "state": "insufficient_evidence",
+     "reasoning": "The admitted contract (37) and the client's email (39) establish that Party A delivered a live working site matching the listed scope. Whether the discount-coupon feature was required before the final milestone fell due is not established: the contract treats unlisted features as change requests (37), and the chat message (40) is disputed by Party A, so it cannot be relied upon until the dispute is resolved. Party B therefore has not discharged its burden of showing the coupon feature was a required part of the milestone, while Party A has not shown the feature was outside the parties' understanding. The issue cannot be finally resolved on the current record.",
+     "evidence_ids": [
+      37,
+      39
+     ],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "Party A must show delivery of the complete contracted website including any required coupon feature; Party B must show the coupon feature was required before the final milestone fell due. Neither burden is fully discharged on the admitted evidence.",
+     "unresolved": [
+      "Whether the discount-coupon feature was part of the agreed scope or a change request requiring written agreement",
+      "Whether Party B's chat message (40) is accepted as evidence given Party A's dispute",
+      "Whether the final milestone fell due despite the alleged missing feature"
+     ],
+     "guards": [],
+     "facts": [
+      {
+       "fact_id": "I1-E1-F1",
+       "evidence_id": 37,
+       "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails.",
+       "relevant_party": "A",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [],
+       "issue_id": "I1",
+       "element": "Party A delivered the complete working website as required by the contract scope",
+       "burden_on": "A",
+       "favours": "A",
+       "verifier_favours": "A",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "verified"
+      },
+      {
+       "fact_id": "I1-E1-F2",
+       "evidence_id": 39,
+       "passage": "The site is live and orders are coming through, thanks.",
+       "relevant_party": "B",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [],
+       "issue_id": "I1",
+       "element": "Party A delivered the complete working website as required by the contract scope",
+       "burden_on": "A",
+       "favours": "A",
+       "verifier_favours": "A",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "verified"
+      },
+      {
+       "fact_id": "I1-E2-F1",
+       "evidence_id": 37,
+       "passage": "Any feature not listed in the Scope is a change request to be agreed in writing.",
+       "relevant_party": "A",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [],
+       "issue_id": "I1",
+       "element": "The discount-coupon feature was part of the agreed scope or required before the final milestone fell due",
+       "burden_on": "A",
+       "favours": "A",
+       "verifier_favours": "B",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "unresolved: the assessor read it as favouring A, the verifier as favouring B"
+      },
+      {
+       "fact_id": "I1-E2-F2",
+       "evidence_id": 40,
+       "passage": "Don't forget coupons at checkout, we discussed it on the call.",
+       "relevant_party": "B",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [],
+       "issue_id": "I1",
+       "element": "The discount-coupon feature was part of the agreed scope or required before the final milestone fell due",
+       "burden_on": "A",
+       "favours": "B",
+       "verifier_favours": "B",
+       "relation": "adverse",
+       "status": "disputed",
+       "verification": "disputed: the other party disputes this document"
+      },
+      {
+       "fact_id": "I1-E2-F3",
+       "evidence_id": 40,
+       "passage": "Noted, will look at it.",
+       "relevant_party": "A",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [],
+       "issue_id": "I1",
+       "element": "The discount-coupon feature was part of the agreed scope or required before the final milestone fell due",
+       "burden_on": "A",
+       "favours": "B",
+       "verifier_favours": "B",
+       "relation": "adverse",
+       "status": "disputed",
+       "verification": "disputed: the other party disputes this document"
+      },
+      {
+       "fact_id": "I1-E3-F1",
+       "evidence_id": 40,
+       "passage": "Don't forget coupons at checkout, we discussed it on the call.",
+       "relevant_party": "B",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [],
+       "issue_id": "I1",
+       "element": "Party B raised the coupon requirement before the invoice date",
+       "burden_on": "B",
+       "favours": "B",
+       "verifier_favours": "B",
+       "relation": "supporting",
+       "status": "disputed",
+       "verification": "disputed: the other party disputes this document"
+      },
+      {
+       "fact_id": "I1-E3-F2",
+       "evidence_id": 40,
+       "passage": "Noted, will look at it.",
+       "relevant_party": "A",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [],
+       "issue_id": "I1",
+       "element": "Party B raised the coupon requirement before the invoice date",
+       "burden_on": "B",
+       "favours": "B",
+       "verifier_favours": "B",
+       "relation": "supporting",
+       "status": "disputed",
+       "verification": "disputed: the other party disputes this document"
+      }
+     ],
+     "model_state": "insufficient_evidence",
+     "basis_of_finding": "The burden is not discharged: not established: The discount-coupon feature was part of the agreed scope or required before the final milestone fell due; Party B raised the coupon requirement before the invoice date",
+     "support": {
+      "level": "lexical_support",
+      "overlap": 0.26,
+      "flags": [],
+      "kinds": [],
+      "classification": "requires_human_review",
+      "note": "No rule found anything wrong, but the claim rewords the document rather than restating it; whether the document supports it needs a reader.",
+      "checked": {
+       "passage": "Any feature not listed in the Scope is a change request to be agreed in writing.",
+       "passage_share": 0.09,
+       "amounts": [],
+       "dates": []
+      }
+     }
+    }
+   ],
+   "recommendation": "On I1, no view is taken (insufficient evidence): Whether the discount-coupon feature was part of the agreed scope or a change request requiring written agreement; Whether Party B's chat message (40) is accepted as evidence given Party A's dispute Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+   "settlement_may_help": false
+  }
+ ],
+ "preliminary_assessment": null,
+ "preliminary_vs_final": null,
+ "stress_test": null,
+ "review": null,
+ "bias_audit": null,
+ "calculations": [
+  {
+   "name": "Simple interest",
+   "formula": "principal × rate% × days ÷ 365",
+   "inputs": {
+    "principal": "30000.00",
+    "annual_rate_percent": "12",
+    "from": "2026-03-15",
+    "to": "2026-12-25",
+    "days": 285
+   },
+   "result": "2810.96",
+   "steps": [
+    "30000.00 × 12% × 285 ÷ 365 = 2810.96",
+    "principal + interest = 32810.96"
+   ],
+   "assumptions": [
+    "A 365-day year is used.",
+    "The rate is taken as given; whether it is recoverable is a legal question."
+   ],
+   "evidence_ids": [],
+   "basis": "Late-payment clause of the contract",
+   "note": "Arithmetic on the stated inputs only; not a prediction of what any court or forum would award."
+  }
+ ],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "Party A is entitled to simple interest at 12% per annum on Rs 30,000 from the due date of 2026-03-15 as stipulated in the admitted contract.",
+   "problems": [
+    "unknown issue 'Interest'"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The contract scope required an online shop with product catalogue, cart, checkout with online payment, and order emails; it did not list a discount-coupon feature, and any feature not listed in the sc",
+   "problems": [
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is.",
+    "support check: Semantic reading: requires human review (the model called it supported but the passage it gave is not in the documents)."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B raised the coupon requirement before the invoice date, by telling the developer before 01/03/2026 that the feature was missing.",
+   "problems": [
+    "cited evidence does not appear to address the claim; reclassified as an allegation",
+    "support check: Relies on evidence the other side disputes: #40.",
+    "support check: The claim gives a date that is not in the cited document.",
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The contract's late-payment interest clause at 12% per annum is a stipulation by way of penalty; if Party A is held entitled to payment, any interest must be reasonable compensation not exceeding the ",
+   "problems": [
+    "support check: The claim draws a conclusion about intention, fault or waiver that the document does not state."
+   ]
+  }
+ ],
+ "remaining_uncertainty": [
+  "Limitation has not been computed for this claim; have it checked before relying on the assessment.",
+  "Whether Party B's chat message (40) is accepted as evidence given Party A's dispute",
+  "Whether the discount-coupon feature was part of the agreed scope or a change request requiring written agreement",
+  "Whether the final milestone fell due despite the alleged missing feature"
+ ],
+ "settlement": "Settlement is voluntary. Proposals are recorded only when both parties approve them.",
+ "reconsideration": "Either party may ask for internal reconsideration on stated grounds (wrong facts, missed evidence, wrong law, unfairness, arithmetic, new evidence). It is not a judicial appeal.",
+ "provenance": {
+  "provider": "openai_compatible:integrate.api.nvidia.com",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "mock": false,
+  "tokens_used": 50682,
+  "usage_by_agent": {
+   "LegalResearcher": {
+    "calls": 1,
+    "tokens": 1552,
+    "seconds": 2.4,
+    "repairs": 0
+   },
+   "QueryExpander": {
+    "calls": 1,
+    "tokens": 338,
+    "seconds": 3.5,
+    "repairs": 0
+   },
+   "AdvocateA": {
+    "calls": 1,
+    "tokens": 5113,
+    "seconds": 16.6,
+    "repairs": 0
+   },
+   "AdvocateB": {
+    "calls": 2,
+    "tokens": 9202,
+    "seconds": 39.6,
+    "repairs": 0
+   },
+   "EvidenceVerifier": {
+    "calls": 3,
+    "tokens": 2791,
+    "seconds": 4.2,
+    "repairs": 0
+   },
+   "EvidenceReviewer": {
+    "calls": 1,
+    "tokens": 25295,
+    "seconds": 344.4,
+    "repairs": 1
+   },
+   "NeutralJudge": {
+    "calls": 1,
+    "tokens": 5375,
+    "seconds": 10.0,
+    "repairs": 0
+   },
+   "FactAttributionVerifier": {
+    "calls": 1,
+    "tokens": 1016,
+    "seconds": 1.9,
+    "repairs": 0
+   }
+  },
+  "legal_corpus": {
+   "statutes_lock_sha256": "b5078ea2d396d8f6282300b8c4f266a4634f86ed41264f330d83a59452cfbb9f",
+   "judgments_lock_sha256": "e0a0ca35f4b08ec5b11d6a95f1ee3b6693596b8211749f4b9b14f45c8e66d92c",
+   "jurisdiction_rules_version": "2026-12-25.1"
+  }
+ },
+ "integrity": {
+  "sha256": "c1ed8746f824790e03c3fdc62a5c55523b8ce09c39b3d32074b26fa74ad1ca22",
+  "covers": "every field of this report except 'integrity'"
+ }
+}

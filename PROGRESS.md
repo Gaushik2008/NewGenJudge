@@ -248,6 +248,32 @@ Hosted inference stayed on hold: it was authorised only after an explicit confir
 | Capacity cases on the local model | Started and produced no output before the session was interrupted; **not run** |
 | Everything else in the 3.2 brief | **Not done**: capacity validation on the hosted model, ElementReviewJudge measurement, the 14-case untouched run, variance, evidence-verifier work, precedent structuring, rule-driven retrieval, six-arm comparison, counterfactual runs, three recorded demonstrations |
 
+## Ninth round: hosted validation of the symbolic layer (28 December 2026)
+
+The owner authorised 1,500,000 hosted tokens with pricing unverified. **1,466,754 were used** (ledger below); no provider message about credits, billing or charges was seen. Everything is in `benchmarks/results/` and tabulated in docs/BENCHMARK_REPORT.md.
+
+| Item | Result |
+|---|---|
+| Six capacity cases, library v2, Nemotron Super | 2 of 6 right, 4 unnecessary abstentions, **no wrong-party finding**. Cause found before spending more: both readers found P1 to P3 "not established" but never set the "shown false" flag, so "not the person bound" came out as "not shown"; one passage stitched from two admitted documents was rejected |
+| Fix (library v3) | The respondent's answers on who is bound are positive conditions needing a quoted passage (N1, N2); a stitched passage is accepted only if every sentence is in the record. Capacity cases: 6 of 6 (development) |
+| Sixteen earlier cases (development) | 13 right, 1 partly, 2 unnecessary abstentions, none wrong-side. The earlier wrong-party case (U6) is now correct |
+| **Fourteen untouched cases, run once, code frozen** | **12 right** (10 correct, 2 justified abstentions), 1 partly, 1 unnecessary abstention, **0 wrong-side**; 6,107 tokens and 29 s a case |
+| Same cases, single model with retrieval | 4 of 12 right, 8 unnecessary abstentions; 17,380 tokens a case (stopped at its token cap after 12) |
+| Same cases, stable Express | 2 of 6 right, 4 unnecessary abstentions; 44,135 tokens and 212 s a case (stopped after 6: budget, and no sign of a different result) |
+| Symbolic with dual advocacy on the table | 12 of 14 right: one abstention became correct, one correct result became "partly"; 10,691 tokens a case. No net benefit; off by default. The respondent's advocate argued its own client's answer down in one case; that is now discarded by rule |
+| Variance | Four of the untouched cases run a second time on the same library: 4 of 4 the same result |
+| Library v4 (P4: the respondent's own admission) | Added after a recorded demonstration took no view because no document named the seller, though the seller's own statement said "we offered". Capacity 6 of 6 and the fourteen W cases unchanged (12 right). W was no longer untouched for this change |
+| Counterfactual checks (two cases, 12 variants) | 12 of 12 relationships held. One variant exposed a flaw the check does not test: with the guarantee merely disputed the result went to the respondent. Fixed by rule (a disputed who-is-bound document gives no view); 94 stored evaluations recomputed, only that variant changes |
+| Evidence verification | 89 of 100 classes on a fresh set (was 77 on the eighth), 1 of 65 unsupported claims accepted, 4 of 35 supported claims not passed. The fresh set was written in one pass by a model that did not see the verifier, and nobody reviewed its labels; the model alone also scored higher on it (79 against 74), so part of the rise may be an easier set. The 98% target is not met |
+| Rule-driven retrieval | Worse than the pipeline on the development queries (statute recall@10 0.65 to 0.45 on matched queries). Not adopted; not run on the frozen queries |
+| Precedents for the templates | Candidates by section number with paragraph and page, hierarchy and later treatment, all provisional (`legal_data/rules/authorities-v1.json`). Only sections 73 and 74 of the Contract Act are named by any judgment held: a corpus gap. No ratio or obiter classification |
+| Interface | Experimental mode offered in the start form with its warning; advocates' challenges and candidate authorities shown; browser tests for the argument-standing panel (the earlier failure: symbolic mode has no advocates, so no graph), the rule panel and the form, at three widths |
+| Demonstrations recorded on the hosted model | Freelance invoice, consumer refund, supply through a company representative: each in symbolic mode with advocacy and in Express (`benchmarks/demo_runs/`). Outcomes were not steered: Express took no view on two of the three |
+
+Token ledger: judge-case rows 1,000,223; evidence set 165,701; counterfactuals 73,193; demonstrations 227,637 (the first three symbolic recordings, 36,235, were replaced by recordings on library v4).
+
+Not done this round: the full comprehensive arm on fresh cases (about 118,000 tokens a case); statute and judgment retrieval targets (no gain found); ratio and obiter extraction; material facts and submissions of each authority; a second annotator for any label; legal review (none recorded, none claimed).
+
 ## Phase 11 — Front end and security hardening
 
 | Item | Status |

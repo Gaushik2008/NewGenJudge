@@ -10,11 +10,11 @@ Written by `scripts/gen_legal_review.py`; do not edit by hand. **For a qualified
 
 "Expected direction" means: A = the claimant's position is better supported on the admitted documents; B = the respondent's; both = each is supported in part; insufficient = the admitted documents do not decide it. The system gives non-binding assessments only.
 
-## Part 1: rule templates (library version 3)
+## Part 1: rule templates (library version 4)
 
 PROVISIONAL. Machine-drafted templates. None has been reviewed by a lawyer; none is authoritative law.
 
-### IN-CIV-PARTY-001 version 2: Who is bound: own capacity, representative capacity, agency and guarantee
+### IN-CIV-PARTY-001 version 3: Who is bound: own capacity, representative capacity, agency and guarantee
 
 Review status: **not reviewed**
 
@@ -25,12 +25,13 @@ Jurisdiction: India. Effective from 1872-09-01. Depends on: nothing.
 | P1 | The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like | claimant |
 | P2 | The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another | claimant |
 | P3 | The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so | claimant |
+| P4 | The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else | claimant |
 | N1 | An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf | respondent |
 | N2 | An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent | respondent |
 
-At least one of these must be shown by the claimant. Notes: (1) Section 230: an agent who contracts on behalf of a disclosed principal is not personally bound, absent a contract to that effect; the presumptions in that section (principal abroad, principal undisclosed, principal who cannot be sued) are for a lawyer and are not evaluated. (2) An employee or director who orders or signs 'for and on behalf of' a named company is not thereby personally liable, and is not thereby immune: P2 asks whether he personally undertook the obligation. (3) A person who dealt with a pretended or unauthorised agent has no claim against the supposed principal unless P3 is shown (sections 235, 237). (4) N1 and N2 are the respondent's answers on who is bound. They decide the matter only when none of P1-P3 is established: a personal undertaking (P2) or authority (P3) that is established prevails over N1.
+At least one of these must be shown by the claimant. Notes: (1) Section 230: an agent who contracts on behalf of a disclosed principal is not personally bound, absent a contract to that effect; the presumptions in that section (principal abroad, principal undisclosed, principal who cannot be sued) are for a lawyer and are not evaluated. (2) An employee or director who orders or signs 'for and on behalf of' a named company is not thereby personally liable, and is not thereby immune: P2 asks whether he personally undertook the obligation. (3) A person who dealt with a pretended or unauthorised agent has no claim against the supposed principal unless P3 is shown (sections 235, 237). (4) N1 and N2 are the respondent's answers on who is bound. They decide the matter only when none of P1-P3 is established: a personal undertaking (P2) or authority (P3) that is established prevails over N1. (5) P4 rests on admission: what a party says against itself counts. It is not established by the claimant's statement, nor where the respondent says it acted for a company, employer or principal.
 
-Not formalised (always reported as unresolved): apparent authority on disputed conduct (section 237); liability of a pretended agent to the person misled (section 235); lifting the corporate veil.
+Not formalised (always reported as unresolved): apparent authority on disputed conduct (section 237); liability of a pretended agent to the person misled (section 235); lifting the corporate veil; whether silence on who contracted amounts to admission under the rules of pleading (Order VIII Rule 5 CPC).
 
 Provisions relied on (text as held in the corpus):
 
@@ -58,7 +59,7 @@ Candidate authorities from the corpus (found by section number; **provisional, n
 - contract-act-1872:235: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
 - contract-act-1872:237: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
 
-Open questions for the reviewer on this template: (1) Is "apparent authority on disputed conduct (section 237)" rightly left undecided? (2) Is "liability of a pretended agent to the person misled (section 235)" rightly left undecided? (3) Is "lifting the corporate veil" rightly left undecided? (4) Is every burden on the right party? (5) Is any element, defence or exception missing?
+Open questions for the reviewer on this template: (1) Is "apparent authority on disputed conduct (section 237)" rightly left undecided? (2) Is "liability of a pretended agent to the person misled (section 235)" rightly left undecided? (3) Is "lifting the corporate veil" rightly left undecided? (4) Is "whether silence on who contracted amounts to admission under the rules of pleading (Order VIII Rule 5 CPC)" rightly left undecided? (5) Is every burden on the right party? (6) Is any element, defence or exception missing?
 
 
 Reviewer: decision ____ ; corrections ____

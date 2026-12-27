@@ -77,13 +77,25 @@ NGJ_LLM_PROVIDER=nvidia NVIDIA_API_KEY=... uv run python scripts/demo.py 04-comm
 
 ## Symbolic mode (experimental; say so)
 
-Not in the interface. From the command line, with the hosted key in the environment:
+In the interface: Case → Proceedings → mode "symbolic (experimental)"; the form shows the warning that the rule templates are unreviewed. From the command line, with the hosted key in the environment (add `--options '{"advocacy": true}'` to let both advocates challenge the table):
 
 ```bash
 NGJ_LLM_PROVIDER=nvidia NVIDIA_API_KEY=... uv run python scripts/demo.py 04-commercial-supply --mode symbolic --options '{}'
 ```
 
 A rule template is chosen, a reader and an Element Review Judge each assess its conditions independently (who is bound, what the claimant must show, what the respondent may show), a condition they differ on is read again, and the result follows from the agreed conditions. The courtroom screen shows the table. The scenario `09-supply-representative` (an order placed by a company's purchase executive, one consignment accepted and one rejected) is written for this. This second version has not yet been run on a real model: the figures below are from the first version. Show the `symbolic` block of the finding in the JSON report. Say three things: the rule template is a provisional, unreviewed draft; in the first version a finding was given only where a free-form judge reached the same conclusion; on ten untouched cases that left 6 of 8 decidable cases undecided, and the rule evaluation on its own, which is not output, was right on 6 and wrong on 1. No recording of this mode on the demonstration case exists; do not present one.
+
+### Recorded on the hosted model (28 December 2026)
+
+Recordings, never to be presented as live: `benchmarks/demo_runs/<scenario>.symbolic.nvidia-…` (rule evaluation with both advocates' challenges and candidate authorities) and `<scenario>.express.nvidia-…` (advocates' openings, evidence support records, citations, independent assessment).
+
+| Scenario | Symbolic with advocacy | Express |
+|---|---|---|
+| 01 unpaid freelance invoice | both partly supported (14,455 tokens, 44 s) | no view taken (50,682 tokens, 411 s; 4 references refused) |
+| 02 consumer refund | Party A better supported (11,383 tokens, 33 s) | no view taken (39,889 tokens, 358 s; 6 references refused) |
+| 09 supply through a company representative | both partly supported: authority shown, second consignment rejected (13,133 tokens, 41 s) | authority issue: Party A better supported; rejection issue: referred for review (61,860 tokens, 318 s) |
+
+Say what each shows and does not: the symbolic results rest on unreviewed rule templates; Express took no view on two of the three.
 
 ## Historical replay demonstration (separate, 3 minutes)
 

@@ -73,6 +73,17 @@ Means per case, one run per case, second evidence reader not reasoning (to stay 
 - Final demonstration (`04-commercial-supply`, standard mode, shipped settings): 401 s, 29 calls, 73,219 tokens; the five reasoning second evidence readings took 256 s of it.
 - Adaptive debate in judge-first (debate only issues the preliminary assessment left open, at most three challenges a side, no call when there is nothing to challenge) roughly halved its cost in the one paired pilot; it is still more than twice an express proceeding.
 
+## Measured: the same untouched cases four ways (28 December 2026), hosted larger model
+
+| Configuration | Cases | Mean seconds | Mean tokens | Right |
+|---|---:|---:|---:|---:|
+| Symbolic, two independent readings (library v3) | 14 | 29 | 6,107 | 12 |
+| Symbolic with advocacy on the table | 14 | 29 | 10,691 | 12 |
+| Single model with retrieval | 12 | 44 | 17,380 | 4 |
+| Stable Express (smaller model for reading) | 6 | 212 | 44,135 | 2 |
+
+Times include the provider's rate limiting while other runs shared the key; they are upper bounds. The recorded Express demonstrations took 318 to 411 s and 39,889 to 61,860 tokens.
+
 ## Measured: symbolic mode (26 December 2026), hosted larger model
 
 | Run | Cases | Model calls | Wall s | Tokens |

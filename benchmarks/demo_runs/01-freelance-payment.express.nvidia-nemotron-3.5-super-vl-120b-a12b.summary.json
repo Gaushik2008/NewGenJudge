@@ -1,0 +1,107 @@
+{
+ "scenario": "01-freelance-payment.express",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "openai_compatible:integrate.api.nvidia.com",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tokens_used": 50682,
+ "wall_seconds": 411.0,
+ "labels": [
+  "EXPRESS MODE: a shorter proceeding. Omitted: Model-based fact extraction (facts come from document stances and dates only); Cross-examination questions; Challenge and rebuttal rounds; ReverseTrial; Closings; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "Party A is entitled to simple interest at 12% per annum on Rs 30,000 from the due date of 2026-03-15 as stipulated in the admitted contract.",
+   "problems": [
+    "unknown issue 'Interest'"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The contract scope required an online shop with product catalogue, cart, checkout with online payment, and order emails; it did not list a discount-coupon feature, and any feature not listed in the sc",
+   "problems": [
+    "support check: The document's sentence and the claim differ on a negative: one says it did not or is not, the other that it did or is.",
+    "support check: Semantic reading: requires human review (the model called it supported but the passage it gave is not in the documents)."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Party B raised the coupon requirement before the invoice date, by telling the developer before 01/03/2026 that the feature was missing.",
+   "problems": [
+    "cited evidence does not appear to address the claim; reclassified as an allegation",
+    "support check: Relies on evidence the other side disputes: #40.",
+    "support check: The claim gives a date that is not in the cited document.",
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "The contract's late-payment interest clause at 12% per annum is a stipulation by way of penalty; if Party A is held entitled to payment, any interest must be reasonable compensation not exceeding the ",
+   "problems": [
+    "support check: The claim draws a conclusion about intention, fault or waiver that the document does not state."
+   ]
+  }
+ ],
+ "findings": {
+  "I1": "insufficient_evidence"
+ },
+ "arguments_stored": 6,
+ "rounds": 0,
+ "debate_ended": null,
+ "review": null,
+ "mode": "express",
+ "label_swap_inconsistent": null,
+ "usage_by_agent": {
+  "LegalResearcher": {
+   "calls": 1,
+   "tokens": 1552,
+   "seconds": 2.4,
+   "repairs": 0
+  },
+  "QueryExpander": {
+   "calls": 1,
+   "tokens": 338,
+   "seconds": 3.5,
+   "repairs": 0
+  },
+  "AdvocateA": {
+   "calls": 1,
+   "tokens": 5113,
+   "seconds": 16.6,
+   "repairs": 0
+  },
+  "AdvocateB": {
+   "calls": 2,
+   "tokens": 9202,
+   "seconds": 39.6,
+   "repairs": 0
+  },
+  "EvidenceVerifier": {
+   "calls": 3,
+   "tokens": 2791,
+   "seconds": 4.2,
+   "repairs": 0
+  },
+  "EvidenceReviewer": {
+   "calls": 1,
+   "tokens": 25295,
+   "seconds": 344.4,
+   "repairs": 1
+  },
+  "NeutralJudge": {
+   "calls": 1,
+   "tokens": 5375,
+   "seconds": 10.0,
+   "repairs": 0
+  },
+  "FactAttributionVerifier": {
+   "calls": 1,
+   "tokens": 1016,
+   "seconds": 1.9,
+   "repairs": 0
+  }
+ },
+ "report_sha256": "c1ed8746f824790e03c3fdc62a5c55523b8ce09c39b3d32074b26fa74ad1ca22"
+}

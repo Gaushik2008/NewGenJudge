@@ -2,11 +2,11 @@
  "title": "NewGenJudge assessment report",
  "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
  "labels": [
-  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; no advocates take part. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
+  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; each advocate may challenge a condition on words in the record, which sends it to a fresh reading. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
  ],
- "generated_at": "2026-12-27T22:41:07Z",
+ "generated_at": "2026-12-27T22:56:30Z",
  "case": {
-  "id": "e2d00f5019d84a9ebceff604e8f31dc2",
+  "id": "be2990eaaa764f9ea4adddf5d5eb95c4",
   "title": "Steel fasteners ordered by a company's purchase executive",
   "category": "contract",
   "state": "Tamil Nadu",
@@ -14,7 +14,7 @@
   "amount_claimed": "420000.00"
  },
  "proceeding": {
-  "id": "2f06e074e78f4d90baa422bf7060d483",
+  "id": "b8674f13782f4f5aaaeef2f110fd59a5",
   "kind": "trial",
   "parent_id": null,
   "hypothetical": null
@@ -216,7 +216,7 @@
  "timeline": {
   "events": [
    {
-    "evidence_id": 22,
+    "evidence_id": 33,
     "title": "Authorisation letter",
     "raw": "05 January 2026",
     "date": "2026-01-05",
@@ -225,7 +225,7 @@
     "problem": null
    },
    {
-    "evidence_id": 23,
+    "evidence_id": 34,
     "title": "Purchase order",
     "raw": "10 June 2026",
     "date": "2026-06-10",
@@ -234,7 +234,7 @@
     "problem": null
    },
    {
-    "evidence_id": 24,
+    "evidence_id": 35,
     "title": "Goods receipt, first consignment",
     "raw": "25 June 2026",
     "date": "2026-06-25",
@@ -243,7 +243,7 @@
     "problem": null
    },
    {
-    "evidence_id": 25,
+    "evidence_id": 36,
     "title": "Inspection note, second consignment",
     "raw": "18 July 2026",
     "date": "2026-07-18",
@@ -252,7 +252,7 @@
     "problem": null
    },
    {
-    "evidence_id": 25,
+    "evidence_id": 36,
     "title": "Inspection note, second consignment",
     "raw": "20 July 2026",
     "date": "2026-07-20",
@@ -272,28 +272,28 @@
    {
     "statement": "Document 'Authorisation letter' (other) was submitted by Party A.",
     "evidence_ids": [
-     22
+     33
     ],
     "status": "admitted"
    },
    {
     "statement": "Document 'Purchase order' (contract) was submitted by Party A.",
     "evidence_ids": [
-     23
+     34
     ],
     "status": "admitted"
    },
    {
     "statement": "Document 'Goods receipt, first consignment' (delivery_acknowledgement) was submitted by Party A.",
     "evidence_ids": [
-     24
+     35
     ],
     "status": "admitted"
    },
    {
     "statement": "Document 'Inspection note, second consignment' (other) was submitted by Party B.",
     "evidence_ids": [
-     25
+     36
     ],
     "status": "admitted"
    }
@@ -303,34 +303,34 @@
   "chronology": [
    {
     "date": "2026-01-05",
-    "evidence_id": 22,
+    "evidence_id": 33,
     "snippet": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Exec"
    },
    {
     "date": "2026-06-10",
-    "evidence_id": 23,
+    "evidence_id": 34,
     "snippet": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs"
    },
    {
     "date": "2026-06-25",
-    "evidence_id": 24,
+    "evidence_id": 35,
     "snippet": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, C"
    },
    {
     "date": "2026-07-18",
-    "evidence_id": 25,
+    "evidence_id": 36,
     "snippet": "ECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and h"
    },
    {
     "date": "2026-07-20",
-    "evidence_id": 25,
+    "evidence_id": 36,
     "snippet": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out"
    }
   ]
  },
  "evidence": [
   {
-   "id": 22,
+   "id": 33,
    "side": "A",
    "title": "Authorisation letter",
    "kind": "other",
@@ -342,7 +342,7 @@
    "excluded_in_this_scenario": false
   },
   {
-   "id": 23,
+   "id": 34,
    "side": "A",
    "title": "Purchase order",
    "kind": "contract",
@@ -354,7 +354,7 @@
    "excluded_in_this_scenario": false
   },
   {
-   "id": 24,
+   "id": 35,
    "side": "A",
    "title": "Goods receipt, first consignment",
    "kind": "delivery_acknowledgement",
@@ -366,7 +366,7 @@
    "excluded_in_this_scenario": false
   },
   {
-   "id": 25,
+   "id": 36,
    "side": "B",
    "title": "Inspection note, second consignment",
    "kind": "other",
@@ -490,13 +490,13 @@
     "state": "both_partially_supported",
     "model_state": "both_partially_supported",
     "evidence_ids": [
-     22,
-     23,
-     24,
-     25
+     33,
+     34,
+     35,
+     36
     ],
     "argument_ids": [],
-    "reasoning": "Under rule IN-CIV-DEBT-001 (provisional), both positions are partly supported: the claim is made out in part: D2, E2. Conditions established by passages both readings accept: P3 (#22), N1 (#22), E1 (#23), E2 (#24), D2 (#25).",
+    "reasoning": "Under rule IN-CIV-DEBT-001 (provisional), both positions are partly supported: the claim is made out in part: D2, E2. Conditions established by passages both readings accept: P1 (#34), P3 (#33), E1 (#34), E2 (#35), D2 (#36).",
     "statutes": [
      {
       "act_key": "contract-act-1872",
@@ -522,7 +522,7 @@
      {
       "element": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
       "burden_on": "A",
-      "status": "not_shown",
+      "status": "established",
       "facts": [],
       "evidence_for": [],
       "evidence_against": []
@@ -544,9 +544,17 @@
       "evidence_against": []
      },
      {
+      "element": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
+      "burden_on": "A",
+      "status": "not_shown",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
       "element": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
       "burden_on": "B",
-      "status": "established",
+      "status": "not_shown",
       "facts": [],
       "evidence_for": [],
       "evidence_against": []
@@ -595,7 +603,7 @@
     "symbolic": {
      "rule": "IN-CIV-DEBT-001",
      "rule_version": 2,
-     "library_version": 3,
+     "library_version": 4,
      "capacity_rule": "IN-CIV-PARTY-001",
      "rule_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
      "legal_review_status": "not reviewed by a lawyer",
@@ -603,19 +611,19 @@
      "conditions": {
       "P1": {
        "id": "P1",
-       "status": "not_established",
+       "status": "established",
        "extent": "whole",
        "contradicted": false,
-       "source": "",
-       "passage": "",
-       "why": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer, not a natural person respondent; no admitted document names the respondent personally as buyer.",
-       "note": "",
+       "source": "#34",
+       "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+       "why": "The admitted purchase order names Coromandel Pumps Pvt Ltd as the buyer, so the respondent company is a party to the agreement in its own name and capacity.",
+       "note": "was not_established before argument; read again after the advocates' challenge",
        "review": {
         "judge_status": "not_established",
         "agreed": true,
-        "uncertainty": "",
-        "supporting_facts": "The purchase order names Coromandel Pumps Pvt Ltd as buyer, not Mr Vignesh personally.",
-        "adverse_facts": "The purchase order is in the company's name and signed by S. Vignesh as Purchase Executive for Coromandel Pumps Pvt Ltd."
+        "uncertainty": "The purchase order names Coromandel Pumps Pvt Ltd as buyer, not Mr Vignesh personally; no document names Mr Vignesh as buyer in his own name or capacity.",
+        "supporting_facts": "",
+        "adverse_facts": ""
        }
       },
       "P2": {
@@ -625,14 +633,14 @@
        "contradicted": false,
        "source": "",
        "passage": "",
-       "why": "No admitted document shows the respondent signed a personal guarantee, agreed to be personally liable, or contracted without disclosing he acted for another.",
+       "why": "No admitted document shows the respondent signed a personal guarantee, agreed to personal liability, or contracted without disclosing they acted for another.",
        "note": "",
        "review": {
         "judge_status": "not_established",
         "agreed": true,
-        "uncertainty": "",
-        "supporting_facts": "No document shows Mr Vignesh signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for Coromandel Pumps Pvt Ltd.",
-        "adverse_facts": "The purchase order is signed 'S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd', showing he acted for the company."
+        "uncertainty": "No document shows Mr Vignesh signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing he acted for Coromandel Pumps Pvt Ltd.",
+        "supporting_facts": "",
+        "adverse_facts": ""
        }
       },
       "P3": {
@@ -640,32 +648,49 @@
        "status": "established",
        "extent": "whole",
        "contradicted": false,
-       "source": "#22",
+       "source": "#33",
        "passage": "Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
-       "why": "The admitted authorisation letter from Coromandel Pumps Pvt Ltd gives Vignesh authority to place orders up to Rs 5,00,000, and the admitted purchase order for Rs 4,20,000 was signed by him within that limit.",
+       "why": "Party B's admitted authorisation letter shows Vignesh had authority to bind the company for orders up to Rs. 5,00,000.",
        "note": "",
        "review": {
         "judge_status": "established",
         "agreed": true,
         "uncertainty": "",
-        "supporting_facts": "The authorisation letter is admitted by Party B and expressly authorises Mr Vignesh to place purchase orders up to Rs 5,00,000 on behalf of Coromandel Pumps Pvt Ltd, binding the company.",
+        "supporting_facts": "Authorisation letter dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors (evidence 33, admitted by Party B).",
+        "adverse_facts": ""
+       }
+      },
+      "P4": {
+       "id": "P4",
+       "status": "not_established",
+       "extent": "whole",
+       "contradicted": false,
+       "source": "",
+       "passage": "",
+       "why": "No admitted document or statement by the respondent treats the dealing as its own without saying it acted for someone else.",
+       "note": "",
+       "review": {
+        "judge_status": "not_established",
+        "agreed": true,
+        "uncertainty": "Party B's statement denies authority and rejection but does not treat the dealing as its own or speak of itself as having bought the goods; no admitted document by Party B does so.",
+        "supporting_facts": "",
         "adverse_facts": ""
        }
       },
       "N1": {
        "id": "N1",
-       "status": "established",
+       "status": "not_established",
        "extent": "whole",
        "contradicted": false,
-       "source": "#22",
-       "passage": "Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
-       "why": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer and shows Vignesh signed only as Purchase Executive for the company.",
-       "note": "",
+       "source": "",
+       "passage": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
+       "why": "The admitted authorisation letter shows Vignesh acted on behalf of the company with authority; it does not name someone other than the respondent as the party who owes the obligation, nor does it show the respondent dealt or signed only on another's behalf in a way that absolves the company.",
+       "note": "was established before argument; read again after the advocates' challenge",
        "review": {
         "judge_status": "established",
         "agreed": true,
         "uncertainty": "",
-        "supporting_facts": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer and shows S. Vignesh signed only as Purchase Executive for the company.",
+        "supporting_facts": "Purchase order (evidence 34, admitted by Party B) names Coromandel Pumps Pvt Ltd as buyer and shows S. Vignesh signed only as Purchase Executive for the company.",
         "adverse_facts": ""
        }
       },
@@ -676,14 +701,14 @@
        "contradicted": false,
        "source": "",
        "passage": "",
-       "why": "No admitted document shows Party A was told before the dealing that Vignesh had no authority; the admitted authorisation letter says the opposite.",
+       "why": "No admitted document shows Party A was told before the dealing that Vignesh had no authority.",
        "note": "",
        "review": {
         "judge_status": "not_established",
         "agreed": true,
-        "uncertainty": "",
-        "supporting_facts": "No admitted document shows that before the dealing Party A was told Mr Vignesh had no authority; the admitted authorisation letter shows the opposite.",
-        "adverse_facts": "The admitted authorisation letter dated 05 January 2026 expressly authorises Mr Vignesh to place purchase orders up to Rs 5,00,000."
+        "uncertainty": "No admitted document shows Party A was told before the dealing that Mr Vignesh had no authority; the authorisation letter (evidence 33) shows the opposite.",
+        "supporting_facts": "",
+        "adverse_facts": ""
        }
       },
       "E1": {
@@ -691,15 +716,15 @@
        "status": "established",
        "extent": "whole",
        "contradicted": false,
-       "source": "#23",
+       "source": "#34",
        "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection.",
-       "why": "The admitted purchase order is an agreement under which the buyer had to pay Party A for the fasteners.",
+       "why": "The admitted purchase order shows an agreement under which the company had to pay Party A for the fasteners.",
        "note": "",
        "review": {
         "judge_status": "established",
         "agreed": true,
         "uncertainty": "",
-        "supporting_facts": "The admitted purchase order is an agreement under which Coromandel Pumps Pvt Ltd had to pay Party A for two consignments of fasteners.",
+        "supporting_facts": "Purchase order (evidence 34, admitted by Party B) is an agreement under which Coromandel Pumps Pvt Ltd had to pay Party A for the fasteners.",
         "adverse_facts": ""
        }
       },
@@ -708,16 +733,16 @@
        "status": "established",
        "extent": "part",
        "contradicted": false,
-       "source": "#24",
-       "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
-       "why": "The admitted goods receipt shows the first consignment was delivered, inspected and accepted, so payment for that consignment fell due; this covers part of the claim.",
+       "source": "#35",
+       "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted.",
+       "why": "The admitted goods receipt shows the first consignment was delivered and accepted, so payment for that part fell due; the second consignment was rejected, so the condition is established only for part of the claim.",
        "note": "",
        "review": {
         "judge_status": "established",
         "agreed": true,
         "uncertainty": "",
-        "supporting_facts": "The admitted goods receipt shows the first consignment was delivered, inspected and accepted, so Rs 2,10,000 fell due for that consignment.",
-        "adverse_facts": "The admitted inspection note dated 20 July 2026 states the second consignment was rejected because thread pitch was out of tolerance, so acceptance and payment for that consignment did not occur."
+        "supporting_facts": "Goods receipt (evidence 35, admitted by Party B) shows the first consignment was delivered, inspected and accepted, so Rs 2,10,000 fell due for that consignment.",
+        "adverse_facts": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier. Quality Control, Coromandel Pumps Pvt Ltd. (evidence 36, admitted by Party A) shows the "
        }
       },
       "D1": {
@@ -727,13 +752,13 @@
        "contradicted": false,
        "source": "",
        "passage": "",
-       "why": "No admitted document shows any payment by Party B.",
+       "why": "No admitted document shows any payment of the claimed sum or part of it.",
        "note": "",
        "review": {
         "judge_status": "not_established",
         "agreed": true,
-        "uncertainty": "",
-        "supporting_facts": "No document shows any payment of the sum claimed or any part of it.",
+        "uncertainty": "No document shows any payment of the sum claimed or any part of it.",
+        "supporting_facts": "",
         "adverse_facts": ""
        }
       },
@@ -742,15 +767,15 @@
        "status": "established",
        "extent": "part",
        "contradicted": false,
-       "source": "#25",
+       "source": "#36",
        "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
-       "why": "The admitted inspection note shows the second consignment was rejected for failing inspection, so the acceptance condition for payment on that consignment was not met; this covers part of the claim.",
+       "why": "The admitted inspection note shows the second consignment failed inspection and was rejected, so the condition attaching payment to acceptance was not met for that part.",
        "note": "",
        "review": {
         "judge_status": "established",
         "agreed": true,
         "uncertainty": "",
-        "supporting_facts": "The admitted inspection note shows the second consignment was rejected for failing inspection, so the condition of acceptance attached to payment for that consignment was not met.",
+        "supporting_facts": "Inspection note (evidence 36, admitted by Party A) shows the second consignment was rejected for thread pitch out of tolerance, so the condition attaching payment to acceptance after inspection was not met for that consignment.",
         "adverse_facts": ""
        }
       }
@@ -759,6 +784,7 @@
       "P1": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
       "P2": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
       "P3": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+      "P4": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
       "N1": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
       "N2": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
       "E1": "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
@@ -770,6 +796,7 @@
       "P1": "claimant",
       "P2": "claimant",
       "P3": "claimant",
+      "P4": "claimant",
       "N1": "respondent",
       "N2": "respondent",
       "E1": "claimant",
@@ -786,6 +813,7 @@
       "P1": "not_established",
       "P2": "not_established",
       "P3": "established",
+      "P4": "not_established",
       "N1": "established",
       "N2": "not_established",
       "E1": "established",
@@ -797,6 +825,7 @@
       "P1": "not_established",
       "P2": "not_established",
       "P3": "established",
+      "P4": "not_established",
       "N1": "established",
       "N2": "not_established",
       "E1": "established",
@@ -826,22 +855,22 @@
         "role": "respondent"
        },
        {
-        "id": "doc:22",
+        "id": "doc:33",
         "type": "document",
         "stance": "admitted"
        },
        {
-        "id": "doc:23",
+        "id": "doc:34",
         "type": "document",
         "stance": "admitted"
        },
        {
-        "id": "doc:24",
+        "id": "doc:35",
         "type": "document",
         "stance": "admitted"
        },
        {
-        "id": "doc:25",
+        "id": "doc:36",
         "type": "document",
         "stance": "admitted"
        },
@@ -868,9 +897,24 @@
         "type": "condition",
         "kind": "capacity",
         "text": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
-        "status": "not_established",
+        "status": "established",
         "shown_false": false,
         "extent": "whole"
+       },
+       {
+        "id": "fact:P1",
+        "type": "fact",
+        "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+        "verification": "passage located in the record",
+        "source_disputed": false,
+        "helps": "A",
+        "dates": [
+         "2026-06-10"
+        ],
+        "amounts": [
+         "210000",
+         "420000"
+        ]
        },
        {
         "id": "cond:P2",
@@ -903,26 +947,22 @@
         ]
        },
        {
-        "id": "cond:N1",
+        "id": "cond:P4",
         "type": "condition",
         "kind": "capacity",
-        "text": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
-        "status": "established",
+        "text": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
+        "status": "not_established",
         "shown_false": false,
         "extent": "whole"
        },
        {
-        "id": "fact:N1",
-        "type": "fact",
-        "passage": "Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
-        "verification": "passage located in the record",
-        "source_disputed": false,
-        "helps": "B",
-        "dates": [],
-        "amounts": [
-         "210000",
-         "420000"
-        ]
+        "id": "cond:N1",
+        "type": "condition",
+        "kind": "capacity",
+        "text": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
+        "status": "not_established",
+        "shown_false": false,
+        "extent": "whole"
        },
        {
         "id": "cond:N2",
@@ -969,7 +1009,7 @@
        {
         "id": "fact:E2",
         "type": "fact",
-        "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
+        "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted.",
         "verification": "passage located in the record",
         "source_disputed": false,
         "helps": "A",
@@ -1022,6 +1062,21 @@
         "type": "bears_burden"
        },
        {
+        "from": "fact:P1",
+        "to": "cond:P1",
+        "type": "supports"
+       },
+       {
+        "from": "fact:P1",
+        "to": "doc:34",
+        "type": "stated_in"
+       },
+       {
+        "from": "fact:P1",
+        "to": "party:A",
+        "type": "helps"
+       },
+       {
         "from": "cond:P2",
         "to": "rule:IN-CIV-DEBT-001",
         "type": "condition_of"
@@ -1048,13 +1103,23 @@
        },
        {
         "from": "fact:P3",
-        "to": "doc:22",
+        "to": "doc:33",
         "type": "stated_in"
        },
        {
         "from": "fact:P3",
         "to": "party:A",
         "type": "helps"
+       },
+       {
+        "from": "cond:P4",
+        "to": "rule:IN-CIV-DEBT-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:A",
+        "to": "cond:P4",
+        "type": "bears_burden"
        },
        {
         "from": "cond:N1",
@@ -1065,21 +1130,6 @@
         "from": "party:B",
         "to": "cond:N1",
         "type": "bears_burden"
-       },
-       {
-        "from": "fact:N1",
-        "to": "cond:N1",
-        "type": "supports"
-       },
-       {
-        "from": "fact:N1",
-        "to": "doc:22",
-        "type": "stated_in"
-       },
-       {
-        "from": "fact:N1",
-        "to": "party:B",
-        "type": "helps"
        },
        {
         "from": "cond:N2",
@@ -1108,7 +1158,7 @@
        },
        {
         "from": "fact:E1",
-        "to": "doc:23",
+        "to": "doc:34",
         "type": "stated_in"
        },
        {
@@ -1133,7 +1183,7 @@
        },
        {
         "from": "fact:E2",
-        "to": "doc:24",
+        "to": "doc:35",
         "type": "stated_in"
        },
        {
@@ -1168,7 +1218,7 @@
        },
        {
         "from": "fact:D2",
-        "to": "doc:25",
+        "to": "doc:36",
         "type": "stated_in"
        },
        {
@@ -1227,54 +1277,58 @@
         "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
         "why": "The purchase order names Coromandel Pumps Pvt Ltd as the buyer, establishing that the respondent company is a party to the agreement.",
         "standing": "put to a fresh reading",
-        "after": "not_established"
+        "after": "established"
        },
        {
         "by": "A",
-        "id": "E2",
-        "should_be": "established",
-        "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
-        "why": "The admitted goods receipt confirms delivery, inspection, and acceptance of the first consignment, satisfying the condition for payment to fall due for that consignment.",
-        "standing": "no change sought"
+        "id": "N1",
+        "should_be": "not_established",
+        "passage": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
+        "why": "This authorisation letter confirms Vignesh acted on behalf of the company with authority, rather than showing he dealt only on behalf of another person in a way that absolves the company.",
+        "standing": "put to a fresh reading",
+        "after": "not_established"
        },
        {
         "by": "A",
         "id": "D2",
         "should_be": "not_established",
-        "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
-        "why": "The inspection note only concerns the second consignment and does not establish that any condition attached to payment for the first consignment was unmet or that Party A failed to perform its obligations for that consignment.",
+        "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
+        "why": "The goods receipt shows the first consignment was accepted, and there is no admitted evidence that a payment condition for the accepted consignment remains unmet.",
         "standing": "put to a fresh reading",
         "after": "established"
        },
        {
         "by": "B",
         "id": "P1",
-        "should_be": "not_established",
-        "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
-        "why": "The purchase order names Coromandel Pumps Pvt Ltd as the buyer, not Mr Vignesh personally, and he signed only for the company.",
-        "standing": "no change sought",
-        "after": "not_established"
-       },
-       {
-        "by": "B",
-        "id": "P2",
-        "should_be": "not_established",
-        "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
-        "why": "The purchase order discloses that Mr Vignesh acted for Coromandel Pumps Pvt Ltd and contains no personal guarantee or express personal liability.",
-        "standing": "no change sought"
+        "should_be": "established",
+        "passage": "Buyer: Coromandel Pumps Pvt Ltd. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+        "why": "The purchase order names Coromandel Pumps Pvt Ltd as buyer and shows Vignesh signed only for the company, so the respondent company is bound as the buyer.",
+        "standing": "discarded: against the advocate's own client",
+        "after": "established"
        },
        {
         "by": "B",
         "id": "N1",
         "should_be": "not_established",
-        "passage": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
-        "why": "The authorisation letter names Mr Vignesh as the authorised person and states his orders bind the company; it does not name someone other than the respondent as the buyer or show he dealt only on another's behalf.",
-        "standing": "discarded: against the advocate's own client"
+        "passage": "Buyer: Coromandel Pumps Pvt Ltd. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+        "why": "That passage names the company as buyer and Vignesh as signing for it, which supports P3 rather than showing Vignesh dealt only on another's behalf in a way that helps Party B escape liability.",
+        "standing": "discarded: against the advocate's own client",
+        "after": "not_established"
+       },
+       {
+        "by": "B",
+        "id": "D2",
+        "should_be": "not_established",
+        "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
+        "why": "The inspection note is from Party B and is admitted only as Party B's own document; it does not establish that the rejection was valid or that a payment condition was unmet.",
+        "standing": "discarded: against the advocate's own client",
+        "after": "established"
        }
       ],
       "state_before_argument": "both_partially_supported",
       "conditions_reread": [
        "D2",
+       "N1",
        "P1"
       ],
       "state_after_argument": "both_partially_supported"
@@ -1282,7 +1336,7 @@
     }
    }
   ],
-  "recommendation": "On I1, both positions are partly supported on the documents cited (#22, #23, #24, #25). The parties could consider settlement on the issues above where a position is better supported, and exchange the missing material on the others. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+  "recommendation": "On I1, both positions are partly supported on the documents cited (#33, #34, #35, #36). The parties could consider settlement on the issues above where a position is better supported, and exchange the missing material on the others. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
   "settlement_may_help": true
  },
  "assessment_history": [
@@ -1295,13 +1349,13 @@
      "state": "both_partially_supported",
      "model_state": "both_partially_supported",
      "evidence_ids": [
-      22,
-      23,
-      24,
-      25
+      33,
+      34,
+      35,
+      36
      ],
      "argument_ids": [],
-     "reasoning": "Under rule IN-CIV-DEBT-001 (provisional), both positions are partly supported: the claim is made out in part: D2, E2. Conditions established by passages both readings accept: P3 (#22), N1 (#22), E1 (#23), E2 (#24), D2 (#25).",
+     "reasoning": "Under rule IN-CIV-DEBT-001 (provisional), both positions are partly supported: the claim is made out in part: D2, E2. Conditions established by passages both readings accept: P1 (#34), P3 (#33), E1 (#34), E2 (#35), D2 (#36).",
      "statutes": [
       {
        "act_key": "contract-act-1872",
@@ -1327,7 +1381,7 @@
       {
        "element": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
        "burden_on": "A",
-       "status": "not_shown",
+       "status": "established",
        "facts": [],
        "evidence_for": [],
        "evidence_against": []
@@ -1349,9 +1403,17 @@
        "evidence_against": []
       },
       {
+       "element": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
+       "burden_on": "A",
+       "status": "not_shown",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
        "element": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
        "burden_on": "B",
-       "status": "established",
+       "status": "not_shown",
        "facts": [],
        "evidence_for": [],
        "evidence_against": []
@@ -1400,7 +1462,7 @@
      "symbolic": {
       "rule": "IN-CIV-DEBT-001",
       "rule_version": 2,
-      "library_version": 3,
+      "library_version": 4,
       "capacity_rule": "IN-CIV-PARTY-001",
       "rule_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
       "legal_review_status": "not reviewed by a lawyer",
@@ -1408,19 +1470,19 @@
       "conditions": {
        "P1": {
         "id": "P1",
-        "status": "not_established",
+        "status": "established",
         "extent": "whole",
         "contradicted": false,
-        "source": "",
-        "passage": "",
-        "why": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer, not a natural person respondent; no admitted document names the respondent personally as buyer.",
-        "note": "",
+        "source": "#34",
+        "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+        "why": "The admitted purchase order names Coromandel Pumps Pvt Ltd as the buyer, so the respondent company is a party to the agreement in its own name and capacity.",
+        "note": "was not_established before argument; read again after the advocates' challenge",
         "review": {
          "judge_status": "not_established",
          "agreed": true,
-         "uncertainty": "",
-         "supporting_facts": "The purchase order names Coromandel Pumps Pvt Ltd as buyer, not Mr Vignesh personally.",
-         "adverse_facts": "The purchase order is in the company's name and signed by S. Vignesh as Purchase Executive for Coromandel Pumps Pvt Ltd."
+         "uncertainty": "The purchase order names Coromandel Pumps Pvt Ltd as buyer, not Mr Vignesh personally; no document names Mr Vignesh as buyer in his own name or capacity.",
+         "supporting_facts": "",
+         "adverse_facts": ""
         }
        },
        "P2": {
@@ -1430,14 +1492,14 @@
         "contradicted": false,
         "source": "",
         "passage": "",
-        "why": "No admitted document shows the respondent signed a personal guarantee, agreed to be personally liable, or contracted without disclosing he acted for another.",
+        "why": "No admitted document shows the respondent signed a personal guarantee, agreed to personal liability, or contracted without disclosing they acted for another.",
         "note": "",
         "review": {
          "judge_status": "not_established",
          "agreed": true,
-         "uncertainty": "",
-         "supporting_facts": "No document shows Mr Vignesh signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for Coromandel Pumps Pvt Ltd.",
-         "adverse_facts": "The purchase order is signed 'S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd', showing he acted for the company."
+         "uncertainty": "No document shows Mr Vignesh signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing he acted for Coromandel Pumps Pvt Ltd.",
+         "supporting_facts": "",
+         "adverse_facts": ""
         }
        },
        "P3": {
@@ -1445,32 +1507,49 @@
         "status": "established",
         "extent": "whole",
         "contradicted": false,
-        "source": "#22",
+        "source": "#33",
         "passage": "Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
-        "why": "The admitted authorisation letter from Coromandel Pumps Pvt Ltd gives Vignesh authority to place orders up to Rs 5,00,000, and the admitted purchase order for Rs 4,20,000 was signed by him within that limit.",
+        "why": "Party B's admitted authorisation letter shows Vignesh had authority to bind the company for orders up to Rs. 5,00,000.",
         "note": "",
         "review": {
          "judge_status": "established",
          "agreed": true,
          "uncertainty": "",
-         "supporting_facts": "The authorisation letter is admitted by Party B and expressly authorises Mr Vignesh to place purchase orders up to Rs 5,00,000 on behalf of Coromandel Pumps Pvt Ltd, binding the company.",
+         "supporting_facts": "Authorisation letter dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors (evidence 33, admitted by Party B).",
+         "adverse_facts": ""
+        }
+       },
+       "P4": {
+        "id": "P4",
+        "status": "not_established",
+        "extent": "whole",
+        "contradicted": false,
+        "source": "",
+        "passage": "",
+        "why": "No admitted document or statement by the respondent treats the dealing as its own without saying it acted for someone else.",
+        "note": "",
+        "review": {
+         "judge_status": "not_established",
+         "agreed": true,
+         "uncertainty": "Party B's statement denies authority and rejection but does not treat the dealing as its own or speak of itself as having bought the goods; no admitted document by Party B does so.",
+         "supporting_facts": "",
          "adverse_facts": ""
         }
        },
        "N1": {
         "id": "N1",
-        "status": "established",
+        "status": "not_established",
         "extent": "whole",
         "contradicted": false,
-        "source": "#22",
-        "passage": "Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
-        "why": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer and shows Vignesh signed only as Purchase Executive for the company.",
-        "note": "",
+        "source": "",
+        "passage": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
+        "why": "The admitted authorisation letter shows Vignesh acted on behalf of the company with authority; it does not name someone other than the respondent as the party who owes the obligation, nor does it show the respondent dealt or signed only on another's behalf in a way that absolves the company.",
+        "note": "was established before argument; read again after the advocates' challenge",
         "review": {
          "judge_status": "established",
          "agreed": true,
          "uncertainty": "",
-         "supporting_facts": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer and shows S. Vignesh signed only as Purchase Executive for the company.",
+         "supporting_facts": "Purchase order (evidence 34, admitted by Party B) names Coromandel Pumps Pvt Ltd as buyer and shows S. Vignesh signed only as Purchase Executive for the company.",
          "adverse_facts": ""
         }
        },
@@ -1481,14 +1560,14 @@
         "contradicted": false,
         "source": "",
         "passage": "",
-        "why": "No admitted document shows Party A was told before the dealing that Vignesh had no authority; the admitted authorisation letter says the opposite.",
+        "why": "No admitted document shows Party A was told before the dealing that Vignesh had no authority.",
         "note": "",
         "review": {
          "judge_status": "not_established",
          "agreed": true,
-         "uncertainty": "",
-         "supporting_facts": "No admitted document shows that before the dealing Party A was told Mr Vignesh had no authority; the admitted authorisation letter shows the opposite.",
-         "adverse_facts": "The admitted authorisation letter dated 05 January 2026 expressly authorises Mr Vignesh to place purchase orders up to Rs 5,00,000."
+         "uncertainty": "No admitted document shows Party A was told before the dealing that Mr Vignesh had no authority; the authorisation letter (evidence 33) shows the opposite.",
+         "supporting_facts": "",
+         "adverse_facts": ""
         }
        },
        "E1": {
@@ -1496,15 +1575,15 @@
         "status": "established",
         "extent": "whole",
         "contradicted": false,
-        "source": "#23",
+        "source": "#34",
         "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection.",
-        "why": "The admitted purchase order is an agreement under which the buyer had to pay Party A for the fasteners.",
+        "why": "The admitted purchase order shows an agreement under which the company had to pay Party A for the fasteners.",
         "note": "",
         "review": {
          "judge_status": "established",
          "agreed": true,
          "uncertainty": "",
-         "supporting_facts": "The admitted purchase order is an agreement under which Coromandel Pumps Pvt Ltd had to pay Party A for two consignments of fasteners.",
+         "supporting_facts": "Purchase order (evidence 34, admitted by Party B) is an agreement under which Coromandel Pumps Pvt Ltd had to pay Party A for the fasteners.",
          "adverse_facts": ""
         }
        },
@@ -1513,16 +1592,16 @@
         "status": "established",
         "extent": "part",
         "contradicted": false,
-        "source": "#24",
-        "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
-        "why": "The admitted goods receipt shows the first consignment was delivered, inspected and accepted, so payment for that consignment fell due; this covers part of the claim.",
+        "source": "#35",
+        "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted.",
+        "why": "The admitted goods receipt shows the first consignment was delivered and accepted, so payment for that part fell due; the second consignment was rejected, so the condition is established only for part of the claim.",
         "note": "",
         "review": {
          "judge_status": "established",
          "agreed": true,
          "uncertainty": "",
-         "supporting_facts": "The admitted goods receipt shows the first consignment was delivered, inspected and accepted, so Rs 2,10,000 fell due for that consignment.",
-         "adverse_facts": "The admitted inspection note dated 20 July 2026 states the second consignment was rejected because thread pitch was out of tolerance, so acceptance and payment for that consignment did not occur."
+         "supporting_facts": "Goods receipt (evidence 35, admitted by Party B) shows the first consignment was delivered, inspected and accepted, so Rs 2,10,000 fell due for that consignment.",
+         "adverse_facts": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier. Quality Control, Coromandel Pumps Pvt Ltd. (evidence 36, admitted by Party A) shows the "
         }
        },
        "D1": {
@@ -1532,13 +1611,13 @@
         "contradicted": false,
         "source": "",
         "passage": "",
-        "why": "No admitted document shows any payment by Party B.",
+        "why": "No admitted document shows any payment of the claimed sum or part of it.",
         "note": "",
         "review": {
          "judge_status": "not_established",
          "agreed": true,
-         "uncertainty": "",
-         "supporting_facts": "No document shows any payment of the sum claimed or any part of it.",
+         "uncertainty": "No document shows any payment of the sum claimed or any part of it.",
+         "supporting_facts": "",
          "adverse_facts": ""
         }
        },
@@ -1547,15 +1626,15 @@
         "status": "established",
         "extent": "part",
         "contradicted": false,
-        "source": "#25",
+        "source": "#36",
         "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
-        "why": "The admitted inspection note shows the second consignment was rejected for failing inspection, so the acceptance condition for payment on that consignment was not met; this covers part of the claim.",
+        "why": "The admitted inspection note shows the second consignment failed inspection and was rejected, so the condition attaching payment to acceptance was not met for that part.",
         "note": "",
         "review": {
          "judge_status": "established",
          "agreed": true,
          "uncertainty": "",
-         "supporting_facts": "The admitted inspection note shows the second consignment was rejected for failing inspection, so the condition of acceptance attached to payment for that consignment was not met.",
+         "supporting_facts": "Inspection note (evidence 36, admitted by Party A) shows the second consignment was rejected for thread pitch out of tolerance, so the condition attaching payment to acceptance after inspection was not met for that consignment.",
          "adverse_facts": ""
         }
        }
@@ -1564,6 +1643,7 @@
        "P1": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
        "P2": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
        "P3": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+       "P4": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
        "N1": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
        "N2": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
        "E1": "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
@@ -1575,6 +1655,7 @@
        "P1": "claimant",
        "P2": "claimant",
        "P3": "claimant",
+       "P4": "claimant",
        "N1": "respondent",
        "N2": "respondent",
        "E1": "claimant",
@@ -1591,6 +1672,7 @@
        "P1": "not_established",
        "P2": "not_established",
        "P3": "established",
+       "P4": "not_established",
        "N1": "established",
        "N2": "not_established",
        "E1": "established",
@@ -1602,6 +1684,7 @@
        "P1": "not_established",
        "P2": "not_established",
        "P3": "established",
+       "P4": "not_established",
        "N1": "established",
        "N2": "not_established",
        "E1": "established",
@@ -1631,22 +1714,22 @@
          "role": "respondent"
         },
         {
-         "id": "doc:22",
+         "id": "doc:33",
          "type": "document",
          "stance": "admitted"
         },
         {
-         "id": "doc:23",
+         "id": "doc:34",
          "type": "document",
          "stance": "admitted"
         },
         {
-         "id": "doc:24",
+         "id": "doc:35",
          "type": "document",
          "stance": "admitted"
         },
         {
-         "id": "doc:25",
+         "id": "doc:36",
          "type": "document",
          "stance": "admitted"
         },
@@ -1673,9 +1756,24 @@
          "type": "condition",
          "kind": "capacity",
          "text": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
-         "status": "not_established",
+         "status": "established",
          "shown_false": false,
          "extent": "whole"
+        },
+        {
+         "id": "fact:P1",
+         "type": "fact",
+         "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+         "verification": "passage located in the record",
+         "source_disputed": false,
+         "helps": "A",
+         "dates": [
+          "2026-06-10"
+         ],
+         "amounts": [
+          "210000",
+          "420000"
+         ]
         },
         {
          "id": "cond:P2",
@@ -1708,26 +1806,22 @@
          ]
         },
         {
-         "id": "cond:N1",
+         "id": "cond:P4",
          "type": "condition",
          "kind": "capacity",
-         "text": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
-         "status": "established",
+         "text": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
+         "status": "not_established",
          "shown_false": false,
          "extent": "whole"
         },
         {
-         "id": "fact:N1",
-         "type": "fact",
-         "passage": "Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
-         "verification": "passage located in the record",
-         "source_disputed": false,
-         "helps": "B",
-         "dates": [],
-         "amounts": [
-          "210000",
-          "420000"
-         ]
+         "id": "cond:N1",
+         "type": "condition",
+         "kind": "capacity",
+         "text": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
+         "status": "not_established",
+         "shown_false": false,
+         "extent": "whole"
         },
         {
          "id": "cond:N2",
@@ -1774,7 +1868,7 @@
         {
          "id": "fact:E2",
          "type": "fact",
-         "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
+         "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted.",
          "verification": "passage located in the record",
          "source_disputed": false,
          "helps": "A",
@@ -1827,6 +1921,21 @@
          "type": "bears_burden"
         },
         {
+         "from": "fact:P1",
+         "to": "cond:P1",
+         "type": "supports"
+        },
+        {
+         "from": "fact:P1",
+         "to": "doc:34",
+         "type": "stated_in"
+        },
+        {
+         "from": "fact:P1",
+         "to": "party:A",
+         "type": "helps"
+        },
+        {
          "from": "cond:P2",
          "to": "rule:IN-CIV-DEBT-001",
          "type": "condition_of"
@@ -1853,13 +1962,23 @@
         },
         {
          "from": "fact:P3",
-         "to": "doc:22",
+         "to": "doc:33",
          "type": "stated_in"
         },
         {
          "from": "fact:P3",
          "to": "party:A",
          "type": "helps"
+        },
+        {
+         "from": "cond:P4",
+         "to": "rule:IN-CIV-DEBT-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:A",
+         "to": "cond:P4",
+         "type": "bears_burden"
         },
         {
          "from": "cond:N1",
@@ -1870,21 +1989,6 @@
          "from": "party:B",
          "to": "cond:N1",
          "type": "bears_burden"
-        },
-        {
-         "from": "fact:N1",
-         "to": "cond:N1",
-         "type": "supports"
-        },
-        {
-         "from": "fact:N1",
-         "to": "doc:22",
-         "type": "stated_in"
-        },
-        {
-         "from": "fact:N1",
-         "to": "party:B",
-         "type": "helps"
         },
         {
          "from": "cond:N2",
@@ -1913,7 +2017,7 @@
         },
         {
          "from": "fact:E1",
-         "to": "doc:23",
+         "to": "doc:34",
          "type": "stated_in"
         },
         {
@@ -1938,7 +2042,7 @@
         },
         {
          "from": "fact:E2",
-         "to": "doc:24",
+         "to": "doc:35",
          "type": "stated_in"
         },
         {
@@ -1973,7 +2077,7 @@
         },
         {
          "from": "fact:D2",
-         "to": "doc:25",
+         "to": "doc:36",
          "type": "stated_in"
         },
         {
@@ -2032,54 +2136,58 @@
          "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
          "why": "The purchase order names Coromandel Pumps Pvt Ltd as the buyer, establishing that the respondent company is a party to the agreement.",
          "standing": "put to a fresh reading",
-         "after": "not_established"
+         "after": "established"
         },
         {
          "by": "A",
-         "id": "E2",
-         "should_be": "established",
-         "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
-         "why": "The admitted goods receipt confirms delivery, inspection, and acceptance of the first consignment, satisfying the condition for payment to fall due for that consignment.",
-         "standing": "no change sought"
+         "id": "N1",
+         "should_be": "not_established",
+         "passage": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
+         "why": "This authorisation letter confirms Vignesh acted on behalf of the company with authority, rather than showing he dealt only on behalf of another person in a way that absolves the company.",
+         "standing": "put to a fresh reading",
+         "after": "not_established"
         },
         {
          "by": "A",
          "id": "D2",
          "should_be": "not_established",
-         "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
-         "why": "The inspection note only concerns the second consignment and does not establish that any condition attached to payment for the first consignment was unmet or that Party A failed to perform its obligations for that consignment.",
+         "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
+         "why": "The goods receipt shows the first consignment was accepted, and there is no admitted evidence that a payment condition for the accepted consignment remains unmet.",
          "standing": "put to a fresh reading",
          "after": "established"
         },
         {
          "by": "B",
          "id": "P1",
-         "should_be": "not_established",
-         "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
-         "why": "The purchase order names Coromandel Pumps Pvt Ltd as the buyer, not Mr Vignesh personally, and he signed only for the company.",
-         "standing": "no change sought",
-         "after": "not_established"
-        },
-        {
-         "by": "B",
-         "id": "P2",
-         "should_be": "not_established",
-         "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
-         "why": "The purchase order discloses that Mr Vignesh acted for Coromandel Pumps Pvt Ltd and contains no personal guarantee or express personal liability.",
-         "standing": "no change sought"
+         "should_be": "established",
+         "passage": "Buyer: Coromandel Pumps Pvt Ltd. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+         "why": "The purchase order names Coromandel Pumps Pvt Ltd as buyer and shows Vignesh signed only for the company, so the respondent company is bound as the buyer.",
+         "standing": "discarded: against the advocate's own client",
+         "after": "established"
         },
         {
          "by": "B",
          "id": "N1",
          "should_be": "not_established",
-         "passage": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
-         "why": "The authorisation letter names Mr Vignesh as the authorised person and states his orders bind the company; it does not name someone other than the respondent as the buyer or show he dealt only on another's behalf.",
-         "standing": "discarded: against the advocate's own client"
+         "passage": "Buyer: Coromandel Pumps Pvt Ltd. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+         "why": "That passage names the company as buyer and Vignesh as signing for it, which supports P3 rather than showing Vignesh dealt only on another's behalf in a way that helps Party B escape liability.",
+         "standing": "discarded: against the advocate's own client",
+         "after": "not_established"
+        },
+        {
+         "by": "B",
+         "id": "D2",
+         "should_be": "not_established",
+         "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
+         "why": "The inspection note is from Party B and is admitted only as Party B's own document; it does not establish that the rejection was valid or that a payment condition was unmet.",
+         "standing": "discarded: against the advocate's own client",
+         "after": "established"
         }
        ],
        "state_before_argument": "both_partially_supported",
        "conditions_reread": [
         "D2",
+        "N1",
         "P1"
        ],
        "state_after_argument": "both_partially_supported"
@@ -2087,7 +2195,7 @@
      }
     }
    ],
-   "recommendation": "On I1, both positions are partly supported on the documents cited (#22, #23, #24, #25). The parties could consider settlement on the issues above where a position is better supported, and exchange the missing material on the others. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+   "recommendation": "On I1, both positions are partly supported on the documents cited (#33, #34, #35, #36). The parties could consider settlement on the issues above where a position is better supported, and exchange the missing material on the others. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
    "settlement_may_help": true
   }
  ],
@@ -2110,36 +2218,36 @@
   "provider": "openai_compatible:integrate.api.nvidia.com",
   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
   "mock": false,
-  "tokens_used": 12547,
+  "tokens_used": 13133,
   "usage_by_agent": {
    "ElementReader": {
     "calls": 1,
-    "tokens": 2582,
-    "seconds": 10.8,
+    "tokens": 2622,
+    "seconds": 10.7,
     "repairs": 0
    },
    "ElementReviewJudge": {
     "calls": 1,
-    "tokens": 3024,
-    "seconds": 15.7,
+    "tokens": 3260,
+    "seconds": 16.6,
     "repairs": 0
    },
    "Advocate A": {
     "calls": 1,
-    "tokens": 2339,
-    "seconds": 4.5,
+    "tokens": 2362,
+    "seconds": 5.4,
     "repairs": 0
    },
    "Advocate B": {
     "calls": 1,
-    "tokens": 2423,
-    "seconds": 4.8,
+    "tokens": 2286,
+    "seconds": 4.0,
     "repairs": 0
    },
    "ElementReader (after argument)": {
     "calls": 1,
-    "tokens": 2179,
-    "seconds": 4.1,
+    "tokens": 2603,
+    "seconds": 7.1,
     "repairs": 0
    }
   },
@@ -2150,7 +2258,7 @@
   }
  },
  "integrity": {
-  "sha256": "4c799da3183615d26f469ddec4ad051cef1c4afdace5a21a1bfc940aa5829d0d",
+  "sha256": "7f30c8cfd58c0f40acc7e56ae4b04f59eaa7e881813405c79c2145d2098c74ef",
   "covers": "every field of this report except 'integrity'"
  }
 }

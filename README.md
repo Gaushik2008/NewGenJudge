@@ -24,7 +24,7 @@ neutral assessment.
 
 ## Experimental (off by default, measured in docs/BENCHMARK_REPORT.md)
 
-- **Symbolic mode**: provisional rule templates with burdens and defences (docs/LEGAL_RULES.md), statuses tied to passages, burdens applied by rule, reviewed by an independent judge. Unreviewed by any lawyer.
+- **Symbolic mode**: provisional rule templates with burdens and defences (docs/LEGAL_RULES.md); who is bound is decided first; every condition is read twice independently and the result follows by rule. On fourteen cases never run before, with the hosted model: 12 right, none for the wrong party, about 6,100 tokens and 29 seconds a case, against 4 of 12 for a single model with retrieval. The templates are unreviewed by any lawyer and the cases are simple and synthetic. Offered in the start form with that warning.
 - **Judge-first mode** and four assessment options: measured, not adopted.
 - Why they exist and what failed before: docs/ROOT_CAUSE_AUDIT.md.
 

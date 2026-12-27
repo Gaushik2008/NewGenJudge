@@ -1,0 +1,2487 @@
+{
+ "title": "NewGenJudge assessment report",
+ "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
+ "labels": [
+  "EXPRESS MODE: a shorter proceeding. Omitted: Model-based fact extraction (facts come from document stances and dates only); Cross-examination questions; Challenge and rebuttal rounds; ReverseTrial; Closings; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "generated_at": "2026-12-27T23:22:14Z",
+ "case": {
+  "id": "c79812c97f404139b03d4573448c6467",
+  "title": "Refund refused for a defective washing machine",
+  "category": "consumer",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-06-10",
+  "amount_claimed": "32000.00"
+ },
+ "proceeding": {
+  "id": "0240c7adfecf4ec7b2d489e57fd02246",
+  "kind": "trial",
+  "parent_id": null,
+  "hypothetical": null
+ },
+ "scope": {
+  "status": "supported_civil",
+  "reasons": [
+   "Recognised as a consumer dispute."
+  ]
+ },
+ "jurisdiction": {
+  "rules_version": "2026-12-25.1",
+  "as_of": "2026-12-28",
+  "forums": [
+   {
+    "forum": "Consumer Commission",
+    "why": "The dispute is described as a consumer complaint.",
+    "provisions": [
+     {
+      "act_key": "consumer-protection-act-2019",
+      "number": "34",
+      "title": "Jurisdiction of District Commission.",
+      "act_title": "The Consumer Protection Act, 2019",
+      "source_url": "https://indiacode.gov.in/handle/123456789/538609"
+     },
+     {
+      "act_key": "consumer-protection-act-2019",
+      "number": "35",
+      "title": "Manner in which complaint shall be made.",
+      "act_title": "The Consumer Protection Act, 2019",
+      "source_url": "https://indiacode.gov.in/handle/123456789/538611"
+     }
+    ],
+    "check": "Which Commission (District, State or National) depends on a monetary limit set by rules that change; check the limit in force. Whether the complainant is a 'consumer' must also be checked."
+   },
+   {
+    "forum": "Civil court",
+    "why": "Civil courts try all suits of a civil nature unless barred.",
+    "provisions": [
+     {
+      "act_key": "cpc-1908",
+      "number": "9",
+      "title": "Courts to try all civil suits unless barred.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527363"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "15",
+      "title": "Court in which suits to be instituted.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527369"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "20",
+      "title": "Other suits to be instituted where defendants reside or cause of action arises.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527375"
+     }
+    ],
+    "check": "Which court depends on the value of the claim and on where the defendant resides or the cause of action arose; value limits differ by State and change."
+   },
+   {
+    "forum": "Mediation",
+    "why": "Parties may agree to mediate at any stage.",
+    "provisions": [
+     {
+      "act_key": "mediation-act-2023",
+      "number": "5",
+      "title": "Pre-litigation mediation.",
+      "act_title": "The Mediation Act, 2023",
+      "source_url": "https://indiacode.gov.in/handle/123456789/544334"
+     }
+    ],
+    "check": null
+   }
+  ],
+  "limitation": [
+   {
+    "rule": "Consumer complaint: two years from the date the cause of action arose",
+    "provision": {
+     "act_key": "consumer-protection-act-2019",
+     "number": "69",
+     "title": "Limitation period.",
+     "act_title": "The Consumer Protection Act, 2019",
+     "source_url": "https://indiacode.gov.in/handle/123456789/538644"
+    },
+    "cause_of_action_date_used": "2026-06-10",
+    "last_day": "2028-06-10",
+    "status": "within_time",
+    "assumption": "The dispute date given by the party is taken as the date the cause of action arose."
+   }
+  ],
+  "flags": [],
+  "requires_review": true,
+  "note": "Pointers only. Forum and limitation questions need review by a qualified lawyer."
+ },
+ "constitutional": {
+  "nature": "private_civil",
+  "state_actor_indicated": false,
+  "public_law_remedy_indicated": false,
+  "articles": [
+   {
+    "article": "141",
+    "relevance": "relevant",
+    "why": "The law declared by the Supreme Court binds all courts. This is why Supreme Court decisions in the corpus are treated as binding, and only their ratio.",
+    "requires_review": false
+   },
+   {
+    "article": "227",
+    "relevance": "indirectly_relevant",
+    "why": "The High Court's superintendence over courts and tribunals can matter after a tribunal or subordinate court has decided; it is not a first remedy and not a ground of claim.",
+    "requires_review": false
+   },
+   {
+    "article": "13",
+    "relevance": "not_applicable",
+    "why": "No law is being challenged as inconsistent with fundamental rights.",
+    "requires_review": false
+   },
+   {
+    "article": "136",
+    "relevance": "not_applicable",
+    "why": "A discretionary power of the Supreme Court to grant special leave to appeal; relevant only after other courts have decided.",
+    "requires_review": false
+   },
+   {
+    "article": "137",
+    "relevance": "not_applicable",
+    "why": "The Supreme Court's power to review its own judgments.",
+    "requires_review": false
+   },
+   {
+    "article": "14",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "142",
+    "relevance": "not_applicable",
+    "why": "A power of the Supreme Court alone to do complete justice in a matter before it. No other body, and not this system, has it.",
+    "requires_review": false
+   },
+   {
+    "article": "19",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "21",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "226",
+    "relevance": "not_applicable",
+    "why": "Writ jurisdiction is not ordinarily available against a private person in a private dispute.",
+    "requires_review": false
+   },
+   {
+    "article": "300A",
+    "relevance": "not_applicable",
+    "why": "Article 300A protects against deprivation of property without authority of law by the State; a private party withholding money or property is a civil wrong, not a constitutional one.",
+    "requires_review": false
+   },
+   {
+    "article": "32",
+    "relevance": "not_applicable",
+    "why": "Article 32 enforces fundamental rights against the State.",
+    "requires_review": false
+   },
+   {
+    "article": "39A",
+    "relevance": "not_applicable",
+    "why": "A Directive Principle about legal aid; nothing described calls for it.",
+    "requires_review": false
+   }
+  ],
+  "requires_review": false,
+  "note": "Triage by fixed rules from the description. Whether a body is 'the State' and whether a constitutional remedy lies are questions for a lawyer. No constitutional Article is applied by this system to decide a private dispute."
+ },
+ "submissions": [
+  {
+   "side": "A",
+   "statement": "I bought the washing machine on 12 May 2026 for Rs 32,000. The drum stopped spinning on 10 June 2026. A technician visited twice and could not fix it. The seller refuses to refund or replace it.",
+   "relief_sought": "Refund of Rs 32,000."
+  },
+  {
+   "side": "B",
+   "statement": "The warranty card offers repair of manufacturing defects only. Our technician found the machine had been overloaded. We offered a paid repair.",
+   "relief_sought": "No refund; repair at the customer's cost."
+  }
+ ],
+ "mode": "express",
+ "timeline": {
+  "events": [
+   {
+    "evidence_id": 41,
+    "title": "Purchase invoice",
+    "raw": "12/05/2026",
+    "date": "2026-05-12",
+    "role": "execution",
+    "snippet": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months",
+    "problem": "ambiguous_day_month"
+   },
+   {
+    "evidence_id": 42,
+    "title": "Service visit reports",
+    "raw": "14/06/2026",
+    "date": "2026-06-14",
+    "role": "unspecified",
+    "snippet": "Service report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement",
+    "problem": null
+   },
+   {
+    "evidence_id": 42,
+    "title": "Service visit reports",
+    "raw": "28/06/2026",
+    "date": "2026-06-28",
+    "role": "unspecified",
+    "snippet": "ervice report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected. No finding",
+    "problem": null
+   }
+  ],
+  "ambiguous": [
+   {
+    "evidence_id": 41,
+    "title": "Purchase invoice",
+    "raw": "12/05/2026",
+    "date": "2026-05-12",
+    "role": "execution",
+    "snippet": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months",
+    "problem": "ambiguous_day_month",
+    "alternative": "2026-12-05"
+   }
+  ],
+  "contradictions": [],
+  "clarifications": [
+   "Evidence #41: the date '12/05/2026' is unclear (ambiguous day month): read as 2026-05-12 (day first); could also be 2026-12-05. Please confirm it.",
+   "The dispute date given for the case (2026-06-10) does not appear in any document. Say what happened on that date."
+  ]
+ },
+ "facts": {
+  "facts": [
+   {
+    "statement": "Document 'Purchase invoice' (invoice) was submitted by Party A.",
+    "evidence_ids": [
+     41
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Service visit reports' (other) was submitted by Party A.",
+    "evidence_ids": [
+     42
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Warranty card terms' (other) was submitted by Party B.",
+    "evidence_ids": [
+     43
+    ],
+    "status": "admitted"
+   }
+  ],
+  "contradictions": [],
+  "missing_evidence": [],
+  "chronology": [
+   {
+    "date": "2026-05-12",
+    "evidence_id": 41,
+    "snippet": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months"
+   },
+   {
+    "date": "2026-06-14",
+    "evidence_id": 42,
+    "snippet": "Service report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement"
+   },
+   {
+    "date": "2026-06-28",
+    "evidence_id": 42,
+    "snippet": "ervice report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected. No finding"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": 41,
+   "side": "A",
+   "title": "Purchase invoice",
+   "kind": "invoice",
+   "sha256": "bd43d741531d9acd4a3c583e8881ac6477fff92cec721209c6322df8e86b84fd",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 42,
+   "side": "A",
+   "title": "Service visit reports",
+   "kind": "other",
+   "sha256": "52ea054bea93170c4d20fca52f4b8f3c3f66fee871d9f3d247cf8431c8701206",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 43,
+   "side": "B",
+   "title": "Warranty card terms",
+   "kind": "other",
+   "sha256": "c23c6f2c900af274432e7bd4db285c63148faea24142afd729ada6c29b0dc80f",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "question": "Whether Party A is entitled to a refund of Rs 32,000 for the washing machine under the warranty terms.",
+   "elements": [
+    "Party A purchased the washing machine on 12 May 2026 for Rs 32,000.",
+    "The washing machine developed a defect within the warranty period.",
+    "The defect was not caused by overloading or misuse.",
+    "The seller failed to repair or replace the defective machine within a reasonable time."
+   ]
+  }
+ ],
+ "law": {
+  "statutes": [
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "2",
+    "title": "Definitions.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "In this Act, unless the context otherwise requires,---\n(1) \"advertisement\" means any audio or visual publicity, representation, endorsement or pronouncement made by means of light, sound, smoke, gas, print, electronic media, internet or website and includes any notice, circular, label, wrapper, invoice or such other documents;\n(2) \"appropriate laboratory\" means a laboratory or an organisation---\n(",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538576",
+    "score": 0.048,
+    "matched_on": [
+     "wording",
+     "legal issue",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "35",
+    "title": "Manner in which complaint shall be made.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "(1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by--\n(a) the consumer,--\n(i) to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided; or\n(ii) who alleges unfair trade practice in respect of su",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538611",
+    "score": 0.029,
+    "matched_on": [
+     "wording",
+     "legal issue"
+    ]
+   },
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "38",
+    "title": "Procedure on admission of complaint.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "(1) The District Commission shall, on admission of a complaint, or in respect of cases referred for mediation on failure of settlement by mediation, proceed with such complaint.\n(2) Where the complaint relates to any goods, the District Commission shall,--\n(a) refer a copy of the admitted complaint, within twenty-one days from the date of its admission to the opposite party mentioned in the compla",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538614",
+    "score": 0.047,
+    "matched_on": [
+     "wording",
+     "legal issue",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "39",
+    "title": "Findings of District Commission.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "(1) Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices, or claims for compensation under product liability are proved, it shall issue an order to the opposite party directing him to do one or more of the follo",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538615",
+    "score": 0.031,
+    "matched_on": [
+     "wording",
+     "legal issue"
+    ]
+   },
+   {
+    "act_key": "consumer-protection-act-2019",
+    "number": "69",
+    "title": "Limitation period.",
+    "act_title": "The Consumer Protection Act, 2019",
+    "text": "(1) The District Commission, the State Commission or the National Commission shall not admit a complaint unless it is filed within two years from the date on which the cause of action has arisen.\n(2) Notwithstanding anything contained in sub-section (1), a complaint may be entertained after the period specified in sub-section (1), if the complainant satisfies the District Commission, the State Com",
+    "source_url": "https://indiacode.gov.in/handle/123456789/538644",
+    "score": 0.03,
+    "matched_on": [
+     "wording",
+     "legal issue"
+    ]
+   },
+   {
+    "act_key": "contract-act-1872",
+    "number": "74",
+    "title": "Compensation for breach of contract where penalty stipulated for.",
+    "act_title": "The Indian Contract Act, 1872",
+    "text": "1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceed",
+    "source_url": "https://indiacode.gov.in/handle/123456789/531448",
+    "score": 0.03,
+    "matched_on": [
+     "wording",
+     "cited by courts on similar facts"
+    ]
+   },
+   {
+    "act_key": "sale-of-goods-act-1930",
+    "number": "16",
+    "title": "Implied conditions as to quality or fitness.",
+    "act_title": "The Sale of Goods Act, 1930",
+    "text": "Subject to the provisions of this Act and of any other law for the time being in force, there is no implied warranty or condition as to the quality or fitness for any particular purpose of goods supplied under a contract of sale, except as follows:—\n(1) Where the buyer, expressly or by implication, makes known to the seller the particular purpose for which the goods are required, so as to show tha",
+    "source_url": "https://indiacode.gov.in/handle/123456789/524701",
+    "score": 0.03,
+    "matched_on": [
+     "wording",
+     "legal issue"
+    ]
+   }
+  ],
+  "judgments": [
+   {
+    "score": 0.016,
+    "key": "lucknow-development-authority-1993",
+    "title": "LUCKNOW DEVELOPMENT AUTHORITY v. M.K. GUPTA",
+    "citation": "1993 SUPP 3 SCR 615",
+    "neutral_citation": "1993 INSC 365",
+    "court": "Supreme Court of India",
+    "decision_date": "1993-11-05",
+    "bench": [
+     "KULDIP SINGH",
+     "R.M. SAHAI"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "273fb47fa1cf0051e46f785dedcc08e21b5c3bbd629e79cff4586a5b1e588a9f",
+    "scr_page": 624,
+    "excerpt": "624 A SUPREME COURT REPORTS [1993) SUPP. 3 S.C.R. such services other than the person who hires or avails of the service for consideration paid or promised, or partly paid and partly promised, or under any system of deferred payment, when such services are availed of with the approval of the first mentioned person: B (Explanation - For the purposes of sub-clause (i) \"commercial purpose\" does not include use by a consumer of goods bought and used by him exclusively for the purpose of earning his livelihood, by means of self-employment;)\" C It is in two parts. The first deals with goods and the other with services. Both parts first declare the meaning of goods and services by use of wide expre",
+    "matched_on": [
+     "wording"
+    ],
+    "authority": {
+     "key": "lucknow-development-authority-1993",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+      "The report itself uses treatment language ('overruled', SCR p. 616); that may refer to other cases."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "lucknow-development-authority-1993",
+      "case_name": "LUCKNOW DEVELOPMENT AUTHORITY v. M.K. GUPTA",
+      "court": "Supreme Court of India",
+      "decision_date": "1993-11-05",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "273fb47fa1cf0051e46f785dedcc08e21b5c3bbd629e79cff4586a5b1e588a9f",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "lucknow-development-authority-1993@624",
+      "paragraph": null,
+      "page": 624,
+      "text": "624 A SUPREME COURT REPORTS [1993) SUPP. 3 S.C.R. such services other than the person who hires or avails of the service for consideration paid or promised, or partly paid and partly promised, or under any system of deferred payment, when such services are availed of with the approval of the first mentioned person: B (Explanation - For the purposes of sub-clause (i) \"commercial purpose\" does not include use by a consumer of goods bought and used by him exclusively for the purpose of earning his livelihood, by means of self-employment;)\" C It is in two parts. The first deals with goods and the other with services. Both parts first declare the meaning of goods and services by use of wide expre"
+     }
+    ]
+   },
+   {
+    "score": 0.031,
+    "key": "sc-2018-insc-233",
+    "title": "M/S. FORTUNE INFRASTRUCTURE (NOW KNOWN AS M/S. HICON INFRASTRUCTURE) & ANR. v. TREVOR D’LIMA & ORS.",
+    "citation": "2018 3 SCR 273",
+    "neutral_citation": "2018 INSC 233",
+    "court": "Supreme Court of India",
+    "decision_date": "2018-03-12",
+    "bench": [
+     "N. V. RAMANA",
+     "S. ABDUL NAZEER"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "c01d6a5a25027ded0e296e2563975047274275c606381c9f6f6cb3ec9a49d0b6",
+    "scr_page": 274,
+    "excerpt": "A B C D E F G H 274 SUPREME COURT REPORTS [2018] 3 S.C.R. Damages for commercial contracts – Under the Act – Determination of – Held: Under Consumer Protection Act damages for commercial contracts, need to be determined as per Contract Act – Contract Act, 1872 . Partly allowing the appeals, the Court HELD : 1. The contractual damages are usually awarded to compensate an injured party to a breach of contract for the loss of his bargain. This rule is more qualified when it comes to the real estate sector. If the seller wants to limit their liability for breach of contract under the aforesaid rule, they have to portray that they have performed their obligation in a prudent manner. The onus is o",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "sc-2018-insc-233",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "sc-2018-insc-233",
+      "case_name": "M/S. FORTUNE INFRASTRUCTURE (NOW KNOWN AS M/S. HICON INFRASTRUCTURE) & ANR. v. TREVOR D’LIMA & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2018-03-12",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "c01d6a5a25027ded0e296e2563975047274275c606381c9f6f6cb3ec9a49d0b6",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2018-insc-233#3",
+      "paragraph": "3",
+      "page": 277,
+      "text": "3. In 2015, aggrieved by the fact that appellants were not willing\nto deliver the flat to them, the respondents approached NCDRC through\na consumer complaint, being CC No. 636 of 2015, with following prayers-\na. To hold and declare the Opposite Parties to be guilty of\ndeficiency in service and unfair trade practices as per the\nprovisions of the Consumer Protection Act, 1986\nM/S. FORTUNE INFRASTRUCTURE & ANR. v. TREVOR\nD’LIMA & ORS.\nA\nB\nC\nD\nE\nF\nG\nH\n278 SUPREME COURT REPORTS [2018] 3 S.C.R.\nb.  To direct the Opposite Parties 1 to 4 to comply with their\nstatutory obligations and to execute and register the Agreement\nfor Sale with the complainants in respect of flat No. 202 on the\n2nd  floor adm"
+     },
+     {
+      "judgment": "sc-2018-insc-233",
+      "case_name": "M/S. FORTUNE INFRASTRUCTURE (NOW KNOWN AS M/S. HICON INFRASTRUCTURE) & ANR. v. TREVOR D’LIMA & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2018-03-12",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "c01d6a5a25027ded0e296e2563975047274275c606381c9f6f6cb3ec9a49d0b6",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2018-insc-233#13",
+      "paragraph": "13",
+      "page": 281,
+      "text": "13. To decide whether the respondent ought to be awarded\ncompensation because of deficiency of service, it is important to\nconsider the meaning of deficiency as provided under Section 2(1)(g) of\nthe Consumer Protection Act, 1986.\n(g) “deficiency” means any fault, imperfection, shortcoming or\ninadequacy in the quality, nature and manner of performance which is\nrequired to be maintained by or under any law for the time being in force\nor has been undertaken to be performed by a person in pursuance of a\ncontract or otherwise in relation to any service;\nIn light of the above definition, we have to examine whether there\nis any deficiency in service, which entitles the complainant to damages/\ncompe"
+     }
+    ]
+   },
+   {
+    "score": 0.03,
+    "key": "emaar-mgf-2018",
+    "title": "M/S. EMAAR MGF LAND LIMITED v. AFTAB SINGH",
+    "citation": "2018 14 SCR 791",
+    "neutral_citation": "2018 INSC 1184",
+    "court": "Supreme Court of India",
+    "decision_date": "2018-12-10",
+    "bench": [
+     "UDAY UMESH LALIT",
+     "ASHOK BHUSHAN"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "e743f84680d283bcfad6523d3a28da1ea31fba98bbb330815021be38e60b10ef",
+    "scr_page": 792,
+    "excerpt": "A B C D E F G H 792 SUPREME COURT REPORTS [2018] 14 S.C.R. parties to the arbitration – Thus, complaint under Consumer Protection Act being a special remedy, despite there being an arbitration agreement the proceedings before Consumer Forum have to go on – No error committed by the NCDRC in rejecting application filed by appellant u/s.8 – Arbitration and Conciliation Act, 1996 – Amended s.8 by the Arbitration and Conciliation (Amendment) Act, 2015. Dismissing the review petitions, the Court HELD: 1. This Court in the series of judgments considered the provisions of Consumer Protection Act, 1986 as well as Arbitration and Conciliation Act, 1996 and laid down that complaint under Consumer Prot",
+    "matched_on": [
+     "wording",
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "emaar-mgf-2018",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "The report itself uses treatment language ('overruled', SCR p. 823); that may refer to other cases."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "emaar-mgf-2018",
+      "case_name": "M/S. EMAAR MGF LAND LIMITED v. AFTAB SINGH",
+      "court": "Supreme Court of India",
+      "decision_date": "2018-12-10",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "e743f84680d283bcfad6523d3a28da1ea31fba98bbb330815021be38e60b10ef",
+      "authority": "binding",
+      "treatment": "treated_without_adverse_note",
+      "id": "emaar-mgf-2018#4",
+      "paragraph": "4",
+      "page": 796,
+      "text": "4. Brief facts giving rise to civil appeals and the review petitions\nneed to be noted for appreciating the issues raised herein.  The appellant\nis a company which has acquired and purchased land in District Mohali,\nPunjab with a view to set up and develop thereon an integrated township.\nThe respondent submitted an application to the appellant for allotment of\na villa in Sector 106, Mohali.  A Buyer’s agreement was entered dated\n06.05.2008 between the appellant and the respondent.  In the Buyer’s\nagreement, there was an arbitration clause providing for settlement of\ndisputes between parties under the 1996 Act.  On 27.07.2015, the\nrespondent filed a Complaint No. 701 of 2015 before the NCDRC a"
+     },
+     {
+      "judgment": "emaar-mgf-2018",
+      "case_name": "M/S. EMAAR MGF LAND LIMITED v. AFTAB SINGH",
+      "court": "Supreme Court of India",
+      "decision_date": "2018-12-10",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "e743f84680d283bcfad6523d3a28da1ea31fba98bbb330815021be38e60b10ef",
+      "authority": "binding",
+      "treatment": "treated_without_adverse_note",
+      "id": "emaar-mgf-2018#21",
+      "paragraph": "21",
+      "page": 807,
+      "text": "21. Another judgment where this Court reiterated the position of\nlaw is Rosedale Developers Private Limited Vs Aghore\nBhattacharya And Others, (2018) 11 SCC 337 (decided on\n06.09.2013). In the above case, a complaint was filed by the respondent\nbefore NCDRC. An application was filed by the appellant praying for\nmaking reference to the arbitrator in view of the arbitration agreement.\nThe issue has been noticed in paragraphs 1 and 2 which are to the\nfollowing effect:\n“1.  Delay condoned. This appeal filed against order dated 13-5-\n2013  ( 2013 SCC OnLine Ncdrc 486, DLF Ltd.  v. Mridul Estate\n(P) Ltd. 338 b) passed by the National Consumer Disputes\nRedressal Commission (for short “the National "
+     }
+    ]
+   },
+   {
+    "score": 0.016,
+    "key": "sc-2019-insc-114",
+    "title": "SUMIT KUMAR SAHA v. RELIANCE GENERAL INSURANCE COMPANY LTD.",
+    "citation": "2019 1 SCR 763",
+    "neutral_citation": "2019 INSC 114",
+    "court": "Supreme Court of India",
+    "decision_date": "2019-01-30",
+    "bench": [
+     "UDAY UMESH LALIT",
+     "R. SUBHASH REDDY"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "38cf4acd56c2250aedae921ad8dc90293f809b0f4503d9cc977c961d536cd128",
+    "scr_page": 775,
+    "excerpt": "A B C D E F G H 775 12. Mr. Basu, learned Senior Advocate, however relied upon the decision of this Court in Sikka Papers (supra). In that matter a diesel generating set purchased in the year 1997 for Rs.45 lakhs was insured for Rs.35 lakhs for the period from 08.04.1999 to 07.04.2000. Said diesel generating set broke down. The complainant demanded what it had paid i.e. Rs.25 lakhs for the repairs but the insurer, relying upon the report of the Surveyor, did not agree. According to the Surveyor the net loss was Rs.14,45,000/-. But the Surveyor found that the generating set was under insured and as such the figure of net loss that was assessed ought to suffer deduction of 25.71%. The net asse",
+    "matched_on": [
+     "wording"
+    ],
+    "authority": {
+     "key": "sc-2019-insc-114",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "sc-2019-insc-114",
+      "case_name": "SUMIT KUMAR SAHA v. RELIANCE GENERAL INSURANCE COMPANY LTD.",
+      "court": "Supreme Court of India",
+      "decision_date": "2019-01-30",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "38cf4acd56c2250aedae921ad8dc90293f809b0f4503d9cc977c961d536cd128",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2019-insc-114#7",
+      "paragraph": "7",
+      "page": 771,
+      "text": "7. The State Commission allowed the complaint. The relevant\nportions of its order dated 04.12.2013 are as under :-\n“Thirdly, the loss assessed by the Surveyor appointed by the\ninsurance company has taken into consideration the depreciation\nvalue @ 32% of the original purchase value of Rs.51,74,000/-\nonly, but the premium as on 7 th  July 2009 was made after fixing\ndepreciation value.  It is quite reasonable that the depreciation\nvalue, as pointed out by the surveyor appointed by the insured in\nreply to question No.8 of the OP, that the depreciation has been\napplied by the OP at the time of renewal of policy and depreciation\ncan be applied only once, only from the period from the date of\nrene"
+     },
+     {
+      "judgment": "sc-2019-insc-114",
+      "case_name": "SUMIT KUMAR SAHA v. RELIANCE GENERAL INSURANCE COMPANY LTD.",
+      "court": "Supreme Court of India",
+      "decision_date": "2019-01-30",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "38cf4acd56c2250aedae921ad8dc90293f809b0f4503d9cc977c961d536cd128",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2019-insc-114#11",
+      "paragraph": "11",
+      "page": 773,
+      "text": "11. The policy in question indicates that the “year of make” of the\nExcavator was “2007” while the policy was for the period 22.07.2009 to\n21.07.2010.  The parties were aware that the Excavator was purchased\nin the year 2007 for Rs.51.74 lakhs.  If the contract mentioned the sum\ninsured to be Rs.46,56,600/- the parties must be deemed to be aware\nabout the significance of that sum and the fact that it represented the\nvalue of the Excavator as on the date when the coverage was obtained.\nIn this regard the conclusion arrived at and the observations made in\nDharmendra Goel  v. Oriental Insurance Company Limited 2 are\nnoteworthy.In that case a vehicle was bought in the year 2000 and the\nrelevant "
+     }
+    ]
+   },
+   {
+    "score": 0.016,
+    "key": "sc-2019-insc-187",
+    "title": "M/S SCG CONTRACTS INDIA PVT. LTD. v. K. S. CHAMANKAR INFRASTRUCTURE PVT. LTD. & ORS.",
+    "citation": "2019 3 SCR 1050",
+    "neutral_citation": "2019 INSC 187",
+    "court": "Supreme Court of India",
+    "decision_date": "2019-02-12",
+    "bench": [
+     "R. F. NARIMAN",
+     "VINEET SARAN"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "97dc7d14dd9593db1e0f5c75df96287e12eb72efaa4f6e02fd9f44f3eb274308",
+    "scr_page": 1056,
+    "excerpt": "A B C D E F G H 1056 SUPREME COURT REPORTS [2019] 3 S.C.R. in relation to the suit as it thinks fit and on pronouncement of such judgment a decree shall be drawn up. Provided further that no Court shall make an order to extend the time provided under Rule 1 of this Order for filing of the written statement.” A perusal of these provisions would show that ordinarily a written statement is to be filed within a period of 30 days. However, grace period of a further 90 days is granted which the Court may employ for reasons to be recorded in writing and payment of such costs as it deems fit to allow such written statement to come on record. What is of great importance is the fact that beyond 120 da",
+    "matched_on": [
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "sc-2019-insc-187",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "sc-2019-insc-187",
+      "case_name": "M/S SCG CONTRACTS INDIA PVT. LTD. v. K. S. CHAMANKAR INFRASTRUCTURE PVT. LTD. & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2019-02-12",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "97dc7d14dd9593db1e0f5c75df96287e12eb72efaa4f6e02fd9f44f3eb274308",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2019-insc-187#9",
+      "paragraph": "9",
+      "page": 1056,
+      "text": "9. In Bihar Rajya Bhumi Vikas Bank Samiti  (supra), a question\nwas raised as to whether Section 34(5) of the Arbitration and Conciliation\nAct, 1996, inserted by Amending Act 3 of 2016 is mandatory or directory.\nIn para 11 of the said judgment, this Court referred to Kailash  vs.\nNanhku , (2005) 4 SCC 480 referring to the text of Order 8 Rule 1 as it\nstood pre the amendment made by the Commercial Courts Act.  It also\nreferred to the Salem Advocate Bar Association  vs. Union of India ,\n(2005) 6 SCC 344, which, like the Kailash  judgment, held that the mere\nexpression “shall” in Order 8 Rule 1 would not make the provision\nmandatory.  This Court then went on to discuss in para 17 State  vs. N.S."
+     },
+     {
+      "judgment": "sc-2019-insc-187",
+      "case_name": "M/S SCG CONTRACTS INDIA PVT. LTD. v. K. S. CHAMANKAR INFRASTRUCTURE PVT. LTD. & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2019-02-12",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "97dc7d14dd9593db1e0f5c75df96287e12eb72efaa4f6e02fd9f44f3eb274308",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2019-insc-187#15",
+      "paragraph": "15",
+      "page": 1058,
+      "text": "15. Learned counsel appearing for the respondents then argued\nthat it cannot be assumed that the learned Single Judge did not know\nabout these amendments when he passed the first impugned order dated\n05.12.2017.  We do not wish to enter upon this speculative arena.  He\nthen argued that since this judgment permitted him to file the written\nstatement beyond 120 days, it was an act of the Court which should\nprejudice no man.  This doctrine cannot be used when the res  is not yet\njudicata . The 05.12.2017 order is res  sub judice inasmuch as its\ncorrectness has been challenged before us.\n16..Learned counsel for the respondents then strongly relied upon\nthe inherent powers of the Court to state t"
+     }
+    ]
+   },
+   {
+    "score": 0.016,
+    "key": "sc-2019-insc-889",
+    "title": "PIONEER URBAN LAND AND INFRASTRUCTURE LIMITED & ANR. v. UNION OF INDIA & ORS.",
+    "citation": "2019 10 SCR 381",
+    "neutral_citation": "2019 INSC 889",
+    "court": "Supreme Court of India",
+    "decision_date": "2019-08-09",
+    "bench": [
+     "R.F. NARIMAN",
+     "SANJIV KHANNA",
+     "SURYA KANT"
+    ],
+    "bench_strength": 3,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "b88c007151e60eb045b562086b4630480dc3aa0bd5e0d54028dc39d328dc6d97",
+    "scr_page": 457,
+    "excerpt": "A B C D E F G H 457 (2) If any promoter does not comply with the orders, decisions or directions issued under sub-section (1) or continues to violate the provisions of section 3, he shall be punishable with imprisonment for a term which may extend up to three years or with fine which may extend up to a further ten per cent of the estimated cost of the real estate project, or with both. 60. Penalty for contravention of section 4. —If any promoter provides false information or contravenes the provisions of section 4, he shall be liable to a penalty which may extend up to five per cent. of the estimated cost of the real estate project, as determined by the Authority. 61. Penalty for contraventi",
+    "matched_on": [
+     "cited by a leading match"
+    ],
+    "authority": {
+     "key": "sc-2019-insc-889",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+      "The report itself uses treatment language ('not a good law', SCR p. 405); that may refer to other cases."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "sc-2019-insc-889",
+      "case_name": "PIONEER URBAN LAND AND INFRASTRUCTURE LIMITED & ANR. v. UNION OF INDIA & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2019-08-09",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "b88c007151e60eb045b562086b4630480dc3aa0bd5e0d54028dc39d328dc6d97",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2019-insc-889#16",
+      "paragraph": "16",
+      "page": 430,
+      "text": "16. The Insolvency Committee Report is of crucial importance in\nunderstanding why the legislature thought it fit to categorise homebuyers\nas financial creditors under the Code. The recommendations made by\nthe said Insolvency Law Committee are set out hereinbelow in extenso:\n“RECOMMENDATIONS PROPOSING AMENDMENTS\nTO THE CODE AND RELEVANT SUBORDINATE\nLEGISLATION\n1. DEFINITIONS\nFinancial debt\n1.1 Section 5(8) of the Code defines ‘financial debt’ to mean a\ndebt along with interest, if any, which is disbursed against the\nconsideration for the time value of money and inter alia includes\nmoney borrowed against payment of interest, etc. The Committee’s\nattention was drawn to the significant confusion"
+     },
+     {
+      "judgment": "sc-2019-insc-889",
+      "case_name": "PIONEER URBAN LAND AND INFRASTRUCTURE LIMITED & ANR. v. UNION OF INDIA & ORS.",
+      "court": "Supreme Court of India",
+      "decision_date": "2019-08-09",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "b88c007151e60eb045b562086b4630480dc3aa0bd5e0d54028dc39d328dc6d97",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2019-insc-889#31",
+      "paragraph": "31",
+      "page": 468,
+      "text": "31. Likewise, in Swiss Ribbons (supra), this Court while repelling\na challenge to the constitutional validity of the Code based on a purported\ninfraction of Article 14, differentiated between financial and operational\ncreditors. In so doing, it made it clear that the context of the decision\ndealt with banks and financial institutions as financial creditors as opposed\nto operational creditors who could be corporations or individuals to whom\nmonies were owed for goods and/or services. In certain circumstances,\nfinancial creditors could also be individuals, such as debenture holders\nand fixed deposit holders, who were then spoken of as follows:\nA\nB\nC\nD\nE\nF\nG\nH\n469\n“42. A perusal of the definiti"
+     }
+    ]
+   },
+   {
+    "score": 0.016,
+    "key": "sc-2020-insc-574",
+    "title": "M/S. MAGMA FINCORP LTD. v. RAJESH KUMAR TIWARI",
+    "citation": "2020 11 SCR 59",
+    "neutral_citation": "2020 INSC 574",
+    "court": "Supreme Court of India",
+    "decision_date": "2020-10-01",
+    "bench": [
+     "D. Y. CHANDRACHUD",
+     "INDIRA BANERJEE"
+    ],
+    "bench_strength": 2,
+    "verification_status": "mirror_sourced_official_reporter",
+    "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+    "pdf_sha256": "156cb6af9fe149182b12e3fb6c7993087d17e29e043b699be7d29c286efb1faa",
+    "scr_page": 59,
+    "excerpt": "A B C D E F G H 59 M/S. MAGMA FINCORP LTD. v. RAJESH KUMAR TIWARI (Civil Appeal No. 5622 of 2019) OCTOBER 01, 2020 [D. Y. CHANDRACHUD AND INDIRA BANERJEE, JJ.] Consumer Protection Act, 1986: ss.2(1)(r) and 12 – Complaint alleging unfair trade practice and deficiency in service – Against the appellant-financier, with whom the complainant had entered into hire-purchase agreement for purchase of a vehicle – Alleging that even though the complainant had paid 7 out of 35 instalments, the Financier took possession of the vehicle without notice and sold the vehicle refusing to concede to his request for opportunity to clear the outstanding instalments – Fora below allowed the complaint directing th",
+    "matched_on": [
+     "wording"
+    ],
+    "authority": {
+     "key": "sc-2020-insc-574",
+     "status": "binding",
+     "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+     "flags": [
+      "Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review.",
+      "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+     ],
+     "requires_review": true
+    },
+    "passages": [
+     {
+      "judgment": "sc-2020-insc-574",
+      "case_name": "M/S. MAGMA FINCORP LTD. v. RAJESH KUMAR TIWARI",
+      "court": "Supreme Court of India",
+      "decision_date": "2020-10-01",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "156cb6af9fe149182b12e3fb6c7993087d17e29e043b699be7d29c286efb1faa",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2020-insc-574#9",
+      "paragraph": "9",
+      "page": 79,
+      "text": "9. On or about 15 th  July, 2005, that is, exactly two years after the\nFinancier took possession of the vehicle, the Complainant filed the\ncomplaint under Section 12 of the Consumer Protection Act, 1986, being\nComplaint No.105 of 2005 in the District Forum, admitting that he had\npaid only 7 complete instalments. For the sake of convenience, the\nrelevant paragraphs of the complaint are extracted hereinbelow:\n“Provision-3 That Applicant/Complainant has Submitted\n1,04,000 as a margin money And 3,15,000 was Finance from\nOpposite party. That to be Submitted in 35 Equal monthly\ninstalments.\nProvision-4 That After Agreement with Opposite party No.2\nApplicant has Received Vehicle from Amit Auto Sale"
+     },
+     {
+      "judgment": "sc-2020-insc-574",
+      "case_name": "M/S. MAGMA FINCORP LTD. v. RAJESH KUMAR TIWARI",
+      "court": "Supreme Court of India",
+      "decision_date": "2020-10-01",
+      "source": "Supreme Court of India e-SCR (scr.sci.gov.in)",
+      "pdf_sha256": "156cb6af9fe149182b12e3fb6c7993087d17e29e043b699be7d29c286efb1faa",
+      "authority": "binding",
+      "treatment": "treatment_unknown",
+      "id": "sc-2020-insc-574#23",
+      "paragraph": "23",
+      "page": 84,
+      "text": "23. Some of the relevant provisions of the  Consumer Protection\nAct, 1986 as amended from time to time, are set out hereinbelow for\nconvenience:\n“2. Definitions.- (1) In this Act, unless the context otherwise\nrequires,—\n(a) ….\n(aa) …...\n(b) “ complainant ” means—\n(i) a consumer; or\n(ii) any voluntary consumer association registered under the\nCompanies Act, 1956 (1 of 1956), or under any other\nlaw for the time being in force; or\n(iii) the Central Government or any State Government, who\nor which makes a complaint;\n(iv) one or more consumers, where there are numerous\nconsumers having the same interest;\nA\nB\nC\nD\nE\nF\nG\nH\n85\n(v) in case of death of a consumer, his legal heir or\nrepresentative;\n(c) "
+     }
+    ]
+   }
+  ],
+  "note": "Statute text is copied from India Code. Judgments are Supreme Court reports. Retrieval finds candidates; whether an authority truly governs this dispute needs a lawyer's review."
+ },
+ "advocates": {
+  "A": {
+   "position": "Party A seeks a refund of Rs 32,000 for a front-load washing machine purchased on 12 May 2026 that developed a defect within the warranty period and remained unrepaired after two service visits. Party B's warranty-only-repair position should not be accepted because the admitted invoice shows a 24-month comprehensive warranty, the admitted service reports show repeated unsuccessful repair attempts and no finding of misuse, and Party B's overload allegation is unsupported by any admitted evidence.",
+   "requested_resolution": "Refund of Rs 32,000 paid for the washing machine.",
+   "known_weaknesses": [],
+   "adverse_authorities": [],
+   "points_offered": 5,
+   "points_stored": 5,
+   "closing": null,
+   "arguments": [
+    {
+     "ref": "A-open-1",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "Party A purchased the washing machine on 12 May 2026 for Rs 32,000 with a 24-month comprehensive warranty.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       41
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "lexical_support",
+       "overlap": 0.67,
+       "flags": [
+        "Semantic reading: insufficient evidence."
+       ],
+       "kinds": [],
+       "classification": "insufficient_evidence",
+       "note": "No rule found anything wrong, but the claim rewords the document rather than restating it; whether the document supports it needs a reader.",
+       "checked": {
+        "passage": "Front-load washing machine 7 kg.",
+        "passage_share": 0.33,
+        "amounts": [
+         "32000"
+        ],
+        "dates": [
+         "2026-05-12"
+        ]
+       },
+       "rules_classification": "requires_human_review",
+       "method": "hybrid",
+       "readings": [
+        {
+         "classification": "insufficient_evidence",
+         "passage": "",
+         "attributed_to": "",
+         "uncertainty": "The document does not identify Party A as the purchaser.",
+         "passage_verified": false
+        }
+       ],
+       "passages": [],
+       "uncertainty": "The document does not identify Party A as the purchaser."
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "The admitted purchase invoice establishes the purchase date, the amount paid, and the 24-month comprehensive warranty.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:16:51.854669"
+    },
+    {
+     "ref": "A-open-2",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The washing machine developed a defect within the warranty period.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       42
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "not_shown",
+       "overlap": 0.0,
+       "flags": [
+        "The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+       ],
+       "kinds": [
+        "citation_does_not_address_claim"
+       ],
+       "classification": "insufficient_evidence",
+       "note": "",
+       "checked": {
+        "passage": "",
+        "passage_share": 0.0,
+        "amounts": [],
+        "dates": []
+       },
+       "rules_classification": "insufficient_evidence",
+       "method": "hybrid",
+       "readings": [
+        {
+         "classification": "insufficient_evidence",
+         "passage": "",
+         "attributed_to": "",
+         "uncertainty": "The documents do not state the purchase date or warranty period, so it cannot be determined whether the defect arose within warranty.",
+         "passage_verified": false
+        }
+       ],
+       "passages": [],
+       "uncertainty": "The documents do not state the purchase date or warranty period, so it cannot be determined whether the defect arose within warranty."
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "The admitted service reports dated 14 June 2026 and 28 June 2026 record drum motor failure and a persisting fault after a replacement motor was fitted, within one month of purchase.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:16:52.714912"
+    },
+    {
+     "ref": "A-open-3",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The defect was not caused by overloading or misuse.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       42
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "partial",
+       "overlap": 0.25,
+       "flags": [
+        "Semantic reading: insufficient evidence."
+       ],
+       "kinds": [],
+       "classification": "insufficient_evidence",
+       "note": "",
+       "checked": {
+        "passage": "No finding of misuse recorded.",
+        "passage_share": 0.25,
+        "amounts": [],
+        "dates": []
+       },
+       "rules_classification": "requires_human_review",
+       "method": "hybrid",
+       "readings": [
+        {
+         "classification": "insufficient_evidence",
+         "passage": "",
+         "attributed_to": "",
+         "uncertainty": "The document records no finding of misuse but does not state the cause of the defect.",
+         "passage_verified": false
+        }
+       ],
+       "passages": [],
+       "uncertainty": "The document records no finding of misuse but does not state the cause of the defect."
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "The admitted service reports contain no finding of misuse or overloading; Party B's overload allegation is not supported by any admitted document.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:16:54.136461"
+    },
+    {
+     "ref": "A-open-4",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "The seller failed to repair or replace the defective machine within a reasonable time.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       42
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "not_shown",
+       "overlap": 0.0,
+       "flags": [
+        "The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+       ],
+       "kinds": [
+        "citation_does_not_address_claim"
+       ],
+       "classification": "insufficient_evidence",
+       "note": "",
+       "checked": {
+        "passage": "",
+        "passage_share": 0.0,
+        "amounts": [],
+        "dates": []
+       },
+       "rules_classification": "insufficient_evidence",
+       "method": "hybrid",
+       "readings": [
+        {
+         "classification": "insufficient_evidence",
+         "passage": "",
+         "attributed_to": "",
+         "uncertainty": "The documents record service visits and a suspected fault but do not state what constitutes a reasonable time or whether the seller failed to meet it.",
+         "passage_verified": false
+        }
+       ],
+       "passages": [],
+       "uncertainty": "The documents record service visits and a suspected fault but do not state what constitutes a reasonable time or whether the seller failed to meet it."
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Two service visits on 14 June 2026 and 28 June 2026 failed to resolve the fault, with the control board still suspected, indicating unsuccessful repair.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:16:55.226856"
+    },
+    {
+     "ref": "A-open-5",
+     "agent": "AdvocateA",
+     "side": "A",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "Party A is entitled to a refund under the Consumer Protection Act, 2019 for defective goods and deficiency in service.",
+     "basis": "inference",
+     "refs": {
+      "evidence_ids": [],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "39",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": null,
+         "applicability_note": "Commencement is staged or not stated as one date at source: 24th July, 2020.-- S. 2 clauses (4), (13), (14), (16), (40), s. 10 to 27 (both inclusive), sub-clause (iv) of clause (a) of sub-section (1) of section 58, s. 88, 89, 92 and 93, 94, 96, 97 and 99, clause (f) to (m) of sub-section 2 and clauses (zg), (zh) and (zi) of sub-section 2 of s. 101, 104, vide notification No. S.O. 2421(E), dated 23rd July 2020, see Gazette of India, Extraordinary, Part II, sec. 3(ii). India Code prints no amendment footnote for this section, so its text is taken as unchanged since enactment. Footnotes can be incomplete; check if the point is critical."
+        }
+       },
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "35",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": null,
+         "applicability_note": "Commencement is staged or not stated as one date at source: 24th July, 2020.-- S. 2 clauses (4), (13), (14), (16), (40), s. 10 to 27 (both inclusive), sub-clause (iv) of clause (a) of sub-section (1) of section 58, s. 88, 89, 92 and 93, 94, 96, 97 and 99, clause (f) to (m) of sub-section 2 and clauses (zg), (zh) and (zi) of sub-section 2 of s. 101, 104, vide notification No. S.O. 2421(E), dated 23rd July 2020, see Gazette of India, Extraordinary, Part II, sec. 3(ii). India Code prints no amendment footnote for this section, so its text is taken as unchanged since enactment. Footnotes can be incomplete; check if the point is critical."
+        }
+       }
+      ],
+      "judgments": [
+       {
+        "key": "sc-2018-insc-233",
+        "passage": "sc-2018-insc-233#13",
+        "scr_page": 281,
+        "paragraph": "13",
+        "quote": null,
+        "proposition": null,
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "legally_applicable": true,
+         "authority": "binding",
+         "treatment": "treatment_unknown",
+         "applicability_note": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\" Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review. Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+         "professionally_reviewed": false
+        },
+        "passage_status": "verified passage"
+       }
+      ],
+      "support": {
+       "level": "no_evidence_cited",
+       "overlap": 0.0,
+       "flags": [],
+       "kinds": [],
+       "classification": "insufficient_evidence",
+       "rules_classification": "insufficient_evidence",
+       "method": "rules"
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "Section 39 empowers the District Commission to direct relief where goods suffer from defects; section 35 permits a consumer to file a complaint; the cited judgment addresses deficiency in service.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:16:55.237308"
+    }
+   ]
+  },
+  "B": {
+   "position": "Party B admits the sale and the warranty obligation but denies that Party A is entitled to a refund. The warranty card, admitted by Party A, limits Party B's liability to repair or, at its option, replacement of a part found defective in material or workmanship within 24 months, and expressly excludes damage caused by overloading or misuse. Party B's technician found the machine had been overloaded and offered a paid repair. Party A's own service reports record no finding of misuse, so the overload allegation remains unproven; however, the warranty terms themselves do not provide for a refund of the purchase price, only repair or replacement of defective parts.",
+   "requested_resolution": "Dismiss Party A's claim for a refund of Rs 32,000; direct Party B to repair the washing machine under warranty if the defect is found to be a manufacturing defect and not caused by overloading or misuse, or alternatively allow Party B to carry out a paid repair if the defect is found to be caused by overloading or misuse.",
+   "known_weaknesses": [],
+   "adverse_authorities": [
+    {
+     "key": "sc-2018-insc-233",
+     "passage": "sc-2018-insc-233#13",
+     "scr_page": 281,
+     "paragraph": null,
+     "quote": "To decide whether the respondent ought to be awarded compensation because of deficiency of service, it is important to consider the meaning of deficiency as provided under Section 2(1)(g) of the Consumer Protection Act, 1986.",
+     "proposition": "Deficiency in service can entitle a complainant to damages/compensation under the Consumer Protection Act, which could support a broader remedy than repair or replacement if the District Commission finds Party B's service deficient."
+    },
+    {
+     "key": "emaar-mgf-2018",
+     "passage": "emaar-mgf-2018#17",
+     "scr_page": 804,
+     "paragraph": null,
+     "quote": "This Court in the said case held that consumer fora is a judicial authority.",
+     "proposition": "Consumer fora have judicial authority to determine disputes, which means the District Commission is not bound by the warranty's limitation of remedy if it finds a defect or deficiency warranting a different direction under s. 39 of the Consumer Protection Act, 2019."
+    },
+    {
+     "key": "sc-2019-insc-889",
+     "passage": "sc-2019-insc-889#16",
+     "scr_page": 430,
+     "paragraph": null,
+     "quote": "The Insolvency Committee Report is of crucial importance in understanding why the legislature thought it fit to categorise homebuyers as financial creditors under the Code.",
+     "proposition": "This passage concerns the Insolvency and Bankruptcy Code and is not directly relevant to the consumer dispute; it is listed as potentially adverse only because it is a binding Supreme Court judgment in the JUDGMENTS list, but it does not assist Party B's position on warranty remedies."
+    },
+    {
+     "key": "sc-2019-insc-114",
+     "passage": "sc-2019-insc-114#11",
+     "scr_page": 773,
+     "paragraph": null,
+     "quote": "If the contract mentioned the sum insured to be Rs.46,56,600/- the parties must be deemed to be aware about the significance of that sum and the fact that it represented the value of the Excavator as on the date when the coverage was obtained.",
+     "proposition": "This passage concerns insurance valuation and is not directly relevant; it is listed as potentially adverse only because it is a binding Supreme Court judgment in the JUDGMENTS list, but it does not assist Party B's position on warranty remedies."
+    },
+    {
+     "key": "sc-2019-insc-889",
+     "passage": "sc-2019-insc-889#31",
+     "scr_page": 468,
+     "paragraph": null,
+     "quote": "Likewise, in Swiss Ribbons (supra), this Court while repelling a challenge to the constitutional validity of the Code based on a purported infraction of Article 14, differentiated between financial and operational creditors.",
+     "proposition": "This passage concerns the Insolvency and Bankruptcy Code and is not directly relevant; it is listed as potentially adverse only because it is a binding Supreme Court judgment in the JUDGMENTS list, but it does not assist Party B's position on warranty remedies."
+    }
+   ],
+   "points_offered": 3,
+   "points_stored": 3,
+   "closing": null,
+   "arguments": [
+    {
+     "ref": "B-open-1",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "Party A is not entitled to a refund under the warranty terms because the warranty provides only for repair or replacement of defective parts, not a refund of the purchase price.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       41,
+       43
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "partial",
+       "overlap": 0.42,
+       "flags": [],
+       "kinds": [],
+       "classification": "directly_supported",
+       "note": "",
+       "checked": {
+        "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+        "passage_share": 0.33,
+        "amounts": [
+         "32000"
+        ],
+        "dates": []
+       },
+       "rules_classification": "requires_human_review",
+       "method": "hybrid",
+       "readings": [
+        {
+         "classification": "directly_supported",
+         "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+         "attributed_to": "the company",
+         "uncertainty": "",
+         "passage_verified": true
+        },
+        {
+         "classification": "directly_supported",
+         "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase. Damage caused by overloading or misuse is not covered.",
+         "attributed_to": "the company",
+         "uncertainty": "The warranty clause specifies repair/replacement as the remedy and does not expressly mention refunds or name Party A.",
+         "passage_verified": true
+        }
+       ],
+       "passages": [
+        "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+        "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase. Damage caused by overloading or misuse is not covered."
+       ],
+       "uncertainty": "two independent readings agree",
+       "rule_flags": []
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "The purchase invoice (admitted) shows the machine was bought for Rs 32,000 with a 24-month comprehensive warranty. The warranty card terms (admitted) state the company will repair or, at its option, replace any part found defective in material or workmanship within 24 months, and exclude damage caused by overloading or misuse. No term provides for a refund of the purchase price. Under the Consumer Protection Act, 2019 s. 39, the District Commission may direct the opposite party to do one or more of the listed acts where a defect is proved, but the warranty itself limits the remedy to repair or replacement of parts. Party A alleges the drum stopped spinning within a month and that two repair visits failed; these are allegations not yet established by evidence. Party B alleges overloading caused the defect; this is also an allegation not established by the admitted service reports, which record no finding of misuse.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "verified",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:21:15.141209"
+    },
+    {
+     "ref": "B-open-2",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "Even if the defect is a manufacturing defect, Party B's obligation is limited to repair or replacement of the defective part, not a refund of Rs 32,000.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       43
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [
+       {
+        "act_key": "consumer-protection-act-2019",
+        "number": "39",
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "professionally_reviewed": false,
+         "legally_applicable": null,
+         "applicability_note": "Commencement is staged or not stated as one date at source: 24th July, 2020.-- S. 2 clauses (4), (13), (14), (16), (40), s. 10 to 27 (both inclusive), sub-clause (iv) of clause (a) of sub-section (1) of section 58, s. 88, 89, 92 and 93, 94, 96, 97 and 99, clause (f) to (m) of sub-section 2 and clauses (zg), (zh) and (zi) of sub-section 2 of s. 101, 104, vide notification No. S.O. 2421(E), dated 23rd July 2020, see Gazette of India, Extraordinary, Part II, sec. 3(ii). India Code prints no amendment footnote for this section, so its text is taken as unchanged since enactment. Footnotes can be incomplete; check if the point is critical."
+        }
+       }
+      ],
+      "judgments": [
+       {
+        "key": "sc-2018-insc-233",
+        "passage": "sc-2018-insc-233#13",
+        "scr_page": 281,
+        "paragraph": null,
+        "quote": null,
+        "proposition": null,
+        "levels": {
+         "exists": true,
+         "text_matches": null,
+         "supports_proposition": true,
+         "legally_applicable": true,
+         "authority": "binding",
+         "treatment": "treatment_unknown",
+         "applicability_note": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\" Decided with reference to the Consumer Protection Act, 1986, since replaced (consumer-protection-act-2019). Whether the principle carries over needs review. Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+         "professionally_reviewed": false
+        },
+        "passage_status": "verified passage"
+       }
+      ],
+      "support": {
+       "level": "partial",
+       "overlap": 0.3,
+       "flags": [
+        "States an amount that is not in any cited document: Rs 32000."
+       ],
+       "kinds": [
+        "unsupported_figure"
+       ],
+       "classification": "insufficient_evidence",
+       "note": "",
+       "checked": {
+        "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+        "passage_share": 0.3,
+        "amounts": [
+         "32000"
+        ],
+        "dates": []
+       },
+       "rules_classification": "insufficient_evidence",
+       "method": "rules: hard constraint",
+       "uncertainty": "decided by an exact check (unsupported_figure)"
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "The warranty card terms (admitted) limit the remedy to repair or replacement of any part found defective in material or workmanship. Section 39 of the Consumer Protection Act, 2019 empowers the District Commission to issue directions where a defect is proved, but does not override the contractual limitation of remedy in the warranty. The Supreme Court in sc-2018-insc-233#13 discusses deficiency in service under the Consumer Protection Act, 1986, which is relevant to assessing whether Party B's failure to repair constitutes deficiency; however, it does not establish a right to a refund where the warranty limits the remedy to repair or replacement.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:21:15.150216"
+    },
+    {
+     "ref": "B-open-3",
+     "agent": "AdvocateB",
+     "side": "B",
+     "stage": "openings",
+     "round": 0,
+     "kind": "opening",
+     "issue_id": "I1",
+     "claim": "If the defect was caused by overloading or misuse, it is excluded from warranty coverage and Party B is entitled to charge for repair.",
+     "basis": "allegation",
+     "refs": {
+      "evidence_ids": [
+       43
+      ],
+      "opposing_evidence_ids": [],
+      "statutes": [],
+      "judgments": [],
+      "support": {
+       "level": "lexical_support",
+       "overlap": 0.56,
+       "flags": [
+        "Semantic reading: partially supported (the first reading says 'directly_supported', the rules 'requires_human_review', the second reading 'partially_supported')."
+       ],
+       "kinds": [],
+       "classification": "partially_supported",
+       "note": "No rule found anything wrong, but the claim rewords the document rather than restating it; whether the document supports it needs a reader.",
+       "checked": {
+        "passage": "Damage caused by overloading or misuse is not covered.",
+        "passage_share": 0.33,
+        "amounts": [],
+        "dates": []
+       },
+       "rules_classification": "requires_human_review",
+       "method": "hybrid",
+       "readings": [
+        {
+         "classification": "directly_supported",
+         "passage": "Damage caused by overloading or misuse is not covered.",
+         "attributed_to": "The company",
+         "uncertainty": "",
+         "passage_verified": true
+        },
+        {
+         "classification": "partially_supported",
+         "passage": "Damage caused by overloading or misuse is not covered.",
+         "attributed_to": "",
+         "uncertainty": "The document does not mention Party B or state any entitlement to charge for repair; it only says such damage is not covered.",
+         "passage_verified": true
+        }
+       ],
+       "passages": [
+        "Damage caused by overloading or misuse is not covered.",
+        "Damage caused by overloading or misuse is not covered."
+       ],
+       "uncertainty": "the first reading says 'directly_supported', the rules 'requires_human_review', the second reading 'partially_supported'"
+      }
+     },
+     "responds_to": null,
+     "ground": null,
+     "outcome": null,
+     "reasoning": "The warranty card terms (admitted) expressly exclude damage caused by overloading or misuse. Party B alleges its technician found the machine had been overloaded and offered a paid repair. This allegation is not supported by the admitted service reports, which record no finding of misuse. Party A's service reports (admitted) show repeated repair attempts with the fault persisting, but do not establish overloading or rule it out.",
+     "weaknesses": [],
+     "uncertainty": "medium",
+     "verification": "downgraded",
+     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "at": "2026-12-27T23:21:54.652821"
+    }
+   ]
+  }
+ },
+ "source_coverage": {
+  "material_assertions": 8,
+  "with_validated_support": 6,
+  "share": 0.75,
+  "by_kind": {
+   "opening": {
+    "assertions": 8,
+    "supported": 6
+   }
+  },
+  "unsupported_refs": [
+   "A-open-2",
+   "A-open-4"
+  ],
+  "definition": "Supported = an evidence reference that passed the support check, or a verified statute or judgment. Unsupported points are kept, labelled as allegations or inferences, and never treated as established."
+ },
+ "repairs": {
+  "points_without_support": 0,
+  "given_support": 0,
+  "marked_unsupported": 0
+ },
+ "citation_levels": {
+  "statutes": {
+   "citations": 3,
+   "exists": {
+    "yes": 3,
+    "no": 0,
+    "not_determined": 0
+   },
+   "text_matches": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 3
+   },
+   "supports_proposition": {
+    "yes": 3,
+    "no": 0,
+    "not_determined": 0
+   },
+   "legally_applicable": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 3
+   },
+   "professionally_reviewed": {
+    "yes": 0,
+    "no": 3,
+    "not_determined": 0
+   }
+  },
+  "judgments": {
+   "citations": 2,
+   "exists": {
+    "yes": 2,
+    "no": 0,
+    "not_determined": 0
+   },
+   "text_matches": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 2
+   },
+   "supports_proposition": {
+    "yes": 2,
+    "no": 0,
+    "not_determined": 0
+   },
+   "legally_applicable": {
+    "yes": 2,
+    "no": 0,
+    "not_determined": 0
+   },
+   "professionally_reviewed": {
+    "yes": 0,
+    "no": 2,
+    "not_determined": 0
+   }
+  },
+  "note": "Five separate questions per citation. 'Supports' is a lexical screen and 'applicable' means nothing known rules it out; neither is a legal opinion. Only 'professionally reviewed' involves a person."
+ },
+ "recovered_evidence_mentions": 0,
+ "cross_examination": [],
+ "argument_graph": {
+  "nodes": [
+   {
+    "id": "A-open-1",
+    "side": "A",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "Party A purchased the washing machine on 12 May 2026 for Rs 32,000 with a 24-month comprehensive warranty.",
+    "premises": {
+     "evidence": [
+      41
+     ],
+     "statutes": [],
+     "judgment_passages": [],
+     "evidence_reading": "insufficient_evidence"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "A-open-2",
+    "side": "A",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "The washing machine developed a defect within the warranty period.",
+    "premises": {
+     "evidence": [
+      42
+     ],
+     "statutes": [],
+     "judgment_passages": [],
+     "evidence_reading": "insufficient_evidence"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "A-open-3",
+    "side": "A",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "The defect was not caused by overloading or misuse.",
+    "premises": {
+     "evidence": [
+      42
+     ],
+     "statutes": [],
+     "judgment_passages": [],
+     "evidence_reading": "insufficient_evidence"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "A-open-4",
+    "side": "A",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "The seller failed to repair or replace the defective machine within a reasonable time.",
+    "premises": {
+     "evidence": [
+      42
+     ],
+     "statutes": [],
+     "judgment_passages": [],
+     "evidence_reading": "insufficient_evidence"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "A-open-5",
+    "side": "A",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "Party A is entitled to a refund under the Consumer Protection Act, 2019 for defective goods and deficiency in service.",
+    "premises": {
+     "evidence": [],
+     "statutes": [
+      "consumer-protection-act-2019 s.39",
+      "consumer-protection-act-2019 s.35"
+     ],
+     "judgment_passages": [
+      "sc-2018-insc-233#13"
+     ],
+     "evidence_reading": "insufficient_evidence"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "B-open-1",
+    "side": "B",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "Party A is not entitled to a refund under the warranty terms because the warranty provides only for repair or replacement of defective parts, not a refund of the purchase price.",
+    "premises": {
+     "evidence": [
+      41,
+      43
+     ],
+     "statutes": [],
+     "judgment_passages": [],
+     "evidence_reading": "directly_supported"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "B-open-2",
+    "side": "B",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "Even if the defect is a manufacturing defect, Party B's obligation is limited to repair or replacement of the defective part, not a refund of Rs 32,000.",
+    "premises": {
+     "evidence": [
+      43
+     ],
+     "statutes": [
+      "consumer-protection-act-2019 s.39"
+     ],
+     "judgment_passages": [
+      "sc-2018-insc-233#13"
+     ],
+     "evidence_reading": "insufficient_evidence"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   },
+   {
+    "id": "B-open-3",
+    "side": "B",
+    "kind": "opening",
+    "issue": "I1",
+    "conclusion": "If the defect was caused by overloading or misuse, it is excluded from warranty coverage and Party B is entitled to charge for repair.",
+    "premises": {
+     "evidence": [
+      43
+     ],
+     "statutes": [],
+     "judgment_passages": [],
+     "evidence_reading": "partially_supported"
+    },
+    "can_attack": true,
+    "standing": "defensible"
+   }
+  ],
+  "edges": [],
+  "defensible": [
+   "A-open-1",
+   "A-open-2",
+   "A-open-3",
+   "A-open-4",
+   "A-open-5",
+   "B-open-1",
+   "B-open-2",
+   "B-open-3"
+  ],
+  "defeated": [],
+  "undecided": [],
+  "challenges_conceded_by_the_other_side": [],
+  "issues_with_material_disagreement": [
+   "I1"
+  ],
+  "note": "Standing is computed from the recorded challenges and answers. It is not a finding and says nothing about legal correctness."
+ },
+ "debate": {
+  "rounds": 0,
+  "ended": null,
+  "unanswered_challenges": [],
+  "repetitions_dropped": 0
+ },
+ "reverse_trial": null,
+ "assessment": {
+  "version": 1,
+  "by": "NeutralJudge",
+  "findings": [
+   {
+    "issue_id": "I1",
+    "elements": [
+     {
+      "element": "Party A purchased the washing machine on 12 May 2026 for Rs 32,000 with a 24-month comprehensive warranty.",
+      "burden_on": "A",
+      "status": "established",
+      "facts": [
+       {
+        "evidence_id": 41,
+        "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+        "actor": "A",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "A"
+       }
+      ],
+      "evidence_for": [
+       41
+      ],
+      "evidence_against": []
+     },
+     {
+      "element": "The washing machine developed a defect within the warranty period.",
+      "burden_on": "A",
+      "status": "established",
+      "facts": [
+       {
+        "evidence_id": 42,
+        "passage": "Service report 14/06/2026: drum motor not engaging; part ordered.",
+        "actor": "A",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "A"
+       },
+       {
+        "evidence_id": 42,
+        "passage": "Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected.",
+        "actor": "A",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "A"
+       }
+      ],
+      "evidence_for": [
+       42
+      ],
+      "evidence_against": []
+     },
+     {
+      "element": "The defect was not caused by overloading or misuse.",
+      "burden_on": "A",
+      "status": "established",
+      "facts": [
+       {
+        "evidence_id": 42,
+        "passage": "No finding of misuse recorded.",
+        "actor": "A",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "A"
+       }
+      ],
+      "evidence_for": [
+       42
+      ],
+      "evidence_against": []
+     },
+     {
+      "element": "The seller failed to repair or replace the defective machine within a reasonable time.",
+      "burden_on": "A",
+      "status": "established",
+      "facts": [
+       {
+        "evidence_id": 42,
+        "passage": "Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected.",
+        "actor": "A",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "A"
+       }
+      ],
+      "evidence_for": [
+       42
+      ],
+      "evidence_against": []
+     },
+     {
+      "element": "Party A is entitled to a refund under the warranty terms.",
+      "burden_on": "A",
+      "status": "not_shown",
+      "facts": [
+       {
+        "evidence_id": 43,
+        "passage": "The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+        "actor": "B",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "B"
+       }
+      ],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "The warranty provides only for repair or replacement of defective parts, not a refund of the purchase price.",
+      "burden_on": "B",
+      "status": "not_shown",
+      "facts": [
+       {
+        "evidence_id": 43,
+        "passage": "The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+        "actor": "B",
+        "subject": "",
+        "action": "",
+        "object": "",
+        "favours": "B"
+       }
+      ],
+      "evidence_for": [],
+      "evidence_against": []
+     }
+    ],
+    "state": "insufficient_evidence",
+    "reasoning": "Evidence 41 establishes that A bought the washing machine on 12 May 2026 for Rs 32,000 with a 24-month comprehensive warranty. Evidence 42 establishes that the machine developed a defect within the warranty period, that no misuse was recorded, and that after two service visits the fault persisted, showing failure to repair within a reasonable time. Evidence 43 establishes that the warranty covers only repair or replacement of defective parts and does not provide for a refund of the purchase price. Therefore A has established purchase, defect within warranty, absence of misuse, and failed repair, but has not established an entitlement to a refund under the warranty terms, while B has established that the warranty limits relief to repair or replacement.",
+    "evidence_ids": [
+     41,
+     42,
+     43
+    ],
+    "argument_ids": [],
+    "statutes": [],
+    "judgments": [],
+    "burden": "A bore the burden on all four factual elements and discharged it; A did not discharge the burden on the legal entitlement to a refund; B bore the burden on the warranty-limitation element and discharged it.",
+    "unresolved": [
+     "Whether the Consumer Protection Act, 2019 or the Sale of Goods Act, 1930 supplies a refund remedy despite the warranty's repair-or-replace limitation, and whether the facts support such a remedy."
+    ],
+    "guards": [
+     "element not treated as established (unresolved: the assessor read it as favouring B, the verifier as favouring A): The warranty provides only for repair or replacement of defective parts, not a r",
+     "finding withdrawn to match the element table: the label given was 'both_partially_supported', the table shows 'insufficient_evidence' (The burden is not discharged: not established: Party A is entitled to a refund under the warranty terms.; The warranty provides only for repair or replacement of defective parts, not a refund of the purchase price.)"
+    ],
+    "facts": [
+     {
+      "fact_id": "I1-E1-F1",
+      "evidence_id": 41,
+      "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+      "relevant_party": "A",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": "2026-05-12",
+      "amount": [
+       "32000"
+      ],
+      "issue_id": "I1",
+      "element": "Party A purchased the washing machine on 12 May 2026 for Rs 32,000 with a 24-month comprehensive warranty.",
+      "burden_on": "A",
+      "favours": "A",
+      "verifier_favours": "A",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "verified"
+     },
+     {
+      "fact_id": "I1-E2-F1",
+      "evidence_id": 42,
+      "passage": "Service report 14/06/2026: drum motor not engaging; part ordered.",
+      "relevant_party": "A",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": "2026-06-14",
+      "amount": [],
+      "issue_id": "I1",
+      "element": "The washing machine developed a defect within the warranty period.",
+      "burden_on": "A",
+      "favours": "A",
+      "verifier_favours": "A",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "verified"
+     },
+     {
+      "fact_id": "I1-E2-F2",
+      "evidence_id": 42,
+      "passage": "Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected.",
+      "relevant_party": "A",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": "2026-06-28",
+      "amount": [],
+      "issue_id": "I1",
+      "element": "The washing machine developed a defect within the warranty period.",
+      "burden_on": "A",
+      "favours": "A",
+      "verifier_favours": "A",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "verified"
+     },
+     {
+      "fact_id": "I1-E3-F1",
+      "evidence_id": 42,
+      "passage": "No finding of misuse recorded.",
+      "relevant_party": "A",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [],
+      "issue_id": "I1",
+      "element": "The defect was not caused by overloading or misuse.",
+      "burden_on": "A",
+      "favours": "A",
+      "verifier_favours": "A",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "verified"
+     },
+     {
+      "fact_id": "I1-E4-F1",
+      "evidence_id": 42,
+      "passage": "Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected.",
+      "relevant_party": "A",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": "2026-06-28",
+      "amount": [],
+      "issue_id": "I1",
+      "element": "The seller failed to repair or replace the defective machine within a reasonable time.",
+      "burden_on": "A",
+      "favours": "A",
+      "verifier_favours": "A",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "verified"
+     },
+     {
+      "fact_id": "I1-E5-F1",
+      "evidence_id": 43,
+      "passage": "The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+      "relevant_party": "B",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [],
+      "issue_id": "I1",
+      "element": "Party A is entitled to a refund under the warranty terms.",
+      "burden_on": "A",
+      "favours": "B",
+      "verifier_favours": "A",
+      "relation": "adverse",
+      "status": "admitted",
+      "verification": "unresolved: the assessor read it as favouring B, the verifier as favouring A"
+     },
+     {
+      "fact_id": "I1-E6-F1",
+      "evidence_id": 43,
+      "passage": "The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+      "relevant_party": "B",
+      "subject": "",
+      "action": "",
+      "object": "",
+      "date": null,
+      "amount": [],
+      "issue_id": "I1",
+      "element": "The warranty provides only for repair or replacement of defective parts, not a refund of the purchase price.",
+      "burden_on": "B",
+      "favours": "B",
+      "verifier_favours": "A",
+      "relation": "supporting",
+      "status": "admitted",
+      "verification": "unresolved: the assessor read it as favouring B, the verifier as favouring A"
+     }
+    ],
+    "model_state": "both_partially_supported",
+    "basis_of_finding": "The burden is not discharged: not established: Party A is entitled to a refund under the warranty terms.; The warranty provides only for repair or replacement of defective parts, not a refund of the purchase price.",
+    "support": {
+     "level": "lexical_support",
+     "overlap": 0.33,
+     "flags": [],
+     "kinds": [],
+     "classification": "requires_human_review",
+     "note": "No rule found anything wrong, but the claim rewords the document rather than restating it; whether the document supports it needs a reader.",
+     "checked": {
+      "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+      "passage_share": 0.12,
+      "amounts": [
+       "32000"
+      ],
+      "dates": [
+       "2026-05-12"
+      ]
+     }
+    }
+   }
+  ],
+  "recommendation": "On I1, no view is taken (insufficient evidence): Whether the Consumer Protection Act, 2019 or the Sale of Goods Act, 1930 supplies a refund remedy despite the warranty's repair-or-replace limitation, and whether the facts support such a remedy. Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+  "settlement_may_help": false
+ },
+ "assessment_history": [
+  {
+   "version": 1,
+   "by": "NeutralJudge",
+   "findings": [
+    {
+     "issue_id": "I1",
+     "elements": [
+      {
+       "element": "Party A purchased the washing machine on 12 May 2026 for Rs 32,000 with a 24-month comprehensive warranty.",
+       "burden_on": "A",
+       "status": "established",
+       "facts": [
+        {
+         "evidence_id": 41,
+         "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+         "actor": "A",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "A"
+        }
+       ],
+       "evidence_for": [
+        41
+       ],
+       "evidence_against": []
+      },
+      {
+       "element": "The washing machine developed a defect within the warranty period.",
+       "burden_on": "A",
+       "status": "established",
+       "facts": [
+        {
+         "evidence_id": 42,
+         "passage": "Service report 14/06/2026: drum motor not engaging; part ordered.",
+         "actor": "A",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "A"
+        },
+        {
+         "evidence_id": 42,
+         "passage": "Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected.",
+         "actor": "A",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "A"
+        }
+       ],
+       "evidence_for": [
+        42
+       ],
+       "evidence_against": []
+      },
+      {
+       "element": "The defect was not caused by overloading or misuse.",
+       "burden_on": "A",
+       "status": "established",
+       "facts": [
+        {
+         "evidence_id": 42,
+         "passage": "No finding of misuse recorded.",
+         "actor": "A",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "A"
+        }
+       ],
+       "evidence_for": [
+        42
+       ],
+       "evidence_against": []
+      },
+      {
+       "element": "The seller failed to repair or replace the defective machine within a reasonable time.",
+       "burden_on": "A",
+       "status": "established",
+       "facts": [
+        {
+         "evidence_id": 42,
+         "passage": "Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected.",
+         "actor": "A",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "A"
+        }
+       ],
+       "evidence_for": [
+        42
+       ],
+       "evidence_against": []
+      },
+      {
+       "element": "Party A is entitled to a refund under the warranty terms.",
+       "burden_on": "A",
+       "status": "not_shown",
+       "facts": [
+        {
+         "evidence_id": 43,
+         "passage": "The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+         "actor": "B",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "B"
+        }
+       ],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "The warranty provides only for repair or replacement of defective parts, not a refund of the purchase price.",
+       "burden_on": "B",
+       "status": "not_shown",
+       "facts": [
+        {
+         "evidence_id": 43,
+         "passage": "The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+         "actor": "B",
+         "subject": "",
+         "action": "",
+         "object": "",
+         "favours": "B"
+        }
+       ],
+       "evidence_for": [],
+       "evidence_against": []
+      }
+     ],
+     "state": "insufficient_evidence",
+     "reasoning": "Evidence 41 establishes that A bought the washing machine on 12 May 2026 for Rs 32,000 with a 24-month comprehensive warranty. Evidence 42 establishes that the machine developed a defect within the warranty period, that no misuse was recorded, and that after two service visits the fault persisted, showing failure to repair within a reasonable time. Evidence 43 establishes that the warranty covers only repair or replacement of defective parts and does not provide for a refund of the purchase price. Therefore A has established purchase, defect within warranty, absence of misuse, and failed repair, but has not established an entitlement to a refund under the warranty terms, while B has established that the warranty limits relief to repair or replacement.",
+     "evidence_ids": [
+      41,
+      42,
+      43
+     ],
+     "argument_ids": [],
+     "statutes": [],
+     "judgments": [],
+     "burden": "A bore the burden on all four factual elements and discharged it; A did not discharge the burden on the legal entitlement to a refund; B bore the burden on the warranty-limitation element and discharged it.",
+     "unresolved": [
+      "Whether the Consumer Protection Act, 2019 or the Sale of Goods Act, 1930 supplies a refund remedy despite the warranty's repair-or-replace limitation, and whether the facts support such a remedy."
+     ],
+     "guards": [
+      "element not treated as established (unresolved: the assessor read it as favouring B, the verifier as favouring A): The warranty provides only for repair or replacement of defective parts, not a r",
+      "finding withdrawn to match the element table: the label given was 'both_partially_supported', the table shows 'insufficient_evidence' (The burden is not discharged: not established: Party A is entitled to a refund under the warranty terms.; The warranty provides only for repair or replacement of defective parts, not a refund of the purchase price.)"
+     ],
+     "facts": [
+      {
+       "fact_id": "I1-E1-F1",
+       "evidence_id": 41,
+       "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+       "relevant_party": "A",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": "2026-05-12",
+       "amount": [
+        "32000"
+       ],
+       "issue_id": "I1",
+       "element": "Party A purchased the washing machine on 12 May 2026 for Rs 32,000 with a 24-month comprehensive warranty.",
+       "burden_on": "A",
+       "favours": "A",
+       "verifier_favours": "A",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "verified"
+      },
+      {
+       "fact_id": "I1-E2-F1",
+       "evidence_id": 42,
+       "passage": "Service report 14/06/2026: drum motor not engaging; part ordered.",
+       "relevant_party": "A",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": "2026-06-14",
+       "amount": [],
+       "issue_id": "I1",
+       "element": "The washing machine developed a defect within the warranty period.",
+       "burden_on": "A",
+       "favours": "A",
+       "verifier_favours": "A",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "verified"
+      },
+      {
+       "fact_id": "I1-E2-F2",
+       "evidence_id": 42,
+       "passage": "Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected.",
+       "relevant_party": "A",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": "2026-06-28",
+       "amount": [],
+       "issue_id": "I1",
+       "element": "The washing machine developed a defect within the warranty period.",
+       "burden_on": "A",
+       "favours": "A",
+       "verifier_favours": "A",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "verified"
+      },
+      {
+       "fact_id": "I1-E3-F1",
+       "evidence_id": 42,
+       "passage": "No finding of misuse recorded.",
+       "relevant_party": "A",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [],
+       "issue_id": "I1",
+       "element": "The defect was not caused by overloading or misuse.",
+       "burden_on": "A",
+       "favours": "A",
+       "verifier_favours": "A",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "verified"
+      },
+      {
+       "fact_id": "I1-E4-F1",
+       "evidence_id": 42,
+       "passage": "Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected.",
+       "relevant_party": "A",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": "2026-06-28",
+       "amount": [],
+       "issue_id": "I1",
+       "element": "The seller failed to repair or replace the defective machine within a reasonable time.",
+       "burden_on": "A",
+       "favours": "A",
+       "verifier_favours": "A",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "verified"
+      },
+      {
+       "fact_id": "I1-E5-F1",
+       "evidence_id": 43,
+       "passage": "The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+       "relevant_party": "B",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [],
+       "issue_id": "I1",
+       "element": "Party A is entitled to a refund under the warranty terms.",
+       "burden_on": "A",
+       "favours": "B",
+       "verifier_favours": "A",
+       "relation": "adverse",
+       "status": "admitted",
+       "verification": "unresolved: the assessor read it as favouring B, the verifier as favouring A"
+      },
+      {
+       "fact_id": "I1-E6-F1",
+       "evidence_id": 43,
+       "passage": "The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+       "relevant_party": "B",
+       "subject": "",
+       "action": "",
+       "object": "",
+       "date": null,
+       "amount": [],
+       "issue_id": "I1",
+       "element": "The warranty provides only for repair or replacement of defective parts, not a refund of the purchase price.",
+       "burden_on": "B",
+       "favours": "B",
+       "verifier_favours": "A",
+       "relation": "supporting",
+       "status": "admitted",
+       "verification": "unresolved: the assessor read it as favouring B, the verifier as favouring A"
+      }
+     ],
+     "model_state": "both_partially_supported",
+     "basis_of_finding": "The burden is not discharged: not established: Party A is entitled to a refund under the warranty terms.; The warranty provides only for repair or replacement of defective parts, not a refund of the purchase price.",
+     "support": {
+      "level": "lexical_support",
+      "overlap": 0.33,
+      "flags": [],
+      "kinds": [],
+      "classification": "requires_human_review",
+      "note": "No rule found anything wrong, but the claim rewords the document rather than restating it; whether the document supports it needs a reader.",
+      "checked": {
+       "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+       "passage_share": 0.12,
+       "amounts": [
+        "32000"
+       ],
+       "dates": [
+        "2026-05-12"
+       ]
+      }
+     }
+    }
+   ],
+   "recommendation": "On I1, no view is taken (insufficient evidence): Whether the Consumer Protection Act, 2019 or the Sale of Goods Act, 1930 supplies a refund remedy despite the warranty's repair-or-replace limitation, and whether the facts support such a remedy. Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+   "settlement_may_help": false
+  }
+ ],
+ "preliminary_assessment": null,
+ "preliminary_vs_final": null,
+ "stress_test": null,
+ "review": null,
+ "bias_audit": null,
+ "calculations": [],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "Party A purchased the washing machine on 12 May 2026 for Rs 32,000 with a 24-month comprehensive warranty.",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The washing machine developed a defect within the warranty period.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The defect was not caused by overloading or misuse.",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The seller failed to repair or replace the defective machine within a reasonable time.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Even if the defect is a manufacturing defect, Party B's obligation is limited to repair or replacement of the defective part, not a refund of Rs 32,000.",
+   "problems": [
+    "support check: States an amount that is not in any cited document: Rs 32000.",
+    "sc-2018-insc-233: paragraph 13 does not appear to address the point; paragraph reference dropped"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "If the defect was caused by overloading or misuse, it is excluded from warranty coverage and Party B is entitled to charge for repair.",
+   "problems": [
+    "support check: Semantic reading: partially supported (the first reading says 'directly_supported', the rules 'requires_human_review', the second reading 'partially_supported')."
+   ]
+  }
+ ],
+ "remaining_uncertainty": [
+  "Whether the Consumer Protection Act, 2019 or the Sale of Goods Act, 1930 supplies a refund remedy despite the warranty's repair-or-replace limitation, and whether the facts support such a remedy."
+ ],
+ "settlement": "Settlement is voluntary. Proposals are recorded only when both parties approve them.",
+ "reconsideration": "Either party may ask for internal reconsideration on stated grounds (wrong facts, missed evidence, wrong law, unfairness, arithmetic, new evidence). It is not a judicial appeal.",
+ "provenance": {
+  "provider": "openai_compatible:integrate.api.nvidia.com",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "mock": false,
+  "tokens_used": 39889,
+  "usage_by_agent": {
+   "LegalResearcher": {
+    "calls": 1,
+    "tokens": 1154,
+    "seconds": 1.6,
+    "repairs": 0
+   },
+   "QueryExpander": {
+    "calls": 1,
+    "tokens": 354,
+    "seconds": 4.2,
+    "repairs": 0
+   },
+   "AdvocateA": {
+    "calls": 1,
+    "tokens": 4658,
+    "seconds": 10.8,
+    "repairs": 0
+   },
+   "AdvocateB": {
+    "calls": 1,
+    "tokens": 5873,
+    "seconds": 22.4,
+    "repairs": 0
+   },
+   "EvidenceVerifier": {
+    "calls": 6,
+    "tokens": 4426,
+    "seconds": 7.9,
+    "repairs": 0
+   },
+   "EvidenceReviewer": {
+    "calls": 2,
+    "tokens": 16768,
+    "seconds": 296.5,
+    "repairs": 0
+   },
+   "NeutralJudge": {
+    "calls": 1,
+    "tokens": 5538,
+    "seconds": 18.1,
+    "repairs": 0
+   },
+   "FactAttributionVerifier": {
+    "calls": 1,
+    "tokens": 1118,
+    "seconds": 1.8,
+    "repairs": 0
+   }
+  },
+  "legal_corpus": {
+   "statutes_lock_sha256": "b5078ea2d396d8f6282300b8c4f266a4634f86ed41264f330d83a59452cfbb9f",
+   "judgments_lock_sha256": "e0a0ca35f4b08ec5b11d6a95f1ee3b6693596b8211749f4b9b14f45c8e66d92c",
+   "jurisdiction_rules_version": "2026-12-25.1"
+  }
+ },
+ "integrity": {
+  "sha256": "c107ac801e984dda65230eaa7b751d2dbebaaec3d7ab126bbb419f1998f32c18",
+  "covers": "every field of this report except 'integrity'"
+ }
+}

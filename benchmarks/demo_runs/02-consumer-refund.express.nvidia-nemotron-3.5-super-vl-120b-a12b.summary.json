@@ -1,0 +1,118 @@
+{
+ "scenario": "02-consumer-refund.express",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "openai_compatible:integrate.api.nvidia.com",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tokens_used": 39889,
+ "wall_seconds": 358.3,
+ "labels": [
+  "EXPRESS MODE: a shorter proceeding. Omitted: Model-based fact extraction (facts come from document stances and dates only); Cross-examination questions; Challenge and rebuttal rounds; ReverseTrial; Closings; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "rejected_references": [
+  {
+   "agent": "AdvocateA",
+   "what": "Party A purchased the washing machine on 12 May 2026 for Rs 32,000 with a 24-month comprehensive warranty.",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The washing machine developed a defect within the warranty period.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The defect was not caused by overloading or misuse.",
+   "problems": [
+    "support check: Semantic reading: insufficient evidence."
+   ]
+  },
+  {
+   "agent": "AdvocateA",
+   "what": "The seller failed to repair or replace the defective machine within a reasonable time.",
+   "problems": [
+    "support check: The cited document(s) share almost no distinctive words with the claim; they do not appear to address it."
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "Even if the defect is a manufacturing defect, Party B's obligation is limited to repair or replacement of the defective part, not a refund of Rs 32,000.",
+   "problems": [
+    "support check: States an amount that is not in any cited document: Rs 32000.",
+    "sc-2018-insc-233: paragraph 13 does not appear to address the point; paragraph reference dropped"
+   ]
+  },
+  {
+   "agent": "AdvocateB",
+   "what": "If the defect was caused by overloading or misuse, it is excluded from warranty coverage and Party B is entitled to charge for repair.",
+   "problems": [
+    "support check: Semantic reading: partially supported (the first reading says 'directly_supported', the rules 'requires_human_review', the second reading 'partially_supported')."
+   ]
+  }
+ ],
+ "findings": {
+  "I1": "insufficient_evidence"
+ },
+ "arguments_stored": 8,
+ "rounds": 0,
+ "debate_ended": null,
+ "review": null,
+ "mode": "express",
+ "label_swap_inconsistent": null,
+ "usage_by_agent": {
+  "LegalResearcher": {
+   "calls": 1,
+   "tokens": 1154,
+   "seconds": 1.6,
+   "repairs": 0
+  },
+  "QueryExpander": {
+   "calls": 1,
+   "tokens": 354,
+   "seconds": 4.2,
+   "repairs": 0
+  },
+  "AdvocateA": {
+   "calls": 1,
+   "tokens": 4658,
+   "seconds": 10.8,
+   "repairs": 0
+  },
+  "AdvocateB": {
+   "calls": 1,
+   "tokens": 5873,
+   "seconds": 22.4,
+   "repairs": 0
+  },
+  "EvidenceVerifier": {
+   "calls": 6,
+   "tokens": 4426,
+   "seconds": 7.9,
+   "repairs": 0
+  },
+  "EvidenceReviewer": {
+   "calls": 2,
+   "tokens": 16768,
+   "seconds": 296.5,
+   "repairs": 0
+  },
+  "NeutralJudge": {
+   "calls": 1,
+   "tokens": 5538,
+   "seconds": 18.1,
+   "repairs": 0
+  },
+  "FactAttributionVerifier": {
+   "calls": 1,
+   "tokens": 1118,
+   "seconds": 1.8,
+   "repairs": 0
+  }
+ },
+ "report_sha256": "c107ac801e984dda65230eaa7b751d2dbebaaec3d7ab126bbb419f1998f32c18"
+}

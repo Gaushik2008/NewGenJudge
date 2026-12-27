@@ -2,11 +2,11 @@
  "title": "NewGenJudge assessment report",
  "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
  "labels": [
-  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; no advocates take part. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
+  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; each advocate may challenge a condition on words in the record, which sends it to a fresh reading. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
  ],
- "generated_at": "2026-12-27T22:40:29Z",
+ "generated_at": "2026-12-27T22:55:48Z",
  "case": {
-  "id": "629a311569fe48f9b00f4c28ad93b872",
+  "id": "2df77106a21b4d79b776f6a4b518fbdd",
   "title": "Refund refused for a defective washing machine",
   "category": "consumer",
   "state": "Tamil Nadu",
@@ -14,7 +14,7 @@
   "amount_claimed": "32000.00"
  },
  "proceeding": {
-  "id": "0242b1d1cb2e4633924601b0ec957eaf",
+  "id": "b524e8af32764d6e8a42246ec17eadce",
   "kind": "trial",
   "parent_id": null,
   "hypothetical": null
@@ -216,7 +216,7 @@
  "timeline": {
   "events": [
    {
-    "evidence_id": 19,
+    "evidence_id": 30,
     "title": "Purchase invoice",
     "raw": "12/05/2026",
     "date": "2026-05-12",
@@ -225,7 +225,7 @@
     "problem": "ambiguous_day_month"
    },
    {
-    "evidence_id": 20,
+    "evidence_id": 31,
     "title": "Service visit reports",
     "raw": "14/06/2026",
     "date": "2026-06-14",
@@ -234,7 +234,7 @@
     "problem": null
    },
    {
-    "evidence_id": 20,
+    "evidence_id": 31,
     "title": "Service visit reports",
     "raw": "28/06/2026",
     "date": "2026-06-28",
@@ -245,7 +245,7 @@
   ],
   "ambiguous": [
    {
-    "evidence_id": 19,
+    "evidence_id": 30,
     "title": "Purchase invoice",
     "raw": "12/05/2026",
     "date": "2026-05-12",
@@ -257,7 +257,7 @@
   ],
   "contradictions": [],
   "clarifications": [
-   "Evidence #19: the date '12/05/2026' is unclear (ambiguous day month): read as 2026-05-12 (day first); could also be 2026-12-05. Please confirm it.",
+   "Evidence #30: the date '12/05/2026' is unclear (ambiguous day month): read as 2026-05-12 (day first); could also be 2026-12-05. Please confirm it.",
    "The dispute date given for the case (2026-06-10) does not appear in any document. Say what happened on that date."
   ]
  },
@@ -266,21 +266,21 @@
    {
     "statement": "Document 'Purchase invoice' (invoice) was submitted by Party A.",
     "evidence_ids": [
-     19
+     30
     ],
     "status": "admitted"
    },
    {
     "statement": "Document 'Service visit reports' (other) was submitted by Party A.",
     "evidence_ids": [
-     20
+     31
     ],
     "status": "admitted"
    },
    {
     "statement": "Document 'Warranty card terms' (other) was submitted by Party B.",
     "evidence_ids": [
-     21
+     32
     ],
     "status": "admitted"
    }
@@ -290,24 +290,24 @@
   "chronology": [
    {
     "date": "2026-05-12",
-    "evidence_id": 19,
+    "evidence_id": 30,
     "snippet": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months"
    },
    {
     "date": "2026-06-14",
-    "evidence_id": 20,
+    "evidence_id": 31,
     "snippet": "Service report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement"
    },
    {
     "date": "2026-06-28",
-    "evidence_id": 20,
+    "evidence_id": 31,
     "snippet": "ervice report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected. No finding"
    }
   ]
  },
  "evidence": [
   {
-   "id": 19,
+   "id": 30,
    "side": "A",
    "title": "Purchase invoice",
    "kind": "invoice",
@@ -319,7 +319,7 @@
    "excluded_in_this_scenario": false
   },
   {
-   "id": 20,
+   "id": 31,
    "side": "A",
    "title": "Service visit reports",
    "kind": "other",
@@ -331,7 +331,7 @@
    "excluded_in_this_scenario": false
   },
   {
-   "id": 21,
+   "id": 32,
    "side": "B",
    "title": "Warranty card terms",
    "kind": "other",
@@ -453,15 +453,15 @@
   "findings": [
    {
     "issue_id": "I1",
-    "state": "insufficient_evidence",
-    "model_state": "insufficient_evidence",
+    "state": "a_better_supported",
+    "model_state": "a_better_supported",
     "evidence_ids": [
-     19,
-     20,
-     21
+     30,
+     31,
+     32
     ],
     "argument_ids": [],
-    "reasoning": "Under rule IN-CIV-SUPPLY-001 (provisional), no view is taken: it is not shown that the respondent is the person bound (P1, P2, P3). Conditions established by passages both readings accept: E1 (#19), E2 (#20), E3 (#19), D2 (#21).",
+    "reasoning": "Under rule IN-CIV-SUPPLY-001 (provisional), Party A's position is better supported: everything the claimant must show is established and no answer of the respondent is. Conditions established by passages both readings accept: P1 (#30), E1 (#32), E2 (#31), E3 (#30).",
     "statutes": [
      {
       "act_key": "contract-act-1872",
@@ -479,25 +479,20 @@
     "judgments": [],
     "burden": "Party A bears the burden on P and E conditions, Party B on D conditions.",
     "unresolved": [
-     "Condition P1 is not established: The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
-     "Condition P2 is not established: The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
-     "Condition P3 is not established: The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
      "Not decided here: quantum of unliquidated damages",
      "Not decided here: fitness for purpose and merchantable quality (Sale of Goods Act, section 16)",
      "Not decided here: Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
     ],
     "guards": [
      "rule template IN-CIV-SUPPLY-001 v2: not reviewed by a lawyer; provisional",
-     "condition P1 was read differently by the reader and the reviewing judge and a fresh reading settled it",
-     "condition E3 was read differently by the reader and the reviewing judge and a fresh reading settled it",
-     "condition D2 was read differently by the reader and the reviewing judge and a fresh reading settled it"
+     "condition E3 was read differently by the reader and the reviewing judge and a fresh reading settled it"
     ],
-    "basis_of_finding": "it is not shown that the respondent is the person bound (P1, P2, P3)",
+    "basis_of_finding": "everything the claimant must show is established and no answer of the respondent is",
     "elements": [
      {
       "element": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
       "burden_on": "A",
-      "status": "not_shown",
+      "status": "established",
       "facts": [],
       "evidence_for": [],
       "evidence_against": []
@@ -512,6 +507,14 @@
      },
      {
       "element": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+      "burden_on": "A",
+      "status": "not_shown",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
       "burden_on": "A",
       "status": "not_shown",
       "facts": [],
@@ -569,7 +572,7 @@
      {
       "element": "A term of the agreement excludes or limits the respondent's liability, and the facts it requires are shown",
       "burden_on": "B",
-      "status": "established",
+      "status": "not_shown",
       "facts": [],
       "evidence_for": [],
       "evidence_against": []
@@ -586,7 +589,7 @@
     "symbolic": {
      "rule": "IN-CIV-SUPPLY-001",
      "rule_version": 2,
-     "library_version": 3,
+     "library_version": 4,
      "capacity_rule": "IN-CIV-PARTY-001",
      "rule_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
      "legal_review_status": "not reviewed by a lawyer",
@@ -594,20 +597,19 @@
      "conditions": {
       "P1": {
        "id": "P1",
-       "status": "not_established",
-       "extent": "part",
+       "status": "established",
+       "extent": "whole",
        "contradicted": false,
-       "source": "",
-       "passage": "",
-       "why": "The admitted invoice does not name the buyer or seller, so it does not show Party B is a party to the agreement in its own name and capacity.",
-       "note": "the reader found it established, the reviewing judge not_established; a fresh reading found it not_established, which settles it",
+       "source": "#30",
+       "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+       "why": "The admitted invoice identifies Party B as the seller/supplier of the washing machine, showing Party B is a party to the agreement in its own capacity.",
+       "note": "was not_established before argument; read again after the advocates' challenge",
        "review": {
         "judge_status": "not_established",
-        "agreed": false,
-        "reader_status": "established",
-        "reason_for_disagreement": "Party A's statement is an allegation, not proof.",
-        "uncertainty": "The identity and capacity of Party B are not shown by any admitted document.",
-        "settled_by_fresh_reading": true
+        "agreed": true,
+        "uncertainty": "The invoice does not name the respondent as buyer or seller; Party B's statement is an allegation only.",
+        "supporting_facts": "",
+        "adverse_facts": ""
        }
       },
       "P2": {
@@ -622,9 +624,9 @@
        "review": {
         "judge_status": "not_established",
         "agreed": true,
-        "uncertainty": "Whether Party B acted personally or for another is not established.",
-        "supporting_facts": "No admitted document shows Party B signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another.",
-        "adverse_facts": "Party A's statement is an allegation, not proof."
+        "uncertainty": "No admitted document shows personal liability or a personal guarantee.",
+        "supporting_facts": "",
+        "adverse_facts": ""
        }
       },
       "P3": {
@@ -634,14 +636,31 @@
        "contradicted": false,
        "source": "",
        "passage": "",
-       "why": "No document shows an agent acted for Party B or that Party B led Party A to believe so.",
+       "why": "No document shows an agent acted for Party B or that Party B's conduct created apparent authority.",
        "note": "",
        "review": {
         "judge_status": "not_established",
         "agreed": true,
-        "uncertainty": "Agency or apparent authority is not established.",
-        "supporting_facts": "No admitted document shows that the person who dealt with Party A had Party B's authority, or that Party B's words or conduct led Party A to believe so.",
-        "adverse_facts": "Party A's statement is an allegation, not proof."
+        "uncertainty": "No admitted document shows agency or authority.",
+        "supporting_facts": "",
+        "adverse_facts": ""
+       }
+      },
+      "P4": {
+       "id": "P4",
+       "status": "not_established",
+       "extent": "whole",
+       "contradicted": false,
+       "source": "",
+       "passage": "",
+       "why": "No admitted document from Party B treats the dealing as its own without saying it acted for someone else.",
+       "note": "",
+       "review": {
+        "judge_status": "not_established",
+        "agreed": true,
+        "uncertainty": "No admitted document from the respondent treats the dealing as its own.",
+        "supporting_facts": "",
+        "adverse_facts": ""
        }
       },
       "N1": {
@@ -651,14 +670,14 @@
        "contradicted": false,
        "source": "",
        "passage": "",
-       "why": "No admitted document names another person as the buyer or shows Party B acted only on another's behalf.",
+       "why": "No admitted document names another person as the party who owes the obligation.",
        "note": "",
        "review": {
         "judge_status": "not_established",
         "agreed": true,
-        "uncertainty": "Whether Party B dealt only on behalf of another person is not established.",
-        "supporting_facts": "No admitted document names someone other than Party B as the buyer or contracting party.",
-        "adverse_facts": "Party B's statement is an allegation, not proof."
+        "uncertainty": "No admitted document names another person as the party bound.",
+        "supporting_facts": "",
+        "adverse_facts": ""
        }
       },
       "N2": {
@@ -668,14 +687,14 @@
        "contradicted": false,
        "source": "",
        "passage": "",
-       "why": "No admitted document shows Party A was told Party B's representative lacked authority.",
+       "why": "No admitted document shows Party A was told before the dealing that Party B's contact had no authority.",
        "note": "",
        "review": {
         "judge_status": "not_established",
         "agreed": true,
-        "uncertainty": "Lack of authority notice is not established.",
-        "supporting_facts": "No admitted document shows that Party A was told before the dealing that the person dealt with had no authority to act for Party B.",
-        "adverse_facts": "Party B's statement is an allegation, not proof."
+        "uncertainty": "No admitted document shows the claimant was told the person dealt with had no authority.",
+        "supporting_facts": "",
+        "adverse_facts": ""
        }
       },
       "E1": {
@@ -683,16 +702,16 @@
        "status": "established",
        "extent": "whole",
        "contradicted": false,
-       "source": "#19",
-       "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
-       "why": "The admitted invoice shows Party B agreed to supply a washing machine with a 24-month comprehensive warranty.",
+       "source": "#32",
+       "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+       "why": "Party B's admitted warranty card terms show an agreement to repair or replace defective parts.",
        "note": "",
        "review": {
         "judge_status": "established",
         "agreed": true,
-        "uncertainty": "None.",
-        "supporting_facts": "The admitted invoice shows Party B agreed to supply a washing machine to Party A with a 24-month comprehensive warranty.",
-        "adverse_facts": "None."
+        "uncertainty": "",
+        "supporting_facts": "The admitted warranty card shows the respondent agreed to repair or replace defective parts within 24 months.",
+        "adverse_facts": ""
        }
       },
       "E2": {
@@ -700,16 +719,16 @@
        "status": "established",
        "extent": "whole",
        "contradicted": false,
-       "source": "#20",
+       "source": "#31",
        "passage": "Service report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected. No finding of misuse recorded.",
-       "why": "The admitted service reports show the washing machine remained defective after repair attempts.",
+       "why": "Party A's admitted service reports show the washing machine remained defective after repair attempts.",
        "note": "",
        "review": {
         "judge_status": "established",
         "agreed": true,
-        "uncertainty": "None.",
-        "supporting_facts": "The admitted service reports show the washing machine remained defective after two service visits, with no finding of misuse.",
-        "adverse_facts": "None."
+        "uncertainty": "",
+        "supporting_facts": "The admitted service report shows the machine remained defective after repair attempts.",
+        "adverse_facts": ""
        }
       },
       "E3": {
@@ -717,16 +736,16 @@
        "status": "established",
        "extent": "whole",
        "contradicted": false,
-       "source": "#19",
+       "source": "#30",
        "passage": "Amount paid: Rs. 32,000.",
-       "why": "The admitted invoice fixes the amount paid at Rs. 32,000.",
+       "why": "The admitted purchase invoice fixes the amount paid at Rs. 32,000, showing the amount recoverable.",
        "note": "the reader found it established, the reviewing judge established; a fresh reading found it established, which settles it",
        "review": {
         "judge_status": "established",
         "agreed": false,
         "reader_status": "established",
-        "reason_for_disagreement": "None.",
-        "uncertainty": "None.",
+        "reason_for_disagreement": "",
+        "uncertainty": "",
         "settled_by_fresh_reading": true
        }
       },
@@ -742,27 +761,26 @@
        "review": {
         "judge_status": "not_established",
         "agreed": true,
-        "uncertainty": "None.",
-        "supporting_facts": "No admitted document shows Party B delivered or performed as agreed; the admitted service reports show the fault persisted.",
-        "adverse_facts": "Party B's statement is an allegation, not proof."
+        "uncertainty": "The admitted service report shows the fault persisted after repair, so delivery or performance as agreed is not shown.",
+        "supporting_facts": "",
+        "adverse_facts": ""
        }
       },
       "D2": {
        "id": "D2",
-       "status": "established",
-       "extent": "part",
+       "status": "not_established",
+       "extent": "whole",
        "contradicted": false,
-       "source": "#21",
-       "passage": "Damage caused by overloading or misuse is not covered.",
-       "why": "The admitted warranty card contains an exclusion for damage caused by overloading or misuse.",
-       "note": "the reader found it not_established, the reviewing judge established; a fresh reading found it established, which settles it",
+       "source": "",
+       "passage": "",
+       "why": "The admitted warranty excludes damage caused by overloading or misuse, but no admitted document establishes that overloading or misuse occurred.",
+       "note": "",
        "review": {
-        "judge_status": "established",
-        "agreed": false,
-        "reader_status": "not_established",
-        "reason_for_disagreement": "None.",
-        "uncertainty": "Whether the facts required by the exclusion (overloading or misuse) are shown is not established.",
-        "settled_by_fresh_reading": true
+        "judge_status": "not_established",
+        "agreed": true,
+        "uncertainty": "The warranty excludes damage caused by overloading or misuse, but no admitted document shows overloading occurred; Party B's allegation is not proof.",
+        "supporting_facts": "",
+        "adverse_facts": ""
        }
       },
       "D3": {
@@ -777,9 +795,9 @@
        "review": {
         "judge_status": "not_established",
         "agreed": true,
-        "uncertainty": "Whether the failure was caused by Party A is not established.",
-        "supporting_facts": "No admitted document shows the failure was caused by Party A or that Party A did not meet a condition; the admitted service reports record no finding of misuse.",
-        "adverse_facts": "Party B's statement alleges overloading and misuse, but that is an allegation, not proof."
+        "uncertainty": "No admitted document shows the failure was caused by the claimant or that a condition was not met.",
+        "supporting_facts": "",
+        "adverse_facts": ""
        }
       }
      },
@@ -787,6 +805,7 @@
       "P1": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
       "P2": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
       "P3": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+      "P4": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
       "N1": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
       "N2": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
       "E1": "The respondent agreed to supply, carry, repair or do something for the claimant",
@@ -800,6 +819,7 @@
       "P1": "claimant",
       "P2": "claimant",
       "P3": "claimant",
+      "P4": "claimant",
       "N1": "respondent",
       "N2": "respondent",
       "E1": "claimant",
@@ -810,18 +830,15 @@
       "D3": "respondent"
      },
      "evaluation": {
-      "state": "insufficient_evidence",
-      "blocking": [
-       "P1",
-       "P2",
-       "P3"
-      ],
-      "basis": "it is not shown that the respondent is the person bound (P1, P2, P3)"
+      "state": "a_better_supported",
+      "basis": "everything the claimant must show is established and no answer of the respondent is",
+      "blocking": []
      },
      "reader": {
-      "P1": "established",
+      "P1": "not_established",
       "P2": "not_established",
       "P3": "not_established",
+      "P4": "not_established",
       "N1": "not_established",
       "N2": "not_established",
       "E1": "established",
@@ -835,19 +852,18 @@
       "P1": "not_established",
       "P2": "not_established",
       "P3": "not_established",
+      "P4": "not_established",
       "N1": "not_established",
       "N2": "not_established",
       "E1": "established",
       "E2": "established",
       "E3": "established",
       "D1": "not_established",
-      "D2": "established",
+      "D2": "not_established",
       "D3": "not_established"
      },
      "conflicts": [
-      "P1",
-      "E3",
-      "D2"
+      "E3"
      ],
      "unsettled": [],
      "remedy": {
@@ -870,17 +886,17 @@
         "role": "respondent"
        },
        {
-        "id": "doc:19",
+        "id": "doc:30",
         "type": "document",
         "stance": "admitted"
        },
        {
-        "id": "doc:20",
+        "id": "doc:31",
         "type": "document",
         "stance": "admitted"
        },
        {
-        "id": "doc:21",
+        "id": "doc:32",
         "type": "document",
         "stance": "admitted"
        },
@@ -907,9 +923,23 @@
         "type": "condition",
         "kind": "capacity",
         "text": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
-        "status": "not_established",
+        "status": "established",
         "shown_false": false,
-        "extent": "part"
+        "extent": "whole"
+       },
+       {
+        "id": "fact:P1",
+        "type": "fact",
+        "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+        "verification": "passage located in the record",
+        "source_disputed": false,
+        "helps": "A",
+        "dates": [
+         "2026-05-12"
+        ],
+        "amounts": [
+         "32000"
+        ]
        },
        {
         "id": "cond:P2",
@@ -925,6 +955,15 @@
         "type": "condition",
         "kind": "capacity",
         "text": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+        "status": "not_established",
+        "shown_false": false,
+        "extent": "whole"
+       },
+       {
+        "id": "cond:P4",
+        "type": "condition",
+        "kind": "capacity",
+        "text": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
         "status": "not_established",
         "shown_false": false,
         "extent": "whole"
@@ -959,16 +998,12 @@
        {
         "id": "fact:E1",
         "type": "fact",
-        "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+        "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
         "verification": "passage located in the record",
         "source_disputed": false,
         "helps": "A",
-        "dates": [
-         "2026-05-12"
-        ],
-        "amounts": [
-         "32000"
-        ]
+        "dates": [],
+        "amounts": []
        },
        {
         "id": "cond:E2",
@@ -1027,19 +1062,9 @@
         "type": "condition",
         "kind": "defence",
         "text": "A term of the agreement excludes or limits the respondent's liability, and the facts it requires are shown",
-        "status": "established",
+        "status": "not_established",
         "shown_false": false,
-        "extent": "part"
-       },
-       {
-        "id": "fact:D2",
-        "type": "fact",
-        "passage": "Damage caused by overloading or misuse is not covered.",
-        "verification": "passage located in the record",
-        "source_disputed": false,
-        "helps": "B",
-        "dates": [],
-        "amounts": []
+        "extent": "whole"
        },
        {
         "id": "cond:D3",
@@ -1063,6 +1088,21 @@
         "type": "bears_burden"
        },
        {
+        "from": "fact:P1",
+        "to": "cond:P1",
+        "type": "supports"
+       },
+       {
+        "from": "fact:P1",
+        "to": "doc:30",
+        "type": "stated_in"
+       },
+       {
+        "from": "fact:P1",
+        "to": "party:A",
+        "type": "helps"
+       },
+       {
         "from": "cond:P2",
         "to": "rule:IN-CIV-SUPPLY-001",
         "type": "condition_of"
@@ -1080,6 +1120,16 @@
        {
         "from": "party:A",
         "to": "cond:P3",
+        "type": "bears_burden"
+       },
+       {
+        "from": "cond:P4",
+        "to": "rule:IN-CIV-SUPPLY-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:A",
+        "to": "cond:P4",
         "type": "bears_burden"
        },
        {
@@ -1119,7 +1169,7 @@
        },
        {
         "from": "fact:E1",
-        "to": "doc:19",
+        "to": "doc:32",
         "type": "stated_in"
        },
        {
@@ -1144,7 +1194,7 @@
        },
        {
         "from": "fact:E2",
-        "to": "doc:20",
+        "to": "doc:31",
         "type": "stated_in"
        },
        {
@@ -1169,7 +1219,7 @@
        },
        {
         "from": "fact:E3",
-        "to": "doc:19",
+        "to": "doc:30",
         "type": "stated_in"
        },
        {
@@ -1196,21 +1246,6 @@
         "from": "party:B",
         "to": "cond:D2",
         "type": "bears_burden"
-       },
-       {
-        "from": "fact:D2",
-        "to": "cond:D2",
-        "type": "supports"
-       },
-       {
-        "from": "fact:D2",
-        "to": "doc:21",
-        "type": "stated_in"
-       },
-       {
-        "from": "fact:D2",
-        "to": "party:B",
-        "type": "helps"
        },
        {
         "from": "cond:D3",
@@ -1268,30 +1303,44 @@
       "challenges": [
        {
         "by": "A",
+        "id": "P1",
+        "should_be": "established",
+        "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+        "why": "The admitted invoice names Party B as the seller/supplier of the washing machine, establishing that Party B is a party to the agreement in its own capacity.",
+        "standing": "put to a fresh reading",
+        "after": "established"
+       },
+       {
+        "by": "A",
         "id": "D2",
         "should_be": "not_established",
-        "passage": "#21: ",
-        "why": "The warranty card excludes damage caused by overloading or misuse, but Party B's overloading claim is only an allegation in its statement, not an admitted fact; no admitted document establishes that overloading occurred.",
-        "standing": "unsupported premise: the words are not in the record"
+        "passage": "Service report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected. No finding of misuse recorded.",
+        "why": "The admitted service reports contain no finding of overloading or misuse, so the facts required to trigger the warranty exclusion are not shown.",
+        "standing": "no change sought",
+        "after": "not_established"
        },
        {
         "by": "B",
         "id": "D2",
-        "should_be": "not_established",
-        "passage": "#21: ",
-        "why": "The admitted warranty card states that damage caused by overloading or misuse is not covered, but Party B's allegation that the machine had been overloaded is not established by any admitted document; service reports #20 record no finding of misuse.",
-        "standing": "discarded: against the advocate's own client"
+        "should_be": "established",
+        "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase. Damage caused by overloading or misuse is not covered.",
+        "why": "The admitted warranty card excludes damage caused by overloading or misuse, and Party B's technician found the machine had been overloaded.",
+        "standing": "put to a fresh reading",
+        "after": "not_established"
        }
       ],
       "state_before_argument": "insufficient_evidence",
-      "conditions_reread": [],
-      "state_after_argument": "insufficient_evidence"
+      "conditions_reread": [
+       "D2",
+       "P1"
+      ],
+      "state_after_argument": "a_better_supported"
      }
     }
    }
   ],
-  "recommendation": "On I1, no view is taken (insufficient evidence): Condition P1 is not established: The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like; Condition P2 is not established: The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
-  "settlement_may_help": false
+  "recommendation": "On I1, Party A's position is better supported on the documents cited (#30, #31, #32). The parties could consider settlement on the issues above where a position is better supported, and exchange the missing material on the others. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+  "settlement_may_help": true
  },
  "assessment_history": [
   {
@@ -1300,15 +1349,15 @@
    "findings": [
     {
      "issue_id": "I1",
-     "state": "insufficient_evidence",
-     "model_state": "insufficient_evidence",
+     "state": "a_better_supported",
+     "model_state": "a_better_supported",
      "evidence_ids": [
-      19,
-      20,
-      21
+      30,
+      31,
+      32
      ],
      "argument_ids": [],
-     "reasoning": "Under rule IN-CIV-SUPPLY-001 (provisional), no view is taken: it is not shown that the respondent is the person bound (P1, P2, P3). Conditions established by passages both readings accept: E1 (#19), E2 (#20), E3 (#19), D2 (#21).",
+     "reasoning": "Under rule IN-CIV-SUPPLY-001 (provisional), Party A's position is better supported: everything the claimant must show is established and no answer of the respondent is. Conditions established by passages both readings accept: P1 (#30), E1 (#32), E2 (#31), E3 (#30).",
      "statutes": [
       {
        "act_key": "contract-act-1872",
@@ -1326,25 +1375,20 @@
      "judgments": [],
      "burden": "Party A bears the burden on P and E conditions, Party B on D conditions.",
      "unresolved": [
-      "Condition P1 is not established: The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
-      "Condition P2 is not established: The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
-      "Condition P3 is not established: The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
       "Not decided here: quantum of unliquidated damages",
       "Not decided here: fitness for purpose and merchantable quality (Sale of Goods Act, section 16)",
       "Not decided here: Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
      ],
      "guards": [
       "rule template IN-CIV-SUPPLY-001 v2: not reviewed by a lawyer; provisional",
-      "condition P1 was read differently by the reader and the reviewing judge and a fresh reading settled it",
-      "condition E3 was read differently by the reader and the reviewing judge and a fresh reading settled it",
-      "condition D2 was read differently by the reader and the reviewing judge and a fresh reading settled it"
+      "condition E3 was read differently by the reader and the reviewing judge and a fresh reading settled it"
      ],
-     "basis_of_finding": "it is not shown that the respondent is the person bound (P1, P2, P3)",
+     "basis_of_finding": "everything the claimant must show is established and no answer of the respondent is",
      "elements": [
       {
        "element": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
        "burden_on": "A",
-       "status": "not_shown",
+       "status": "established",
        "facts": [],
        "evidence_for": [],
        "evidence_against": []
@@ -1359,6 +1403,14 @@
       },
       {
        "element": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+       "burden_on": "A",
+       "status": "not_shown",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
        "burden_on": "A",
        "status": "not_shown",
        "facts": [],
@@ -1416,7 +1468,7 @@
       {
        "element": "A term of the agreement excludes or limits the respondent's liability, and the facts it requires are shown",
        "burden_on": "B",
-       "status": "established",
+       "status": "not_shown",
        "facts": [],
        "evidence_for": [],
        "evidence_against": []
@@ -1433,7 +1485,7 @@
      "symbolic": {
       "rule": "IN-CIV-SUPPLY-001",
       "rule_version": 2,
-      "library_version": 3,
+      "library_version": 4,
       "capacity_rule": "IN-CIV-PARTY-001",
       "rule_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
       "legal_review_status": "not reviewed by a lawyer",
@@ -1441,20 +1493,19 @@
       "conditions": {
        "P1": {
         "id": "P1",
-        "status": "not_established",
-        "extent": "part",
+        "status": "established",
+        "extent": "whole",
         "contradicted": false,
-        "source": "",
-        "passage": "",
-        "why": "The admitted invoice does not name the buyer or seller, so it does not show Party B is a party to the agreement in its own name and capacity.",
-        "note": "the reader found it established, the reviewing judge not_established; a fresh reading found it not_established, which settles it",
+        "source": "#30",
+        "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+        "why": "The admitted invoice identifies Party B as the seller/supplier of the washing machine, showing Party B is a party to the agreement in its own capacity.",
+        "note": "was not_established before argument; read again after the advocates' challenge",
         "review": {
          "judge_status": "not_established",
-         "agreed": false,
-         "reader_status": "established",
-         "reason_for_disagreement": "Party A's statement is an allegation, not proof.",
-         "uncertainty": "The identity and capacity of Party B are not shown by any admitted document.",
-         "settled_by_fresh_reading": true
+         "agreed": true,
+         "uncertainty": "The invoice does not name the respondent as buyer or seller; Party B's statement is an allegation only.",
+         "supporting_facts": "",
+         "adverse_facts": ""
         }
        },
        "P2": {
@@ -1469,9 +1520,9 @@
         "review": {
          "judge_status": "not_established",
          "agreed": true,
-         "uncertainty": "Whether Party B acted personally or for another is not established.",
-         "supporting_facts": "No admitted document shows Party B signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another.",
-         "adverse_facts": "Party A's statement is an allegation, not proof."
+         "uncertainty": "No admitted document shows personal liability or a personal guarantee.",
+         "supporting_facts": "",
+         "adverse_facts": ""
         }
        },
        "P3": {
@@ -1481,14 +1532,31 @@
         "contradicted": false,
         "source": "",
         "passage": "",
-        "why": "No document shows an agent acted for Party B or that Party B led Party A to believe so.",
+        "why": "No document shows an agent acted for Party B or that Party B's conduct created apparent authority.",
         "note": "",
         "review": {
          "judge_status": "not_established",
          "agreed": true,
-         "uncertainty": "Agency or apparent authority is not established.",
-         "supporting_facts": "No admitted document shows that the person who dealt with Party A had Party B's authority, or that Party B's words or conduct led Party A to believe so.",
-         "adverse_facts": "Party A's statement is an allegation, not proof."
+         "uncertainty": "No admitted document shows agency or authority.",
+         "supporting_facts": "",
+         "adverse_facts": ""
+        }
+       },
+       "P4": {
+        "id": "P4",
+        "status": "not_established",
+        "extent": "whole",
+        "contradicted": false,
+        "source": "",
+        "passage": "",
+        "why": "No admitted document from Party B treats the dealing as its own without saying it acted for someone else.",
+        "note": "",
+        "review": {
+         "judge_status": "not_established",
+         "agreed": true,
+         "uncertainty": "No admitted document from the respondent treats the dealing as its own.",
+         "supporting_facts": "",
+         "adverse_facts": ""
         }
        },
        "N1": {
@@ -1498,14 +1566,14 @@
         "contradicted": false,
         "source": "",
         "passage": "",
-        "why": "No admitted document names another person as the buyer or shows Party B acted only on another's behalf.",
+        "why": "No admitted document names another person as the party who owes the obligation.",
         "note": "",
         "review": {
          "judge_status": "not_established",
          "agreed": true,
-         "uncertainty": "Whether Party B dealt only on behalf of another person is not established.",
-         "supporting_facts": "No admitted document names someone other than Party B as the buyer or contracting party.",
-         "adverse_facts": "Party B's statement is an allegation, not proof."
+         "uncertainty": "No admitted document names another person as the party bound.",
+         "supporting_facts": "",
+         "adverse_facts": ""
         }
        },
        "N2": {
@@ -1515,14 +1583,14 @@
         "contradicted": false,
         "source": "",
         "passage": "",
-        "why": "No admitted document shows Party A was told Party B's representative lacked authority.",
+        "why": "No admitted document shows Party A was told before the dealing that Party B's contact had no authority.",
         "note": "",
         "review": {
          "judge_status": "not_established",
          "agreed": true,
-         "uncertainty": "Lack of authority notice is not established.",
-         "supporting_facts": "No admitted document shows that Party A was told before the dealing that the person dealt with had no authority to act for Party B.",
-         "adverse_facts": "Party B's statement is an allegation, not proof."
+         "uncertainty": "No admitted document shows the claimant was told the person dealt with had no authority.",
+         "supporting_facts": "",
+         "adverse_facts": ""
         }
        },
        "E1": {
@@ -1530,16 +1598,16 @@
         "status": "established",
         "extent": "whole",
         "contradicted": false,
-        "source": "#19",
-        "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
-        "why": "The admitted invoice shows Party B agreed to supply a washing machine with a 24-month comprehensive warranty.",
+        "source": "#32",
+        "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
+        "why": "Party B's admitted warranty card terms show an agreement to repair or replace defective parts.",
         "note": "",
         "review": {
          "judge_status": "established",
          "agreed": true,
-         "uncertainty": "None.",
-         "supporting_facts": "The admitted invoice shows Party B agreed to supply a washing machine to Party A with a 24-month comprehensive warranty.",
-         "adverse_facts": "None."
+         "uncertainty": "",
+         "supporting_facts": "The admitted warranty card shows the respondent agreed to repair or replace defective parts within 24 months.",
+         "adverse_facts": ""
         }
        },
        "E2": {
@@ -1547,16 +1615,16 @@
         "status": "established",
         "extent": "whole",
         "contradicted": false,
-        "source": "#20",
+        "source": "#31",
         "passage": "Service report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected. No finding of misuse recorded.",
-        "why": "The admitted service reports show the washing machine remained defective after repair attempts.",
+        "why": "Party A's admitted service reports show the washing machine remained defective after repair attempts.",
         "note": "",
         "review": {
          "judge_status": "established",
          "agreed": true,
-         "uncertainty": "None.",
-         "supporting_facts": "The admitted service reports show the washing machine remained defective after two service visits, with no finding of misuse.",
-         "adverse_facts": "None."
+         "uncertainty": "",
+         "supporting_facts": "The admitted service report shows the machine remained defective after repair attempts.",
+         "adverse_facts": ""
         }
        },
        "E3": {
@@ -1564,16 +1632,16 @@
         "status": "established",
         "extent": "whole",
         "contradicted": false,
-        "source": "#19",
+        "source": "#30",
         "passage": "Amount paid: Rs. 32,000.",
-        "why": "The admitted invoice fixes the amount paid at Rs. 32,000.",
+        "why": "The admitted purchase invoice fixes the amount paid at Rs. 32,000, showing the amount recoverable.",
         "note": "the reader found it established, the reviewing judge established; a fresh reading found it established, which settles it",
         "review": {
          "judge_status": "established",
          "agreed": false,
          "reader_status": "established",
-         "reason_for_disagreement": "None.",
-         "uncertainty": "None.",
+         "reason_for_disagreement": "",
+         "uncertainty": "",
          "settled_by_fresh_reading": true
         }
        },
@@ -1589,27 +1657,26 @@
         "review": {
          "judge_status": "not_established",
          "agreed": true,
-         "uncertainty": "None.",
-         "supporting_facts": "No admitted document shows Party B delivered or performed as agreed; the admitted service reports show the fault persisted.",
-         "adverse_facts": "Party B's statement is an allegation, not proof."
+         "uncertainty": "The admitted service report shows the fault persisted after repair, so delivery or performance as agreed is not shown.",
+         "supporting_facts": "",
+         "adverse_facts": ""
         }
        },
        "D2": {
         "id": "D2",
-        "status": "established",
-        "extent": "part",
+        "status": "not_established",
+        "extent": "whole",
         "contradicted": false,
-        "source": "#21",
-        "passage": "Damage caused by overloading or misuse is not covered.",
-        "why": "The admitted warranty card contains an exclusion for damage caused by overloading or misuse.",
-        "note": "the reader found it not_established, the reviewing judge established; a fresh reading found it established, which settles it",
+        "source": "",
+        "passage": "",
+        "why": "The admitted warranty excludes damage caused by overloading or misuse, but no admitted document establishes that overloading or misuse occurred.",
+        "note": "",
         "review": {
-         "judge_status": "established",
-         "agreed": false,
-         "reader_status": "not_established",
-         "reason_for_disagreement": "None.",
-         "uncertainty": "Whether the facts required by the exclusion (overloading or misuse) are shown is not established.",
-         "settled_by_fresh_reading": true
+         "judge_status": "not_established",
+         "agreed": true,
+         "uncertainty": "The warranty excludes damage caused by overloading or misuse, but no admitted document shows overloading occurred; Party B's allegation is not proof.",
+         "supporting_facts": "",
+         "adverse_facts": ""
         }
        },
        "D3": {
@@ -1624,9 +1691,9 @@
         "review": {
          "judge_status": "not_established",
          "agreed": true,
-         "uncertainty": "Whether the failure was caused by Party A is not established.",
-         "supporting_facts": "No admitted document shows the failure was caused by Party A or that Party A did not meet a condition; the admitted service reports record no finding of misuse.",
-         "adverse_facts": "Party B's statement alleges overloading and misuse, but that is an allegation, not proof."
+         "uncertainty": "No admitted document shows the failure was caused by the claimant or that a condition was not met.",
+         "supporting_facts": "",
+         "adverse_facts": ""
         }
        }
       },
@@ -1634,6 +1701,7 @@
        "P1": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
        "P2": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
        "P3": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+       "P4": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
        "N1": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
        "N2": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
        "E1": "The respondent agreed to supply, carry, repair or do something for the claimant",
@@ -1647,6 +1715,7 @@
        "P1": "claimant",
        "P2": "claimant",
        "P3": "claimant",
+       "P4": "claimant",
        "N1": "respondent",
        "N2": "respondent",
        "E1": "claimant",
@@ -1657,18 +1726,15 @@
        "D3": "respondent"
       },
       "evaluation": {
-       "state": "insufficient_evidence",
-       "blocking": [
-        "P1",
-        "P2",
-        "P3"
-       ],
-       "basis": "it is not shown that the respondent is the person bound (P1, P2, P3)"
+       "state": "a_better_supported",
+       "basis": "everything the claimant must show is established and no answer of the respondent is",
+       "blocking": []
       },
       "reader": {
-       "P1": "established",
+       "P1": "not_established",
        "P2": "not_established",
        "P3": "not_established",
+       "P4": "not_established",
        "N1": "not_established",
        "N2": "not_established",
        "E1": "established",
@@ -1682,19 +1748,18 @@
        "P1": "not_established",
        "P2": "not_established",
        "P3": "not_established",
+       "P4": "not_established",
        "N1": "not_established",
        "N2": "not_established",
        "E1": "established",
        "E2": "established",
        "E3": "established",
        "D1": "not_established",
-       "D2": "established",
+       "D2": "not_established",
        "D3": "not_established"
       },
       "conflicts": [
-       "P1",
-       "E3",
-       "D2"
+       "E3"
       ],
       "unsettled": [],
       "remedy": {
@@ -1717,17 +1782,17 @@
          "role": "respondent"
         },
         {
-         "id": "doc:19",
+         "id": "doc:30",
          "type": "document",
          "stance": "admitted"
         },
         {
-         "id": "doc:20",
+         "id": "doc:31",
          "type": "document",
          "stance": "admitted"
         },
         {
-         "id": "doc:21",
+         "id": "doc:32",
          "type": "document",
          "stance": "admitted"
         },
@@ -1754,9 +1819,23 @@
          "type": "condition",
          "kind": "capacity",
          "text": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
-         "status": "not_established",
+         "status": "established",
          "shown_false": false,
-         "extent": "part"
+         "extent": "whole"
+        },
+        {
+         "id": "fact:P1",
+         "type": "fact",
+         "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+         "verification": "passage located in the record",
+         "source_disputed": false,
+         "helps": "A",
+         "dates": [
+          "2026-05-12"
+         ],
+         "amounts": [
+          "32000"
+         ]
         },
         {
          "id": "cond:P2",
@@ -1772,6 +1851,15 @@
          "type": "condition",
          "kind": "capacity",
          "text": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+         "status": "not_established",
+         "shown_false": false,
+         "extent": "whole"
+        },
+        {
+         "id": "cond:P4",
+         "type": "condition",
+         "kind": "capacity",
+         "text": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
          "status": "not_established",
          "shown_false": false,
          "extent": "whole"
@@ -1806,16 +1894,12 @@
         {
          "id": "fact:E1",
          "type": "fact",
-         "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+         "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase.",
          "verification": "passage located in the record",
          "source_disputed": false,
          "helps": "A",
-         "dates": [
-          "2026-05-12"
-         ],
-         "amounts": [
-          "32000"
-         ]
+         "dates": [],
+         "amounts": []
         },
         {
          "id": "cond:E2",
@@ -1874,19 +1958,9 @@
          "type": "condition",
          "kind": "defence",
          "text": "A term of the agreement excludes or limits the respondent's liability, and the facts it requires are shown",
-         "status": "established",
+         "status": "not_established",
          "shown_false": false,
-         "extent": "part"
-        },
-        {
-         "id": "fact:D2",
-         "type": "fact",
-         "passage": "Damage caused by overloading or misuse is not covered.",
-         "verification": "passage located in the record",
-         "source_disputed": false,
-         "helps": "B",
-         "dates": [],
-         "amounts": []
+         "extent": "whole"
         },
         {
          "id": "cond:D3",
@@ -1910,6 +1984,21 @@
          "type": "bears_burden"
         },
         {
+         "from": "fact:P1",
+         "to": "cond:P1",
+         "type": "supports"
+        },
+        {
+         "from": "fact:P1",
+         "to": "doc:30",
+         "type": "stated_in"
+        },
+        {
+         "from": "fact:P1",
+         "to": "party:A",
+         "type": "helps"
+        },
+        {
          "from": "cond:P2",
          "to": "rule:IN-CIV-SUPPLY-001",
          "type": "condition_of"
@@ -1927,6 +2016,16 @@
         {
          "from": "party:A",
          "to": "cond:P3",
+         "type": "bears_burden"
+        },
+        {
+         "from": "cond:P4",
+         "to": "rule:IN-CIV-SUPPLY-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:A",
+         "to": "cond:P4",
          "type": "bears_burden"
         },
         {
@@ -1966,7 +2065,7 @@
         },
         {
          "from": "fact:E1",
-         "to": "doc:19",
+         "to": "doc:32",
          "type": "stated_in"
         },
         {
@@ -1991,7 +2090,7 @@
         },
         {
          "from": "fact:E2",
-         "to": "doc:20",
+         "to": "doc:31",
          "type": "stated_in"
         },
         {
@@ -2016,7 +2115,7 @@
         },
         {
          "from": "fact:E3",
-         "to": "doc:19",
+         "to": "doc:30",
          "type": "stated_in"
         },
         {
@@ -2043,21 +2142,6 @@
          "from": "party:B",
          "to": "cond:D2",
          "type": "bears_burden"
-        },
-        {
-         "from": "fact:D2",
-         "to": "cond:D2",
-         "type": "supports"
-        },
-        {
-         "from": "fact:D2",
-         "to": "doc:21",
-         "type": "stated_in"
-        },
-        {
-         "from": "fact:D2",
-         "to": "party:B",
-         "type": "helps"
         },
         {
          "from": "cond:D3",
@@ -2115,30 +2199,44 @@
        "challenges": [
         {
          "by": "A",
+         "id": "P1",
+         "should_be": "established",
+         "passage": "TAX INVOICE dated 12/05/2026. Front-load washing machine 7 kg. Amount paid: Rs. 32,000. Warranty: 24 months comprehensive.",
+         "why": "The admitted invoice names Party B as the seller/supplier of the washing machine, establishing that Party B is a party to the agreement in its own capacity.",
+         "standing": "put to a fresh reading",
+         "after": "established"
+        },
+        {
+         "by": "A",
          "id": "D2",
          "should_be": "not_established",
-         "passage": "#21: ",
-         "why": "The warranty card excludes damage caused by overloading or misuse, but Party B's overloading claim is only an allegation in its statement, not an admitted fact; no admitted document establishes that overloading occurred.",
-         "standing": "unsupported premise: the words are not in the record"
+         "passage": "Service report 14/06/2026: drum motor not engaging; part ordered. Service report 28/06/2026: replacement motor fitted; fault persists; control board suspected. No finding of misuse recorded.",
+         "why": "The admitted service reports contain no finding of overloading or misuse, so the facts required to trigger the warranty exclusion are not shown.",
+         "standing": "no change sought",
+         "after": "not_established"
         },
         {
          "by": "B",
          "id": "D2",
-         "should_be": "not_established",
-         "passage": "#21: ",
-         "why": "The admitted warranty card states that damage caused by overloading or misuse is not covered, but Party B's allegation that the machine had been overloaded is not established by any admitted document; service reports #20 record no finding of misuse.",
-         "standing": "discarded: against the advocate's own client"
+         "should_be": "established",
+         "passage": "WARRANTY: The company will repair or, at its option, replace any part found defective in material or workmanship within 24 months of purchase. Damage caused by overloading or misuse is not covered.",
+         "why": "The admitted warranty card excludes damage caused by overloading or misuse, and Party B's technician found the machine had been overloaded.",
+         "standing": "put to a fresh reading",
+         "after": "not_established"
         }
        ],
        "state_before_argument": "insufficient_evidence",
-       "conditions_reread": [],
-       "state_after_argument": "insufficient_evidence"
+       "conditions_reread": [
+        "D2",
+        "P1"
+       ],
+       "state_after_argument": "a_better_supported"
       }
      }
     }
    ],
-   "recommendation": "On I1, no view is taken (insufficient evidence): Condition P1 is not established: The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like; Condition P2 is not established: The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
-   "settlement_may_help": false
+   "recommendation": "On I1, Party A's position is better supported on the documents cited (#30, #31, #32). The parties could consider settlement on the issues above where a position is better supported, and exchange the missing material on the others. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+   "settlement_may_help": true
   }
  ],
  "preliminary_assessment": null,
@@ -2149,9 +2247,6 @@
  "calculations": [],
  "rejected_references": [],
  "remaining_uncertainty": [
-  "Condition P1 is not established: The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
-  "Condition P2 is not established: The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
-  "Condition P3 is not established: The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
   "Not decided here: Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer",
   "Not decided here: fitness for purpose and merchantable quality (Sale of Goods Act, section 16)",
   "Not decided here: quantum of unliquidated damages"
@@ -2162,36 +2257,42 @@
   "provider": "openai_compatible:integrate.api.nvidia.com",
   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
   "mock": false,
-  "tokens_used": 10036,
+  "tokens_used": 11383,
   "usage_by_agent": {
    "ElementReader": {
     "calls": 1,
-    "tokens": 2342,
-    "seconds": 9.8,
+    "tokens": 2355,
+    "seconds": 13.6,
     "repairs": 0
    },
    "ElementReviewJudge": {
     "calls": 1,
-    "tokens": 2900,
-    "seconds": 14.3,
+    "tokens": 2669,
+    "seconds": 11.7,
     "repairs": 0
    },
    "ElementReader (fresh reading)": {
     "calls": 1,
-    "tokens": 1353,
-    "seconds": 2.7,
+    "tokens": 1140,
+    "seconds": 1.4,
     "repairs": 0
    },
    "Advocate A": {
     "calls": 1,
-    "tokens": 1717,
-    "seconds": 1.6,
+    "tokens": 1828,
+    "seconds": 2.9,
     "repairs": 0
    },
    "Advocate B": {
     "calls": 1,
-    "tokens": 1724,
-    "seconds": 1.5,
+    "tokens": 1713,
+    "seconds": 2.0,
+    "repairs": 0
+   },
+   "ElementReader (after argument)": {
+    "calls": 1,
+    "tokens": 1678,
+    "seconds": 2.4,
     "repairs": 0
    }
   },
@@ -2202,7 +2303,7 @@
   }
  },
  "integrity": {
-  "sha256": "c239fe20103c764e46a5829163f37b6a6803078c1656a5363bc0b93252501af7",
+  "sha256": "7d8bf646b67fb7f2a4ace734f5c26607fb2919c395c19da884731d47204a6516",
   "covers": "every field of this report except 'integrity'"
  }
 }

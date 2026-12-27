@@ -44,13 +44,31 @@ Scored by the authors on 26 December 2026 against the owner's new rubric, on mea
 
 **Update after the 3.1 non-inference round: 50.** One row moved: UI/UX 3 to 4, because the rule evaluation, burdens, passages, review requirements and argument standing are now shown in the interface (it builds; the new panel has no browser test). Nothing else moved, deliberately: the who-is-bound rule, the element-level review, the fact and argument graphs and the counterfactual suite are built and tested with scripted models only, and a score is not raised on code that has not been measured on a real model. The original-rubric score stays at 70.
 
+**Update after the ninth round (hosted validation, 28 December): 59.** Measured changes only; the original-rubric score stays at **70**, because the three default modes are unchanged and the gain is in an experimental mode that rests on unreviewed rule templates.
+
+| Category | Was | Now | Why |
+|---|---:|---:|---|
+| Legal knowledge and applicability | 7 | 8 | Eight templates; the who-is-bound rule measured on a real model (no wrong-party finding in 62 symbolic case-runs this round). Still every rule unreviewed |
+| Historical precedent intelligence | 5 | 5 | Candidate authorities with paragraph and page for each template, but only two of the cited sections are named by any judgment held, and nothing separates ratio from obiter |
+| Evidence verification | 9 | 10 | 89 of 100 on a fresh set, 1 of 65 unsupported claims accepted. Target 98%; labels by one model pass, unreviewed; the set may be easier |
+| Judicial reasoning | 6 | 11 | Symbolic mode on fourteen untouched cases: 12 right, none wrong-side, 1 unnecessary abstention, against 4 of 12 for a single model and 2 of 6 for Express; four repeats identical; 12 of 12 counterfactual relationships. Held back: fourteen simple synthetic cases, expected answers unreviewed, experimental, unreviewed rules, eight kinds of claim only |
+| Adversarial intelligence | 2 | 3 | Argument graph built and shown; advocacy on the rule table measured: it changed two of fourteen results, one each way. Still no measured net benefit |
+| Reliability and security | 7 | 7 | Unchanged |
+| Performance | 3 | 3 | Symbolic 29 s and 6,100 tokens a case; Express 212 s and 44,000 on the same cases. Hosted only |
+| UI/UX | 4 | 4 | New panels and the experimental mode are browser-tested at three widths. No screen-reader testing |
+| Testing and evaluation | 3 | 4 | Untouched set run once with code frozen, repeats, counterfactuals, a fresh evidence set. Still no lawyer-reviewed label and small sets |
+| Documentation and deployment | 4 | 4 | Unchanged |
+| **Total** | **50** | **59** | |
+
+Both blockers below are still present, so this is not 100 and is not claimed to be.
+
 **Critical blockers under the new rubric (they override the number):**
 
 | Blocker | Present? |
 |---|---|
 | Fabricated legal authorities | No |
 | Unsupported decisive assessments | Not in default modes. Rule evaluation alone produced one wrong-side result; it is not output by any mode |
-| Materially unreliable legal rules | **Yes, until reviewed**: all five templates are unreviewed machine drafts |
+| Materially unreliable legal rules | **Yes, until reviewed**: all eight templates are unreviewed machine drafts |
 | Cross-user data exposure | None found |
 | Misrepresentation as an official court | No |
 | Fabricated benchmark results | No |
@@ -59,8 +77,8 @@ Scored by the authors on 26 December 2026 against the owner's new rubric, on mea
 Two blockers are present, so the system is not at 100 and cannot be claimed to be, whatever the number.
 
 **What is needed from outside to go further**
-1. A qualified Indian lawyer to review the five rule templates and the 26 expected answers (16 judge cases plus 10 untouched). Without this the rule layer cannot leave "provisional".
-2. Approval of financial exposure for hosted inference. 1,500,000 tokens are authorised subject to verified pricing; pricing could not be verified for this account, so none has been used. Planned use on approval: who-is-bound regression and development cases in symbolic mode with the element-level review (about 60,000); the new untouched set once (about 90,000); repeat runs for variance (about 120,000); stable Express after the prompt fix (about 320,000); counterfactual variants (about 100,000); six-arm comparison (about 600,000).
+1. A qualified Indian lawyer to review the eight rule templates and the 52 expected answers in docs/LEGAL_REVIEW_PACKAGE.md. Without this the rule layer cannot leave "provisional".
+2. (Done on 28 December: the owner accepted the exposure and 1,466,754 of 1,500,000 tokens were used. What follows was the request.) Approval of financial exposure for hosted inference. 1,500,000 tokens are authorised subject to verified pricing; pricing could not be verified for this account, so none has been used. Planned use on approval: who-is-bound regression and development cases in symbolic mode with the element-level review (about 60,000); the new untouched set once (about 90,000); repeat runs for variance (about 120,000); stable Express after the prompt fix (about 320,000); counterfactual variants (about 100,000); six-arm comparison (about 600,000).
 
 ## Critical blockers named in the brief
 

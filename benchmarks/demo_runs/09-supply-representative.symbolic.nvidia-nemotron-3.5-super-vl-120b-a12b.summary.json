@@ -5,10 +5,10 @@
  "error": null,
  "provider": "openai_compatible:integrate.api.nvidia.com",
  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
- "tokens_used": 12547,
- "wall_seconds": 35.8,
+ "tokens_used": 13133,
+ "wall_seconds": 40.6,
  "labels": [
-  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; no advocates take part. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
+  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; each advocate may challenge a condition on words in the record, which sends it to a fresh reading. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
  ],
  "rejected_references": [],
  "findings": {
@@ -23,34 +23,34 @@
  "usage_by_agent": {
   "ElementReader": {
    "calls": 1,
-   "tokens": 2582,
-   "seconds": 10.8,
+   "tokens": 2622,
+   "seconds": 10.7,
    "repairs": 0
   },
   "ElementReviewJudge": {
    "calls": 1,
-   "tokens": 3024,
-   "seconds": 15.7,
+   "tokens": 3260,
+   "seconds": 16.6,
    "repairs": 0
   },
   "Advocate A": {
    "calls": 1,
-   "tokens": 2339,
-   "seconds": 4.5,
+   "tokens": 2362,
+   "seconds": 5.4,
    "repairs": 0
   },
   "Advocate B": {
    "calls": 1,
-   "tokens": 2423,
-   "seconds": 4.8,
+   "tokens": 2286,
+   "seconds": 4.0,
    "repairs": 0
   },
   "ElementReader (after argument)": {
    "calls": 1,
-   "tokens": 2179,
-   "seconds": 4.1,
+   "tokens": 2603,
+   "seconds": 7.1,
    "repairs": 0
   }
  },
- "report_sha256": "4c799da3183615d26f469ddec4ad051cef1c4afdace5a21a1bfc940aa5829d0d"
+ "report_sha256": "7f30c8cfd58c0f40acc7e56ae4b04f59eaa7e881813405c79c2145d2098c74ef"
 }

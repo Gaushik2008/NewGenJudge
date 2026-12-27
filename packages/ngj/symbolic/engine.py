@@ -239,6 +239,10 @@ def evaluate(rule: dict, st: dict[str, dict]) -> dict:
         # Shown not bound = a P condition shown false, or one of the respondent's answers on who is bound (N) established.
         against = [x["id"] for x in cap if s(x)["contradicted"]] + \
                   [x["id"] for x in rule["capacity"] if x["burden"] == "respondent" and s(x)["status"] == "established"]
+        open_cap = [x["id"] for x in cap if s(x)["status"] == "disputed"]
+        if open_cap:       # seen on a counterfactual: a guarantee that is only disputed is not thereby shown not to exist
+            return {"state": "insufficient_evidence", "blocking": open_cap,
+                    "basis": f"who is bound rests on a document the other side disputes ({', '.join(open_cap)})"}
         if against:
             return {"state": "b_better_supported", "blocking": [],
                     "basis": f"the respondent is shown not to be the person bound ({', '.join(against)}) and no personal undertaking or authority is shown"}

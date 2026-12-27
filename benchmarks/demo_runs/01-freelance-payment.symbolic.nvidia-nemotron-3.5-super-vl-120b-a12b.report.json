@@ -2,11 +2,11 @@
  "title": "NewGenJudge assessment report",
  "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
  "labels": [
-  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; no advocates take part. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
+  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; each advocate may challenge a condition on words in the record, which sends it to a fresh reading. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
  ],
- "generated_at": "2026-12-27T22:39:58Z",
+ "generated_at": "2026-12-27T22:55:14Z",
  "case": {
-  "id": "d7eec505706042fb95a70c907b0675d0",
+  "id": "0b616ad243764735adbb04f4e638765e",
   "title": "Unpaid final milestone for a website build",
   "category": "money_recovery",
   "state": "Tamil Nadu",
@@ -14,7 +14,7 @@
   "amount_claimed": "30000.00"
  },
  "proceeding": {
-  "id": "aa64240ddb364df5a8c59d94feec7aa2",
+  "id": "210132416bf04c9f8883b3ed7f5c1924",
   "kind": "trial",
   "parent_id": null,
   "hypothetical": null
@@ -195,7 +195,7 @@
  "timeline": {
   "events": [
    {
-    "evidence_id": 15,
+    "evidence_id": 26,
     "title": "Website development contract",
     "raw": "05/01/2026",
     "date": "2026-01-05",
@@ -204,7 +204,7 @@
     "problem": "ambiguous_day_month"
    },
    {
-    "evidence_id": 16,
+    "evidence_id": 27,
     "title": "Final invoice no. 17",
     "raw": "05/01/2026",
     "date": "2026-01-05",
@@ -213,7 +213,7 @@
     "problem": null
    },
    {
-    "evidence_id": 18,
+    "evidence_id": 29,
     "title": "Chat message about coupons",
     "raw": "20/01/2026",
     "date": "2026-01-20",
@@ -222,7 +222,7 @@
     "problem": null
    },
    {
-    "evidence_id": 18,
+    "evidence_id": 29,
     "title": "Chat message about coupons",
     "raw": "20/01/2026",
     "date": "2026-01-20",
@@ -231,7 +231,7 @@
     "problem": null
    },
    {
-    "evidence_id": 16,
+    "evidence_id": 27,
     "title": "Final invoice no. 17",
     "raw": "01/03/2026",
     "date": "2026-03-01",
@@ -240,7 +240,7 @@
     "problem": null
    },
    {
-    "evidence_id": 17,
+    "evidence_id": 28,
     "title": "Client email after launch",
     "raw": "02/03/2026",
     "date": "2026-03-02",
@@ -249,7 +249,7 @@
     "problem": "ambiguous_day_month"
    },
    {
-    "evidence_id": 16,
+    "evidence_id": 27,
     "title": "Final invoice no. 17",
     "raw": "15/03/2026",
     "date": "2026-03-15",
@@ -260,7 +260,7 @@
   ],
   "ambiguous": [
    {
-    "evidence_id": 15,
+    "evidence_id": 26,
     "title": "Website development contract",
     "raw": "05/01/2026",
     "date": "2026-01-05",
@@ -270,7 +270,7 @@
     "alternative": "2026-05-01"
    },
    {
-    "evidence_id": 17,
+    "evidence_id": 28,
     "title": "Client email after launch",
     "raw": "02/03/2026",
     "date": "2026-03-02",
@@ -281,11 +281,11 @@
    }
   ],
   "contradictions": [
-   "Evidence #16 records a payment on 2026-01-05, before the earliest execution date in the record (2026-03-01)."
+   "Evidence #27 records a payment on 2026-01-05, before the earliest execution date in the record (2026-03-01)."
   ],
   "clarifications": [
-   "Evidence #15: the date '05/01/2026' is unclear (ambiguous day month): read as 2026-01-05 (day first); could also be 2026-05-01. Please confirm it.",
-   "Evidence #17: the date '02/03/2026' is unclear (ambiguous day month): read as 2026-03-02 (day first); could also be 2026-02-03. Please confirm it."
+   "Evidence #26: the date '05/01/2026' is unclear (ambiguous day month): read as 2026-01-05 (day first); could also be 2026-05-01. Please confirm it.",
+   "Evidence #28: the date '02/03/2026' is unclear (ambiguous day month): read as 2026-03-02 (day first); could also be 2026-02-03. Please confirm it."
   ]
  },
  "facts": {
@@ -293,28 +293,28 @@
    {
     "statement": "Document 'Website development contract' (contract) was submitted by Party A.",
     "evidence_ids": [
-     15
+     26
     ],
     "status": "admitted"
    },
    {
     "statement": "Document 'Final invoice no. 17' (invoice) was submitted by Party A.",
     "evidence_ids": [
-     16
+     27
     ],
     "status": "admitted"
    },
    {
     "statement": "Document 'Client email after launch' (email) was submitted by Party A.",
     "evidence_ids": [
-     17
+     28
     ],
     "status": "admitted"
    },
    {
     "statement": "Document 'Chat message about coupons' (message) was submitted by Party B.",
     "evidence_ids": [
-     18
+     29
     ],
     "status": "disputed"
    }
@@ -324,44 +324,44 @@
   "chronology": [
    {
     "date": "2026-01-05",
-    "evidence_id": 15,
+    "evidence_id": 26,
     "snippet": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client. Scope: online shop with product catalogue"
    },
    {
     "date": "2026-01-05",
-    "evidence_id": 16,
+    "evidence_id": 27,
     "snippet": "milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026."
    },
    {
     "date": "2026-01-20",
-    "evidence_id": 18,
+    "evidence_id": 29,
     "snippet": "Message from Client to Developer on 20/01/2026: Don't forget coupons at checkout, we discussed it on the call. Reply from Deve"
    },
    {
     "date": "2026-01-20",
-    "evidence_id": 18,
+    "evidence_id": 29,
     "snippet": "orget coupons at checkout, we discussed it on the call. Reply from Developer on 20/01/2026: Noted, will look at it."
    },
    {
     "date": "2026-03-01",
-    "evidence_id": 16,
+    "evidence_id": 27,
     "snippet": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 recei"
    },
    {
     "date": "2026-03-02",
-    "evidence_id": 17,
+    "evidence_id": 28,
     "snippet": "From: Client. Date: 02/03/2026. The site is live and orders are coming through, thanks. One thing: we still ne"
    },
    {
     "date": "2026-03-15",
-    "evidence_id": 16,
+    "evidence_id": 27,
     "snippet": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026."
    }
   ]
  },
  "evidence": [
   {
-   "id": 15,
+   "id": 26,
    "side": "A",
    "title": "Website development contract",
    "kind": "contract",
@@ -373,7 +373,7 @@
    "excluded_in_this_scenario": false
   },
   {
-   "id": 16,
+   "id": 27,
    "side": "A",
    "title": "Final invoice no. 17",
    "kind": "invoice",
@@ -385,7 +385,7 @@
    "excluded_in_this_scenario": false
   },
   {
-   "id": 17,
+   "id": 28,
    "side": "A",
    "title": "Client email after launch",
    "kind": "email",
@@ -397,7 +397,7 @@
    "excluded_in_this_scenario": false
   },
   {
-   "id": 18,
+   "id": 29,
    "side": "B",
    "title": "Chat message about coupons",
    "kind": "message",
@@ -518,14 +518,14 @@
   "findings": [
    {
     "issue_id": "I1",
-    "state": "legal_review_required",
+    "state": "both_partially_supported",
     "model_state": "both_partially_supported",
     "evidence_ids": [
-     15,
-     17
+     26,
+     27
     ],
     "argument_ids": [],
-    "reasoning": "Under rule IN-CIV-DEBT-001 (provisional), the issue is referred for review: the claim is made out in part: D2, E2. Conditions established by passages both readings accept: P1 (#15), E1 (#15), E2 (#17), D2 (#17).",
+    "reasoning": "Under rule IN-CIV-DEBT-001 (provisional), both positions are partly supported: the claim is made out in part: D1, E2. Conditions established by passages both readings accept: P1 (#26), E1 (#26), E2 (#26), D1 (#27).",
     "statutes": [
      {
       "act_key": "contract-act-1872",
@@ -539,18 +539,15 @@
     "judgments": [],
     "burden": "Party A bears the burden on P and E conditions, Party B on D conditions.",
     "unresolved": [
-     "Condition D1 (The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)): the reader found it unknown, the reviewing judge established; a fresh reading found it not_established: three readings, no two alike; for human review",
-     "Condition D2 (A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do): was unknown before argument; read again after the advocates' challenge",
      "Not decided here: whether interest should be awarded",
      "Not decided here: limitation (the three-year periods of the Limitation Act, 1963 are not computed)",
      "Not decided here: Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
     ],
     "guards": [
      "rule template IN-CIV-DEBT-001 v2: not reviewed by a lawyer; provisional",
-     "condition D1 could not be settled by three readings; referred for review",
-     "condition D2 could not be settled by three readings; referred for review"
+     "condition P1 was read differently by the reader and the reviewing judge and a fresh reading settled it"
     ],
-    "basis_of_finding": "the claim is made out in part: D2, E2",
+    "basis_of_finding": "the claim is made out in part: D1, E2",
     "elements": [
      {
       "element": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
@@ -570,6 +567,14 @@
      },
      {
       "element": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+      "burden_on": "A",
+      "status": "not_shown",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
       "burden_on": "A",
       "status": "not_shown",
       "facts": [],
@@ -611,7 +616,7 @@
      {
       "element": "The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)",
       "burden_on": "B",
-      "status": "not_shown",
+      "status": "established",
       "facts": [],
       "evidence_for": [],
       "evidence_against": []
@@ -619,7 +624,7 @@
      {
       "element": "A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do",
       "burden_on": "B",
-      "status": "established",
+      "status": "not_shown",
       "facts": [],
       "evidence_for": [],
       "evidence_against": []
@@ -628,7 +633,7 @@
     "symbolic": {
      "rule": "IN-CIV-DEBT-001",
      "rule_version": 2,
-     "library_version": 3,
+     "library_version": 4,
      "capacity_rule": "IN-CIV-PARTY-001",
      "rule_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
      "legal_review_status": "not reviewed by a lawyer",
@@ -639,16 +644,17 @@
        "status": "established",
        "extent": "whole",
        "contradicted": false,
-       "source": "#15",
+       "source": "#26",
        "passage": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client.",
-       "why": "The admitted contract names the Client as the party to the agreement, not a company, firm, employer or other person, as the buyer of the services. Party B's own statement refers to 'the client' and 'I', confirming personal capacity.",
-       "note": "",
+       "why": "The admitted contract names the Client as a party to the agreement in its own name and capacity as the buyer/client.",
+       "note": "the reader found it not_established, the reviewing judge established; a fresh reading found it established, which settles it",
        "review": {
         "judge_status": "established",
-        "agreed": true,
+        "agreed": false,
+        "reader_status": "not_established",
+        "reason_for_disagreement": "none",
         "uncertainty": "none",
-        "supporting_facts": "The contract is between the Developer and the Client, naming the respondent as the client in its own capacity.",
-        "adverse_facts": ""
+        "settled_by_fresh_reading": true
        }
       },
       "P2": {
@@ -658,13 +664,13 @@
        "contradicted": false,
        "source": "",
        "passage": "",
-       "why": "No admitted document or Party B's own statement shows that Party B dealt for another but personally took on the obligation, signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another.",
+       "why": "No admitted document or Party B's own words show personal liability, a personal guarantee, or contracting without disclosing acting for another.",
        "note": "",
        "review": {
         "judge_status": "not_established",
         "agreed": true,
         "uncertainty": "none",
-        "supporting_facts": "No admitted document shows the respondent signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another.",
+        "supporting_facts": "No admitted document or party statement shows a personal guarantee, express personal liability, or non-disclosure of acting for another.",
         "adverse_facts": ""
        }
       },
@@ -675,13 +681,30 @@
        "contradicted": false,
        "source": "",
        "passage": "",
-       "why": "No admitted document or Party B's own statement shows that the person who dealt with Party A had Party B's authority, or that Party B's own words or conduct led Party A to believe so.",
+       "why": "No admitted document or Party B's own words show that the person who dealt with Party A had Party B's authority or that Party B's conduct led Party A to believe so.",
        "note": "",
        "review": {
         "judge_status": "not_established",
         "agreed": true,
         "uncertainty": "none",
-        "supporting_facts": "No admitted document shows an agent acted for the respondent or that the respondent's words or conduct led the claimant to believe so.",
+        "supporting_facts": "No admitted document or party statement shows agency, authority, or conduct leading the claimant to believe the respondent was bound through an agent.",
+        "adverse_facts": ""
+       }
+      },
+      "P4": {
+       "id": "P4",
+       "status": "not_established",
+       "extent": "whole",
+       "contradicted": false,
+       "source": "",
+       "passage": "",
+       "why": "Party B's statement is an allegation, not an admitted document or Party B's own document treating the dealing as its own.",
+       "note": "",
+       "review": {
+        "judge_status": "not_established",
+        "agreed": true,
+        "uncertainty": "none",
+        "supporting_facts": "No admitted document or party statement from the respondent treats the dealing as its own without saying it acted for someone else.",
         "adverse_facts": ""
        }
       },
@@ -692,7 +715,7 @@
        "contradicted": false,
        "source": "",
        "passage": "",
-       "why": "No admitted document names someone other than Party B as the buyer/customer who owes the obligation and shows Party B dealt or signed only on that other person's behalf.",
+       "why": "No admitted document names someone other than Party B as the party who owes the obligation.",
        "note": "",
        "review": {
         "judge_status": "not_established",
@@ -709,13 +732,13 @@
        "contradicted": false,
        "source": "",
        "passage": "",
-       "why": "No admitted document shows that, before the dealing relied on, Party A had been told that the person Party A dealt with had no authority to act for Party B.",
+       "why": "No admitted document shows that Party A was told before the dealing that the person it dealt with had no authority to act for Party B.",
        "note": "",
        "review": {
         "judge_status": "not_established",
         "agreed": true,
         "uncertainty": "none",
-        "supporting_facts": "No admitted document shows the claimant was told before the dealing that the person dealt with had no authority to act for the respondent.",
+        "supporting_facts": "No admitted document shows the claimant was told before the dealing that the person dealt with had no authority.",
         "adverse_facts": ""
        }
       },
@@ -724,15 +747,15 @@
        "status": "established",
        "extent": "whole",
        "contradicted": false,
-       "source": "#15",
-       "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
-       "why": "The admitted contract shows an agreement between Party A (Developer) and Party B (Client) under which Party B had to pay Party A Rs. 50,000, including the final milestone of Rs. 30,000.",
+       "source": "#26",
+       "passage": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client. Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
+       "why": "The admitted contract (evidence 26) shows an agreement between Party A and Party B under which Party B had to pay Party A money.",
        "note": "",
        "review": {
         "judge_status": "established",
         "agreed": true,
         "uncertainty": "none",
-        "supporting_facts": "The admitted contract shows an agreement under which the respondent had to pay the claimant money.",
+        "supporting_facts": "The admitted contract obliges the respondent to pay Rs 30,000 as the final milestone within 14 days of delivery of the working site.",
         "adverse_facts": ""
        }
       },
@@ -741,50 +764,50 @@
        "status": "established",
        "extent": "part",
        "contradicted": false,
-       "source": "#17",
-       "passage": "The site is live and orders are coming through, thanks.",
-       "why": "The admitted email from Party B shows acceptance of the working site, so the final milestone fell due; however, the email also states the coupon option is still needed, so acceptance does not cover the entire dispute.",
+       "source": "#26",
+       "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
+       "why": "The admitted contract shows the scope did not include a discount-coupon feature and that the final milestone falls due on delivery of the working site; the admitted invoice shows Rs. 20,000 was received and Rs. 30,000 was due on 2026-03-15; the admitted client email of 2026-03-02 states the site was",
        "note": "was not_established before argument; read again after the advocates' challenge",
        "review": {
         "judge_status": "not_established",
         "agreed": true,
-        "uncertainty": "The contract scope lists checkout with online payment but does not list a discount-coupon feature; the disputed chat message about coupons cannot be relied upon, so it is unclear whether the coupon was part of the agreed scope or a change request.",
-        "supporting_facts": "The admitted invoice shows the final milestone of Rs. 30,000 was due on 15/03/2026, but the admitted client email states the discount coupon option at checkout was still needed, conflicting with completion of the working site as required by the contract scope.",
+        "uncertainty": "The admitted email from the Client says the site is live and orders are coming through, but also states the discount coupon option is still needed, creating a conflict about whether the contracted scope was fully delivered.",
+        "supporting_facts": "The admitted invoice shows the final milestone of Rs 30,000 was due on 15/03/2026, but Party B disputes that the working site was delivered because the discount-coupon feature was missing.",
         "adverse_facts": ""
        }
       },
       "D1": {
        "id": "D1",
-       "status": "unknown",
-       "extent": "none",
+       "status": "established",
+       "extent": "part",
        "contradicted": false,
-       "source": "",
-       "passage": "",
-       "why": "",
-       "note": "the reader found it unknown, the reviewing judge established; a fresh reading found it not_established: three readings, no two alike; for human review",
+       "source": "#27",
+       "passage": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026.",
+       "why": "The admitted invoice (evidence 27) shows Party B paid Rs. 20,000, which is part of the Rs. 50,000 total but not the Rs. 30,000 claimed.",
+       "note": "",
        "review": {
         "judge_status": "established",
-        "agreed": false,
-        "reader_status": "unknown",
-        "reason_for_disagreement": "none",
-        "uncertainty": "none"
+        "agreed": true,
+        "uncertainty": "none",
+        "supporting_facts": "The admitted invoice records that Rs 20,000 of the Rs 50,000 fee was already paid, leaving Rs 30,000 claimed.",
+        "adverse_facts": ""
        }
       },
       "D2": {
        "id": "D2",
-       "status": "established",
-       "extent": "part",
+       "status": "not_established",
+       "extent": "whole",
        "contradicted": false,
-       "source": "#17",
-       "passage": "One thing: we still need the discount coupon option at checkout before the sale on the 20th.",
-       "why": "The admitted email from Party B shows the coupon feature was not delivered, so a condition attached to payment had not been met; this covers only part of the dispute because the rest of the site was accepted.",
-       "note": "was unknown before argument; read again after the advocates' challenge",
+       "source": "",
+       "passage": "The site is live and orders are coming through, thanks. One thing: we still need the discount coupon option at checkout before the sale on the 20th.",
+       "why": "The admitted email (evidence 28) indicates the discount coupon feature at checkout was not delivered, so admitted documents conflict on whether the condition attached to payment was met.",
+       "note": "no disputed document was given for it; treated as an allegation",
        "review": {
         "judge_status": "not_established",
-        "agreed": false,
-        "reader_status": "unknown",
-        "reason_for_disagreement": "Whether the discount-coupon feature was part of the agreed scope or a separate change request is unclear because the contract scope does not list it and the only chat evidence about it is disputed.",
-        "uncertainty": "Whether the discount-coupon feature was part of the agreed scope or a separate change request is unclear because the contract scope does not list it and the only chat evidence about it is disputed."
+        "agreed": true,
+        "uncertainty": "The admitted email from the Client says the site is live and orders are coming through, but also says the discount coupon option is still needed, so admitted documents conflict on whether all contracted work was done.",
+        "supporting_facts": "The admitted contract ties the final Rs 30,000 to delivery of the working site; Party B says the discount-coupon feature was never delivered, so the condition for payment has not been met.",
+        "adverse_facts": ""
        }
       }
      },
@@ -792,6 +815,7 @@
       "P1": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
       "P2": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
       "P3": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+      "P4": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
       "N1": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
       "N2": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
       "E1": "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
@@ -803,6 +827,7 @@
       "P1": "claimant",
       "P2": "claimant",
       "P3": "claimant",
+      "P4": "claimant",
       "N1": "respondent",
       "N2": "respondent",
       "E1": "claimant",
@@ -812,24 +837,26 @@
      },
      "evaluation": {
       "state": "both_partially_supported",
-      "basis": "the claim is made out in part: D2, E2",
+      "basis": "the claim is made out in part: D1, E2",
       "blocking": []
      },
      "reader": {
-      "P1": "established",
+      "P1": "not_established",
       "P2": "not_established",
       "P3": "not_established",
+      "P4": "not_established",
       "N1": "not_established",
       "N2": "not_established",
       "E1": "established",
       "E2": "not_established",
-      "D1": "unknown",
-      "D2": "unknown"
+      "D1": "established",
+      "D2": "not_established"
      },
      "judge": {
       "P1": "established",
       "P2": "not_established",
       "P3": "not_established",
+      "P4": "not_established",
       "N1": "not_established",
       "N2": "not_established",
       "E1": "established",
@@ -838,13 +865,9 @@
       "D2": "not_established"
      },
      "conflicts": [
-      "D1",
-      "D2"
+      "P1"
      ],
-     "unsettled": [
-      "D1",
-      "D2"
-     ],
+     "unsettled": [],
      "remedy": {
       "eligibility": "Payment of the sum shown to be due; interest only if the agreement or a statute provides for it (Interest Act, 1978: discretionary, not evaluated here)",
       "calculation": "The sum the documents show to be due, less what the respondent is shown to have paid or may keep; no interest or damages are computed"
@@ -865,22 +888,22 @@
         "role": "respondent"
        },
        {
-        "id": "doc:15",
+        "id": "doc:26",
         "type": "document",
         "stance": "admitted"
        },
        {
-        "id": "doc:16",
+        "id": "doc:27",
         "type": "document",
         "stance": "admitted"
        },
        {
-        "id": "doc:17",
+        "id": "doc:28",
         "type": "document",
         "stance": "admitted"
        },
        {
-        "id": "doc:18",
+        "id": "doc:29",
         "type": "document",
         "stance": "disputed"
        },
@@ -942,6 +965,15 @@
         "extent": "whole"
        },
        {
+        "id": "cond:P4",
+        "type": "condition",
+        "kind": "capacity",
+        "text": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
+        "status": "not_established",
+        "shown_false": false,
+        "extent": "whole"
+       },
+       {
         "id": "cond:N1",
         "type": "condition",
         "kind": "capacity",
@@ -971,11 +1003,13 @@
        {
         "id": "fact:E1",
         "type": "fact",
-        "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
+        "passage": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client. Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
         "verification": "passage located in the record",
         "source_disputed": false,
         "helps": "A",
-        "dates": [],
+        "dates": [
+         "2026-01-05"
+        ],
         "amounts": [
          "20000",
          "30000",
@@ -994,40 +1028,51 @@
        {
         "id": "fact:E2",
         "type": "fact",
-        "passage": "The site is live and orders are coming through, thanks.",
+        "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
         "verification": "passage located in the record",
         "source_disputed": false,
         "helps": "A",
         "dates": [],
-        "amounts": []
+        "amounts": [
+         "20000",
+         "30000",
+         "50000"
+        ]
        },
        {
         "id": "cond:D1",
         "type": "condition",
         "kind": "defence",
         "text": "The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)",
-        "status": "unknown",
+        "status": "established",
         "shown_false": false,
-        "extent": "none"
+        "extent": "part"
+       },
+       {
+        "id": "fact:D1",
+        "type": "fact",
+        "passage": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026.",
+        "verification": "passage located in the record",
+        "source_disputed": false,
+        "helps": "B",
+        "dates": [
+         "2026-03-01",
+         "2026-03-15",
+         "2026-01-05"
+        ],
+        "amounts": [
+         "20000",
+         "30000"
+        ]
        },
        {
         "id": "cond:D2",
         "type": "condition",
         "kind": "defence",
         "text": "A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do",
-        "status": "established",
+        "status": "not_established",
         "shown_false": false,
-        "extent": "part"
-       },
-       {
-        "id": "fact:D2",
-        "type": "fact",
-        "passage": "One thing: we still need the discount coupon option at checkout before the sale on the 20th.",
-        "verification": "passage located in the record",
-        "source_disputed": false,
-        "helps": "B",
-        "dates": [],
-        "amounts": []
+        "extent": "whole"
        }
       ],
       "edges": [
@@ -1048,7 +1093,7 @@
        },
        {
         "from": "fact:P1",
-        "to": "doc:15",
+        "to": "doc:26",
         "type": "stated_in"
        },
        {
@@ -1074,6 +1119,16 @@
        {
         "from": "party:A",
         "to": "cond:P3",
+        "type": "bears_burden"
+       },
+       {
+        "from": "cond:P4",
+        "to": "rule:IN-CIV-DEBT-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:A",
+        "to": "cond:P4",
         "type": "bears_burden"
        },
        {
@@ -1113,7 +1168,7 @@
        },
        {
         "from": "fact:E1",
-        "to": "doc:15",
+        "to": "doc:26",
         "type": "stated_in"
        },
        {
@@ -1138,7 +1193,7 @@
        },
        {
         "from": "fact:E2",
-        "to": "doc:17",
+        "to": "doc:26",
         "type": "stated_in"
        },
        {
@@ -1157,6 +1212,21 @@
         "type": "bears_burden"
        },
        {
+        "from": "fact:D1",
+        "to": "cond:D1",
+        "type": "supports"
+       },
+       {
+        "from": "fact:D1",
+        "to": "doc:27",
+        "type": "stated_in"
+       },
+       {
+        "from": "fact:D1",
+        "to": "party:B",
+        "type": "helps"
+       },
+       {
         "from": "cond:D2",
         "to": "rule:IN-CIV-DEBT-001",
         "type": "condition_of"
@@ -1165,21 +1235,6 @@
         "from": "party:B",
         "to": "cond:D2",
         "type": "bears_burden"
-       },
-       {
-        "from": "fact:D2",
-        "to": "cond:D2",
-        "type": "supports"
-       },
-       {
-        "from": "fact:D2",
-        "to": "doc:17",
-        "type": "stated_in"
-       },
-       {
-        "from": "fact:D2",
-        "to": "party:B",
-        "type": "helps"
        }
       ]
      },
@@ -1230,18 +1285,27 @@
         "id": "E2",
         "should_be": "established",
         "passage": "The site is live and orders are coming through, thanks.",
-        "why": "The admitted email shows Party B accepted the working site, so the final milestone fell due.",
+        "why": "Party A's admitted email shows the site was live and working, establishing delivery of the working site required for the sum to fall due.",
         "standing": "put to a fresh reading",
         "after": "established"
+       },
+       {
+        "by": "A",
+        "id": "D2",
+        "should_be": "established",
+        "passage": "One thing: we still need the discount coupon option at checkout before the sale on the 20th.",
+        "why": "Party A's admitted email itself acknowledges the discount coupon option was still needed, showing a condition attached to payment had not been met.",
+        "standing": "discarded: against the advocate's own client",
+        "after": "unknown"
        },
        {
         "by": "B",
         "id": "D2",
         "should_be": "established",
         "passage": "From: Client. Date: 02/03/2026. The site is live and orders are coming through, thanks. One thing: we still need the discount coupon option at checkout before the sale on the 20th.",
-        "why": "The admitted email shows the coupon feature was not delivered, so the condition for payment under the contract had not been met.",
+        "why": "Party A's own admitted email confirms the discount coupon option at checkout was still needed, showing a condition attached to payment had not been met.",
         "standing": "put to a fresh reading",
-        "after": "established"
+        "after": "unknown"
        }
       ],
       "state_before_argument": "insufficient_evidence",
@@ -1254,8 +1318,8 @@
     }
    }
   ],
-  "recommendation": "On I1, no view is taken (legal review required): Condition D1 (The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)): the reader found it unknown, the reviewing judge established; a fresh reading found it not_established: three readings, no two alike; for human review; Condition D2 (A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do): was unknown before argument; read again after the advocates' challenge Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
-  "settlement_may_help": false
+  "recommendation": "On I1, both positions are partly supported on the documents cited (#26, #27). The parties could consider settlement on the issues above where a position is better supported, and exchange the missing material on the others. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+  "settlement_may_help": true
  },
  "assessment_history": [
   {
@@ -1264,14 +1328,14 @@
    "findings": [
     {
      "issue_id": "I1",
-     "state": "legal_review_required",
+     "state": "both_partially_supported",
      "model_state": "both_partially_supported",
      "evidence_ids": [
-      15,
-      17
+      26,
+      27
      ],
      "argument_ids": [],
-     "reasoning": "Under rule IN-CIV-DEBT-001 (provisional), the issue is referred for review: the claim is made out in part: D2, E2. Conditions established by passages both readings accept: P1 (#15), E1 (#15), E2 (#17), D2 (#17).",
+     "reasoning": "Under rule IN-CIV-DEBT-001 (provisional), both positions are partly supported: the claim is made out in part: D1, E2. Conditions established by passages both readings accept: P1 (#26), E1 (#26), E2 (#26), D1 (#27).",
      "statutes": [
       {
        "act_key": "contract-act-1872",
@@ -1285,18 +1349,15 @@
      "judgments": [],
      "burden": "Party A bears the burden on P and E conditions, Party B on D conditions.",
      "unresolved": [
-      "Condition D1 (The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)): the reader found it unknown, the reviewing judge established; a fresh reading found it not_established: three readings, no two alike; for human review",
-      "Condition D2 (A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do): was unknown before argument; read again after the advocates' challenge",
       "Not decided here: whether interest should be awarded",
       "Not decided here: limitation (the three-year periods of the Limitation Act, 1963 are not computed)",
       "Not decided here: Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
      ],
      "guards": [
       "rule template IN-CIV-DEBT-001 v2: not reviewed by a lawyer; provisional",
-      "condition D1 could not be settled by three readings; referred for review",
-      "condition D2 could not be settled by three readings; referred for review"
+      "condition P1 was read differently by the reader and the reviewing judge and a fresh reading settled it"
      ],
-     "basis_of_finding": "the claim is made out in part: D2, E2",
+     "basis_of_finding": "the claim is made out in part: D1, E2",
      "elements": [
       {
        "element": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
@@ -1316,6 +1377,14 @@
       },
       {
        "element": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+       "burden_on": "A",
+       "status": "not_shown",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
        "burden_on": "A",
        "status": "not_shown",
        "facts": [],
@@ -1357,7 +1426,7 @@
       {
        "element": "The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)",
        "burden_on": "B",
-       "status": "not_shown",
+       "status": "established",
        "facts": [],
        "evidence_for": [],
        "evidence_against": []
@@ -1365,7 +1434,7 @@
       {
        "element": "A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do",
        "burden_on": "B",
-       "status": "established",
+       "status": "not_shown",
        "facts": [],
        "evidence_for": [],
        "evidence_against": []
@@ -1374,7 +1443,7 @@
      "symbolic": {
       "rule": "IN-CIV-DEBT-001",
       "rule_version": 2,
-      "library_version": 3,
+      "library_version": 4,
       "capacity_rule": "IN-CIV-PARTY-001",
       "rule_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
       "legal_review_status": "not reviewed by a lawyer",
@@ -1385,16 +1454,17 @@
         "status": "established",
         "extent": "whole",
         "contradicted": false,
-        "source": "#15",
+        "source": "#26",
         "passage": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client.",
-        "why": "The admitted contract names the Client as the party to the agreement, not a company, firm, employer or other person, as the buyer of the services. Party B's own statement refers to 'the client' and 'I', confirming personal capacity.",
-        "note": "",
+        "why": "The admitted contract names the Client as a party to the agreement in its own name and capacity as the buyer/client.",
+        "note": "the reader found it not_established, the reviewing judge established; a fresh reading found it established, which settles it",
         "review": {
          "judge_status": "established",
-         "agreed": true,
+         "agreed": false,
+         "reader_status": "not_established",
+         "reason_for_disagreement": "none",
          "uncertainty": "none",
-         "supporting_facts": "The contract is between the Developer and the Client, naming the respondent as the client in its own capacity.",
-         "adverse_facts": ""
+         "settled_by_fresh_reading": true
         }
        },
        "P2": {
@@ -1404,13 +1474,13 @@
         "contradicted": false,
         "source": "",
         "passage": "",
-        "why": "No admitted document or Party B's own statement shows that Party B dealt for another but personally took on the obligation, signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another.",
+        "why": "No admitted document or Party B's own words show personal liability, a personal guarantee, or contracting without disclosing acting for another.",
         "note": "",
         "review": {
          "judge_status": "not_established",
          "agreed": true,
          "uncertainty": "none",
-         "supporting_facts": "No admitted document shows the respondent signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another.",
+         "supporting_facts": "No admitted document or party statement shows a personal guarantee, express personal liability, or non-disclosure of acting for another.",
          "adverse_facts": ""
         }
        },
@@ -1421,13 +1491,30 @@
         "contradicted": false,
         "source": "",
         "passage": "",
-        "why": "No admitted document or Party B's own statement shows that the person who dealt with Party A had Party B's authority, or that Party B's own words or conduct led Party A to believe so.",
+        "why": "No admitted document or Party B's own words show that the person who dealt with Party A had Party B's authority or that Party B's conduct led Party A to believe so.",
         "note": "",
         "review": {
          "judge_status": "not_established",
          "agreed": true,
          "uncertainty": "none",
-         "supporting_facts": "No admitted document shows an agent acted for the respondent or that the respondent's words or conduct led the claimant to believe so.",
+         "supporting_facts": "No admitted document or party statement shows agency, authority, or conduct leading the claimant to believe the respondent was bound through an agent.",
+         "adverse_facts": ""
+        }
+       },
+       "P4": {
+        "id": "P4",
+        "status": "not_established",
+        "extent": "whole",
+        "contradicted": false,
+        "source": "",
+        "passage": "",
+        "why": "Party B's statement is an allegation, not an admitted document or Party B's own document treating the dealing as its own.",
+        "note": "",
+        "review": {
+         "judge_status": "not_established",
+         "agreed": true,
+         "uncertainty": "none",
+         "supporting_facts": "No admitted document or party statement from the respondent treats the dealing as its own without saying it acted for someone else.",
          "adverse_facts": ""
         }
        },
@@ -1438,7 +1525,7 @@
         "contradicted": false,
         "source": "",
         "passage": "",
-        "why": "No admitted document names someone other than Party B as the buyer/customer who owes the obligation and shows Party B dealt or signed only on that other person's behalf.",
+        "why": "No admitted document names someone other than Party B as the party who owes the obligation.",
         "note": "",
         "review": {
          "judge_status": "not_established",
@@ -1455,13 +1542,13 @@
         "contradicted": false,
         "source": "",
         "passage": "",
-        "why": "No admitted document shows that, before the dealing relied on, Party A had been told that the person Party A dealt with had no authority to act for Party B.",
+        "why": "No admitted document shows that Party A was told before the dealing that the person it dealt with had no authority to act for Party B.",
         "note": "",
         "review": {
          "judge_status": "not_established",
          "agreed": true,
          "uncertainty": "none",
-         "supporting_facts": "No admitted document shows the claimant was told before the dealing that the person dealt with had no authority to act for the respondent.",
+         "supporting_facts": "No admitted document shows the claimant was told before the dealing that the person dealt with had no authority.",
          "adverse_facts": ""
         }
        },
@@ -1470,15 +1557,15 @@
         "status": "established",
         "extent": "whole",
         "contradicted": false,
-        "source": "#15",
-        "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
-        "why": "The admitted contract shows an agreement between Party A (Developer) and Party B (Client) under which Party B had to pay Party A Rs. 50,000, including the final milestone of Rs. 30,000.",
+        "source": "#26",
+        "passage": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client. Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
+        "why": "The admitted contract (evidence 26) shows an agreement between Party A and Party B under which Party B had to pay Party A money.",
         "note": "",
         "review": {
          "judge_status": "established",
          "agreed": true,
          "uncertainty": "none",
-         "supporting_facts": "The admitted contract shows an agreement under which the respondent had to pay the claimant money.",
+         "supporting_facts": "The admitted contract obliges the respondent to pay Rs 30,000 as the final milestone within 14 days of delivery of the working site.",
          "adverse_facts": ""
         }
        },
@@ -1487,50 +1574,50 @@
         "status": "established",
         "extent": "part",
         "contradicted": false,
-        "source": "#17",
-        "passage": "The site is live and orders are coming through, thanks.",
-        "why": "The admitted email from Party B shows acceptance of the working site, so the final milestone fell due; however, the email also states the coupon option is still needed, so acceptance does not cover the entire dispute.",
+        "source": "#26",
+        "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
+        "why": "The admitted contract shows the scope did not include a discount-coupon feature and that the final milestone falls due on delivery of the working site; the admitted invoice shows Rs. 20,000 was received and Rs. 30,000 was due on 2026-03-15; the admitted client email of 2026-03-02 states the site was",
         "note": "was not_established before argument; read again after the advocates' challenge",
         "review": {
          "judge_status": "not_established",
          "agreed": true,
-         "uncertainty": "The contract scope lists checkout with online payment but does not list a discount-coupon feature; the disputed chat message about coupons cannot be relied upon, so it is unclear whether the coupon was part of the agreed scope or a change request.",
-         "supporting_facts": "The admitted invoice shows the final milestone of Rs. 30,000 was due on 15/03/2026, but the admitted client email states the discount coupon option at checkout was still needed, conflicting with completion of the working site as required by the contract scope.",
+         "uncertainty": "The admitted email from the Client says the site is live and orders are coming through, but also states the discount coupon option is still needed, creating a conflict about whether the contracted scope was fully delivered.",
+         "supporting_facts": "The admitted invoice shows the final milestone of Rs 30,000 was due on 15/03/2026, but Party B disputes that the working site was delivered because the discount-coupon feature was missing.",
          "adverse_facts": ""
         }
        },
        "D1": {
         "id": "D1",
-        "status": "unknown",
-        "extent": "none",
+        "status": "established",
+        "extent": "part",
         "contradicted": false,
-        "source": "",
-        "passage": "",
-        "why": "",
-        "note": "the reader found it unknown, the reviewing judge established; a fresh reading found it not_established: three readings, no two alike; for human review",
+        "source": "#27",
+        "passage": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026.",
+        "why": "The admitted invoice (evidence 27) shows Party B paid Rs. 20,000, which is part of the Rs. 50,000 total but not the Rs. 30,000 claimed.",
+        "note": "",
         "review": {
          "judge_status": "established",
-         "agreed": false,
-         "reader_status": "unknown",
-         "reason_for_disagreement": "none",
-         "uncertainty": "none"
+         "agreed": true,
+         "uncertainty": "none",
+         "supporting_facts": "The admitted invoice records that Rs 20,000 of the Rs 50,000 fee was already paid, leaving Rs 30,000 claimed.",
+         "adverse_facts": ""
         }
        },
        "D2": {
         "id": "D2",
-        "status": "established",
-        "extent": "part",
+        "status": "not_established",
+        "extent": "whole",
         "contradicted": false,
-        "source": "#17",
-        "passage": "One thing: we still need the discount coupon option at checkout before the sale on the 20th.",
-        "why": "The admitted email from Party B shows the coupon feature was not delivered, so a condition attached to payment had not been met; this covers only part of the dispute because the rest of the site was accepted.",
-        "note": "was unknown before argument; read again after the advocates' challenge",
+        "source": "",
+        "passage": "The site is live and orders are coming through, thanks. One thing: we still need the discount coupon option at checkout before the sale on the 20th.",
+        "why": "The admitted email (evidence 28) indicates the discount coupon feature at checkout was not delivered, so admitted documents conflict on whether the condition attached to payment was met.",
+        "note": "no disputed document was given for it; treated as an allegation",
         "review": {
          "judge_status": "not_established",
-         "agreed": false,
-         "reader_status": "unknown",
-         "reason_for_disagreement": "Whether the discount-coupon feature was part of the agreed scope or a separate change request is unclear because the contract scope does not list it and the only chat evidence about it is disputed.",
-         "uncertainty": "Whether the discount-coupon feature was part of the agreed scope or a separate change request is unclear because the contract scope does not list it and the only chat evidence about it is disputed."
+         "agreed": true,
+         "uncertainty": "The admitted email from the Client says the site is live and orders are coming through, but also says the discount coupon option is still needed, so admitted documents conflict on whether all contracted work was done.",
+         "supporting_facts": "The admitted contract ties the final Rs 30,000 to delivery of the working site; Party B says the discount-coupon feature was never delivered, so the condition for payment has not been met.",
+         "adverse_facts": ""
         }
        }
       },
@@ -1538,6 +1625,7 @@
        "P1": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
        "P2": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
        "P3": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+       "P4": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
        "N1": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
        "N2": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
        "E1": "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
@@ -1549,6 +1637,7 @@
        "P1": "claimant",
        "P2": "claimant",
        "P3": "claimant",
+       "P4": "claimant",
        "N1": "respondent",
        "N2": "respondent",
        "E1": "claimant",
@@ -1558,24 +1647,26 @@
       },
       "evaluation": {
        "state": "both_partially_supported",
-       "basis": "the claim is made out in part: D2, E2",
+       "basis": "the claim is made out in part: D1, E2",
        "blocking": []
       },
       "reader": {
-       "P1": "established",
+       "P1": "not_established",
        "P2": "not_established",
        "P3": "not_established",
+       "P4": "not_established",
        "N1": "not_established",
        "N2": "not_established",
        "E1": "established",
        "E2": "not_established",
-       "D1": "unknown",
-       "D2": "unknown"
+       "D1": "established",
+       "D2": "not_established"
       },
       "judge": {
        "P1": "established",
        "P2": "not_established",
        "P3": "not_established",
+       "P4": "not_established",
        "N1": "not_established",
        "N2": "not_established",
        "E1": "established",
@@ -1584,13 +1675,9 @@
        "D2": "not_established"
       },
       "conflicts": [
-       "D1",
-       "D2"
+       "P1"
       ],
-      "unsettled": [
-       "D1",
-       "D2"
-      ],
+      "unsettled": [],
       "remedy": {
        "eligibility": "Payment of the sum shown to be due; interest only if the agreement or a statute provides for it (Interest Act, 1978: discretionary, not evaluated here)",
        "calculation": "The sum the documents show to be due, less what the respondent is shown to have paid or may keep; no interest or damages are computed"
@@ -1611,22 +1698,22 @@
          "role": "respondent"
         },
         {
-         "id": "doc:15",
+         "id": "doc:26",
          "type": "document",
          "stance": "admitted"
         },
         {
-         "id": "doc:16",
+         "id": "doc:27",
          "type": "document",
          "stance": "admitted"
         },
         {
-         "id": "doc:17",
+         "id": "doc:28",
          "type": "document",
          "stance": "admitted"
         },
         {
-         "id": "doc:18",
+         "id": "doc:29",
          "type": "document",
          "stance": "disputed"
         },
@@ -1688,6 +1775,15 @@
          "extent": "whole"
         },
         {
+         "id": "cond:P4",
+         "type": "condition",
+         "kind": "capacity",
+         "text": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
+         "status": "not_established",
+         "shown_false": false,
+         "extent": "whole"
+        },
+        {
          "id": "cond:N1",
          "type": "condition",
          "kind": "capacity",
@@ -1717,11 +1813,13 @@
         {
          "id": "fact:E1",
          "type": "fact",
-         "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
+         "passage": "WEBSITE DEVELOPMENT AGREEMENT dated 05/01/2026 between the Developer and the Client. Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
          "verification": "passage located in the record",
          "source_disputed": false,
          "helps": "A",
-         "dates": [],
+         "dates": [
+          "2026-01-05"
+         ],
          "amounts": [
           "20000",
           "30000",
@@ -1740,40 +1838,51 @@
         {
          "id": "fact:E2",
          "type": "fact",
-         "passage": "The site is live and orders are coming through, thanks.",
+         "passage": "Scope: online shop with product catalogue, cart, checkout with online payment, and order emails. Fee: Rs. 50,000 in two milestones: Rs. 20,000 on signing; Rs. 30,000 within 14 days of delivery of the working site.",
          "verification": "passage located in the record",
          "source_disputed": false,
          "helps": "A",
          "dates": [],
-         "amounts": []
+         "amounts": [
+          "20000",
+          "30000",
+          "50000"
+         ]
         },
         {
          "id": "cond:D1",
          "type": "condition",
          "kind": "defence",
          "text": "The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)",
-         "status": "unknown",
+         "status": "established",
          "shown_false": false,
-         "extent": "none"
+         "extent": "part"
+        },
+        {
+         "id": "fact:D1",
+         "type": "fact",
+         "passage": "INVOICE No. 17 dated 01/03/2026. Final milestone: Rs. 30,000. Due date: 15/03/2026. Advance of Rs. 20,000 received on 05/01/2026.",
+         "verification": "passage located in the record",
+         "source_disputed": false,
+         "helps": "B",
+         "dates": [
+          "2026-03-01",
+          "2026-03-15",
+          "2026-01-05"
+         ],
+         "amounts": [
+          "20000",
+          "30000"
+         ]
         },
         {
          "id": "cond:D2",
          "type": "condition",
          "kind": "defence",
          "text": "A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do",
-         "status": "established",
+         "status": "not_established",
          "shown_false": false,
-         "extent": "part"
-        },
-        {
-         "id": "fact:D2",
-         "type": "fact",
-         "passage": "One thing: we still need the discount coupon option at checkout before the sale on the 20th.",
-         "verification": "passage located in the record",
-         "source_disputed": false,
-         "helps": "B",
-         "dates": [],
-         "amounts": []
+         "extent": "whole"
         }
        ],
        "edges": [
@@ -1794,7 +1903,7 @@
         },
         {
          "from": "fact:P1",
-         "to": "doc:15",
+         "to": "doc:26",
          "type": "stated_in"
         },
         {
@@ -1820,6 +1929,16 @@
         {
          "from": "party:A",
          "to": "cond:P3",
+         "type": "bears_burden"
+        },
+        {
+         "from": "cond:P4",
+         "to": "rule:IN-CIV-DEBT-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:A",
+         "to": "cond:P4",
          "type": "bears_burden"
         },
         {
@@ -1859,7 +1978,7 @@
         },
         {
          "from": "fact:E1",
-         "to": "doc:15",
+         "to": "doc:26",
          "type": "stated_in"
         },
         {
@@ -1884,7 +2003,7 @@
         },
         {
          "from": "fact:E2",
-         "to": "doc:17",
+         "to": "doc:26",
          "type": "stated_in"
         },
         {
@@ -1903,6 +2022,21 @@
          "type": "bears_burden"
         },
         {
+         "from": "fact:D1",
+         "to": "cond:D1",
+         "type": "supports"
+        },
+        {
+         "from": "fact:D1",
+         "to": "doc:27",
+         "type": "stated_in"
+        },
+        {
+         "from": "fact:D1",
+         "to": "party:B",
+         "type": "helps"
+        },
+        {
          "from": "cond:D2",
          "to": "rule:IN-CIV-DEBT-001",
          "type": "condition_of"
@@ -1911,21 +2045,6 @@
          "from": "party:B",
          "to": "cond:D2",
          "type": "bears_burden"
-        },
-        {
-         "from": "fact:D2",
-         "to": "cond:D2",
-         "type": "supports"
-        },
-        {
-         "from": "fact:D2",
-         "to": "doc:17",
-         "type": "stated_in"
-        },
-        {
-         "from": "fact:D2",
-         "to": "party:B",
-         "type": "helps"
         }
        ]
       },
@@ -1976,18 +2095,27 @@
          "id": "E2",
          "should_be": "established",
          "passage": "The site is live and orders are coming through, thanks.",
-         "why": "The admitted email shows Party B accepted the working site, so the final milestone fell due.",
+         "why": "Party A's admitted email shows the site was live and working, establishing delivery of the working site required for the sum to fall due.",
          "standing": "put to a fresh reading",
          "after": "established"
+        },
+        {
+         "by": "A",
+         "id": "D2",
+         "should_be": "established",
+         "passage": "One thing: we still need the discount coupon option at checkout before the sale on the 20th.",
+         "why": "Party A's admitted email itself acknowledges the discount coupon option was still needed, showing a condition attached to payment had not been met.",
+         "standing": "discarded: against the advocate's own client",
+         "after": "unknown"
         },
         {
          "by": "B",
          "id": "D2",
          "should_be": "established",
          "passage": "From: Client. Date: 02/03/2026. The site is live and orders are coming through, thanks. One thing: we still need the discount coupon option at checkout before the sale on the 20th.",
-         "why": "The admitted email shows the coupon feature was not delivered, so the condition for payment under the contract had not been met.",
+         "why": "Party A's own admitted email confirms the discount coupon option at checkout was still needed, showing a condition attached to payment had not been met.",
          "standing": "put to a fresh reading",
-         "after": "established"
+         "after": "unknown"
         }
        ],
        "state_before_argument": "insufficient_evidence",
@@ -2000,8 +2128,8 @@
      }
     }
    ],
-   "recommendation": "On I1, no view is taken (legal review required): Condition D1 (The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)): the reader found it unknown, the reviewing judge established; a fresh reading found it not_established: three readings, no two alike; for human review; Condition D2 (A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do): was unknown before argument; read again after the advocates' challenge Before going further the parties could exchange the documents named as missing; nothing here favours either side. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
-   "settlement_may_help": false
+   "recommendation": "On I1, both positions are partly supported on the documents cited (#26, #27). The parties could consider settlement on the issues above where a position is better supported, and exchange the missing material on the others. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+   "settlement_may_help": true
   }
  ],
  "preliminary_assessment": null,
@@ -2036,8 +2164,6 @@
  ],
  "rejected_references": [],
  "remaining_uncertainty": [
-  "Condition D1 (The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)): the reader found it unknown, the reviewing judge established; a fresh reading found it not_established: three readings, no two alike; for human review",
-  "Condition D2 (A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do): was unknown before argument; read again after the advocates' challenge",
   "Limitation has not been computed for this claim; have it checked before relying on the assessment.",
   "Not decided here: Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer",
   "Not decided here: limitation (the three-year periods of the Limitation Act, 1963 are not computed)",
@@ -2049,42 +2175,42 @@
   "provider": "openai_compatible:integrate.api.nvidia.com",
   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
   "mock": false,
-  "tokens_used": 13652,
+  "tokens_used": 14455,
   "usage_by_agent": {
    "ElementReader": {
     "calls": 1,
-    "tokens": 2576,
-    "seconds": 18.8,
+    "tokens": 2864,
+    "seconds": 21.1,
     "repairs": 0
    },
    "ElementReviewJudge": {
     "calls": 1,
-    "tokens": 3216,
-    "seconds": 17.3,
+    "tokens": 3340,
+    "seconds": 14.7,
     "repairs": 0
    },
    "ElementReader (fresh reading)": {
     "calls": 1,
-    "tokens": 1769,
-    "seconds": 3.7,
+    "tokens": 1602,
+    "seconds": 2.0,
     "repairs": 0
    },
    "Advocate A": {
     "calls": 1,
-    "tokens": 2087,
-    "seconds": 1.0,
+    "tokens": 2363,
+    "seconds": 2.6,
     "repairs": 0
    },
    "Advocate B": {
     "calls": 1,
-    "tokens": 2133,
-    "seconds": 1.7,
+    "tokens": 2330,
+    "seconds": 3.2,
     "repairs": 0
    },
    "ElementReader (after argument)": {
     "calls": 1,
-    "tokens": 1871,
-    "seconds": 3.8,
+    "tokens": 1956,
+    "seconds": 2.9,
     "repairs": 0
    }
   },
@@ -2095,7 +2221,7 @@
   }
  },
  "integrity": {
-  "sha256": "e7915ae3d5b1e332db9f0fe326a2e37bd33ea2702d3b7445b5b5e0c1ab83f4cb",
+  "sha256": "e40c2d0a5f320a65b52ab68c80415fbda612724e53f9ca8592de2b75927ad178",
   "covers": "every field of this report except 'integrity'"
  }
 }

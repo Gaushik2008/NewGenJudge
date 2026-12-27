@@ -5,14 +5,14 @@
  "error": null,
  "provider": "openai_compatible:integrate.api.nvidia.com",
  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
- "tokens_used": 10036,
- "wall_seconds": 29.0,
+ "tokens_used": 11383,
+ "wall_seconds": 32.5,
  "labels": [
-  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; no advocates take part. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
+  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; each advocate may challenge a condition on words in the record, which sends it to a fresh reading. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
  ],
  "rejected_references": [],
  "findings": {
-  "I1": "insufficient_evidence"
+  "I1": "a_better_supported"
  },
  "arguments_stored": 0,
  "rounds": 0,
@@ -23,34 +23,40 @@
  "usage_by_agent": {
   "ElementReader": {
    "calls": 1,
-   "tokens": 2342,
-   "seconds": 9.8,
+   "tokens": 2355,
+   "seconds": 13.6,
    "repairs": 0
   },
   "ElementReviewJudge": {
    "calls": 1,
-   "tokens": 2900,
-   "seconds": 14.3,
+   "tokens": 2669,
+   "seconds": 11.7,
    "repairs": 0
   },
   "ElementReader (fresh reading)": {
    "calls": 1,
-   "tokens": 1353,
-   "seconds": 2.7,
+   "tokens": 1140,
+   "seconds": 1.4,
    "repairs": 0
   },
   "Advocate A": {
    "calls": 1,
-   "tokens": 1717,
-   "seconds": 1.6,
+   "tokens": 1828,
+   "seconds": 2.9,
    "repairs": 0
   },
   "Advocate B": {
    "calls": 1,
-   "tokens": 1724,
-   "seconds": 1.5,
+   "tokens": 1713,
+   "seconds": 2.0,
+   "repairs": 0
+  },
+  "ElementReader (after argument)": {
+   "calls": 1,
+   "tokens": 1678,
+   "seconds": 2.4,
    "repairs": 0
   }
  },
- "report_sha256": "c239fe20103c764e46a5829163f37b6a6803078c1656a5363bc0b93252501af7"
+ "report_sha256": "7d8bf646b67fb7f2a4ace734f5c26607fb2919c395c19da884731d47204a6516"
 }
