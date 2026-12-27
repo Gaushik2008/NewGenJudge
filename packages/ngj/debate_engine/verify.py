@@ -40,6 +40,16 @@ SYSTEM = ("You check whether documents support a claim made in a civil dispute. 
           "or the claim is an inference about cause or intent the documents do not state; or it quotes words that are not there.\n"
           "ambiguous: the document is tentative or open to two readings and the claim states it as settled.\n"
           "requires_human_review: the documents conflict with each other on this point.\n"
+          "Decide in this order. (1) What exactly does the claim assert: that something was done, that it must be done, that someone "
+          "said or agreed something, a figure, a date? (2) Does a document state that same thing, of the same party? (3) Does the "
+          "document attach a condition, limit or exception the claim leaves out (then partially_supported, even if the rest is exact)? "
+          "(4) Is the document's statement tentative: an offer, 'may consider', 'will look into', a proposal not accepted (then "
+          "ambiguous if the claim states it as agreed or settled)? (5) Was the thing done only in part, a part-payment or some of the "
+          "goods (then partially_supported when the claim says it was done, not contradicted; contradicted is for a document that "
+          "says it was not done at all or gives a different figure, date or party for the same fact)? (6) A negative claim (nothing "
+          "was paid, no notice was given) is supported only by a document that says so, never by a document's silence. (7) If a "
+          "DOCUMENT and an OPPOSING DOCUMENT give different answers on the point, the answer is requires_human_review whichever "
+          "of them the claim follows.\n"
           "Who did or said something matters: a document that mentions a party does not thereby support that party, and a statement "
           "by one party is not a statement by the other. If unsure, do not answer directly_supported.\n"
           "In `passage` copy, word for word, the one sentence you relied on (empty if none). In `attributed_to` name who, according to "
@@ -93,6 +103,14 @@ def verify(claim: str, reasoning: str, cited: dict[int, dict], opposing: dict[in
         return {**out, "method": "rules: no model reading", "uncertainty": "the semantic reading failed; the rule result stands"}
     out["readings"], said = [first], first["classification"]
     accepted = said == GOOD and first["passage_verified"]
+    # A contradiction found only in the other side's document is a conflict between documents, which is for a person:
+    # the cited document is not thereby shown to be wrong (measured: three of the errors on the eighth set).
+    own = [e["text"] for e in cited.values()]
+    if said == "contradicted" and opposing and first["passage_verified"] and not _found(first["passage"], own):
+        out.update(classification=REVIEW, method="hybrid: documents conflict", passages=[first["passage"]],
+                   uncertainty="the cited document is contradicted only by the opposing document; which of them governs is not decided here",
+                   flags=[*rec["flags"], "Semantic reading: the opposing document says otherwise; the documents conflict."])
+        return out
     rule_objects = rules not in (GOOD, REVIEW)
     # where a wrong answer costs most: a claim accepted that no rule could confirm as a restatement, or called contradicted
     # although a rule found it restates the document

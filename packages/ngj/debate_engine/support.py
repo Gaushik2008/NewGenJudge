@@ -41,8 +41,8 @@ def _amounts(text: str) -> set[Decimal]:
 
 
 _WORDNUM = {w: i for i, w in enumerate(["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"])}
-_COUNT = re.compile(r"\b(\d{1,3}|" + "|".join(_WORDNUM) + r")\s+(?:monthly\s+|equal\s+|more\s+|further\s+)?"
-                    r"(instalments?|installments?|months?|days?|weeks?|years?|payments?|cartons?|units?|items?|times)\b", re.IGNORECASE)
+_COUNT = re.compile(r"(?<![\d,.])\b(\d{1,3}|" + "|".join(_WORDNUM) + r")\s+(?:monthly\s+|equal\s+|more\s+|further\s+)?"
+                    r"(?!(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|rs|per|and|or|of|to|at|is|was)\w*\b)([a-z]{3,})\b", re.IGNORECASE)   # a number of things: 3 buses, 300 feet; not a date
 
 
 def derivable(cited_texts: list[str], said: str = "") -> set[Decimal]:
@@ -62,8 +62,9 @@ def derivable(cited_texts: list[str], said: str = "") -> set[Decimal]:
     counts = set()
     for m in _COUNT.finditer(" ".join(cited_texts) + " " + said):
         n = _WORDNUM.get(m.group(1).lower()) if not m.group(1).isdigit() else int(m.group(1))
-        if n and 2 <= n <= 366:
+        if n and 2 <= n <= 999:
             counts.add(n)
+    counts |= {abs(x - y) for x in counts for y in counts if abs(x - y) >= 2}     # "beyond 300 feet" of 400: the next 100
     base = list(occurrences)[:40]
     out = set(base)
     products = set()
@@ -80,6 +81,8 @@ def derivable(cited_texts: list[str], said: str = "") -> set[Decimal]:
         for m in products:
             out.add(abs(a - m).normalize())
             out.add((a + m).normalize())
+    prods = sorted(products)[:400]       # a rate for one stretch plus a rate for the next: 300 feet at Rs 95 and 100 feet at Rs 110
+    out |= {(x + y).normalize() for x in prods for y in prods}
     return out
 
 
@@ -195,7 +198,7 @@ _SPEAKER = re.compile(rf"\b(?:letter|reply|message|e-?mail|notice|statement|note
 _CLAIM_SPEAKER = re.compile(r"^\W*(?:the\s+|M[rs]s?\.?\s+|Dr\.?\s+)?([A-Za-z]+)(?:'s\s+\w+)?\s+(?:has\s+|had\s+)?(wrote|writes|stated|states|said|says|confirmed|admitted|acknowledged|replied|"
                             r"complained|informed|told|agreed|promised|accepts?|accepted)\b", re.IGNORECASE)
 _ENTRY = re.compile(r"^\W*(\d{1,2}(?:st|nd|rd|th)?[ /.-](?:\d{1,2}|[A-Za-z]{3,9})[ /.-]\d{2,4})\s*:")
-_COMPUTED = re.compile(r"\b(in all|in total|total\w*|altogether|comes? to|amounts? to|sum of|after the|less|leaving|remaining|"
+_COMPUTED = re.compile(r"\b(in all|in total|total\w*|altogether|comes? to|amounts? to|sum of|after the|less|leaving|remaining|works? out|remains? unpaid|together|i\.e\.|"
                        r"for \d+ \w+|\d+ \w+ of)\b", re.IGNORECASE)
 _OBLIGATION = re.compile(r"\b((?i:shall|must|is to|are to|will|would|payable|agrees? to|undertakes? to|required to)|may)\b")   # "May" is a month
 _PERFORMED = re.compile(r"\b(attended|executed|serviced|delivered|paid|completed|handed over|returned|repaid|supplied|performed|"

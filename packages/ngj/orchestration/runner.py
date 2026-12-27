@@ -1111,7 +1111,34 @@ def s_symbolic(c: Ctx):
     second = read("ElementReviewJudge", E.ELEMENT_JUDGE, E.ElementReview)
     st, conflicts = E.reconcile(rule, first, second)
     open_ids = E.settle(rule, st, first, second, read("ElementReader (fresh reading)", E.READER, E.ConditionReadings, conflicts), conflicts) if conflicts else []
+    advocacy = None
+    if c.opt.get("advocacy"):
+        # Dual advocacy on the table: Advocate A for Party A against B, Advocate B for Party B against A. A challenge is argument,
+        # never evidence: it only sends a condition to a fresh reading, and the fresh reading passes the same record check.
+        before = E.evaluate(rule, st)["state"]
+        table = E.table(rule, st)
+        asked = c.ask_many([c._job(f"Advocate {side}", E.ADVOCATE.format(side=side, other="B" if side == "A" else "A"),
+                                   render(c.view(side)) + f"\n\nTABLE:\n{table}\n\nTASK: challenge what is wrong against Party {side}, if anything.",
+                                   E.Challenges, {"view": c.view(side).dict(), "rule": rule}) for side in ("A", "B")])
+        raised = [x for side, got in zip(("A", "B"), asked, strict=True) for x in E.challenges(got, side, rule, st, docs, said)]
+        put = sorted({x["id"] for x in raised if x["standing"] == "put to a fresh reading"})
+        if put:
+            sub = {**rule, **{k: [x for x in rule.get(k, []) if x["id"] in put] for k in ("capacity", "elements", "defences")}}
+            points = "\n".join(f"- Advocate {x['by']} on {x['id']}: should be {x['should_be']}; relies on \"{x['passage']}\"; {x['why']}" for x in raised if x["id"] in put)
+            got = c.ask("ElementReader (after argument)", E.READER, record + f"\n\nCONDITIONS:\n{E.listing(sub)}\n\nARGUMENT OF THE ADVOCATES (argument, not "
+                        f"evidence; check every passage against the record yourself):\n{points}\n\nTASK: assess each condition, by its id.",
+                        E.ConditionReadings, {"view": view.dict(), "rule": sub})
+            for i, r in E.check(got.items, sub, docs, said).items():
+                moved = (r["status"], r["contradicted"]) != (st[i]["status"], st[i]["contradicted"])
+                for x in raised:
+                    if x["id"] == i:
+                        x["after"] = r["status"]
+                if moved and r["note"] != "not read":
+                    st[i] = {**r, "note": f"was {st[i]['status']} before argument; read again after the advocates' challenge", "review": st[i].get("review", {})}
+        advocacy = {"challenges": raised, "state_before_argument": before, "conditions_reread": put}
     sym = E.evaluate(rule, st)
+    if advocacy:
+        advocacy["state_after_argument"] = sym["state"]
     blocked = sorted(set(open_ids) & (set(sym["blocking"]) | {x["id"] for x in rule["defences"]}))
     # an unsettled condition that the result turns on is a question for a person, not a reason to pick a side or to call the record thin
     state = "legal_review_required" if blocked else sym["state"]
@@ -1145,6 +1172,8 @@ def s_symbolic(c: Ctx):
                      "reader": {k: v["status"] for k, v in first.items()}, "judge": {k: v["status"] for k, v in second.items()},
                      "conflicts": conflicts, "unsettled": open_ids, "remedy": rule["remedy"], "procedural": rule["procedural"]}}
     finding["symbolic"]["fact_graph"] = E.fact_graph(rule, st, docs, said)
+    if advocacy:
+        finding["symbolic"]["advocacy"] = advocacy
     c.state["judge_research"] = {"query": "", "issues": [], "statutes": [], "judgments": []}
     c.state["assessment"] = {"version": 1, "by": "Rule evaluation from two independent element readings (symbolic mode, experimental)", "findings": [finding],
                              "recommendation": _recommendation(c, [finding]), "settlement_may_help": state in SUPPORTED_STATES}

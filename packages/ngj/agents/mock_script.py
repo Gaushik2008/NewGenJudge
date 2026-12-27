@@ -151,6 +151,8 @@ def default_script(agent: str, schema, ctx: dict) -> dict:
     if name in ("ConditionReadings", "ElementReview"):      # the mock cannot read: every condition is unknown
         r = ctx["rule"]
         return {"items": [{"id": x["id"], "status": "unknown", "extent": "none"} for x in [*r.get("capacity", []), *r["elements"], *r["defences"]]]}
+    if name == "Challenges":       # the mock advocate raises nothing
+        return {"items": []}
     if name == "Expansion":
         return {}
     if name == "Reading":    # the mock cannot read: it never calls a claim supported

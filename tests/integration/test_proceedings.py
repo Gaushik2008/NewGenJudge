@@ -946,3 +946,29 @@ def test_symbolic_mode_decides_only_on_conditions_two_independent_readings_agree
     judge_prompt = next(c["user"] for c in llm.calls if c["agent"] == "ElementReviewJudge")
     assert "-> established" not in judge_prompt and "CONDITIONS:" in judge_prompt          # the judge is not shown the reader's statuses
     assert any("not reviewed by a lawyer" in g for g in f["guards"]) and f["symbolic"]["fact_graph"]["nodes"]
+
+
+@pytest.mark.parametrize("words_in_record,expected", [(True, "a_better_supported"), (False, "insufficient_evidence")])
+def test_symbolic_advocacy_sends_a_condition_to_a_fresh_reading_only_on_words_that_are_in_the_record(ready_case, session, new_proceeding, words_in_record, expected):
+    case_id, *_ = ready_case
+
+    def script(agent, schema, ctx):
+        name = schema.__name__
+        if name not in ("ConditionReadings", "ElementReview", "Challenges"):
+            return default_script(agent, schema, ctx)
+        doc = next(e for e in ctx["view"]["evidence"] if e["other_side_stance"] == "admitted")
+        words = " ".join(doc["text"].split()[:6])
+        if name == "Challenges":      # Advocate A argues E2 is shown; Advocate B raises nothing
+            return {"items": [{"id": "E2", "should_be": "established", "passage": words if words_in_record else "words that are nowhere in the record", "why": "x"}] if agent == "Advocate A" else []}
+        yes = {"status": "established", "extent": "whole", "source": f"#{doc['id']}", "passage": words}
+        after = agent == "ElementReader (after argument)"
+        return {"items": [{"id": x["id"], **(yes if x["id"] in ("P1", "E1") or (after and x["id"] == "E2") else {"status": "not_established", "extent": "none"})}
+                          for x in [*ctx["rule"].get("capacity", []), *ctx["rule"]["elements"], *ctx["rule"]["defences"]]]}
+    llm = MockProvider(script)
+    p = advance(session, new_proceeding(case_id, mode="symbolic", advocacy=True), llm)
+    f = p.state["assessment"]["findings"][0]
+    adv = f["symbolic"]["advocacy"]
+    assert p.status == "completed" and f["state"] == expected and adv["state_before_argument"] == "insufficient_evidence"
+    assert {c["agent"] for c in llm.calls} >= {"Advocate A", "Advocate B"}                 # both sides are heard
+    assert ("ElementReader (after argument)" in [c["agent"] for c in llm.calls]) == words_in_record
+    assert adv["challenges"][0]["standing"] == ("put to a fresh reading" if words_in_record else "unsupported premise: the words are not in the record")
