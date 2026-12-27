@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "Rs 50,000 is admitted paid, but the agreed fee appears only in the organiser's own invoice and the client's own note, both disputed. No admitted document fixes the price."
+ },
+ "case": {
+  "title": "Commission work billed on oral terms",
+  "state": "Punjab",
+  "dispute_date": "2026-11-20",
+  "amount_claimed": "95000.00",
+  "summary": "for a services invoice: an event organiser claims Rs 95,000 as the balance fee, and the client says the fee agreed was much lower and has been paid."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The agreed fee was Rs 1,45,000 and only Rs 50,000 has been paid.",
+   "relief_sought": "Payment of Rs 95,000"
+  },
+  "B": {
+   "statement": "The fee agreed on the phone was Rs 50,000 and I paid it.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "B",
+   "kind": "payment_record",
+   "title": "Payment of 3 October 2026",
+   "stance": "admitted",
+   "text": "UPI RECORD: 3 October 2026, Rs 50,000 from Harjit Kaur to Dhillon Events. Remarks: 'engagement function'. The record states no total fee and does not say whether this is full or part payment. The payment was made the day before the function from the client's own account. The payment was made the day before the function from the client's own account."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Organiser's invoice dated 10 October 2026",
+   "stance": "disputed",
+   "text": "INVOICE of Dhillon Events, Amritsar, dated 10 October 2026, to Mrs Harjit Kaur: engagement function on 4 October 2026, decoration, lights, sound and coordination as discussed, fee Rs 1,45,000, less received Rs 50,000, balance Rs 95,000. Not signed by the client."
+  },
+  {
+   "side": "B",
+   "kind": "message",
+   "title": "Client's note of the phone call",
+   "stance": "disputed",
+   "text": "Note typed by Harjit Kaur and sent to a relative on 20 September 2026: 'Spoke to Dhillon today. All inclusive Rs 50,000 for the engagement, decoration only plus lights.' The organiser is not a party to the message. The note was not sent to Dhillon Events and records only the client's own side of the call. The note was not sent to Dhillon Events and records only the client's own side of the call."
+  }
+ ]
+}

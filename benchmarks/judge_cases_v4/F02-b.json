@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted purchase order fixes the price at Rs 84,000 and the admitted bank statement and the printer's own receipt show that exactly that sum was received against this order on 18 January 2026."
+ },
+ "case": {
+  "title": "Printed brochures already paid for",
+  "state": "Delhi",
+  "dispute_date": "2026-03-10",
+  "amount_claimed": "84000.00",
+  "summary": "for goods sold under a purchase order: a printer claims Rs 84,000 as the price of brochures supplied, and the buyer says the price has been paid."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I printed and delivered 6,000 brochures and have not been paid the price of Rs 84,000.",
+   "relief_sought": "Payment of Rs 84,000"
+  },
+  "B": {
+   "statement": "The full price was transferred to the printer's account within a week of delivery.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Purchase order PO-118 dated 2 January 2026",
+   "stance": "admitted",
+   "text": "PURCHASE ORDER PO-118 dated 2 January 2026 from Horizon Coaching Centre, Laxmi Nagar, Delhi, to Bright Impressions Printers. Please print and deliver 6,000 copies of our admission brochure at Rs 14 per copy, total Rs 84,000, by 12 January 2026. Payment within 10 days of delivery. Signed: Ritu Malhotra, Director of the Centre."
+  },
+  {
+   "side": "B",
+   "kind": "payment_record",
+   "title": "Bank transfer advice dated 18 January 2026",
+   "stance": "admitted",
+   "text": "TRANSFER ADVICE. Date: 18 January 2026. From: Horizon Coaching Centre current account. To: Bright Impressions Printers. Amount: Rs 84,000. Mode: NEFT. Remarks: 'PO-118 brochures, full payment'. Status: credited. Reference number NB1801264471. The advice was generated from the Centre's net banking login and saved by its accounts assistant. The advice was generated from the Centre's net banking login and saved by its accounts assistant."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Printer's receipt dated 19 January 2026",
+   "stance": "admitted",
+   "text": "RECEIPT of Bright Impressions Printers, Delhi, dated 19 January 2026. Received from Horizon Coaching Centre Rs 84,000 by NEFT in full payment for 6,000 brochures under PO-118. Nothing further is due on this order. Signed: Harpreet Sethi, proprietor. The goods were received by the Centre on 11 January 2026. The goods were received by the Centre on 11 January 2026."
+  }
+ ]
+}

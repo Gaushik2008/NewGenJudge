@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The bank record shows the transfer marked as a loan and the recipient's own admitted message of 2 May 2026 calls it a loan and promises to return it. The gift plea is asserted only."
+ },
+ "case": {
+  "title": "Sum lent to a friend proved by the reply to a notice",
+  "state": "Delhi",
+  "dispute_date": "2026-11-12",
+  "amount_claimed": "95000.00",
+  "summary": "for money lent: the claimant seeks Rs 95,000 transferred as a loan, which the other side now calls a gift."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I lent the money and asked for it back.",
+   "relief_sought": "Payment of Rs 95,000"
+  },
+  "B": {
+   "statement": "It was a birthday gift, not a loan.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "payment_record",
+   "title": "Transfer record of 10 January 2026",
+   "stance": "admitted",
+   "text": "BANK RECORD: 10 January 2026, IMPS Rs 95,000 from Tarun Bhatia to Sameer Grover. Narration entered by sender: 'loan, return by June'. Status successful. The sender's account statement for January 2026 shows the same entry and no reverse credit afterwards. The sender's account statement for January 2026 shows the same entry and no reverse credit afterwards."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Recipient's message of 2 May 2026",
+   "stance": "admitted",
+   "text": "Message from Sameer Grover to Tarun Bhatia, 2 May 2026: 'Bro about that 95k loan, I have not forgotten. Job change has made things tight. I will return the whole amount by June end.' The message was sent from Sameer's number in reply to a reminder about repayment sent that morning. The message was sent from Sameer's number in reply to a reminder about repayment sent that morning."
+  },
+  {
+   "side": "B",
+   "kind": "photograph",
+   "title": "Photograph of a birthday dinner",
+   "stance": "admitted",
+   "text": "Photograph dated 11 January 2026 showing Sameer Grover and Tarun Bhatia at a restaurant with a cake. A caption added by Sameer reads 'best birthday ever'. Nothing in it refers to money. The photograph was posted by Sameer on a private group of college friends. The photograph was posted by Sameer on a private group of college friends."
+  }
+ ]
+}

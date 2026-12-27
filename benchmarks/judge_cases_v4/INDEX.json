@@ -1,0 +1,485 @@
+[
+ {
+  "file": "F01-a.json",
+  "direction": "A",
+  "features": [
+   "unpaid loan",
+   "admission against interest"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F02-b.json",
+  "direction": "B",
+  "features": [
+   "goods sold",
+   "paid in full"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F03-both.json",
+  "direction": "both",
+  "features": [
+   "two consignments",
+   "inspection clause",
+   "part liability",
+   "arithmetic"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F04-insufficient.json",
+  "direction": "insufficient",
+  "features": [
+   "services invoice",
+   "condition precedent",
+   "disputed documents"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F05-a.json",
+  "direction": "A",
+  "features": [
+   "refund of advance",
+   "contractual exception not applicable"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F06-b.json",
+  "direction": "B",
+  "features": [
+   "consumer defect",
+   "warranty period",
+   "admission against interest"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F07-a.json",
+  "direction": "A",
+  "features": [
+   "personal guarantee",
+   "guarantee cap",
+   "guarantor capacity"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F08-b.json",
+  "direction": "B",
+  "features": [
+   "former agent",
+   "notice of termination",
+   "who is bound"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F09-both.json",
+  "direction": "both",
+  "features": [
+   "liquidated damages",
+   "liability cap",
+   "extension of time",
+   "arithmetic"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F10-insufficient.json",
+  "direction": "insufficient",
+  "features": [
+   "tenancy deposit",
+   "conflicting admitted documents"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F11-a.json",
+  "direction": "A",
+  "features": [
+   "services invoice",
+   "part payment",
+   "arithmetic",
+   "admission against interest"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F12-b.json",
+  "direction": "B",
+  "features": [
+   "director",
+   "wrong capacity"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F13-both.json",
+  "direction": "both",
+  "features": [
+   "two invoices",
+   "part payment",
+   "cancellation",
+   "arithmetic"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F14-a.json",
+  "direction": "A",
+  "features": [
+   "consumer defect",
+   "warranty condition",
+   "deficient service"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F15-insufficient.json",
+  "direction": "insufficient",
+  "features": [
+   "unpaid loan",
+   "bare assertion",
+   "ambiguous message"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F16-b.json",
+  "direction": "B",
+  "features": [
+   "tenancy deposit",
+   "settlement",
+   "deductions",
+   "arithmetic"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F17-a.json",
+  "direction": "A",
+  "features": [
+   "refund of advance",
+   "contract condition",
+   "admission against interest"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F18-b.json",
+  "direction": "B",
+  "features": [
+   "delay raised",
+   "full and final settlement",
+   "goods sold"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F19-both.json",
+  "direction": "both",
+  "features": [
+   "two units",
+   "part performance",
+   "refund condition",
+   "arithmetic"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F20-a.json",
+  "direction": "A",
+  "features": [
+   "unpaid loan",
+   "simple interest",
+   "arithmetic",
+   "acknowledgement"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F21-insufficient.json",
+  "direction": "insufficient",
+  "features": [
+   "goods sold",
+   "delivery in dispute",
+   "disputed documents"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F22-a.json",
+  "direction": "A",
+  "features": [
+   "employee order",
+   "authority",
+   "ratification",
+   "admission against interest"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F23-b.json",
+  "direction": "B",
+  "features": [
+   "refund of advance",
+   "cancellation window",
+   "contractual exception"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F24-both.json",
+  "direction": "both",
+  "features": [
+   "personal guarantee",
+   "time limit on guarantee",
+   "arithmetic"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F25-a.json",
+  "direction": "A",
+  "features": [
+   "partnership",
+   "who is bound",
+   "irrelevant arrangement"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F26-b.json",
+  "direction": "B",
+  "features": [
+   "employee",
+   "wrong party",
+   "loan"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F27-insufficient.json",
+  "direction": "insufficient",
+  "features": [
+   "deficient service",
+   "recurring fault",
+   "disputed documents"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F28-b.json",
+  "direction": "B",
+  "features": [
+   "liquidated damages",
+   "extension of time",
+   "contract amendment"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F29-a.json",
+  "direction": "A",
+  "features": [
+   "consumer",
+   "refund of advance",
+   "no-refund clause"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F30-b.json",
+  "direction": "B",
+  "features": [
+   "proprietor name",
+   "wrong party"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F31-both.json",
+  "direction": "both",
+  "features": [
+   "tenancy deposit",
+   "deductions",
+   "unsupported damage claim",
+   "arithmetic"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F32-a.json",
+  "direction": "A",
+  "features": [
+   "part payment",
+   "inspection clause",
+   "arithmetic"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F33-insufficient.json",
+  "direction": "insufficient",
+  "features": [
+   "services invoice",
+   "oral terms",
+   "price in dispute"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F34-both.json",
+  "direction": "both",
+  "features": [
+   "services invoice",
+   "approval condition",
+   "unsupported set-off",
+   "two months"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F35-b.json",
+  "direction": "B",
+  "features": [
+   "agent authority",
+   "paid to agent",
+   "later termination"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F36-both.json",
+  "direction": "both",
+  "features": [
+   "part delivery",
+   "arithmetic",
+   "irrelevant document"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F37-a.json",
+  "direction": "A",
+  "features": [
+   "delay raised",
+   "written acknowledgement",
+   "admission against interest"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F38-insufficient.json",
+  "direction": "insufficient",
+  "features": [
+   "consumer defect",
+   "time of damage",
+   "disputed documents"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F39-b.json",
+  "direction": "B",
+  "features": [
+   "return window",
+   "admission against interest",
+   "consumer"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F40-both.json",
+  "direction": "both",
+  "features": [
+   "part payment",
+   "interest not agreed",
+   "arithmetic"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F41-insufficient.json",
+  "direction": "insufficient",
+  "features": [
+   "personal guarantee",
+   "signature denied",
+   "key document disputed"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F42-b.json",
+  "direction": "B",
+  "features": [
+   "contract condition",
+   "liquidated damages",
+   "admission against interest"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F43-a.json",
+  "direction": "A",
+  "features": [
+   "tenancy deposit",
+   "lock-in",
+   "notice period"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F44-insufficient.json",
+  "direction": "insufficient",
+  "features": [
+   "conflicting admitted documents",
+   "running account"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F45-a.json",
+  "direction": "A",
+  "features": [
+   "loan or gift",
+   "admission against interest",
+   "irrelevant document"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F46-b.json",
+  "direction": "B",
+  "features": [
+   "liability cap",
+   "full settlement",
+   "consumer"
+  ],
+  "difficulty": "simple"
+ },
+ {
+  "file": "F47-both.json",
+  "direction": "both",
+  "features": [
+   "hire charges",
+   "breakdown exception",
+   "arithmetic"
+  ],
+  "difficulty": "complex"
+ },
+ {
+  "file": "F48-insufficient.json",
+  "direction": "insufficient",
+  "features": [
+   "loan or partnership",
+   "nature of payment",
+   "bare assertion"
+  ],
+  "difficulty": "complex"
+ }
+]

@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted guarantee covers the dealer's dues up to Rs 2,50,000, is payable on written demand without first proceeding against the dealer, and the admitted statement signed by the dealer shows Rs 2,25,000 overdue. The demand was served and no payment is shown."
+ },
+ "case": {
+  "title": "Guarantor for a dealer's unpaid stock",
+  "state": "Punjab",
+  "dispute_date": "2026-05-28",
+  "amount_claimed": "225000.00",
+  "summary": "under a guarantee for goods sold on credit: a fertiliser supplier claims Rs 2,25,000 from the guarantor after the dealer failed to pay."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The guarantor promised in writing to pay if the dealer did not. The dealer has not paid.",
+   "relief_sought": "Payment of Rs 2,25,000 by the guarantor"
+  },
+  "B": {
+   "statement": "You should first recover from the dealer. I only signed as a friend.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Deed of guarantee dated 1 October 2025",
+   "stance": "admitted",
+   "text": "DEED OF GUARANTEE dated 1 October 2025. I, Gurdeep Singh of Moga, guarantee to Kisan Agro Supplies the payment of all sums due from Jaswant Traders for goods supplied on credit up to 31 March 2026, limited to Rs 2,50,000. I shall pay on the supplier's written demand if the dealer fails to pay on the due date, without the supplier being required first to take action against the dealer. Signed: Gurdeep Singh."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Statement of account signed by the dealer",
+   "stance": "admitted",
+   "text": "STATEMENT OF ACCOUNT of Jaswant Traders with Kisan Agro Supplies as on 10 April 2026. Goods supplied between October 2025 and February 2026: Rs 4,05,000. Paid: Rs 1,80,000. Balance overdue: Rs 2,25,000, all due dates having passed by 31 March 2026. Confirmed as correct. Signed: Jaswant, proprietor."
+  },
+  {
+   "side": "A",
+   "kind": "notice",
+   "title": "Demand notice to the guarantor dated 20 April 2026",
+   "stance": "admitted",
+   "text": "Notice dated 20 April 2026 from Kisan Agro Supplies to Gurdeep Singh: 'Jaswant Traders has failed to pay Rs 2,25,000 due to us. Under your deed of guarantee dated 1 October 2025 we call upon you to pay this sum within 15 days.' Postal acknowledgement signed by Gurdeep Singh on 23 April 2026."
+  }
+ ]
+}

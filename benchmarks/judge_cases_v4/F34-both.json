@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted contract makes each month's fee payable against an approved report. June is approved (Rs 1,20,000 due); July was refused in writing and no resubmission or approval is shown. The alleged loss is asserted only."
+ },
+ "case": {
+  "title": "Consultant's fee where one monthly report was not approved",
+  "state": "Maharashtra",
+  "dispute_date": "2026-10-07",
+  "amount_claimed": "240000.00",
+  "summary": "for a services invoice under a written contract: a consultant claims two unpaid monthly retainers of Rs 1,20,000 each, and the company alleges a set-off for poor work."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I worked both months and was not paid.",
+   "relief_sought": "Payment of Rs 2,40,000"
+  },
+  "B": {
+   "statement": "The reports were poor and caused us losses that exceed your fees.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Retainer agreement dated 1 May 2026",
+   "stance": "admitted",
+   "text": "RETAINER AGREEMENT dated 1 May 2026 between Meghna Kulkarni, consultant, and Sahyadri Agro Private Limited, Pune. Monthly fee Rs 1,20,000, payable by the 10th of the following month against a monthly report approved by the Operations Head. Either party may end the contract on 30 days' written notice."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Approval of June report, 3 July 2026",
+   "stance": "admitted",
+   "text": "Email from the Operations Head of Sahyadri Agro, 3 July 2026: 'Your June report is approved. Please raise the invoice for Rs 1,20,000.' Signed: Sandeep More. The approval refers to the soil survey summary and the two vendor meetings held in June. The approval refers to the soil survey summary and the two vendor meetings held in June."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Response to July report, 4 August 2026",
+   "stance": "admitted",
+   "text": "Email from Sandeep More, Operations Head, 4 August 2026: 'I cannot approve your July report. Three of the five planned field visits are missing. Please complete them and resubmit. June fee is with accounts and is a little delayed.' No further report for July appears in the thread filed by either side. No further report for July appears in the thread filed by either side."
+  }
+ ]
+}

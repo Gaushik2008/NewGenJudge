@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The tenant's admitted settlement note agrees that three months' rent of Rs 45,000 and repairs of Rs 17,000, together Rs 62,000, be set off against the Rs 60,000 deposit, leaving nothing to refund."
+ },
+ "case": {
+  "title": "Deposit refund where arrears and damage exceed it",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-10-03",
+  "amount_claimed": "60000.00",
+  "summary": "for refund of a security deposit under a tenancy: a former tenant in Coimbatore claims Rs 60,000, and the owner says it was used up by rent arrears and agreed repairs."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I have left the house and the owner must return my full deposit.",
+   "relief_sought": "Refund of Rs 60,000"
+  },
+  "B": {
+   "statement": "You signed a settlement. Arrears and repairs took the whole deposit.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Lease agreement dated 1 June 2025",
+   "stance": "admitted",
+   "text": "LEASE AGREEMENT dated 1 June 2025 between Mr K. Subramaniam (Owner) and Mr Arun Prasad (Tenant), house at R.S. Puram, Coimbatore. Rent Rs 15,000 a month. Deposit Rs 60,000, refundable on vacating after adjusting rent arrears and repair costs. Either side may end the lease with two months' notice."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Settlement note dated 30 September 2026",
+   "stance": "admitted",
+   "text": "SETTLEMENT NOTE dated 30 September 2026. House vacated today. Agreed: rent for July, August and September 2026, Rs 45,000, is unpaid. Broken kitchen counter and wardrobe, repair Rs 17,000, by tenant's fault. Both amounts to be adjusted against deposit of Rs 60,000. Owner will not claim the excess of Rs 2,000. Signed: K. Subramaniam and Arun Prasad."
+  },
+  {
+   "side": "A",
+   "kind": "photograph",
+   "title": "Tenant's photographs of the kitchen",
+   "stance": "disputed",
+   "text": "Note with two photographs filed by Arun Prasad: taken on 29 September 2026, they show the kitchen counter with a small chip at one edge and a wardrobe with both doors in place. The tenant says the damage was minor and ordinary wear."
+  }
+ ]
+}

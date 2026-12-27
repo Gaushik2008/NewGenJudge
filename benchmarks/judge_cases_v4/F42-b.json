@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted contract suspends the completion period until the second instalment is paid, and the buyer's own admitted email says that instalment was being held back. The condition for any delay damages is not met."
+ },
+ "case": {
+  "title": "Delay claim where the buyer had not paid the milestone",
+  "state": "Karnataka",
+  "dispute_date": "2026-09-03",
+  "amount_claimed": "300000.00",
+  "summary": "for delay in completing work under a contract: a buyer claims Rs 3,00,000 from a fabricator for late delivery of a steel shed."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The shed was promised in 90 days and is still not up. I claim delay damages.",
+   "relief_sought": "Payment of Rs 3,00,000"
+  },
+  "B": {
+   "statement": "You never paid the second instalment, and the contract says our time does not run until you do.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Fabrication contract dated 5 March 2026",
+   "stance": "admitted",
+   "text": "CONTRACT dated 5 March 2026 between Tunga Warehousing, Hubballi, and Precise Fabricators: steel shed for Rs 15,00,000; 30 per cent on signing, 40 per cent on delivery of columns to site, 30 per cent on completion. Completion in 90 days, but the period stops running from the day an instalment falls due until it is paid. Delay damages Rs 50,000 per week."
+  },
+  {
+   "side": "B",
+   "kind": "delivery_acknowledgement",
+   "title": "Columns received on 4 April 2026",
+   "stance": "admitted",
+   "text": "DELIVERY RECEIPT: all steel columns delivered to the Tunga Warehousing site on 4 April 2026 and received in order. Signed: Tunga site manager. Seventeen column sections were counted against the fabricator's loading list, with no damage recorded. Seventeen column sections were counted against the fabricator's loading list, with no damage recorded."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Buyer's email of 25 May 2026",
+   "stance": "admitted",
+   "text": "Email from Tunga Warehousing to Precise Fabricators, 25 May 2026: 'We know the 40 per cent became due when the columns came. We are holding it until our bank releases the term loan. Kindly continue the work meanwhile.' The email was sent by the managing partner and copied to the site manager. The email was sent by the managing partner and copied to the site manager."
+  }
+ ]
+}

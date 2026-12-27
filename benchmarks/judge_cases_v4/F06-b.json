@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted invoice and warranty card give 12 months from 14 April 2024, and the buyer's own admitted message of 2 July 2026 says the machine ran without any trouble until June 2026, more than a year after the warranty ended."
+ },
+ "case": {
+  "title": "Washing machine complaint after the warranty ended",
+  "state": "Maharashtra",
+  "dispute_date": "2026-07-08",
+  "amount_claimed": "32000.00",
+  "summary": "a consumer complaint about a defective product: the buyer of a washing machine claims a refund of Rs 32,000 after it stopped working."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The machine stopped spinning. The shop must take it back and return my money.",
+   "relief_sought": "Refund of Rs 32,000"
+  },
+  "B": {
+   "statement": "The 12-month warranty had ended long before and no defect was ever reported within it.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Tax invoice dated 14 April 2024",
+   "stance": "admitted",
+   "text": "TAX INVOICE of Deccan Home Appliances, Nashik, dated 14 April 2024. Customer: Prakash Jadhav. One front-load washing machine, 7 kg, price Rs 32,000 including tax, paid by card. Warranty: 12 months from date of invoice as per the warranty card. No exchange or refund after 7 days except as per warranty."
+  },
+  {
+   "side": "B",
+   "kind": "public_legal_document",
+   "title": "Warranty card for the machine",
+   "stance": "admitted",
+   "text": "WARRANTY CARD issued with the invoice of 14 April 2024. The product is warranted against manufacturing defects for twelve months from the date of purchase. During this period defective parts will be repaired or replaced free of charge. After this period all service is chargeable. No refund of price is provided under this warranty. No extended warranty has been purchased."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Buyer's message of 2 July 2026",
+   "stance": "admitted",
+   "text": "Message from Prakash Jadhav to Deccan Home Appliances, 2 July 2026: 'The washing machine worked perfectly for two years without a single complaint but from last week (end of June) the drum is not spinning. I want my money back as such a costly machine should not fail so soon.'"
+  }
+ ]
+}

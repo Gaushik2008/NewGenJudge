@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The distributor's admitted letter authorised the agent to collect, and the admitted receipt on the distributor's printed book shows Rs 54,000 paid to that agent while the authority was in force. Failure of the agent to remit is not the shopkeeper's risk on these papers."
+ },
+ "case": {
+  "title": "Former agent's collection claimed again from the customer",
+  "state": "Gujarat",
+  "dispute_date": "2026-06-02",
+  "amount_claimed": "54000.00",
+  "summary": "for goods sold under a purchase order: a distributor claims the price of Rs 54,000 from a shopkeeper who says it was paid to the distributor's authorised collection agent."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The money was never received by us. The shopkeeper must pay.",
+   "relief_sought": "Payment of Rs 54,000"
+  },
+  "B": {
+   "statement": "I paid your collection agent against your printed receipt, as your letter told me to.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "B",
+   "kind": "notice",
+   "title": "Distributor's letter of authority, 1 January 2026",
+   "stance": "admitted",
+   "text": "Letter dated 1 January 2026 from Somnath Distributors, Vadodara, to all retailers: 'Shri Hitesh Parmar is our authorised collection agent. Payments made to him against our numbered printed receipt will be treated as payments to us.' Signed: partner. The letter was delivered by hand to each shop, including Gayatri Provision Stores, and remains in force until withdrawn in writing. The letter was delivered by hand to each shop, including Gayatri Provision Stores, and remains in force until withdrawn in writing."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Printed receipt No. 0871 dated 12 March 2026",
+   "stance": "admitted",
+   "text": "SOMNATH DISTRIBUTORS, printed receipt No. 0871, 12 March 2026: Received from Gayatri Provision Stores Rs 54,000 in cash against invoice SD-440. Signed: Hitesh Parmar, collection agent. The receipt carries the distributor's printed name, serial number and address at the head, with a carbon copy in the book. The receipt carries the distributor's printed name, serial number and address at the head, with a carbon copy in the book."
+  },
+  {
+   "side": "A",
+   "kind": "notice",
+   "title": "Termination letter of 2 April 2026",
+   "stance": "admitted",
+   "text": "Letter dated 2 April 2026 from Somnath Distributors to retailers: 'Shri Hitesh Parmar is removed as our collection agent with effect from today. Please make no further payment to him.' Signed: partner. The same letter asks retailers to send future payments directly to the distributor's bank account. The same letter asks retailers to send future payments directly to the distributor's bank account."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted contract entitles the buyer to a full refund if installation is not completed within 45 days of the advance, the receipt shows Rs 1,35,000 paid on 2 May 2026, and the vendor's admitted message of 1 July says work has not started. The claim of cut material is asserted only."
+ },
+ "case": {
+  "title": "Advance for modular kitchen never installed",
+  "state": "Telangana",
+  "dispute_date": "2026-08-02",
+  "amount_claimed": "135000.00",
+  "summary": "for refund of an advance paid under a contract: a homeowner claims back Rs 1,35,000 paid for a modular kitchen that was never supplied."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I paid the advance and nothing was made or installed by the promised date.",
+   "relief_sought": "Refund of Rs 1,35,000"
+  },
+  "B": {
+   "statement": "The material was bought and cut. The advance cannot be returned.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Kitchen order form dated 2 May 2026",
+   "stance": "admitted",
+   "text": "ORDER FORM of Urban Nest Interiors, Hyderabad, dated 2 May 2026. Customer: Swathi Rao. Modular kitchen, price Rs 2,70,000; 50 per cent advance. Term 5: installation within 45 days of receipt of advance; if not installed within that time the customer may cancel and the advance will be refunded in full. Signed by both."
+  },
+  {
+   "side": "A",
+   "kind": "receipt",
+   "title": "Advance receipt dated 2 May 2026",
+   "stance": "admitted",
+   "text": "RECEIPT: Urban Nest Interiors received Rs 1,35,000 by cheque from Mrs Swathi Rao on 2 May 2026 as advance for the modular kitchen under the order form of the same date. Signed: Imtiaz Ali, proprietor. The cheque was drawn on the customer's savings account and was cleared on 5 May 2026. The cheque was drawn on the customer's savings account and was cleared on 5 May 2026."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Vendor's message of 1 July 2026",
+   "stance": "admitted",
+   "text": "Message from Imtiaz Ali to Swathi Rao, 1 July 2026: 'Madam, sorry, our carpenter team left and we have not yet started your kitchen. Give us some more weeks.' Swathi Rao replied the same day: 'The 45 days are over. I am cancelling. Please return my advance.'"
+  }
+ ]
+}

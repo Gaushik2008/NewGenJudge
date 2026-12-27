@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "The admitted documents conflict: the handover note signed by both says the deposit of Rs 90,000 is yet to be returned, while the tenant's own signed receipt of the same date says it was received in full. Which is correct cannot be told from the papers."
+ },
+ "case": {
+  "title": "Two different rent receipts for a deposit refund",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-09-05",
+  "amount_claimed": "90000.00",
+  "summary": "for refund of a security deposit under a tenancy: a tenant in Chennai claims back Rs 90,000 and the owner says the deposit was adjusted and returned."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I vacated and the owner has not returned my deposit of Rs 90,000.",
+   "relief_sought": "Refund of Rs 90,000"
+  },
+  "B": {
+   "statement": "The deposit was settled when the keys were handed back.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Tenancy agreement dated 1 August 2024",
+   "stance": "admitted",
+   "text": "RENTAL AGREEMENT dated 1 August 2024 between Mrs Shanthi Krishnan (Owner) and Mr Vignesh Kumar (Tenant) for a flat at Velachery, Chennai. Monthly rent Rs 18,000. Security deposit Rs 90,000, free of interest, refundable when the tenant hands over vacant possession, after deducting unpaid rent and cost of damage. Term 24 months."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Handover note dated 31 July 2026",
+   "stance": "admitted",
+   "text": "HANDOVER NOTE dated 31 July 2026. Flat at Velachery vacated by Mr Vignesh Kumar and keys received by Mrs Shanthi Krishnan. Rent paid up to 31 July 2026. No damage. Security deposit of Rs 90,000 to be returned to the tenant by bank transfer within ten days. Signed: owner and tenant."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Tenant's receipt dated 31 July 2026",
+   "stance": "admitted",
+   "text": "RECEIPT dated 31 July 2026. I, Vignesh Kumar, have received from Mrs Shanthi Krishnan the sum of Rs 90,000 being the full refund of my security deposit for the Velachery flat. I have no further claim. Signed: Vignesh Kumar across a revenue stamp."
+  }
+ ]
+}

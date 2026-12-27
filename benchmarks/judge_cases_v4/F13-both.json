@@ -1,0 +1,54 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "both",
+  "why": "On the first invoice Rs 50,000 is admitted as due and Rs 25,000 paid, leaving Rs 25,000 owed. The second job (Rs 40,000) was cancelled by the client before work started, which the designer's own admitted reply confirms, so nothing is shown due on it."
+ },
+ "case": {
+  "title": "Freelance design invoices with a part payment",
+  "state": "Karnataka",
+  "dispute_date": "2026-07-22",
+  "amount_claimed": "90000.00",
+  "summary": "for a freelance services invoice: a designer claims Rs 90,000 on two invoices, and the client says one payment has been made and the second job was cancelled before work began."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Neither of my two invoices has been paid in full.",
+   "relief_sought": "Payment of Rs 90,000"
+  },
+  "B": {
+   "statement": "I paid Rs 25,000, and I cancelled the packaging job before the designer started.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice 14 for brand identity",
+   "stance": "admitted",
+   "text": "INVOICE 14 of Sana Sheikh, designer, Bengaluru, dated 2 May 2026, to Nimbus Foods: logo and brand identity, delivered and approved on 30 April 2026, fee Rs 50,000, payable within 15 days. Work covered two logo options, a colour guide and print-ready files sent by email. Work covered two logo options, a colour guide and print-ready files sent by email."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice 17 for packaging design",
+   "stance": "admitted",
+   "text": "INVOICE 17 of Sana Sheikh dated 1 July 2026 to Nimbus Foods: packaging design for six products as per estimate of 10 May 2026, fee Rs 40,000, payable within 15 days. The invoice lists concept sketches, die-line layouts and print files as the items billed. The invoice lists concept sketches, die-line layouts and print files as the items billed."
+  },
+  {
+   "side": "B",
+   "kind": "payment_record",
+   "title": "UPI record dated 20 May 2026",
+   "stance": "admitted",
+   "text": "UPI PAYMENT RECORD. 20 May 2026. From Nimbus Foods to Sana Sheikh: Rs 25,000. Note: 'part payment invoice 14'. Status successful. No other payment to this payee between May and July 2026. The record was downloaded from the payer's UPI application on 5 July 2026. The record was downloaded from the payer's UPI application on 5 July 2026."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Cancellation and reply, 12 May 2026",
+   "stance": "admitted",
+   "text": "Email from Nimbus Foods, 12 May 2026: 'Please do not start the packaging designs under your estimate of 10 May; the launch is shelved.' Reply from Sana Sheikh the same evening: 'Understood. I had not begun anything yet, so there is no charge. Please do clear invoice 14.'"
+  }
+ ]
+}

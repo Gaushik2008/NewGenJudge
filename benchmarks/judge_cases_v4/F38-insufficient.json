@@ -1,0 +1,54 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "The admitted delivery slip records only that a sealed carton was received, unopened. Whether the damage existed on delivery rests on the buyer's disputed technician note and the dealer's disputed test report."
+ },
+ "case": {
+  "title": "Refrigerator said to have been delivered damaged",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-05-09",
+  "amount_claimed": "38000.00",
+  "summary": "a consumer complaint about a defective product: a buyer in Tirunelveli claims refund of Rs 38,000 for a refrigerator said to have arrived with a cracked compressor."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The fridge did not cool from the first day because it was damaged before it reached me.",
+   "relief_sought": "Refund of Rs 38,000"
+  },
+  "B": {
+   "statement": "It was delivered in good order and tested. Any damage happened later in the house.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice dated 14 April 2026",
+   "stance": "admitted",
+   "text": "INVOICE of Nellai Electronics, 14 April 2026, buyer Mrs Fathima Begum: one double-door refrigerator, Rs 38,000, paid. Goods damaged on delivery will be replaced or the price refunded. Delivery to the Palayamkottai address was to be made the next day by the dealer's own vehicle. Delivery to the Palayamkottai address was to be made the next day by the dealer's own vehicle."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery slip dated 15 April 2026",
+   "stance": "admitted",
+   "text": "DELIVERY SLIP, 15 April 2026: one refrigerator carton delivered at Palayamkottai. Carton received sealed; contents not opened or tested at the time of signing. Signed: Fathima Begum. The delivery was made by the dealer's vehicle at about five in the evening. The delivery was made by the dealer's vehicle at about five in the evening."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Local technician's note",
+   "stance": "disputed",
+   "text": "Note of a local mechanic dated 16 April 2026: compressor mounting cracked, seems to be from a fall in transport. Signed: S. Ibrahim. The mechanic is known to the buyer's family and no company job sheet is attached. The note does not say when the compressor was first switched on in the house. The note does not say when the compressor was first switched on in the house."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Dealer's installation report",
+   "stance": "disputed",
+   "text": "INSTALLATION REPORT of Nellai Electronics marked 15 April 2026: unit unpacked, switched on, cooling normal. Customer signature column blank. Filled by the delivery boy. The form has tick marks against cooling, light and door seal, with no time entered. The form has tick marks against cooling, light and door seal, with no time entered."
+  }
+ ]
+}

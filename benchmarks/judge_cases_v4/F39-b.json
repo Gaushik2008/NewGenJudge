@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted terms allow return for preference only within 7 days, the delivery was on 2 May 2026, the first request was on 15 June 2026, and the buyer's own message says the colour matched the listing and was simply not liked."
+ },
+ "case": {
+  "title": "Claim after accepting goods and missing the return window",
+  "state": "Telangana",
+  "dispute_date": "2026-07-04",
+  "amount_claimed": "67000.00",
+  "summary": "a consumer complaint about goods bought online: a buyer claims refund of Rs 67,000 for a sofa set because the colour was not liked."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The colour is not what I expected. The seller must take it back.",
+   "relief_sought": "Refund of Rs 67,000"
+  },
+  "B": {
+   "statement": "Returns for colour preference are allowed only within 7 days and only if unused. The request came after six weeks.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Order invoice dated 28 April 2026",
+   "stance": "admitted",
+   "text": "ONLINE INVOICE of Charminar Home Store, 28 April 2026: one five-seater sofa set, colour 'sand beige', Rs 67,000, paid. Terms: change-of-mind or colour-preference returns within 7 days of delivery, unused, in original packing. Manufacturing defects are covered for one year by repair."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery confirmation dated 2 May 2026",
+   "stance": "admitted",
+   "text": "DELIVERY CONFIRMATION: sofa set delivered on 2 May 2026 at Kukatpally. Customer Ms Priya Verma confirmed by one-time password that the items were received without visible damage. The courier's photograph at the door shows the sealed cartons handed to the customer's family. The courier's photograph at the door shows the sealed cartons handed to the customer's family."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Buyer's message of 15 June 2026",
+   "stance": "admitted",
+   "text": "Message from Priya Verma to the store, 15 June 2026: 'We have been using the sofa. It is the sand beige shown on your page, but it does not go with our new wall paint. Please take it back and refund.'"
+  }
+ ]
+}

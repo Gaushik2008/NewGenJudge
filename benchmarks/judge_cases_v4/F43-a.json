@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted licence requires refund less only arrears and proved damage, the owner's signed possession note records no damage or arrears, and the admitted notice shows two months' notice was given after the lock-in had ended."
+ },
+ "case": {
+  "title": "Security deposit for a shop with no permitted deductions shown",
+  "state": "Maharashtra",
+  "dispute_date": "2026-08-09",
+  "amount_claimed": "150000.00",
+  "summary": "for refund of a security deposit under a shop tenancy: a former tenant claims Rs 1,50,000 which the owner has held back."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I left the shop in good condition with all rent paid.",
+   "relief_sought": "Refund of Rs 1,50,000"
+  },
+  "B": {
+   "statement": "You left early and damaged the shop. I am keeping the deposit.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Leave and licence agreement dated 1 June 2024",
+   "stance": "admitted",
+   "text": "LEAVE AND LICENCE dated 1 June 2024, Shop 3, Dadar. Licensor: Mr Vilas Patil; licensee: Ms Rukhsana Khan. Fee Rs 40,000 a month, deposit Rs 1,50,000. Lock-in 18 months; after that either may terminate on two months' written notice. Deposit refundable on vacating, less arrears and cost of damage."
+  },
+  {
+   "side": "A",
+   "kind": "notice",
+   "title": "Licensee's notice dated 25 April 2026",
+   "stance": "admitted",
+   "text": "Letter dated 25 April 2026 from Ms Rukhsana Khan to Mr Vilas Patil: 'I give two months' notice. I will vacate Shop 3 on 30 June 2026.' Endorsed 'Received 25-04-2026', signed Vilas Patil. The notice was handed over in person at the licensor's residence in the presence of the building secretary. The notice was handed over in person at the licensor's residence in the presence of the building secretary."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Possession note dated 30 June 2026",
+   "stance": "admitted",
+   "text": "POSSESSION NOTE: Shop 3 handed back on 30 June 2026. All licence fees paid up to date. Premises checked; no damage found. Keys received. Signed: Vilas Patil and Rukhsana Khan. The note was written on the licensor's letter paper, and each party kept a signed copy. The note was written on the licensor's letter paper, and each party kept a signed copy."
+  }
+ ]
+}

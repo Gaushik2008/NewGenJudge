@@ -234,7 +234,13 @@ def evaluate(rule: dict, st: dict[str, dict]) -> dict:
     els, defs = live(rule["elements"]), live(rule["defences"])
     s = lambda x: st[x["id"]]
     cap = [x for x in rule.get("capacity", []) if st[x["id"]]["status"] != "inapplicable" and x["burden"] == "claimant"]
-    if cap and not any(s(x)["status"] == "established" for x in cap):
+    # a P condition whose answer (the N that names it) is also established does not bind: the documents pull both ways
+    answered = {i for x in rule.get("capacity", []) if x["burden"] == "respondent" and s(x)["status"] == "established" for i in x.get("answers", [])}
+    met = [x["id"] for x in cap if s(x)["status"] == "established"]
+    if met and not set(met) - answered:
+        return {"state": "insufficient_evidence", "blocking": met,
+                "basis": f"who is bound is shown both ways on the record ({', '.join(met)} and the respondent's answer to it); which prevails is not decided here"}
+    if cap and not met:
         # who is bound comes first: a claim against a person who only acted for another fails whatever else is shown.
         # Shown not bound = a P condition shown false, or one of the respondent's answers on who is bound (N) established.
         against = [x["id"] for x in cap if s(x)["contradicted"]] + \

@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The owner's admitted email extends completion to 15 May 2026 without reserving damages, and the admitted handover certificate shows completion on 12 May 2026."
+ },
+ "case": {
+  "title": "Liquidated damages where the owner waived the delay",
+  "state": "Delhi",
+  "dispute_date": "2026-08-21",
+  "amount_claimed": "75000.00",
+  "summary": "for delay in completing work under a contract: an office owner claims Rs 75,000 as delay damages from an interior contractor."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The work ran late by five weeks and the contract gives Rs 15,000 a week.",
+   "relief_sought": "Payment of Rs 75,000"
+  },
+  "B": {
+   "statement": "You extended the date in writing and we finished within it.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Interior works contract dated 2 January 2026",
+   "stance": "admitted",
+   "text": "CONTRACT dated 2 January 2026 between Lotus Legal Services, Saket, and Khanna Interiors: office fit-out for Rs 8,50,000 to be completed by 10 April 2026. Delay damages Rs 15,000 per week beyond the completion date. Any extension of the date agreed in writing shall be treated as the completion date."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Owner's email of 2 April 2026",
+   "stance": "admitted",
+   "text": "Email from the managing partner of Lotus Legal to Khanna Interiors, 2 April 2026: 'Since we have changed the reception layout and the cabin partitions, we agree that your completion date is now 15 May 2026. Please confirm.' Reply the same day: 'Confirmed, 15 May.'"
+  },
+  {
+   "side": "B",
+   "kind": "delivery_acknowledgement",
+   "title": "Handover certificate dated 12 May 2026",
+   "stance": "admitted",
+   "text": "HANDOVER CERTIFICATE: fit-out work at the Saket office completed and handed over on 12 May 2026. Keys and warranty papers received. No pending items. Signed by the managing partner of Lotus Legal and by Khanna Interiors. The snag list prepared at handover is blank and both sides initialled each page. The snag list prepared at handover is blank and both sides initialled each page."
+  }
+ ]
+}

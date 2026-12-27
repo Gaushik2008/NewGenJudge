@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted order, delivery receipt and registration record show the buyer was Sharma Marble House, a concern of Dinesh Sharma, while the respondent's Sharma Stone Art belongs to Rohit Sharma. The wrong business has been sued."
+ },
+ "case": {
+  "title": "Invoice sent to the wrong proprietor concern",
+  "state": "Rajasthan",
+  "dispute_date": "2026-05-30",
+  "amount_claimed": "88000.00",
+  "summary": "for goods sold: a marble supplier claims Rs 88,000 from Sharma Stone Art, whose proprietor says the goods were bought by a different business run by a cousin."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The goods went to Sharma and Sharma must pay.",
+   "relief_sought": "Payment of Rs 88,000 by Sharma Stone Art"
+  },
+  "B": {
+   "statement": "That order came from Sharma Marble House, which is my cousin's separate business, not mine.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Order dated 12 January 2026",
+   "stance": "admitted",
+   "text": "ORDER dated 12 January 2026 to Aravalli Marbles, Kishangarh: 'Supply 400 square feet of white marble, value Rs 88,000, to our yard, Ajmer Road.' On behalf of Sharma Marble House. Signed: Dinesh Sharma, proprietor. Payment terms were stated as thirty days from delivery of the material. Payment terms were stated as thirty days from delivery of the material."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery receipt dated 16 January 2026",
+   "stance": "admitted",
+   "text": "DELIVERY RECEIPT of Aravalli Marbles: 400 sq ft white marble received on 16 January 2026 at the Ajmer Road yard of Sharma Marble House. Signed: Dinesh Sharma, with stamp of Sharma Marble House. The slabs were unloaded by the supplier's lorry and counted at the yard gate. The slabs were unloaded by the supplier's lorry and counted at the yard gate."
+  },
+  {
+   "side": "B",
+   "kind": "public_legal_document",
+   "title": "Registration particulars of the two businesses",
+   "stance": "admitted",
+   "text": "Registration particulars obtained from the public portal: Sharma Stone Art, Makrana Road, proprietor Rohit Sharma. Sharma Marble House, Ajmer Road, proprietor Dinesh Sharma. The two have separate registration numbers and separate addresses. The extract was printed on 20 May 2026 and filed by the respondent. The extract was printed on 20 May 2026 and filed by the respondent."
+  }
+ ]
+}

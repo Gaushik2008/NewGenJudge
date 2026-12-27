@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "The admitted agreement makes the balance payable only on the client's written acceptance of the completed site. The only documents on completion are the developer's screenshot and the client's list of missing pages, each disputed, and there is no written acceptance."
+ },
+ "case": {
+  "title": "Freelance website work said to be approved",
+  "state": "Telangana",
+  "dispute_date": "2026-06-05",
+  "amount_claimed": "75000.00",
+  "summary": "for a freelance services invoice under a contract: a web developer claims the balance fee of Rs 75,000, and the client says the website was never completed."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I completed the website and the client approved it on a call. The balance is due.",
+   "relief_sought": "Payment of Rs 75,000"
+  },
+  "B": {
+   "statement": "The site was never made live and half the pages were blank. Nothing was approved.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Website development agreement dated 3 March 2026",
+   "stance": "admitted",
+   "text": "AGREEMENT dated 3 March 2026 between Arjun Reddy, web developer, Hyderabad, and Sunrise Diagnostics, Warangal. Fee Rs 1,25,000 for a 14-page website. Rs 50,000 payable as advance. The balance of Rs 75,000 is payable when the completed website is accepted by the client, acceptance to be given in writing or by putting the site into public use. Signed by both."
+  },
+  {
+   "side": "A",
+   "kind": "screenshot",
+   "title": "Screenshot of the staging site",
+   "stance": "disputed",
+   "text": "Screenshot filed by Arjun Reddy, marked 28 April 2026: home page of a staging address showing the Sunrise Diagnostics logo, a menu of 14 items and a banner. Developer's note: 'All 14 pages built and shown to Dr Lakshmi on call the same day; she said it looks fine and we can go ahead.' The screenshot shows only the home page."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Client's list of incomplete pages",
+   "stance": "disputed",
+   "text": "List prepared by the administrator of Sunrise Diagnostics, dated 10 May 2026: pages 6 to 12 (test packages, branches, doctors, reports login, booking, payments, careers) open as blank templates; booking form does not submit; site has never been published on our domain. We have not accepted the work. Signed: K. Srinivas."
+  }
+ ]
+}

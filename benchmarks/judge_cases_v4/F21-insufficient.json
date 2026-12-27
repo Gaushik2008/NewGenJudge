@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "The order is admitted, but whether the goods were delivered rests only on the weaver's delivery slip and the shop's stock register, both disputed."
+ },
+ "case": {
+  "title": "Saree consignment with a disputed delivery slip",
+  "state": "West Bengal",
+  "dispute_date": "2026-04-27",
+  "amount_claimed": "132000.00",
+  "summary": "for goods sold under a purchase order: a weaver claims Rs 1,32,000 for sarees which the shop says it never received."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I sent the sarees by my own man and the shop signed for them.",
+   "relief_sought": "Payment of Rs 1,32,000"
+  },
+  "B": {
+   "statement": "We placed the order but the sarees never arrived. The signature on your slip is not of anyone in our shop.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Order dated 5 January 2026",
+   "stance": "admitted",
+   "text": "ORDER dated 5 January 2026 from Nandini Saree Emporium, Kolkata, to Haradhan Basak, weaver, Phulia: 40 handloom sarees at Rs 3,300 each, total Rs 1,32,000, to be delivered before 5 February 2026. Payment on delivery or within 21 days. Signed: Sudipta Sen, owner."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery slip dated 2 February 2026",
+   "stance": "disputed",
+   "text": "DELIVERY SLIP of Haradhan Basak dated 2 February 2026: 40 handloom sarees delivered to Nandini Saree Emporium, College Street. Received by: an initial resembling 'T.K.' with no name, designation or shop seal. Carried by: Gopal, helper. The helper who is said to have carried the bundles is employed by the weaver. The helper who is said to have carried the bundles is employed by the weaver."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Shop's inward stock register",
+   "stance": "disputed",
+   "text": "INWARD REGISTER of Nandini Saree Emporium, pages for 28 January to 10 February 2026: entries from four other suppliers are recorded. There is no entry for any sarees from Haradhan Basak. The register is written by the shop's own staff."
+  }
+ ]
+}

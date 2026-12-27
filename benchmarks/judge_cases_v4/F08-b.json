@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The company's admitted letter, acknowledged by the supplier on 3 June 2026, ended the agent's authority before the order of 20 June 2026, and the admitted delivery slip shows the goods were received by the former agent at his own address."
+ },
+ "case": {
+  "title": "Order placed by a former agent after notice",
+  "state": "West Bengal",
+  "dispute_date": "2026-08-14",
+  "amount_claimed": "96000.00",
+  "summary": "for goods sold under a purchase order: a wholesaler claims Rs 96,000 from a tea company for packing material ordered by a man who had ceased to be its agent."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The order came from their agent, as before. We supplied and they must pay.",
+   "relief_sought": "Payment of Rs 96,000"
+  },
+  "B": {
+   "statement": "We had informed this supplier in writing that the man no longer represented us. The goods never came to us.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "B",
+   "kind": "notice",
+   "title": "Letter ending the agent's authority, 1 June 2026",
+   "stance": "admitted",
+   "text": "Letter dated 1 June 2026 from Teesta Tea Company, Siliguri, to Maa Tara Packaging: 'Please note that Shri Bikash Ghosh has ceased to be our purchasing agent from today. No order placed by him after this date will be honoured by us.' Endorsed at the foot: 'Received on 3 June 2026', signed for Maa Tara Packaging by its manager."
+  },
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Order dated 20 June 2026",
+   "stance": "admitted",
+   "text": "ORDER dated 20 June 2026 addressed to Maa Tara Packaging, written on a plain sheet: 'Kindly supply 8,000 printed pouches at Rs 12 each, total Rs 96,000, for Teesta Tea Company. Deliver to 14 Station Feeder Road.' Signed: Bikash Ghosh, agent. No company seal or letterhead."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery slip dated 27 June 2026",
+   "stance": "admitted",
+   "text": "DELIVERY SLIP of Maa Tara Packaging dated 27 June 2026. 8,000 printed pouches delivered at 14 Station Feeder Road, Siliguri, being the residence of Shri Bikash Ghosh. Received by: Bikash Ghosh. The company's factory address is at Bagdogra Road and no signature of any company employee appears."
+  }
+ ]
+}

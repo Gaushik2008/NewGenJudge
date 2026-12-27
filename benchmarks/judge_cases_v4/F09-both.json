@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted contract caps delay damages at 5% of the Rs 12,00,000 price, i.e. Rs 60,000, and excludes delay caused by the owner. The owner's admitted letter accepts a 3-week late handover, leaving 7 weeks (Rs 70,000) chargeable, which the cap reduces to Rs 60,000."
+ },
+ "case": {
+  "title": "Delay damages on a boundary wall contract",
+  "state": "Haryana",
+  "dispute_date": "2026-04-18",
+  "amount_claimed": "100000.00",
+  "summary": "for delay in completing work under a contract: a factory owner claims liquidated damages of Rs 1,00,000 from a contractor who finished a boundary wall late."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The wall was finished ten weeks late. I claim Rs 10,000 for every week of delay.",
+   "relief_sought": "Payment of Rs 1,00,000"
+  },
+  "B": {
+   "statement": "The contract limits delay damages, and part of the delay was caused by the owner handing over the site late.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Work contract dated 1 September 2025",
+   "stance": "admitted",
+   "text": "WORK CONTRACT dated 1 September 2025 between Om Industries, Faridabad, and Yadav Constructions. Boundary wall for Rs 12,00,000, to be completed by 30 November 2025. Clause 9: the contractor shall pay Rs 10,000 per completed week of delay, subject to a maximum of 5 per cent of the contract price. Clause 10: the completion date stands extended by any period by which the owner delays handing over the site."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Completion certificate dated 8 February 2026",
+   "stance": "admitted",
+   "text": "COMPLETION CERTIFICATE. The boundary wall work under the contract dated 1 September 2025 was completed on 8 February 2026, ten weeks after 30 November 2025. Quality of work is satisfactory. Signed: site engineer of Om Industries and Ramesh Yadav for Yadav Constructions."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Owner's email dated 22 September 2025",
+   "stance": "admitted",
+   "text": "Email from Om Industries to Yadav Constructions, 22 September 2025: 'The old sheds on the eastern line have been cleared only today. You may treat today as the date of handing over the site. We note this is three weeks after the contract date and the time for completion will move accordingly.' Signed: Anil Gupta, director."
+  }
+ ]
+}

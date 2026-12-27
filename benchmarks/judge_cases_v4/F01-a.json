@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted agreement and bank record show the loan and its due date, and the borrower's admitted message of 4 April 2026 says the whole amount is still to be paid. The plea of cash repayment rests on assertion only."
+ },
+ "case": {
+  "title": "Unpaid hand loan to a neighbour",
+  "state": "Karnataka",
+  "dispute_date": "2026-05-15",
+  "amount_claimed": "150000.00",
+  "summary": "for money lent under a written agreement: the lender claims back Rs 1,50,000 which the borrower has not repaid by the agreed date."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I lent Rs 1,50,000 by bank transfer on a written agreement. It was due on 31 March 2026 and nothing has come back.",
+   "relief_sought": "Payment of Rs 1,50,000"
+  },
+  "B": {
+   "statement": "I have already returned this money in small cash amounts over several months.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Loan agreement dated 5 October 2025",
+   "stance": "admitted",
+   "text": "LOAN AGREEMENT dated 5 October 2025 between Mrs Kavitha Rao, Mysuru (Lender), and Mr Naveen Shetty, Mysuru (Borrower). The Lender lends Rs 1,50,000 to the Borrower by bank transfer for renovating his house. No interest is charged. The Borrower will repay the full sum on or before 31 March 2026. Signed by both parties before one witness."
+  },
+  {
+   "side": "A",
+   "kind": "payment_record",
+   "title": "Lender's bank statement, October 2025",
+   "stance": "admitted",
+   "text": "BANK STATEMENT EXTRACT of Mrs Kavitha Rao, Mysuru, for October 2025. Entry dated 6 October 2025: IMPS transfer of Rs 1,50,000 to Naveen Shetty, narration 'house repair loan'. Closing balance for the month is Rs 42,310. No amount is received from Naveen Shetty during the month."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Borrower's message of 4 April 2026",
+   "stance": "admitted",
+   "text": "Message from Naveen Shetty to Kavitha Rao, 4 April 2026, 8.14 pm: 'Aunty, sorry I missed the 31st. The full 1.5 lakh is still with me as dues, I have not been able to arrange even part of it. Please give me till end of April and I will clear everything together.'"
+  }
+ ]
+}

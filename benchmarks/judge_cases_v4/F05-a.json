@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted booking form makes the advance non-refundable only when the customer cancels and requires a full refund if the hall cancels. The hall's own admitted letter cancels the date and no refund is shown."
+ },
+ "case": {
+  "title": "Advance for a wedding hall that was cancelled by the hall",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-02-20",
+  "amount_claimed": "80000.00",
+  "summary": "for refund of an advance paid under a hall booking contract: the customer claims back Rs 80,000 after the hall itself cancelled the booking."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The hall cancelled my daughter's wedding date and has kept my advance.",
+   "relief_sought": "Refund of Rs 80,000"
+  },
+  "B": {
+   "statement": "The advance is non-refundable as printed on the booking form.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Hall booking form dated 8 October 2025",
+   "stance": "admitted",
+   "text": "BOOKING FORM of Sri Amman Mahal, Madurai, dated 8 October 2025. Customer: R. Murugan. Function: wedding on 15 March 2026. Hall rent Rs 2,40,000; advance received Rs 80,000. Terms: (3) The advance is not refundable if the customer cancels. (4) If the management cannot give the hall on the booked date, the entire advance shall be returned within 15 days. Signed by the customer and the manager."
+  },
+  {
+   "side": "A",
+   "kind": "receipt",
+   "title": "Advance receipt dated 8 October 2025",
+   "stance": "admitted",
+   "text": "RECEIPT No. 562 of Sri Amman Mahal, Madurai, dated 8 October 2025. Received from Thiru R. Murugan a sum of Rs 80,000 by cheque as advance for the hall on 15 March 2026. Cheque realised. Signed: manager. The receipt was handed over at the hall office and bears the hall's round seal. The receipt was handed over at the hall office and bears the hall's round seal."
+  },
+  {
+   "side": "A",
+   "kind": "notice",
+   "title": "Hall's cancellation letter dated 12 January 2026",
+   "stance": "admitted",
+   "text": "Letter from the management of Sri Amman Mahal to R. Murugan, 12 January 2026: 'We regret that the hall will be under structural repair from February to April 2026 and we are unable to give it to you on 15 March 2026. Your booking stands cancelled by us. Please make other arrangements. Advance matters will be discussed later.' Signed: managing trustee."
+  }
+ ]
+}

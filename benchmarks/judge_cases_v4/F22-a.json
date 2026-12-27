@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted order is signed by the company's purchase manager on its letterhead, its admitted gate entry shows the drums received, and its own accounts email promised payment. The internal limit was never communicated to the dealer and is only asserted."
+ },
+ "case": {
+  "title": "Order by a purchase manager the company used",
+  "state": "Haryana",
+  "dispute_date": "2026-07-30",
+  "amount_claimed": "156000.00",
+  "summary": "for goods sold under a purchase order: a lubricant dealer claims Rs 1,56,000 from a company for oil ordered by its purchase manager."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Their purchase manager ordered it, their gate received it, and they have not paid.",
+   "relief_sought": "Payment of Rs 1,56,000"
+  },
+  "B": {
+   "statement": "The manager had no authority to place orders above a limit. The company is not bound.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Purchase order dated 6 April 2026",
+   "stance": "admitted",
+   "text": "PURCHASE ORDER dated 6 April 2026 on the letterhead of Sterling Autoparts Limited, Gurugram, to Bharat Lubes: 12 drums of cutting oil at Rs 13,000 each, total Rs 1,56,000, payment in 45 days. Signed: Rohit Bansal, Purchase Manager, for Sterling Autoparts Limited."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Gate inward entry dated 9 April 2026",
+   "stance": "admitted",
+   "text": "GATE INWARD SLIP of Sterling Autoparts, 9 April 2026: 12 drums of cutting oil from Bharat Lubes against order dated 6 April, received in sealed condition, taken into stores. Signed by the security in-charge and the store officer. Company stamp affixed."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Accounts department email of 1 June 2026",
+   "stance": "admitted",
+   "text": "Email from accounts@ Sterling Autoparts to Bharat Lubes, 1 June 2026: 'Your bill of Rs 1,56,000 for cutting oil supplied in April is booked. Due to a cash-flow issue it will be released in the July payment cycle.' Signed: Kiran Sood, Accounts Officer."
+  }
+ ]
+}

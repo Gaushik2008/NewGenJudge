@@ -1,0 +1,54 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "The admitted job card and satisfaction slip show the repair done and the car taken back in working order; the only material that the same fault returned is a disputed estimate from another garage against the workshop's disputed note. The decisive point is unproved either way."
+ },
+ "case": {
+  "title": "Car repair with a disputed second complaint",
+  "state": "Uttar Pradesh",
+  "dispute_date": "2026-09-28",
+  "amount_claimed": "46000.00",
+  "summary": "a consumer complaint about deficient service: a car owner claims refund of Rs 46,000 paid for engine repair, saying the same fault returned."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The engine overheated again within a week. The repair was useless.",
+   "relief_sought": "Refund of Rs 46,000"
+  },
+  "B": {
+   "statement": "The car left in running order. Any later fault is something new that we have not seen.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Job card and bill dated 2 August 2026",
+   "stance": "admitted",
+   "text": "JOB CARD AND BILL of Awadh Motors, Lucknow, 2 August 2026. Owner: Farhan Siddiqui. Complaint: engine overheating. Work: radiator replaced, water pump replaced, head gasket. Total Rs 46,000, paid. Warranty on workmanship: 3 months or 5,000 km for the same fault, free of charge."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Vehicle delivery slip dated 4 August 2026",
+   "stance": "admitted",
+   "text": "VEHICLE DELIVERY SLIP, Awadh Motors, 4 August 2026: vehicle test driven for 8 km, temperature normal. Received the car in running condition. Signed: Farhan Siddiqui. The slip records the odometer at 58,214 km and was signed at the workshop counter. The slip records the odometer at 58,214 km and was signed at the workshop counter."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Estimate from another garage",
+   "stance": "disputed",
+   "text": "ESTIMATE of Royal Car Care dated 14 August 2026: vehicle of Farhan Siddiqui brought on a tow with overheating; in our opinion head gasket work earlier done was defective. Estimated cost Rs 31,000. Signed: garage owner. The estimate does not say what was opened or tested, and no photograph is attached to it. The estimate does not say what was opened or tested, and no photograph is attached to it."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Workshop's telephone log",
+   "stance": "disputed",
+   "text": "Log note of Awadh Motors dated 12 August 2026: customer telephoned about warning light; asked to bring the car for free check; customer did not come. Written by the front-desk clerk. No call recording, message or appointment slip is kept with the note. No call recording, message or appointment slip is kept with the note."
+  }
+ ]
+}

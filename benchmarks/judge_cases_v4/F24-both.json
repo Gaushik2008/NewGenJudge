@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted guarantee covers only rent falling due up to 31 March 2026. The admitted rent ledger shows Rs 30,000 a month unpaid from January to July 2026, so the guarantor is liable for January to March (Rs 90,000) but not April to July (Rs 1,20,000)."
+ },
+ "case": {
+  "title": "Guarantee limited to the first year's rent",
+  "state": "Delhi",
+  "dispute_date": "2026-11-09",
+  "amount_claimed": "210000.00",
+  "summary": "under a guarantee for rent of a shop: an owner claims Rs 2,10,000 of unpaid rent from the person who guaranteed the tenant's rent."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The tenant owes seven months' rent and the guarantor must pay all of it.",
+   "relief_sought": "Payment of Rs 2,10,000 by the guarantor"
+  },
+  "B": {
+   "statement": "My guarantee covered only the first year. Later months are not my liability.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Guarantee letter dated 1 April 2025",
+   "stance": "admitted",
+   "text": "GUARANTEE dated 1 April 2025 by Mr Vivek Arora to Mrs Sunita Kapoor, owner of Shop 12, Karol Bagh: 'I guarantee payment of the monthly rent of Rs 30,000 payable by M/s Style Point under the lease of today, for rent falling due up to 31 March 2026 only. My guarantee does not extend to any renewal or later period.' Signed: Vivek Arora."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Rent ledger signed by the tenant",
+   "stance": "admitted",
+   "text": "RENT LEDGER for Shop 12, Karol Bagh, signed as correct by the proprietor of Style Point on 5 August 2026: rent of Rs 30,000 per month paid up to December 2025. January 2026 to July 2026, seven months, unpaid; total arrears Rs 2,10,000."
+  },
+  {
+   "side": "A",
+   "kind": "notice",
+   "title": "Owner's demand to the guarantor, 10 August 2026",
+   "stance": "admitted",
+   "text": "Notice dated 10 August 2026 from Mrs Sunita Kapoor to Mr Vivek Arora: 'M/s Style Point has not paid rent from January to July 2026. As guarantor you are required to pay Rs 2,10,000 within 15 days.' Delivered by courier and signed for by Vivek Arora on 12 August 2026."
+  }
+ ]
+}

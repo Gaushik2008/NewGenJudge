@@ -1,0 +1,54 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "both",
+  "why": "The first consignment (Rs 2,00,000) was accepted and is unpaid. The second (Rs 1,60,000) was rejected in writing on the third day, within the admitted 7-day inspection clause, and the mill's admitted reply accepts the shade defect."
+ },
+ "case": {
+  "title": "Two consignments of cotton cloth, one rejected",
+  "state": "Gujarat",
+  "dispute_date": "2026-04-02",
+  "amount_claimed": "360000.00",
+  "summary": "for goods sold under a purchase order: a mill claims Rs 3,60,000 for two consignments of cloth, and the garment maker says the second consignment was rejected under the inspection clause."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Both consignments were delivered against the order and neither has been paid for.",
+   "relief_sought": "Payment of Rs 3,60,000"
+  },
+  "B": {
+   "statement": "The second lot had shade variation and we rejected it in writing within the inspection period.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Purchase order dated 1 February 2026",
+   "stance": "admitted",
+   "text": "PURCHASE ORDER dated 1 February 2026 from Meera Garments, Surat, to Narmada Textile Mill, Ahmedabad: 2,250 metres of dyed cotton in two lots at Rs 160 per metre, total Rs 3,60,000. Clause 4: the buyer may inspect each lot and reject defective cloth by written notice within 7 days of its delivery; no price is payable for rejected cloth. Payment for accepted cloth within 30 days. Accepted by the Mill."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery challans, lots 1 and 2",
+   "stance": "admitted",
+   "text": "DELIVERY ACKNOWLEDGEMENT of Meera Garments. Lot 1: 1,250 metres (billed value Rs 2,00,000) received on 12 February 2026. Lot 2: 1,000 metres (billed value Rs 1,60,000) received on 24 February 2026. Both received in rolls, subject to inspection under clause 4 of the order. Signed: store keeper, Meera Garments."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Rejection email dated 27 February 2026",
+   "stance": "admitted",
+   "text": "Email from Meera Garments to Narmada Textile Mill, 27 February 2026: 'We reject lot 2 delivered on 24 February under clause 4 of our order. The shade differs visibly from the approved swatch and from lot 1. Please collect the 1,000 metres from our godown. Lot 1 is accepted and already cut.' Signed: Farida Meera Vohra, partner."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Mill's reply dated 2 March 2026",
+   "stance": "admitted",
+   "text": "Email from Narmada Textile Mill, 2 March 2026: 'Received your rejection of lot 2. Our dye-house confirms the shade variation in that batch. Our vehicle will collect the rolls next week. Kindly release payment for lot 1 on the due date.' Signed: Bhavesh Patel, sales manager."
+  }
+ ]
+}

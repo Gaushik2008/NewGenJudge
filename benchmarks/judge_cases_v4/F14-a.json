@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted invoice and warranty promise replacement or refund if a defect found within 30 days is not repaired in 15 days, and the admitted job sheet records no physical or water damage and a motherboard fault. The job sheet and message show no repair was done in time."
+ },
+ "case": {
+  "title": "Phone that failed within the warranty",
+  "state": "Rajasthan",
+  "dispute_date": "2026-05-04",
+  "amount_claimed": "28999.00",
+  "summary": "a consumer complaint about a defective product and deficient service: a buyer claims refund of Rs 28,999 for a phone that failed within a month and was not repaired or replaced."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The phone died within three weeks and the seller neither repaired nor replaced it.",
+   "relief_sought": "Refund of Rs 28,999"
+  },
+  "B": {
+   "statement": "The buyer must have dropped it or let water in.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice dated 3 February 2026",
+   "stance": "admitted",
+   "text": "INVOICE of Pink City Mobiles, Jaipur, 3 February 2026. Buyer: Neha Saini. One smartphone, Rs 28,999, paid by card. Shop warranty: if a manufacturing defect appears within 30 days and is not repaired within 15 days of deposit, the buyer is entitled to replacement or refund. Damage by fall or liquid is excluded."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Service job sheet dated 22 February 2026",
+   "stance": "admitted",
+   "text": "SERVICE JOB SHEET No. 3310, Pink City Mobiles service desk, 22 February 2026. Customer: Neha Saini. Complaint: phone does not switch on. Technician's inspection: no physical damage; liquid indicator unchanged; motherboard fault. Status: sent to company centre. Signed: technician and customer."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Shop's message of 25 March 2026",
+   "stance": "admitted",
+   "text": "Message from Pink City Mobiles to Neha Saini, 25 March 2026: 'Madam, your handset has still not come back from the company centre. We cannot say when the board will be available. Refund is not our policy. Please wait.' Customer had called the shop twice that week asking for the handset or her money. Customer had called the shop twice that week asking for the handset or her money."
+  }
+ ]
+}

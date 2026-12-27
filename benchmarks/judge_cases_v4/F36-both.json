@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted signed delivery note shows 60 of the 100 desk sets received, at Rs 1,900 each (Rs 1,14,000), and no payment. Nothing admitted shows the other 40 (Rs 76,000) were delivered."
+ },
+ "case": {
+  "title": "Furniture order with a short supply",
+  "state": "Kerala",
+  "dispute_date": "2026-08-30",
+  "amount_claimed": "190000.00",
+  "summary": "for goods sold under a purchase order: a manufacturer claims Rs 1,90,000 for school furniture, and the school says a large part was never delivered."
+ },
+ "submissions": {
+  "A": {
+   "statement": "We made the full order and billed it. Pay the bill.",
+   "relief_sought": "Payment of Rs 1,90,000"
+  },
+  "B": {
+   "statement": "Only part of the furniture came. We cannot pay for what we did not get.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Order dated 1 June 2026",
+   "stance": "admitted",
+   "text": "ORDER dated 1 June 2026 from St. Thomas Public School, Kottayam, to Periyar Woodcraft: 100 student desk-and-bench sets at Rs 1,900 per set, total Rs 1,90,000, delivery by 30 June 2026, payment within 30 days of delivery for sets delivered."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery note dated 28 June 2026",
+   "stance": "admitted",
+   "text": "DELIVERY NOTE of Periyar Woodcraft, 28 June 2026: 60 desk-and-bench sets delivered to St. Thomas Public School. Remaining 40 sets 'to follow'. Received 60 sets in good condition. Signed: office superintendent, St. Thomas Public School. The sets were unloaded at the school's science block and counted in the presence of both sides. The sets were unloaded at the school's science block and counted in the presence of both sides."
+  },
+  {
+   "side": "A",
+   "kind": "photograph",
+   "title": "Photograph of the manufacturer's workshop",
+   "stance": "admitted",
+   "text": "Photograph dated 29 June 2026 showing a stack of unpolished desks in the workshop of Periyar Woodcraft, with the caption added by the manufacturer: 'balance sets ready'. The photograph does not show delivery to any place. It was taken on the manufacturer's own phone and filed with its statement of claim. It was taken on the manufacturer's own phone and filed with its statement of claim."
+  }
+ ]
+}

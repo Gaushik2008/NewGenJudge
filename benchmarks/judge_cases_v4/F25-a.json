@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The order and delivery are in the firm's name and dated 2025, while the admitted retirement deed shows the partner retired only on 31 March 2026. The firm's retirement arrangement between partners does not remove its liability to the supplier."
+ },
+ "case": {
+  "title": "Partnership cannot shift its bill to the retired partner",
+  "state": "Madhya Pradesh",
+  "dispute_date": "2026-06-25",
+  "amount_claimed": "112000.00",
+  "summary": "for goods sold to a partnership firm: a paint supplier claims Rs 1,12,000 from the firm, which says one of its former partners placed the order and must pay."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I supplied paint to the firm on its order. The firm owes me.",
+   "relief_sought": "Payment of Rs 1,12,000 by the firm"
+  },
+  "B": {
+   "statement": "The partner who ordered has left. That partner alone is responsible.",
+   "relief_sought": "Dismissal of the claim against the firm"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Firm's order dated 10 November 2025",
+   "stance": "admitted",
+   "text": "ORDER dated 10 November 2025 on the letterhead of M/s Narmada Decorators, a partnership firm of Bhopal, to Colourworld Paints: supply of paint and primer worth Rs 1,12,000 for our Hoshangabad Road site, payment in 60 days. Signed: Amit Tiwari, partner, for Narmada Decorators."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery challan dated 14 November 2025",
+   "stance": "admitted",
+   "text": "DELIVERY CHALLAN of Colourworld Paints, 14 November 2025: paint and primer, value Rs 1,12,000, delivered at the Hoshangabad Road site of Narmada Decorators. Received in full. Signed: site supervisor, with the firm's stamp. The challan number is CW-2291 and lists 40 drums of paint and 12 bags of primer. The challan number is CW-2291 and lists 40 drums of paint and 12 bags of primer."
+  },
+  {
+   "side": "B",
+   "kind": "agreement",
+   "title": "Retirement deed dated 31 March 2026",
+   "stance": "admitted",
+   "text": "DEED OF RETIREMENT dated 31 March 2026 among the partners of Narmada Decorators. Shri Amit Tiwari retires from the firm from this date. As between the partners, Amit Tiwari will bear any dues on sites handled by him, including Hoshangabad Road. The supplier Colourworld Paints is not a party to this deed."
+  }
+ ]
+}

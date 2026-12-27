@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The builder's own admitted balance confirmations of 2023 and November 2024 accept Rs 1,30,000 as unpaid, and no payment is shown. The delay plea is for a lawyer; the dates of the written confirmations are less than three years before the claim."
+ },
+ "case": {
+  "title": "Claim for an old bill kept alive by acknowledgement",
+  "state": "Uttar Pradesh",
+  "dispute_date": "2026-09-15",
+  "amount_claimed": "130000.00",
+  "summary": "for goods sold: a cement dealer claims Rs 1,30,000 for supplies of 2022, and the builder says the claim is far too old."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The builder has admitted this balance in writing more than once, last in 2024.",
+   "relief_sought": "Payment of Rs 1,30,000"
+  },
+  "B": {
+   "statement": "The supplies were in 2022. This claim is too late.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice dated 20 August 2022",
+   "stance": "admitted",
+   "text": "INVOICE of Doab Cement Agency, Kanpur, dated 20 August 2022, to Saxena Builders: 325 bags of cement at Rs 400 per bag, total Rs 1,30,000, delivered at Kalyanpur site, payable within 30 days. The invoice bears the signature of the builder's site supervisor acknowledging receipt. The invoice bears the signature of the builder's site supervisor acknowledging receipt."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Balance confirmation of 10 April 2023",
+   "stance": "admitted",
+   "text": "BALANCE CONFIRMATION signed by Saxena Builders on 10 April 2023: 'We confirm that Rs 1,30,000 is payable by us to Doab Cement Agency on the invoice dated 20 August 2022 as on 31 March 2023.' Signed: R. Saxena, proprietor. The confirmation was returned on the dealer's own year-end form with the firm's rubber stamp. The confirmation was returned on the dealer's own year-end form with the firm's rubber stamp."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Builder's email of 18 November 2024",
+   "stance": "admitted",
+   "text": "Email from R. Saxena to Doab Cement Agency, 18 November 2024: 'I have not forgotten the Rs 1,30,000 for the 2022 cement. My buyers have not paid me. I will pay it, kindly bear with me.' The email was sent from the address printed on the builder's letterhead. The email was sent from the address printed on the builder's letterhead."
+  }
+ ]
+}

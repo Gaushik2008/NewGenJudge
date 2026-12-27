@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted booking terms forfeit the advance on cancellation within 15 days of travel, and the customer's own admitted email cancels on 8 April for travel on 10 April. No exception is shown."
+ },
+ "case": {
+  "title": "Advance forfeited when the buyer cancelled",
+  "state": "Kerala",
+  "dispute_date": "2026-05-20",
+  "amount_claimed": "50000.00",
+  "summary": "for refund of an advance under a booking contract: a customer claims back Rs 50,000 paid for a houseboat charter which the customer cancelled two days before the date."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I could not travel, the operator did not run the trip for me, so the money must come back.",
+   "relief_sought": "Refund of Rs 50,000"
+  },
+  "B": {
+   "statement": "The booking says no refund for cancellation inside 15 days. The customer cancelled two days before.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Booking confirmation dated 2 March 2026",
+   "stance": "admitted",
+   "text": "BOOKING CONFIRMATION of Backwater Trails, Alappuzha, 2 March 2026, accepted by Mr Joseph Mathew: two-night houseboat charter from 10 April 2026, price Rs 60,000, advance Rs 50,000. Cancellation: full refund if cancelled 15 days or more before travel; no refund if cancelled later, whatever the reason."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Customer's cancellation email of 8 April 2026",
+   "stance": "admitted",
+   "text": "Email from Joseph Mathew to Backwater Trails, 8 April 2026: 'We have to cancel our houseboat on the 10th as a family function has come up at Kottayam. Please see if you can return the advance.' The email was sent from the address used to make the booking and names booking reference BT-0412. The email was sent from the address used to make the booking and names booking reference BT-0412."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Operator's reply of 8 April 2026",
+   "stance": "admitted",
+   "text": "Email from Backwater Trails to Joseph Mathew, 8 April 2026: 'Sorry to hear this. The boat and crew are reserved for you and as per the terms you accepted no refund is possible at this stage. The boat remains available to you on the booked dates if you can come.'"
+  }
+ ]
+}

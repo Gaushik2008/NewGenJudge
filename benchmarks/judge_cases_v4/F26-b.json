@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted note is signed by the employee in a personal capacity for a sister's wedding, and the admitted bank record shows the money went to the employee's own account. Nothing shows the company borrowed or received it."
+ },
+ "case": {
+  "title": "Proprietor's personal loan claimed from a company",
+  "state": "Karnataka",
+  "dispute_date": "2026-04-09",
+  "amount_claimed": "250000.00",
+  "summary": "for money lent: a claimant seeks Rs 2,50,000 from a private limited company for a loan which the company says was taken by its former employee for personal use."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The money was given to their man for the company. The company must repay.",
+   "relief_sought": "Payment of Rs 2,50,000 by the company"
+  },
+  "B": {
+   "statement": "The company borrowed nothing. The money went to the employee's own account on the employee's own note.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Loan note dated 3 December 2025",
+   "stance": "admitted",
+   "text": "NOTE dated 3 December 2025: 'I, Manjunath Gowda, take Rs 2,50,000 from Mr Ravi Hegde as a personal loan for my sister's wedding. I will return it by 31 March 2026.' Signed: Manjunath Gowda. Below the signature he has written: 'working at Coastline Logistics Pvt Ltd'."
+  },
+  {
+   "side": "A",
+   "kind": "payment_record",
+   "title": "Claimant's bank record, 3 December 2025",
+   "stance": "admitted",
+   "text": "BANK RECORD of Ravi Hegde: 3 December 2025, NEFT debit Rs 2,50,000 to beneficiary Manjunath Gowda, savings account ending 4471. Narration: 'hand loan'. No payment to Coastline Logistics Private Limited appears. The extract was taken from net banking and shows a single transfer to this beneficiary. The extract was taken from net banking and shows a single transfer to this beneficiary."
+  },
+  {
+   "side": "B",
+   "kind": "email",
+   "title": "Company's reply dated 6 April 2026",
+   "stance": "admitted",
+   "text": "Email from Coastline Logistics to Ravi Hegde, 6 April 2026: 'Mr Manjunath left our employment in February. The company never borrowed from you and never authorised any employee to borrow in its name. Please take up your claim with him.'"
+  }
+ ]
+}

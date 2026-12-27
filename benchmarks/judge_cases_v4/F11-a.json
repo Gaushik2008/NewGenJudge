@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted quotation and signed service sheet show 430 meals at Rs 200 (Rs 86,000) served, the advance was Rs 21,500, and the company's own admitted email thanks the caterer and promises the balance. The later complaint is unsupported."
+ },
+ "case": {
+  "title": "Catering bill for an office function",
+  "state": "Kerala",
+  "dispute_date": "2026-03-25",
+  "amount_claimed": "64500.00",
+  "summary": "for a services invoice under a catering contract: a caterer claims the unpaid balance of Rs 64,500 for food served at a company's annual day."
+ },
+ "submissions": {
+  "A": {
+   "statement": "We served the agreed meals and only the advance was paid.",
+   "relief_sought": "Payment of Rs 64,500"
+  },
+  "B": {
+   "statement": "The food was short and cold. We are not liable for the balance.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Accepted quotation dated 2 January 2026",
+   "stance": "admitted",
+   "text": "QUOTATION of Malabar Feast Caterers, Kochi, dated 2 January 2026, accepted in writing by Clearpath Software, Kakkanad: lunch at Rs 200 per plate, billed on plates actually served. Advance Rs 21,500 on acceptance; balance within 15 days of the function on 30 January 2026. Signed: caterer and HR manager."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Service sheet dated 30 January 2026",
+   "stance": "admitted",
+   "text": "SERVICE SHEET, Clearpath Software annual day, 30 January 2026. Plates served: 430. Service began 12.45 pm and ended 2.30 pm. Remarks of client's coordinator: 'All items served as per menu.' Signed: Deepa Nair, HR coordinator, Clearpath Software, and the catering supervisor."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Client's email dated 3 February 2026",
+   "stance": "admitted",
+   "text": "Email from Deepa Nair, Clearpath Software, to Malabar Feast, 3 February 2026: 'Thank you, the lunch on Friday went off very well. Your invoice for Rs 86,000 less our advance of Rs 21,500 has gone to accounts and the balance Rs 64,500 will be released by the 14th.'"
+  }
+ ]
+}

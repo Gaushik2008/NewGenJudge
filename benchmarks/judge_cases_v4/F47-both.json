@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted contract charges Rs 12,000 a day and excludes breakdown days. The jointly signed log shows 15 working and 7 breakdown days, so Rs 1,80,000 is payable and Rs 84,000 is not; no payment is shown."
+ },
+ "case": {
+  "title": "Machine hire with an idle period",
+  "state": "Gujarat",
+  "dispute_date": "2026-12-10",
+  "amount_claimed": "264000.00",
+  "summary": "for hire charges under a written contract: an excavator owner claims Rs 2,64,000 for 22 days of hire, and the hirer says the machine was broken for part of the time."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The machine was at the site for 22 days. Pay for all of them.",
+   "relief_sought": "Payment of Rs 2,64,000"
+  },
+  "B": {
+   "statement": "The machine was down for seven days. We owe nothing for a machine that did not work.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Hire contract dated 30 September 2026",
+   "stance": "admitted",
+   "text": "HIRE CONTRACT dated 30 September 2026 between Jay Ambe Earthmovers, Mehsana, and Kiran Infra Works: one excavator at Rs 12,000 per day. No hire is charged for any day on which the machine is out of order for more than four working hours. Payment within 15 days of the final bill."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Site log signed by both sides",
+   "stance": "admitted",
+   "text": "SITE LOG, 1 to 22 October 2026, initialled daily by the owner's operator and the hirer's engineer: machine on site 22 days; working normally on 15 days; hydraulic breakdown, out of order whole day, on 7 days (9 to 15 October)."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Final bill dated 25 October 2026",
+   "stance": "admitted",
+   "text": "FINAL BILL of Jay Ambe Earthmovers, 25 October 2026: hire of excavator for 22 days at Rs 12,000, total Rs 2,64,000. No deduction shown. Sent to Kiran Infra Works by email. The bill cites the contract of 30 September 2026 and gives the owner's bank details for payment. The bill cites the contract of 30 September 2026 and gives the owner's bank details for payment."
+  }
+ ]
+}

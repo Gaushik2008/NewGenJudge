@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "Both statements of account bear signatures the other side accepts, both are as on 31 March 2026, and they contradict each other (Rs 1,10,000 due against nil). No payment record resolves the difference."
+ },
+ "case": {
+  "title": "Two signed accounts that do not agree",
+  "state": "Haryana",
+  "dispute_date": "2026-12-05",
+  "amount_claimed": "110000.00",
+  "summary": "for goods sold under purchase orders on running account: a grain trader claims Rs 1,10,000 as the unpaid price due from a flour mill, which says nothing is due."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Our account shows Rs 1,10,000 outstanding.",
+   "relief_sought": "Payment of Rs 1,10,000"
+  },
+  "B": {
+   "statement": "The account was squared up. We have a signed statement showing nil balance.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Trader's statement signed by the mill's accountant",
+   "stance": "admitted",
+   "text": "STATEMENT OF ACCOUNT of Saini Grain Traders, Karnal, for Kurukshetra Flour Mill as on 31 March 2026. Sales during year Rs 9,40,000; received Rs 8,30,000; closing balance due Rs 1,10,000. 'Verified', signed by the mill's accountant with stamp, dated 12 April 2026."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Mill's ledger confirmation signed by the trader",
+   "stance": "admitted",
+   "text": "LEDGER CONFIRMATION of Kurukshetra Flour Mill: account of Saini Grain Traders as on 31 March 2026. Purchases Rs 9,40,000; payments Rs 9,40,000; balance nil. Confirmed and signed by the proprietor of Saini Grain Traders, dated 20 April 2026. The confirmation was returned by hand to the mill's office along with the trader's year-end bills. The confirmation was returned by hand to the mill's office along with the trader's year-end bills."
+  }
+ ]
+}

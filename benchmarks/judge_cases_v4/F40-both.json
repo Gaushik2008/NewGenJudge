@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted agreement says the loan is free of interest, and the admitted bank record shows Rs 1,00,000 repaid. Rs 2,00,000 is therefore supported; the interest claim and the balance of the principal already repaid are not."
+ },
+ "case": {
+  "title": "Loan part repaid and interest not agreed",
+  "state": "West Bengal",
+  "dispute_date": "2026-10-22",
+  "amount_claimed": "372000.00",
+  "summary": "for money lent under a written agreement: a lender claims Rs 3,72,000 being Rs 3,00,000 lent with interest, and the borrower says part has been repaid and no interest was agreed."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I claim my Rs 3,00,000 with interest at 24 per cent for one year.",
+   "relief_sought": "Payment of Rs 3,72,000"
+  },
+  "B": {
+   "statement": "I repaid Rs 1,00,000 and we never agreed any interest.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Loan agreement dated 15 July 2025",
+   "stance": "admitted",
+   "text": "AGREEMENT dated 15 July 2025 between Shri Debasish Roy (Lender) and Shri Anup Mondal (Borrower), Howrah: loan of Rs 3,00,000 by cheque, repayable within twelve months. 'No interest shall be charged on this loan between friends.' Signed by both and two witnesses."
+  },
+  {
+   "side": "B",
+   "kind": "payment_record",
+   "title": "Borrower's bank entry of 3 March 2026",
+   "stance": "admitted",
+   "text": "BANK STATEMENT of Anup Mondal: 3 March 2026, NEFT Rs 1,00,000 to Debasish Roy, narration 'loan repayment part'. Credit confirmed. No other payment to Debasish Roy appears up to 30 September 2026. The borrower downloaded the statement from net banking on 2 October 2026. The borrower downloaded the statement from net banking on 2 October 2026."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Lender's note of an interest talk",
+   "stance": "disputed",
+   "text": "Note written by Debasish Roy dated 20 July 2025: 'Anup said on phone he will give 2 per cent per month if delayed.' Not signed or acknowledged by Anup Mondal. The note was found in the lender's own notebook and was never sent to the borrower. The note was found in the lender's own notebook and was never sent to the borrower."
+  }
+ ]
+}

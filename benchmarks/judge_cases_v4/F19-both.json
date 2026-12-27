@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted joint inspection shows unit 1 working and unit 2 never commissioned because of a leaking tank. The invoice prices each at Rs 59,000, and the contract gives refund of the price of any unit not commissioned in 30 days, so only Rs 59,000 is supported."
+ },
+ "case": {
+  "title": "Solar heater installed but one unit not working",
+  "state": "Maharashtra",
+  "dispute_date": "2026-06-19",
+  "amount_claimed": "118000.00",
+  "summary": "a consumer complaint about deficient service: a housing society claims refund of Rs 1,18,000 paid for two solar water heaters, one of which has never worked."
+ },
+ "submissions": {
+  "A": {
+   "statement": "We paid for two heaters and the system has not worked. Refund the whole amount.",
+   "relief_sought": "Refund of Rs 1,18,000"
+  },
+  "B": {
+   "statement": "One heater works well. The fault in the other is being attended to.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice dated 5 February 2026",
+   "stance": "admitted",
+   "text": "INVOICE of Surya Green Systems, Pune, 5 February 2026, to Shantiban Co-operative Housing Society: two solar water heaters of 300 litres at Rs 59,000 each, total Rs 1,18,000, fully paid. Condition: any unit not commissioned within 30 days of this invoice will be taken back and its price refunded."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Joint inspection report dated 2 April 2026",
+   "stance": "admitted",
+   "text": "JOINT INSPECTION dated 2 April 2026, signed by the Society secretary and the Surya technician. Unit 1 (Wing A): commissioned on 12 February 2026, working normally. Unit 2 (Wing B): not commissioned; storage tank leaks at the weld; replacement tank awaited. No hot water has been supplied from Unit 2 at any time."
+  },
+  {
+   "side": "A",
+   "kind": "notice",
+   "title": "Society's letter of 10 April 2026",
+   "stance": "admitted",
+   "text": "Letter from Shantiban Society to Surya Green Systems, 10 April 2026: 'More than 30 days have passed since your invoice and the Wing B heater is still not commissioned. Please take it back and refund its price under the invoice condition.' Received stamp of Surya Green Systems dated 11 April 2026."
+  }
+ ]
+}

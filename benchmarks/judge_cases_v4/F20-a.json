@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted note fixes Rs 1,00,000 at 12% simple interest repayable after 24 months, giving Rs 1,24,000, and the borrower's admitted letter of August 2026 accepts that principal and interest are both unpaid. Cash payments are only asserted."
+ },
+ "case": {
+  "title": "Loan with simple interest acknowledged in writing",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-09-12",
+  "amount_claimed": "124000.00",
+  "summary": "for money lent under a promissory note: the lender claims Rs 1,24,000 being Rs 1,00,000 lent and simple interest at 12 per cent a year for two years."
+ },
+ "submissions": {
+  "A": {
+   "statement": "Rs 1,00,000 was lent with 12 per cent simple interest for two years and nothing has been paid.",
+   "relief_sought": "Payment of Rs 1,24,000"
+  },
+  "B": {
+   "statement": "The interest is excessive and I paid some amounts in cash.",
+   "relief_sought": "Reduction or dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Promissory note dated 1 September 2024",
+   "stance": "admitted",
+   "text": "PROMISSORY NOTE dated 1 September 2024, Salem. I, P. Senthil, have received Rs 1,00,000 by cheque from Mrs Valli Natarajan and promise to repay it with simple interest at 12 per cent per annum after 24 months, that is on 1 September 2026. Signed: P. Senthil across a revenue stamp. Witness: R. Devi."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Borrower's letter of 20 August 2026",
+   "stance": "admitted",
+   "text": "Letter from P. Senthil to Mrs Valli Natarajan, 20 August 2026: 'Amma, the date is coming on 1 September. I have not been able to pay either the principal or the interest so far. I request three more months. I will not deny what I owe you.' Signed: Senthil."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Borrower's medical bills",
+   "stance": "admitted",
+   "text": "Hospital bills of Gokulam Clinic, Salem, in the name of P. Senthil's mother, dated between January and March 2026, totalling Rs 68,400 for admission and surgery. Filed by the borrower to show financial hardship. The bills were paid in cash and by card and make no mention of the loan or of the lender. The bills were paid in cash and by card and make no mention of the loan or of the lender."
+  }
+ ]
+}

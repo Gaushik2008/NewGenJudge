@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "There is no signed acknowledgement or bank trail. The diary page is disputed, and the admitted message about 'the money' does not say what money, how much or why, so the loan rests on assertion."
+ },
+ "case": {
+  "title": "Cash loan proved only by a diary",
+  "state": "Bihar",
+  "dispute_date": "2026-02-12",
+  "amount_claimed": "200000.00",
+  "summary": "for money lent: the claimant seeks Rs 2,00,000 said to have been lent in cash, which the other side denies ever receiving."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I gave two lakh rupees in cash and noted it in my diary. It has not been returned.",
+   "relief_sought": "Payment of Rs 2,00,000"
+  },
+  "B": {
+   "statement": "I never took any loan. We only did some business together.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Diary page of the claimant",
+   "stance": "disputed",
+   "text": "Page from the personal diary of Rakesh Jha, Patna, under the date 14 June 2025: 'Gave Sanjay Rs 2,00,000 cash for his business. He will return after Chhath.' The entry is in the claimant's handwriting. There is no signature of Sanjay Kumar and no witness is named."
+  },
+  {
+   "side": "A",
+   "kind": "message",
+   "title": "Message exchange of 3 December 2025",
+   "stance": "admitted",
+   "text": "Messages between Rakesh Jha and Sanjay Kumar, 3 December 2025. Rakesh: 'Sanjay bhai, what about the money? It has been long.' Sanjay: 'I know. Season was bad. We will sit after the new year and settle whatever is there between us.' No amount is mentioned by either."
+  },
+  {
+   "side": "B",
+   "kind": "payment_record",
+   "title": "Respondent's bank statement, June 2025",
+   "stance": "admitted",
+   "text": "BANK STATEMENT EXTRACT of Sanjay Kumar for June 2025. No cash deposit above Rs 10,000 appears in the month and there is no credit from Rakesh Jha. Closing balance Rs 18,640. The statement shows the account only and not cash held otherwise."
+  }
+ ]
+}

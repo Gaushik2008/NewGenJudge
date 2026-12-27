@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "both",
+  "why": "The admitted lease allows deduction of unpaid rent and one month's rent for painting, and the tenant's admitted message accepts September rent is unpaid: Rs 20,000 + Rs 20,000. The flooring claim of Rs 60,000 rests on a disputed estimate, so Rs 60,000 of the deposit is supported."
+ },
+ "case": {
+  "title": "Deposit with painting deduction partly allowed",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-10-18",
+  "amount_claimed": "100000.00",
+  "summary": "for refund of a security deposit under a tenancy: a tenant in Tiruchirappalli claims Rs 1,00,000 and the owner says rent, painting charges and damage must be deducted."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I have vacated and want my whole deposit back.",
+   "relief_sought": "Refund of Rs 1,00,000"
+  },
+  "B": {
+   "statement": "One month's rent is unpaid, painting is chargeable and the flooring was damaged.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Lease deed dated 1 October 2025",
+   "stance": "admitted",
+   "text": "LEASE dated 1 October 2025, house at Thillai Nagar, Tiruchirappalli. Owner: Mrs Meenakshi Sundaram; tenant: Mr Karthik Raja. Rent Rs 20,000 a month; deposit Rs 1,00,000. On vacating, the owner shall refund the deposit after deducting unpaid rent, one month's rent towards painting, and the cost of damage beyond normal wear proved by the owner."
+  },
+  {
+   "side": "B",
+   "kind": "message",
+   "title": "Tenant's message of 28 September 2026",
+   "stance": "admitted",
+   "text": "Message from Karthik Raja to Mrs Meenakshi, 28 September 2026: 'Madam I will hand over keys on the 30th. September rent I have not paid, please take it from the advance. Painting one month also you can cut as per the lease.'"
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Flooring contractor's estimate",
+   "stance": "disputed",
+   "text": "ESTIMATE of Cauvery Tiles Works dated 5 October 2026 for Thillai Nagar house: replacement of flooring in hall and one bedroom, Rs 60,000. The estimate gives no cause or date of damage. Prepared at the owner's request; no inspection by the tenant."
+  }
+ ]
+}

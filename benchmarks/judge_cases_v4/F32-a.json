@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted order, delivery note and bank record show Rs 2,70,000 of rice received and Rs 1,00,000 paid. The quality objection is only asserted, the order required written rejection within 3 days, and none was given."
+ },
+ "case": {
+  "title": "Price of rice supplied, part paid",
+  "state": "Chhattisgarh",
+  "dispute_date": "2026-03-14",
+  "amount_claimed": "170000.00",
+  "summary": "for goods sold under a purchase order: a rice miller claims the balance of Rs 1,70,000 for rice delivered to a hotel."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The rice was delivered and used; only part of the price has come.",
+   "relief_sought": "Payment of Rs 1,70,000"
+  },
+  "B": {
+   "statement": "Some bags were of poor quality, so the balance is not payable.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Supply order dated 2 December 2025",
+   "stance": "admitted",
+   "text": "SUPPLY ORDER dated 2 December 2025 from Hotel Vrindavan, Raipur, to Mahalaxmi Rice Mill: 60 bags of rice at Rs 4,500 per bag, total Rs 2,70,000. Quality complaints must be given in writing within 3 days of delivery, after which the goods stand accepted. Payment within 30 days."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery note dated 6 December 2025",
+   "stance": "admitted",
+   "text": "DELIVERY NOTE: 60 bags of rice received at Hotel Vrindavan stores on 6 December 2025, seals intact. Signed: storekeeper with hotel stamp. No remark about quality. The lorry number was noted as CG 04 LM 2207 and the bags were counted by the storekeeper. The lorry number was noted as CG 04 LM 2207 and the bags were counted by the storekeeper."
+  },
+  {
+   "side": "A",
+   "kind": "payment_record",
+   "title": "Miller's account statement",
+   "stance": "admitted",
+   "text": "BANK STATEMENT of Mahalaxmi Rice Mill: 10 January 2026, credit Rs 1,00,000 from Hotel Vrindavan, narration 'on account rice'. No further credit from the hotel up to 10 March 2026. The extract covers the period from 1 December 2025 to 10 March 2026 in the mill's current account. The extract covers the period from 1 December 2025 to 10 March 2026 in the mill's current account."
+  }
+ ]
+}

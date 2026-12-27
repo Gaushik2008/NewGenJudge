@@ -1,0 +1,40 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "A",
+  "why": "The admitted receipt shows Rs 42,000 paid for a batch starting 1 April 2026 and the institute's own admitted notice says that batch is cancelled. A no-refund line does not on its face cover a course the institute never gave."
+ },
+ "case": {
+  "title": "Tuition institute refund after classes were never started",
+  "state": "Bihar",
+  "dispute_date": "2026-07-17",
+  "amount_claimed": "42000.00",
+  "summary": "a consumer complaint about deficient service: a student's parent claims refund of Rs 42,000 paid for a coaching batch that was never started."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The batch never began. My money must be returned.",
+   "relief_sought": "Refund of Rs 42,000"
+  },
+  "B": {
+   "statement": "Fees once paid are not refundable.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "receipt",
+   "title": "Fee receipt dated 10 March 2026",
+   "stance": "admitted",
+   "text": "FEE RECEIPT of Pragati Coaching Institute, Patna, 10 March 2026. Student: Ankit Kumar. Course: medical entrance, batch starting 1 April 2026, one year. Fee Rs 42,000 received from Smt. Sunita Devi. Printed line: 'Fee once paid will not be refunded if the student leaves the course.'"
+  },
+  {
+   "side": "A",
+   "kind": "notice",
+   "title": "Institute's notice of 28 April 2026",
+   "stance": "admitted",
+   "text": "NOTICE of Pragati Coaching Institute dated 28 April 2026 to parents: 'The medical entrance batch that was to start on 1 April 2026 stands cancelled as we could not appoint faculty. No alternative date is available at present.' Signed: Director."
+  }
+ ]
+}

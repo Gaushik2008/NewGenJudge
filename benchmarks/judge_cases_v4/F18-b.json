@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The supplier's own admitted receipt of 10 March 2022 accepts Rs 1,25,000 in full and final settlement of invoice 212 and waives the rest. That decides it; the delay point (invoice of 2021, claim in 2026) is a matter for a lawyer and is not relied on."
+ },
+ "case": {
+  "title": "Old supply bill already settled by a full-and-final receipt",
+  "state": "Gujarat",
+  "dispute_date": "2026-03-30",
+  "amount_claimed": "140000.00",
+  "summary": "for goods sold: a supplier claims Rs 1,40,000 on an invoice of 2021, and the buyer says the account was closed by a settlement and that the claim is very late."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The 2021 invoice was never paid in full.",
+   "relief_sought": "Payment of Rs 1,40,000"
+  },
+  "B": {
+   "statement": "We settled the whole account in 2022, and in any case this is more than four years old.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice 212 dated 15 September 2021",
+   "stance": "admitted",
+   "text": "INVOICE 212 of Patel Steel Traders, Rajkot, dated 15 September 2021. To: Shakti Fabricators. MS angles and flats, total Rs 1,40,000, payable within 60 days. Delivered the same day against challan 212. Goods were carried by the buyer's own tempo from the Aji Industrial Area godown. Goods were carried by the buyer's own tempo from the Aji Industrial Area godown."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Settlement receipt dated 10 March 2022",
+   "stance": "admitted",
+   "text": "RECEIPT dated 10 March 2022 of Patel Steel Traders: Received from Shakti Fabricators Rs 1,25,000 by cheque in full and final settlement of invoice 212 dated 15 September 2021. The balance is waived in view of rust in part of the material. No further claim will be made. Signed: Jignesh Patel, proprietor."
+  },
+  {
+   "side": "A",
+   "kind": "email",
+   "title": "Supplier's reminder of 5 February 2026",
+   "stance": "admitted",
+   "text": "Email from Patel Steel Traders to Shakti Fabricators, 5 February 2026: 'On checking our old books we find invoice 212 of September 2021 for Rs 1,40,000 showing open. Kindly pay at once.' No reply agreeing to the amount is on record."
+  }
+ ]
+}

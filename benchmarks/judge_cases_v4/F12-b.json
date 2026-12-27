@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The admitted purchase order, invoice and delivery note are all in the name of the private limited company, signed by the director for the company, and contain no personal guarantee. The claim is against the wrong person."
+ },
+ "case": {
+  "title": "Claim against a director for the company's purchase",
+  "state": "Uttar Pradesh",
+  "dispute_date": "2026-06-11",
+  "amount_claimed": "180000.00",
+  "summary": "for goods sold under a purchase order: a furniture maker claims Rs 1,80,000 from a director personally for office furniture ordered by the director's private limited company."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The director placed the order and received the chairs, so the director must pay me.",
+   "relief_sought": "Payment of Rs 1,80,000 by Alok Verma personally"
+  },
+  "B": {
+   "statement": "The buyer was the company. I signed only as its director and gave no personal promise.",
+   "relief_sought": "Dismissal of the claim against me"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Purchase order dated 4 March 2026",
+   "stance": "admitted",
+   "text": "PURCHASE ORDER dated 4 March 2026 on the letterhead of Ganga Analytics Private Limited, Lucknow, to Kashyap Furniture Works: 30 office chairs at Rs 6,000 each, total Rs 1,80,000, delivery at our Gomti Nagar office, payment in 30 days. For Ganga Analytics Private Limited, signed: Alok Verma, Director."
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Invoice KF-77 dated 20 March 2026",
+   "stance": "admitted",
+   "text": "TAX INVOICE KF-77 of Kashyap Furniture Works dated 20 March 2026. Billed to: Ganga Analytics Private Limited, Gomti Nagar, Lucknow. 30 office chairs, total Rs 1,80,000. Payment due by 19 April 2026. No other person is named as buyer or surety."
+  },
+  {
+   "side": "A",
+   "kind": "delivery_acknowledgement",
+   "title": "Delivery note dated 20 March 2026",
+   "stance": "admitted",
+   "text": "DELIVERY NOTE: 30 chairs received in good condition at the office of Ganga Analytics Private Limited on 20 March 2026. Company stamp affixed. Signed for the company: Alok Verma, Director. No defect or shortage was noted at the time of delivery, and no one signed in a personal capacity. No defect or shortage was noted at the time of delivery, and no one signed in a personal capacity."
+  }
+ ]
+}

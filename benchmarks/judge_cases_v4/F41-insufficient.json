@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "The loan and default are admitted, but liability of this respondent depends entirely on the guarantee paper, whose signature is disputed, and on nothing else that is admitted."
+ },
+ "case": {
+  "title": "Guarantee with a signature denied",
+  "state": "Madhya Pradesh",
+  "dispute_date": "2026-11-30",
+  "amount_claimed": "160000.00",
+  "summary": "under a guarantee for money lent: a lender claims Rs 1,60,000 from a man said to have guaranteed his brother's loan."
+ },
+ "submissions": {
+  "A": {
+   "statement": "He signed as guarantor and his brother has not paid.",
+   "relief_sought": "Payment of Rs 1,60,000 by the guarantor"
+  },
+  "B": {
+   "statement": "I never signed any guarantee. That signature is not mine.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Loan agreement with the brother",
+   "stance": "admitted",
+   "text": "LOAN AGREEMENT dated 1 March 2025 between Shri Mohan Dubey (lender) and Shri Rajesh Yadav (borrower), Indore: Rs 1,60,000 lent by cheque, repayable by 28 February 2026. Signed by lender and borrower only; guarantor is not named in the agreement."
+  },
+  {
+   "side": "A",
+   "kind": "other",
+   "title": "Borrower's admission of default",
+   "stance": "admitted",
+   "text": "Letter signed by Rajesh Yadav dated 10 March 2026: 'I have not been able to repay the Rs 1,60,000 that was due on 28 February 2026. I am trying to arrange it.' The letter says nothing about any guarantor. The letter is addressed to Shri Mohan Dubey and delivered by hand at the lender's house. The letter is addressed to Shri Mohan Dubey and delivered by hand at the lender's house."
+  },
+  {
+   "side": "A",
+   "kind": "agreement",
+   "title": "Separate guarantee paper",
+   "stance": "disputed",
+   "text": "GUARANTEE on a single sheet dated 1 March 2025: 'I, Suresh Yadav, stand guarantee for repayment of the loan of Rs 1,60,000 taken by my brother Rajesh Yadav from Mohan Dubey.' Bears a signature reading 'Suresh Yadav'. No witness has signed."
+  }
+ ]
+}

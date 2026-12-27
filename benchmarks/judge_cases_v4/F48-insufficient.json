@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "insufficient",
+  "why": "Payment of Rs 1,20,000 is admitted, but whether it was a loan or a risk investment rests only on the claimant's assertion and a disputed note; the admitted messages fit either."
+ },
+ "case": {
+  "title": "Unwritten profit share in a tea stall",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-12-15",
+  "amount_claimed": "120000.00",
+  "summary": "for money lent under an oral agreement: a claimant seeks repayment of a loan of Rs 1,20,000 from the owner of a tea stall, who says it was an investment at the claimant's risk."
+ },
+ "submissions": {
+  "A": {
+   "statement": "I gave the money as a loan to run the stall.",
+   "relief_sought": "Payment of Rs 1,20,000"
+  },
+  "B": {
+   "statement": "It was the claimant's investment as a partner. The stall made losses, so nothing is to be returned.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "payment_record",
+   "title": "Transfer of 5 January 2026",
+   "stance": "admitted",
+   "text": "BANK RECORD: 5 January 2026, transfer of Rs 1,20,000 from Mr M. Anbarasan to Mr T. Selvam, Vellore. Narration: 'for stall'. No other description is entered. The entry appears in the claimant's passbook and the respondent accepts having received the sum. The entry appears in the claimant's passbook and the respondent accepts having received the sum."
+  },
+  {
+   "side": "B",
+   "kind": "message",
+   "title": "Messages of 10 June 2026",
+   "stance": "admitted",
+   "text": "Messages, 10 June 2026. Anbarasan: 'Selvam, how is the stall doing? I need my money.' Selvam: 'Business is very dull. Let us talk when you come.' Anbarasan: 'Ok, see you Sunday.' No term of the arrangement is mentioned. Both numbers are accepted by each side as their own. Both numbers are accepted by each side as their own."
+  },
+  {
+   "side": "B",
+   "kind": "other",
+   "title": "Note of profit sharing",
+   "stance": "disputed",
+   "text": "Handwritten note dated 5 January 2026 produced by T. Selvam: 'Anbarasan puts Rs 1,20,000 in stall. Profit and loss half each.' Bears two initials; the claimant says the second initial is not theirs and that no such note was made."
+  }
+ ]
+}

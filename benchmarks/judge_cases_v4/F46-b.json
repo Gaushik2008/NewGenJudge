@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC EVALUATION CASE (sixth set, written by a separate case writer who was not shown the system): invented parties, facts and documents. The expected answer is the case writer's, not a lawyer's, and has not been reviewed.",
+ "expected": {
+  "direction": "B",
+  "why": "The sender signed the consignment note declaring no value and accepting a Rs 5,000 cap, and then signed an admitted receipt accepting Rs 5,000 in full settlement of the loss."
+ },
+ "case": {
+  "title": "Courier loss claim above the agreed liability limit already paid",
+  "state": "Punjab",
+  "dispute_date": "2026-10-29",
+  "amount_claimed": "72000.00",
+  "summary": "a consumer complaint about deficient service: a sender claims Rs 72,000 for a parcel lost by a courier, which says its liability was limited and has been paid."
+ },
+ "submissions": {
+  "A": {
+   "statement": "The courier lost my parcel and must pay its full value.",
+   "relief_sought": "Payment of Rs 72,000"
+  },
+  "B": {
+   "statement": "No value was declared. Our liability is capped at Rs 5,000 and we have paid it.",
+   "relief_sought": "Dismissal of the claim"
+  }
+ },
+ "evidence": [
+  {
+   "side": "A",
+   "kind": "contract",
+   "title": "Consignment note dated 4 August 2026",
+   "stance": "admitted",
+   "text": "CONSIGNMENT NOTE of Fivewaters Couriers, Ludhiana, 4 August 2026. Sender: Mrs Simran Gill. Declared value: nil. Condition: liability for loss is limited to Rs 5,000 unless a higher value is declared and the extra charge paid. Signed by sender. The parcel was booked at the Model Town counter for delivery to an address in Amritsar. The parcel was booked at the Model Town counter for delivery to an address in Amritsar."
+  },
+  {
+   "side": "B",
+   "kind": "receipt",
+   "title": "Settlement receipt dated 2 September 2026",
+   "stance": "admitted",
+   "text": "RECEIPT signed by Mrs Simran Gill, 2 September 2026: 'Received Rs 5,000 from Fivewaters Couriers by cheque in full and final settlement of my claim for the lost parcel under consignment note of 4 August 2026. I have no further claim.'"
+  },
+  {
+   "side": "A",
+   "kind": "invoice",
+   "title": "Purchase bill of the parcel contents",
+   "stance": "admitted",
+   "text": "SHOP BILL dated 1 August 2026 of Gill family's jeweller for two silk suits and a silver set, total Rs 72,000, in the name of Simran Gill. Filed to show the value of what was in the parcel. The bill shows payment in cash and does not state that these items were handed to the courier. The bill shows payment in cash and does not state that these items were handed to the courier."
+  }
+ ]
+}

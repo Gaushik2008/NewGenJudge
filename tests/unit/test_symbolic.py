@@ -47,6 +47,8 @@ def test_every_rule_is_complete_provisional_and_cites_only_provisions_in_the_cor
     ({"P1": "not_established", "N1": "established", "E1": "established", "E2": "established"}, "b_better_supported"),   # ordered for a named company
     ({"P1": "not_established", "N2": "established", "E1": "established", "E2": "established"}, "b_better_supported"),   # claimant had been told of no authority
     ({"P1": "not_established", "P2": "disputed", "N1": "established", "E1": "established", "E2": "established"}, "insufficient_evidence"),   # a disputed guarantee is not disproved
+    ({"P1": "not_established", "P3": "established", "N2": "established", "E1": "established", "E2": "established"}, "insufficient_evidence"),   # v5: authority read from a receipt, but notice of no authority is shown
+    ({"P1": "not_established", "P2": "established", "P3": "established", "N2": "established", "E1": "established", "E2": "established"}, "a_better_supported"),   # a guarantee is not answered by N2
     ({"P1": "not_established", "P4": "established", "E1": "established", "E2": "established"}, "a_better_supported"),   # v4: the respondent's own words treat the dealing as its own
     ({"P1": "not_established", "P2": "established", "N1": "established", "E1": "established", "E2": "established"}, "a_better_supported"),   # a guarantee prevails over N1
 ])
