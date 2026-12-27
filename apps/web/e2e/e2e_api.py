@@ -26,4 +26,5 @@ def _script(agent, schema, ctx):
                       for x in [*rule.get("capacity", []), *rule["elements"], *rule["defences"]]]}
 
 
-runner.get_provider = lambda: MockProvider(_script)
+if os.environ.get("NGJ_LLM_PROVIDER", "mock") == "mock":      # the provider-failure tests start this app with a real, unreachable provider
+    runner.get_provider = lambda: MockProvider(_script)
