@@ -9,7 +9,7 @@ out = ["# Legal rule templates", "",
        "whose output is reviewed by an independent model and labelled as resting on an unreviewed template."), "",
        ("Statuses a condition can take: established, not established, disputed, unknown, inapplicable. A burden that is not "
        "discharged is never treated as evidence for the other side."), ""]
-libs = sorted((json.loads(f.read_text()) | {"file": f.name} for f in Path("legal_data/rules").glob("*.json")), key=lambda x: -x["version"])
+libs = sorted((json.loads(f.read_text()) | {"file": f.name} for f in Path("legal_data/rules").glob("civil-rules-*.json")), key=lambda x: -x["version"])
 out += ["Earlier library versions are kept in `legal_data/rules/` for the runs made with them: " +
         ", ".join(f"version {x['version']} (`{x['file']}`)" for x in libs[1:]) + ".", ""]
 lib = libs[0]

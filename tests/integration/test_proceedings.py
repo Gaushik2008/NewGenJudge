@@ -506,6 +506,7 @@ def test_faster_modes_run_fewer_stages_and_say_so(client, ready_case, session, n
     assert all(a_.refs["support"] for a_ in session.scalars(select(Argument).where(Argument.proceeding_id == p.id)))
     info = client.get("/modes").json()
     assert set(info["modes"]) == {"express", "standard", "comprehensive"} and len(info["always_on"]) >= 6
+    assert "not been reviewed by a lawyer" in info["experimental"]["symbolic"]["warning"]      # the experimental mode is listed apart, with its warning
     assert MODES[mode]["omits"] and not MODES["comprehensive"]["omits"]
 
 

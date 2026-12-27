@@ -496,7 +496,7 @@ function Actions({ p, c, party, final }: { p: Proceeding; c: Case | undefined; p
 
 // Symbolic mode (experimental): the rule's conditions, who bears each, what the record shows, and where the two readings differed.
 function RuleEvaluation({ s }: { s: Symbolic }) {
-  const group = (id: string) => (id.startsWith('P') ? 'Who is bound' : id.startsWith('E') ? 'Claimant must show' : 'Respondent may show')
+  const group = (id: string) => (id.startsWith('P') ? 'Who is bound' : id.startsWith('E') ? 'Claimant must show' : id.startsWith('N') ? 'Respondent may show on who is bound' : 'Respondent may show')
   return (
     <section aria-label="Rule evaluation" className="my-2">
       <h5 className="font-semibold">Rule evaluation: {s.rule} version {s.rule_version}</h5>
@@ -518,6 +518,23 @@ function RuleEvaluation({ s }: { s: Symbolic }) {
       </div>
       <p className="text-sm">What the conditions give by rule: {words(s.evaluation.state)} ({s.evaluation.basis}).</p>
       {s.unsettled.length > 0 && <p className="font-semibold text-burgundy">For human review: conditions {s.unsettled.join(', ')} could not be settled.</p>}
+      {s.advocacy && (
+        <div aria-label="Advocates' challenges">
+          <p className="text-sm font-semibold">Advocates' challenges to the table ({s.advocacy.challenges.length})</p>
+          <ul className="text-sm">
+            {s.advocacy.challenges.map((x, i) => <li key={i}>Advocate {x.by} on {x.id}: should be {words(x.should_be)}. {words(x.standing)}{x.after ? `; read again as ${words(x.after)}` : ''}.</li>)}
+          </ul>
+          <p className="text-sm">By rule before argument: {words(s.advocacy.state_before_argument)}; after: {words(s.advocacy.state_after_argument)}. A challenge is argument, not evidence.</p>
+        </div>
+      )}
+      {(s.candidate_authorities?.length ?? 0) > 0 && (
+        <div aria-label="Candidate authorities">
+          <p className="text-sm font-semibold">Candidate authorities (name a section this template cites; not reviewed, not applied)</p>
+          <ul className="text-sm">
+            {s.candidate_authorities!.map((a) => <li key={a.key}>{a.title} ({a.citation ?? a.key}), {a.court}, {a.decided}; names {a.names_provision}; {words(a.subsequent_treatment)}</li>)}
+          </ul>
+        </div>
+      )}
       <p className="muted">Remedy, if the claim is made out: {s.remedy.eligibility}. {s.procedural.join(' ')}</p>
     </section>
   )

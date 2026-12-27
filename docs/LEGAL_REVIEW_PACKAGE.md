@@ -10,11 +10,11 @@ Written by `scripts/gen_legal_review.py`; do not edit by hand. **For a qualified
 
 "Expected direction" means: A = the claimant's position is better supported on the admitted documents; B = the respondent's; both = each is supported in part; insufficient = the admitted documents do not decide it. The system gives non-binding assessments only.
 
-## Part 1: rule templates (library version 2)
+## Part 1: rule templates (library version 3)
 
 PROVISIONAL. Machine-drafted templates. None has been reviewed by a lawyer; none is authoritative law.
 
-### IN-CIV-PARTY-001 version 1: Who is bound: own capacity, representative capacity, agency and guarantee
+### IN-CIV-PARTY-001 version 2: Who is bound: own capacity, representative capacity, agency and guarantee
 
 Review status: **not reviewed**
 
@@ -25,8 +25,10 @@ Jurisdiction: India. Effective from 1872-09-01. Depends on: nothing.
 | P1 | The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like | claimant |
 | P2 | The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another | claimant |
 | P3 | The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so | claimant |
+| N1 | An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf | respondent |
+| N2 | An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent | respondent |
 
-At least one of these must be shown by the claimant. Notes: (1) Section 230: an agent who contracts on behalf of a disclosed principal is not personally bound, absent a contract to that effect; the presumptions in that section (principal abroad, principal undisclosed, principal who cannot be sued) are for a lawyer and are not evaluated. (2) An employee or director who orders or signs 'for and on behalf of' a named company is not thereby personally liable, and is not thereby immune: P2 asks whether he personally undertook the obligation. (3) A person who dealt with a pretended or unauthorised agent has no claim against the supposed principal unless P3 is shown (sections 235, 237).
+At least one of these must be shown by the claimant. Notes: (1) Section 230: an agent who contracts on behalf of a disclosed principal is not personally bound, absent a contract to that effect; the presumptions in that section (principal abroad, principal undisclosed, principal who cannot be sued) are for a lawyer and are not evaluated. (2) An employee or director who orders or signs 'for and on behalf of' a named company is not thereby personally liable, and is not thereby immune: P2 asks whether he personally undertook the obligation. (3) A person who dealt with a pretended or unauthorised agent has no claim against the supposed principal unless P3 is shown (sections 235, 237). (4) N1 and N2 are the respondent's answers on who is bound. They decide the matter only when none of P1-P3 is established: a personal undertaking (P2) or authority (P3) that is established prevails over N1.
 
 Not formalised (always reported as unresolved): apparent authority on disputed conduct (section 237); liability of a pretended agent to the person misled (section 235); lifting the corporate veil.
 
@@ -42,6 +44,22 @@ Provisions relied on (text as held in the corpus):
 - **contract-act-1872 s. 233: Right of person dealing with agent personally liable.** In cases where the agent is personally liable, a person dealing with him may hold either him or his principal, or both of them, liable. Illustration A enters into a contract with B to sell him 100 bales of cotton, and afterwards discovers that B was acting as agent for C. A may sue either B or C, or both, for the price of the cotton.
 - **contract-act-1872 s. 235: Liability of pretended agent.** A person untruly representing himself to be the authorized agent of another, and thereby inducing a third person to deal with him as such agent, is liable, if his alleged employer does not ratify his acts, to make compensation to the other in respect of any loss or damage which he has incurred by so dealing.
 - **contract-act-1872 s. 237: Liability of principal inducing belief that agent's unauthorized acts were authorized.** When an agent has, without authority, done acts or incurred obligations to third persons on behalf of his principal, the principal is bound by such acts or obligations, if he has by his words or conduct induced such third persons to believe that such acts and obligations were within the scope of the agent's authority. Illustrations (a) A consigns goods to B for sale, and gives him instructions not to sell under a fixed price. C, being ignorant of Bs instructions, enters into a contract with B to buy the goods at a price lower than the reserved price. A is bound by the contract. (b) A entrusts B with negotiable instruments endorsed in blank. B sells them to C in violation of private orders from A. The sale is good.
+
+Candidate authorities from the corpus (found by section number; **provisional, not reviewed**; the reporter's headnote is the reporter's summary, and whether a passage is ratio or obiter is for the reviewer):
+
+- contract-act-1872:126: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:128: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:182: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:186: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:188: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:226: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:230: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:233: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:235: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:237: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+
+Open questions for the reviewer on this template: (1) Is "apparent authority on disputed conduct (section 237)" rightly left undecided? (2) Is "liability of a pretended agent to the person misled (section 235)" rightly left undecided? (3) Is "lifting the corporate veil" rightly left undecided? (4) Is every burden on the right party? (5) Is any element, defence or exception missing?
+
 
 Reviewer: decision ____ ; corrections ____
 
@@ -68,6 +86,19 @@ Provisions relied on (text as held in the corpus):
 - **contract-act-1872 s. 37: Obligation of parties to contracts.** The parties to a contract must either perform, or offer to perform, their respective promises, unless such performance is dispensed with or excused under the provisions of this Act, or of any other law. Promises bind the representatives of the promisors in case of the death of such promisors before performance, unless a contrary intention appears from the contract. Illustrations (a) A promises to deliver goods to B on a certain day on payment of Rs. 1,000. A dies before that day. A's representatives are bound to deliver the goods to B, and B is bound to pay the Rs. 1,000 to A's representatives. (b) A promises to paint a picture for B by a certain day, at a certain price. A dies before the day. The contract cannot be enforced either by A's representatives or by B.
 - **contract-act-1872 s. 73: Compensation for loss or damage caused by breach of contract.** When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it. Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach. Compensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract. Explanation.In estimating t…
 
+Candidate authorities from the corpus (found by section number; **provisional, not reviewed**; the reporter's headnote is the reporter's summary, and whether a passage is ratio or obiter is for the reviewer):
+
+- contract-act-1872:37: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:73: **M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.**, 2015 1 SCR 627, Supreme Court of India, 2015-01-09, bench of 2. Hierarchy: binding. Later treatment in this corpus: treated without adverse note.
+  - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
+- contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+- contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+
+Open questions for the reviewer on this template: (1) Is "whether interest should be awarded" rightly left undecided? (2) Is "limitation (the three-year periods of the Limitation Act, 1963 are not computed)" rightly left undecided? (3) Is every burden on the right party? (4) Is any element, defence or exception missing?
+
+
 Reviewer: decision ____ ; corrections ____
 
 ### IN-CIV-REFUND-001 version 2: Return of money paid (refund, deposit, advance, booking amount)
@@ -92,6 +123,19 @@ Provisions relied on (text as held in the corpus):
 
 - **contract-act-1872 s. 37: Obligation of parties to contracts.** The parties to a contract must either perform, or offer to perform, their respective promises, unless such performance is dispensed with or excused under the provisions of this Act, or of any other law. Promises bind the representatives of the promisors in case of the death of such promisors before performance, unless a contrary intention appears from the contract. Illustrations (a) A promises to deliver goods to B on a certain day on payment of Rs. 1,000. A dies before that day. A's representatives are bound to deliver the goods to B, and B is bound to pay the Rs. 1,000 to A's representatives. (b) A promises to paint a picture for B by a certain day, at a certain price. A dies before the day. The contract cannot be enforced either by A's representatives or by B.
 - **contract-act-1872 s. 73: Compensation for loss or damage caused by breach of contract.** When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it. Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach. Compensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract. Explanation.In estimating t…
+
+Candidate authorities from the corpus (found by section number; **provisional, not reviewed**; the reporter's headnote is the reporter's summary, and whether a passage is ratio or obiter is for the reviewer):
+
+- contract-act-1872:37: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:73: **M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.**, 2015 1 SCR 627, Supreme Court of India, 2015-01-09, bench of 2. Hierarchy: binding. Later treatment in this corpus: treated without adverse note.
+  - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
+- contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+- contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+
+Open questions for the reviewer on this template: (1) Is "whether a forfeiture clause is a penalty (section 74: reasonable compensation is for a court)" rightly left undecided? (2) Is "consumer-law unfair-term arguments" rightly left undecided? (3) Is every burden on the right party? (4) Is any element, defence or exception missing?
+
 
 Reviewer: decision ____ ; corrections ____
 
@@ -121,6 +165,20 @@ Provisions relied on (text as held in the corpus):
 - **sale-of-goods-act-1930 s. 57: Damages for non-delivery.** Where the seller wrongfully neglects or refuses to deliver the goods to the buyer, the buyer may sue the seller for damages for non-delivery.
 - **sale-of-goods-act-1930 s. 59: Remedy for breach of warranty.** (1) Where there is a breach of warranty by file seller, or where the buyer elects or is compelled to treat any breach of a condition on the part of the seller as a breach of warranty, the buyer is not by reason only of such breach of warranty entitled to reject the goods; but he may— (a) set up against the seller the breach of warranty in diminution or extinction of the price; or (b) sue the seller for damages for breach of warranty. (2) The fact that a buyer has set up a breach of warranty in diminution or extinction of the price does not prevent him from suing for the same breach of warranty if he has suffered further damage.
 
+Candidate authorities from the corpus (found by section number; **provisional, not reviewed**; the reporter's headnote is the reporter's summary, and whether a passage is ratio or obiter is for the reviewer):
+
+- contract-act-1872:73: **M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.**, 2015 1 SCR 627, Supreme Court of India, 2015-01-09, bench of 2. Hierarchy: binding. Later treatment in this corpus: treated without adverse note.
+  - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
+- contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+- contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+- sale-of-goods-act-1930:57: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- sale-of-goods-act-1930:59: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+
+Open questions for the reviewer on this template: (1) Is "quantum of unliquidated damages" rightly left undecided? (2) Is "fitness for purpose and merchantable quality (Sale of Goods Act, section 16)" rightly left undecided? (3) Is every burden on the right party? (4) Is any element, defence or exception missing?
+
+
 Reviewer: decision ____ ; corrections ____
 
 ### IN-CIV-DELAY-001 version 2: Agreed damages for delay or breach
@@ -148,6 +206,26 @@ Provisions relied on (text as held in the corpus):
 - **contract-act-1872 s. 55: Effect of failure to perform at fixed time, in contract in which time is essential.** When a party to a contract promises to do a certain thing at or before a specified time, or certain things at or before specified times, and fails to do any such thing at or before the specified time, the contract, or so much of it as has not been performed, becomes voidable at the option of the promisee, if the intention of the parties was that time should be of the essence of the contract. Effect of such failure when time is not essential.--If it was not the intention of the parties that time should be of the essence of the contract, the contract does not become voidable by the failure to do such thing at or before the specified time; but the promisee is entitled to compensation from the promisor for any loss occasioned to him by such failure. Effect of acceptance of performance at time other than that agreed upon.--If, in case of a contract voidable on account of the promisor's failur…
 - **contract-act-1872 s. 73: Compensation for loss or damage caused by breach of contract.** When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it. Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach. Compensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract. Explanation.In estimating t…
 
+Candidate authorities from the corpus (found by section number; **provisional, not reviewed**; the reporter's headnote is the reporter's summary, and whether a passage is ratio or obiter is for the reviewer):
+
+- contract-act-1872:74: **MAHANAGAR TELEPHONE NIGAM LTD. v. TATA COMMUNICATIONS LTD.**, 2019 4 SCR 885, Supreme Court of India, 2019-02-27, bench of 2. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Reporter's holding (pages 2019, 2019, 895, 1960, 1968, 2015; unreviewed): 1.1 Section 70 occurs in Chapter V of the Contract Act, which chapter is headed, “of certain relations resembling [2019] 4 S.C.R. 885 885 A B C D E F G H 886 SUPREME COURT REPORTS [2019] 4 S.C.R. those created by contract”. There are five sections that are contained in this Chapter. Each of them is posited on the fact that there is, in fact, no contractual relationship between the parties claiming
+- contract-act-1872:74: **MAULA BUX v. UNION OF INDIA**, 1970 1 SCR 928, Supreme Court of India, 1969-08-19, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Reporter's holding (pages not recorded; unreviewed): 928 MAULABUX v. UNION OF INDIA August 19, 1969 A [J.C. SHAH, ACTING C.J., V. RAMASWAMI AND A. N. GROVER, JJ.) B Indian Contract A ct (9 of 1872), s. 14-Deposit of money a.r guarantee for due performance of contract for mpply of goods­ Breach of contract-Forfeiture of deposit-Proo/ of Joss suffered when necessary-Scope of :'iection-"Whether or not actual damage or loss is proved to have been caused
+  - Reporter's holding (pages not recorded; unreviewed): (i) Earnest money is a deposit made by a purchaser to be a;ir~:..:d toward~ part pavment of the price when the contract is completed and 1il1 then as evidcnclnJ? an intention on the part of the purchaser to buy pr<>- perty or goods. Forfeiture of earnest money under a contract for sate of property, if the amount is reasonable, docs not fall within s. 74 of the Contract Act. [ 933 D ). Kunwar Chira
+- contract-act-1872:74: **WG CDR. ASHWINI KUMAR HANDA (RETD.) v. UNION OF INDIA & ORS.**, 2018 1 SCR 873, Supreme Court of India, 2018-02-01, bench of 2. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Paragraph 8 (page 878; role by cue phrase: unclassified): 8. He also relied upon two more judgments in support of his submission that clause of liquidated damages can be contractually incorporated, which would be enforceable in law. These are: (i) Oil & Natural Gas Corporation Ltd. v. Saw Pipes Ltd. 2 “(1) Terms of the contract are required to be taken int
+- contract-act-1872:55: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:73: **M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.**, 2015 1 SCR 627, Supreme Court of India, 2015-01-09, bench of 2. Hierarchy: binding. Later treatment in this corpus: treated without adverse note.
+  - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
+- contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+- contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+
+Open questions for the reviewer on this template: (1) Is "whether the named sum is reasonable compensation or a penalty: section 74 leaves this to the court, so a finding for the claimant on this rule is always subject to legal review" rightly left undecided? (2) Is every burden on the right party? (3) Is any element, defence or exception missing?
+
+
 Reviewer: decision ____ ; corrections ____
 
 ### IN-CIV-CONTRACT-000 version 2: Claim under an agreement (general)
@@ -173,6 +251,19 @@ Provisions relied on (text as held in the corpus):
 
 - **contract-act-1872 s. 37: Obligation of parties to contracts.** The parties to a contract must either perform, or offer to perform, their respective promises, unless such performance is dispensed with or excused under the provisions of this Act, or of any other law. Promises bind the representatives of the promisors in case of the death of such promisors before performance, unless a contrary intention appears from the contract. Illustrations (a) A promises to deliver goods to B on a certain day on payment of Rs. 1,000. A dies before that day. A's representatives are bound to deliver the goods to B, and B is bound to pay the Rs. 1,000 to A's representatives. (b) A promises to paint a picture for B by a certain day, at a certain price. A dies before the day. The contract cannot be enforced either by A's representatives or by B.
 - **contract-act-1872 s. 73: Compensation for loss or damage caused by breach of contract.** When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it. Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach. Compensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract. Explanation.In estimating t…
+
+Candidate authorities from the corpus (found by section number; **provisional, not reviewed**; the reporter's headnote is the reporter's summary, and whether a passage is ratio or obiter is for the reviewer):
+
+- contract-act-1872:37: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:73: **M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.**, 2015 1 SCR 627, Supreme Court of India, 2015-01-09, bench of 2. Hierarchy: binding. Later treatment in this corpus: treated without adverse note.
+  - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
+- contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+- contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+
+Open questions for the reviewer on this template: (1) Is "quantum of damages" rightly left undecided? (2) Is "specific performance (discretionary under the Specific Relief Act, 1963)" rightly left undecided? (3) Is every burden on the right party? (4) Is any element, defence or exception missing?
+
 
 Reviewer: decision ____ ; corrections ____
 
@@ -201,6 +292,16 @@ Provisions relied on (text as held in the corpus):
 - **consumer-protection-act-2019 s. 39: Findings of District Commission.** (1) Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices, or claims for compensation under product liability are proved, it shall issue an order to the opposite party directing him to do one or more of the following, namely:-- (a) to remove the defect pointed out by the appropriate laboratory from the goods in question; (b) to replace the goods with new goods of similar description which shall be free from any defect; (c) to return to the complainant the price, or, as the case may be, the charges paid by the complainant along with such interest on such price or charges as may be decided; (d) to pay such amount as may be awarded by it as compensation to the consumer for any loss or injury suffered by th…
 - **consumer-protection-act-2019 s. 69: Limitation period.** (1) The District Commission, the State Commission or the National Commission shall not admit a complaint unless it is filed within two years from the date on which the cause of action has arisen. (2) Notwithstanding anything contained in sub-section (1), a complaint may be entertained after the period specified in sub-section (1), if the complainant satisfies the District Commission, the State Commission or the National Commission, as the case may be, that he had sufficient cause for not filing the complaint within such period: Provided that no such complaint shall be entertained unless the District Commission or the State Commission or the National Commission, as the case may be, records its reasons for condoning such delay.
 
+Candidate authorities from the corpus (found by section number; **provisional, not reviewed**; the reporter's headnote is the reporter's summary, and whether a passage is ratio or obiter is for the reviewer):
+
+- consumer-protection-act-2019:2: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- consumer-protection-act-2019:35: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- consumer-protection-act-2019:39: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- consumer-protection-act-2019:69: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+
+Open questions for the reviewer on this template: (1) Is "whether a term is an unfair contract term" rightly left undecided? (2) Is "compensation for harassment or mental agony" rightly left undecided? (3) Is "which relief under section 39 is appropriate" rightly left undecided? (4) Is every burden on the right party? (5) Is any element, defence or exception missing?
+
+
 Reviewer: decision ____ ; corrections ____
 
 ### IN-CIV-DEPOSIT-TN-001 version 1: Refund of a tenancy security deposit (Tamil Nadu)
@@ -225,6 +326,19 @@ Provisions relied on (text as held in the corpus):
 
 - **tn-tenancy-act-2017 s. 11: Security deposit** 11. (1) Save an agreement to the contrary, it shall be unlawful to charge a security deposit in excess of three times the monthly rent. (2) The security deposit shall be refunded to the tenant within one month after vacation of the premises, after making due deduction of any liability of the tenant. Rent payable. Revision of rent. Rent Authority to fix or revise rent. Security deposit. CHAPTER IV. OBLIGATIONS OF LANDLORD AND TENANT.
 - **contract-act-1872 s. 73: Compensation for loss or damage caused by breach of contract.** When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it. Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach. Compensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract. Explanation.In estimating t…
+
+Candidate authorities from the corpus (found by section number; **provisional, not reviewed**; the reporter's headnote is the reporter's summary, and whether a passage is ratio or obiter is for the reviewer):
+
+- tn-tenancy-act-2017:11: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:73: **M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.**, 2015 1 SCR 627, Supreme Court of India, 2015-01-09, bench of 2. Hierarchy: binding. Later treatment in this corpus: treated without adverse note.
+  - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
+- contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+- contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+
+Open questions for the reviewer on this template: (1) Is "what is normal wear and tear" rightly left undecided? (2) Is "whether the tenancy is registered as the Act requires and the effect if it is not" rightly left undecided? (3) Is every burden on the right party? (4) Is any element, defence or exception missing?
+
 
 Reviewer: decision ____ ; corrections ____
 

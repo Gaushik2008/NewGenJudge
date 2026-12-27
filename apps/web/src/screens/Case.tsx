@@ -169,7 +169,7 @@ function StartForm({ caseId }: { caseId: string }) {
   const modes = useGet<Modes>('/modes')
   const [mode, setMode] = useState<Mode>('comprehensive')
   return (
-    <Load q={modes}>{({ modes: all, always_on }) => (
+    <Load q={modes}>{({ modes: listed, always_on, experimental }) => { const all = { ...listed, ...experimental }; return (
       <Form submit="Start proceeding" reset={false} onSubmit={async (d) => {
         const p = await api<Summary>(`/cases/${caseId}/proceedings`, 'POST', { mode, max_rounds: Number(d.get('max_rounds') ?? 2), skip_human: d.has('skip_human') })
         navigate(`/proceedings/${p.id}`)
@@ -178,11 +178,12 @@ function StartForm({ caseId }: { caseId: string }) {
           <legend className="muted mb-1">Mode</legend>
           <div className="flex flex-wrap gap-x-4">
             {(Object.keys(all) as Mode[]).map((m) => (
-              <label key={m} className="flex items-start gap-2"><input type="radio" name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} />{m}</label>
+              <label key={m} className="flex items-start gap-2"><input type="radio" name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} />{m}{m in (experimental ?? {}) ? ' (experimental)' : ''}</label>
             ))}
           </div>
         </fieldset>
         <section aria-label="What this mode does">
+          {all[mode].warning && <p role="alert" className="error">{all[mode].warning}</p>}
           <Facts items={[
             ['Target', all[mode].target], ['Model calls', all[mode].model_calls],
             ['Performs', <ul>{all[mode].performs.map((x) => <li key={x}>{x}</li>)}</ul>],
@@ -197,7 +198,7 @@ function StartForm({ caseId }: { caseId: string }) {
           </>
         )}
       </Form>
-    )}</Load>
+    ) }}</Load>
   )
 }
 

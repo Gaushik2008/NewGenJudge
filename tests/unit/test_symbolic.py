@@ -150,3 +150,13 @@ def test_a_passage_stitched_from_two_documents_stands_only_if_every_sentence_is_
     assert read("paper reels, Rs. 2,40,000, due 31 July 2026. We confirm invoice 512 for Rs. 2,40,000 is unpaid.")["status"] == "established"
     assert read("paper reels, Rs. 2,40,000, due 31 July 2026. The company agreed to pay double.")["status"] == "unknown"       # one sentence is not in the record
     assert read("We confirm invoice 512 for Rs. 2,40,000 is unpaid. The whole sum was waived by the claimant in writing.")["status"] == "disputed"
+
+
+def test_an_advocate_cannot_argue_against_its_own_client_or_on_words_that_are_not_in_the_record():
+    docs, said = {1: {"text": "Received Rs. 2,00,000 in full repayment on 5 May.", "stance": "admitted"}}, {"A": "", "B": ""}
+    ch = lambda i, to, words="Received Rs. 2,00,000 in full repayment": E.Challenges(items=[E.Challenge(id=i, should_be=to, passage=words, why="")])
+    standing = lambda side, c: E.challenges(c, side, DEBT, st(), docs, said)[0]["standing"]
+    assert standing("B", ch("D1", "established")) == "put to a fresh reading"
+    assert standing("A", ch("D1", "established")).startswith("discarded")           # A arguing B's answer up
+    assert standing("B", ch("E1", "established")).startswith("discarded")           # B arguing A's condition up
+    assert standing("B", ch("D1", "established", "words nowhere in the record")).startswith("unsupported premise")

@@ -18,10 +18,14 @@ from ngj.symbolic import engine as E
 
 
 def main() -> None:
-    lib = max((json.loads(f.read_text()) for f in E.RULES_DIR.glob("*.json")), key=lambda x: x["version"])
+    lib = max((json.loads(f.read_text()) for f in E.RULES_DIR.glob("civil-rules-*.json")), key=lambda x: x["version"])
     reviews = {(r["subject"], r["subject_version"]): r for r in E.recorded_reviews()}
     s = SessionLocal()
     text = {(k, n): (t, x) for k, n, t, x in s.execute(select(Act.key, Provision.number, Provision.title, Provision.text).join(Provision.act))}
+
+    af = E.RULES_DIR / "authorities-v1.json"
+    authorities = json.loads(af.read_text()) if af.exists() else {"rules": {}, "corpus": {"judgments": 0}}
+    auth = authorities["rules"]
 
     def status(subject, version) -> str:
         r = reviews.get((subject, version))
@@ -54,6 +58,19 @@ def main() -> None:
         for p in r["provisions"]:
             title, body = text.get((p["act_key"], p["number"]), ("NOT IN CORPUS", ""))
             out += [f"- **{p['act_key']} s. {p['number']}: {title}** {' '.join(body.split())[:900]}{'…' if len(body) > 900 else ''}"]
+        cands = auth.get(r["id"], {}).get("provisions", {})
+        out += ["", ("Candidate authorities from the corpus (found by section number; **provisional, not reviewed**; the reporter's headnote is the reporter's "
+                     "summary, and whether a passage is ratio or obiter is for the reviewer):"), ""]
+        for prov, v in cands.items():
+            if not v["candidates"]:
+                out += [f"- {prov}: no judgment in the corpus names this section (corpus coverage gap, {authorities['corpus']['judgments']} judgments held)."]
+            for c in v["candidates"]:
+                out += [(f"- {prov}: **{c['title']}**, {c['citation'] or c['neutral_citation'] or c['key']}, {c['court']}, {c['decided']}, bench of {c['bench_strength'] or 'unknown strength'}. "
+                        f"Hierarchy: {c['authority']['status']}. Later treatment in this corpus: {c['subsequent_treatment']['status'].replace('_', ' ')}.")]
+                out += [f"  - Reporter's holding (pages {', '.join(str(x) for x in h['report_pages']) or 'not recorded'}; {h['review_status']}): {' '.join(h['text'].split())[:400]}" for h in c["candidate_ratio_from_reporter_headnote"][:2]]
+                out += [f"  - Paragraph {x['paragraph']} (page {x['page']}; role by cue phrase: {x['role_by_cue_phrase']}): {' '.join(x['text'].split())[:300]}" for x in c["paragraphs_naming_the_section"][:2]]
+        out += ["", "Open questions for the reviewer on this template: " + " ".join(f"({n + 1}) {q}" for n, q in enumerate(
+            [*[f"Is \"{x}\" rightly left undecided?" for x in r["not_formalised"]], "Is every burden on the right party?", "Is any element, defence or exception missing?"])), ""]
         out += ["", "Reviewer: decision ____ ; corrections ____", ""]
     out += ["## Part 2: evaluation cases and their expected answers", ""]
     for f in sorted(Path("benchmarks").glob("judge_cases*/*.json"), key=lambda p: (p.parent.name, p.stem)):

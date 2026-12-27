@@ -288,6 +288,86 @@ def judge_section() -> list[str]:
     return lines
 
 
+S4 = [("s4-capacity", "Six capacity cases, rule library v2 (before the fix)", "development"),
+      ("s4-capacity-v3", "Six capacity cases, rule library v3", "development: the fix was made on these"),
+      ("s4-dev-v3", "Sixteen earlier cases (D1-D6, U1-U10), library v3", "development: read in earlier rounds"),
+      ("s4-untouched-v3", "D. Symbolic with ElementReviewJudge, fourteen untouched cases (W1-W14), run once", "untouched"),
+      ("s4-untouched-advocacy", "E. Symbolic with dual advocacy on the table, same fourteen", "untouched; the arm was written before these results were read"),
+      ("s4-untouched-rag", "A. Single model with retrieval (baseline mode), same cases", "untouched"),
+      ("s4-untouched-express", "B. Stable Express, same cases", "untouched"),
+      ("s4-untouched-v3-repeat2", "D repeated, second run of six of the cases", "variance"),
+      ("s4-untouched-v3-repeat3", "D repeated, third run of the same six", "variance")]
+
+
+def round9_section() -> list[str]:
+    """Hosted measurements of the ninth round (rule library v3). Every row is read from the result files; an arm with no
+    rows is listed as not run."""
+    rows = [json.loads(x) for x in Path("benchmarks/results/judge_eval.jsonl").read_text().splitlines()]
+    lines = ["## Rule library v3 on Nemotron Super (ninth round)", "",
+             ("Rows of `benchmarks/results/judge_eval.jsonl` whose `config` starts with `s4-`. The rule templates are provisional and not "
+              "reviewed by a lawyer; expected answers are the case writers', not a lawyer's. W1-W14 had never been run before this round and "
+              "were run once with the code frozen; nothing was changed in the symbolic readers or rules after their results were read. "
+              "An arm stopped at its token cap covers fewer cases, and is compared only on the cases it ran."), "",
+             "| Arm | Cases | " + " | ".join(COLS) + " | Mean tokens | Mean seconds | Status of the cases |", "|---|---:|" + "---:|" * len(COLS) + "---:|---:|---|"]
+    by = {}
+    for cfg, name, kind in S4:
+        rs = by[cfg] = [r for r in rows if r.get("config") == cfg]
+        if not rs:
+            lines.append(f"| {name} | 0 | " + " | " * len(COLS) + " | | not run |")
+            continue
+        n = Counter(KIND[r["verdict"]] for r in rs)
+        lines.append(f"| {name} | {len(rs)} | " + " | ".join(str(n[k]) for k in COLS) + f" | {round(sum(r['tokens'] or 0 for r in rs) / len(rs))} | "
+                     f"{round(sum(r['wall_seconds'] or 0 for r in rs) / len(rs))} | {kind} |")
+    arms = [c for c in ("s4-untouched-rag", "s4-untouched-express", "s4-untouched-v3", "s4-untouched-advocacy") if by.get(c)]
+    cases = sorted({r["case"] for r in by.get("s4-untouched-v3", [])}, key=lambda c: int(c.split("-")[0][1:]))
+    if cases:
+        short = {"s4-untouched-rag": "A single model", "s4-untouched-express": "B Express", "s4-untouched-v3": "D symbolic", "s4-untouched-advocacy": "E with advocacy"}
+        lines += ["", "### Case by case (untouched)", "", "| Case | Expected | " + " | ".join(short[a] for a in arms) + " |", "|---|---|" + "---|" * len(arms)]
+        for c in cases:
+            got = {a: next((KIND[r["verdict"]] for r in by[a] if r["case"] == c), "not run") for a in arms}
+            lines.append(f"| {c} | {next(r['expected'] for r in by['s4-untouched-v3'] if r['case'] == c)} | " + " | ".join(got[a] for a in arms) + " |")
+        common = [c for c in cases if all(any(r["case"] == c for r in by[a]) for a in arms)]
+        right = lambda a: sum(1 for r in by[a] if r["case"] in common and r["verdict"] in ("correct", "correct_abstention"))
+        lines += ["", f"On the {len(common)} cases every arm ran: " + "; ".join(f"{short[a]} {right(a)} right" for a in arms) + ". \"Right\" is correct or a justified abstention."]
+    reps = [by.get("s4-untouched-v3", []), by.get("s4-untouched-v3-repeat2", []), by.get("s4-untouched-v3-repeat3", [])]
+    if reps[1]:
+        names = sorted({r["case"] for r in reps[1]})
+        same = [c for c in names if len({next((r["verdict"] for r in rep if r["case"] == c), None) for rep in reps if rep}) == 1]
+        lines += ["", f"Run-to-run variance: {len(names)} of the untouched cases were run {sum(bool(x) for x in reps)} times in arm D; {len(same)} gave the same result every time. "
+                  "Differing: " + ("; ".join(f"{c} ({', '.join(KIND[next(r['verdict'] for r in rep if r['case'] == c)] for rep in reps if any(r['case'] == c for r in rep))})"
+                                             for c in names if c not in same) or "none") + "."]
+    cf = Path("benchmarks/results/counterfactual.jsonl")
+    if cf.exists():
+        c = [json.loads(x) for x in cf.read_text().splitlines()]
+        lines += ["", "### Counterfactual checks (symbolic mode, hosted)", "",
+                  ("From `benchmarks/counterfactual.py`: one thing is changed in a case and the result must move the way it has to, whatever the right "
+                   "answer is. The relationships are the authors'."), "", "| Change | Variants | Relationship held |", "|---|---:|---:|"]
+        lines += [f"| {k} | {sum(1 for x in c if x['change'] == k)} | {sum(1 for x in c if x['change'] == k and x['relationship_holds'])} |" for k in sorted({x["change"] for x in c})]
+        lines += ["", "Failures: " + ("; ".join(f"{x['case']} {x['change']} of \"{x['document']}\": {x['base']} to {x['after']} ({x['note']})" for x in c if not x["relationship_holds"]) or "none") + "."]
+    rr = Path("benchmarks/results/retrieval_rules.jsonl")
+    if rr.exists():
+        d = json.loads(rr.read_text().splitlines()[-1])
+        m = lambda t, c: (d["results"][t][c] or {}).get("recall@10")
+        lines += ["", "### Rule-driven retrieval (no model): not adopted", "",
+                  (f"`benchmarks/retrieval/rule_driven.py` on the {d['dataset']} queries: the dispute is matched to a rule template and the template's conditions "
+                   f"are added to the query. {d['queries_matching_a_specific_template']} of {d['queries']} queries matched a specific template by keyword, far more than can be money claims of those kinds: "
+                   "the queries are Supreme Court headnotes across all of civil and public law and the library covers eight kinds of claim. "
+                   f"Recall@10 on the matched queries: statutes {m('statutes', 'pipeline_matched_only')} with the pipeline, {m('statutes', 'rule_matched_only')} with rule terms; "
+                   f"judgments {m('judgments', 'pipeline_matched_only')} and {m('judgments', 'rule_matched_only')}. It was worse, so it was not run on the frozen queries and is not used. "
+                   "In symbolic mode the statutes shown are the ones the template cites, which needs no search.")]
+    au = Path("legal_data/rules/authorities-v1.json")
+    if au.exists():
+        d = json.loads(au.read_text())
+        named = {k: v["judgments_naming_it"] for r in d["rules"].values() for k, v in r["provisions"].items()}
+        lines += ["", "### Corpus coverage of the provisions the templates cite", "",
+                  (f"`scripts/gen_rule_authorities.py` searched the {d['corpus']['judgments']} judgments held for each section a template cites. "
+                   f"Sections named by at least one judgment: {', '.join(f'{k} ({v})' for k, v in named.items() if v) or 'none'}. "
+                   f"Sections no judgment in the corpus names: {', '.join(k for k, v in named.items() if not v)}. "
+                   "This is a coverage gap in the corpus, not a ranking failure: no search can return what is not held. The candidates found are listed, "
+                   "as provisional and unreviewed, in LEGAL_REVIEW_PACKAGE.md and `legal_data/rules/authorities-v1.json`.")]
+    return [*lines, ""]
+
+
 def markdown(r: dict) -> str:
     sg, sc, cc, ca = r["scope_guard"], r["statute_citations"], r["case_citations"], r["calculations"]
     lines = [
@@ -437,10 +517,11 @@ def markdown(r: dict) -> str:
                 n = Counter({KIND[k]: v for k, v in run[col].items()})
                 lines.append(f"| {name} | " + " | ".join(str(n[k]) for k in COLS) + " |")
             lines.append("")
+    lines += round9_section()
     lines += ["## Not measured", "",
               ("Citation applicability, statutory interpretation, precedent applicability, the quality of advocacy and rebuttal "
               "(countable debate outcomes are recorded, nobody graded an argument), contradiction detection on real case "
-              "material, fairness across cases, run-to-run variance (every case was run once per configuration), historical "
+              "material, fairness across cases, run-to-run variance beyond the repeats reported above, historical "
               "replay with a hosted model, standard mode on a hosted model, and cost. See EVALUATION_METHODOLOGY.md."), ""]
     return "\n".join(lines)
 

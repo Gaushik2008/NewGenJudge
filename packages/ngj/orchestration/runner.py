@@ -1172,6 +1172,7 @@ def s_symbolic(c: Ctx):
                      "reader": {k: v["status"] for k, v in first.items()}, "judge": {k: v["status"] for k, v in second.items()},
                      "conflicts": conflicts, "unsettled": open_ids, "remedy": rule["remedy"], "procedural": rule["procedural"]}}
     finding["symbolic"]["fact_graph"] = E.fact_graph(rule, st, docs, said)
+    finding["symbolic"]["candidate_authorities"] = [x for r in (rule["id"], rule["capacity_rule"]) for x in E.candidate_authorities(r)][:6]
     if advocacy:
         finding["symbolic"]["advocacy"] = advocacy
     c.state["judge_research"] = {"query": "", "issues": [], "statutes": [], "judgments": []}

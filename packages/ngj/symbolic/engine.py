@@ -57,7 +57,7 @@ def recorded_reviews() -> list[dict]:
 def load_rules() -> list[dict]:
     """The rule templates of the latest library version. Each rule carries the who-is-bound conditions of the capacity
     rule it depends on. A rule counts as reviewed only if a recorded review approves exactly this version of it."""
-    lib = max((json.loads(f.read_text()) for f in RULES_DIR.glob("*.json")), key=lambda x: x["version"])
+    lib = max((json.loads(f.read_text()) for f in RULES_DIR.glob("civil-rules-*.json")), key=lambda x: x["version"])
     approved = {(r["subject"], r["subject_version"]) for r in recorded_reviews() if r["decision"] == "approved"}
     by_id = {r["id"]: r for r in lib["rules"]}
     rules = []
@@ -92,6 +92,24 @@ def compile_issue(text: str, state: str | None = None) -> tuple[dict, bool]:
     best = scored[0]
     general = next(r for r in load_rules() if not r["cause_of_action"]["keywords"])
     return (best[2], False) if best[0] > 0 else (general, True)
+
+
+@lru_cache
+def candidate_authorities(rule_id: str) -> list[dict]:
+    """Judgments in the verified corpus that name a section the template cites (scripts/gen_rule_authorities.py). Candidates
+    for a lawyer, never applied by the evaluation: whether one states a rule that governs the template is not decided here."""
+    f = RULES_DIR / "authorities-v1.json"
+    by = json.loads(f.read_text())["rules"].get(rule_id, {}).get("provisions", {}) if f.exists() else {}
+    seen, out = set(), []
+    for prov, v in by.items():
+        for c in v["candidates"]:
+            if c["key"] not in seen:
+                seen.add(c["key"])
+                out.append({"key": c["key"], "title": c["title"], "citation": c["citation"], "court": c["court"], "decided": c["decided"],
+                            "names_provision": prov, "authority": c["authority"]["status"], "subsequent_treatment": c["subsequent_treatment"]["status"],
+                            "passages": [x["passage_id"] for x in c["paragraphs_naming_the_section"]],
+                            "status": "candidate: names the section; not reviewed, not applied"})
+    return out
 
 
 def query_terms(rule: dict) -> str:
@@ -312,13 +330,17 @@ def challenges(got: Challenges, side: str, rule: dict, st: dict[str, dict], docu
     """Deterministic: which challenges may go to a fresh reading. One whose words are not in the record is an unsupported
     premise; one that asks for the status the condition already has is no challenge."""
     places = [*(d["text"] for d in documents.values()), *statements.values()]
-    known, out = {x["id"] for x in conditions(rule)}, []
+    burden, out = {x["id"]: x["burden"] for x in conditions(rule)}, []
     for ch in got.items:
-        if ch.id not in known:
+        if ch.id not in burden:
             continue
         ok = any(_has(t, _norm(ch.passage)) for t in places)
+        # an advocate argues for one side only: A may ask that A's conditions be established or B's answers not, and B the reverse
+        # (measured on an untouched case: the respondent's advocate argued its own client's answer down)
+        for_client = (burden[ch.id] == ("claimant" if side == "A" else "respondent")) == (ch.should_be == "established")
         out.append({"by": side, "id": ch.id, "should_be": ch.should_be, "passage": ch.passage, "why": ch.why,
-                    "standing": "no change sought" if ch.should_be == st[ch.id]["status"] else "put to a fresh reading" if ok else "unsupported premise: the words are not in the record"})
+                    "standing": "no change sought" if ch.should_be == st[ch.id]["status"] else "discarded: against the advocate's own client" if not for_client
+                    else "put to a fresh reading" if ok else "unsupported premise: the words are not in the record"})
     return out
 
 

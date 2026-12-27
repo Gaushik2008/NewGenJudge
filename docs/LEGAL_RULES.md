@@ -6,15 +6,15 @@ Written by `scripts/gen_legal_rules.py` from `legal_data/rules/`; do not edit by
 
 Statuses a condition can take: established, not established, disputed, unknown, inapplicable. A burden that is not discharged is never treated as evidence for the other side.
 
-Earlier library versions are kept in `legal_data/rules/` for the runs made with them: version 1 (`civil-rules-v1.json`).
+Earlier library versions are kept in `legal_data/rules/` for the runs made with them: version 2 (`civil-rules-v2.json`), version 1 (`civil-rules-v1.json`).
 
-## NewGenJudge civil rule templates, version 2 (`civil-rules-v2.json`)
+## NewGenJudge civil rule templates, version 3 (`civil-rules-v3.json`)
 
 PROVISIONAL. Machine-drafted templates. None has been reviewed by a lawyer; none is authoritative law.
 
-Changes: v2: who is bound is a separate rule every other rule depends on (v1 found for the wrong party when an employee had ordered for his company); cause of action, procedural conditions and remedy eligibility and calculation are separate fields; two templates added (consumer, Tamil Nadu deposit)
+Changes: v3: the who-is-bound rule gains two answers the respondent may show (N1, N2). Measured on the six capacity cases with the hosted model: readers found P1-P3 not established but did not flag them as shown false, so a claim against a person the admitted documents show acted only for a named company ended as 'not shown' instead of for the respondent. The answers ask the same thing as a positive condition that needs a quoted passage. v2: who is bound is a separate rule every other rule depends on (v1 found for the wrong party when an employee had ordered for his company); cause of action, procedural conditions and remedy eligibility and calculation are separate fields; two templates added (consumer, Tamil Nadu deposit)
 
-### IN-CIV-PARTY-001 v1: Who is bound: own capacity, representative capacity, agency and guarantee
+### IN-CIV-PARTY-001 v2: Who is bound: own capacity, representative capacity, agency and guarantee
 
 - Jurisdiction: India. Effective from: 1872-09-01. Depends on: nothing.
 - Provisions: contract-act-1872 s. 126, contract-act-1872 s. 128, contract-act-1872 s. 182, contract-act-1872 s. 186, contract-act-1872 s. 188, contract-act-1872 s. 226, contract-act-1872 s. 230, contract-act-1872 s. 233, contract-act-1872 s. 235, contract-act-1872 s. 237. Source: Text of the cited provisions as ingested from India Code (legal_data/packs; checksums in statutes.lock.json).
@@ -25,8 +25,10 @@ Changes: v2: who is bound is a separate rule every other rule depends on (v1 fou
 | P1 | The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like | claimant |
 | P2 | The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another | claimant |
 | P3 | The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so | claimant |
+| N1 | An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf | respondent |
+| N2 | An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent | respondent |
 
-The claimant must show at least one of these. Section 230: an agent who contracts on behalf of a disclosed principal is not personally bound, absent a contract to that effect; the presumptions in that section (principal abroad, principal undisclosed, principal who cannot be sued) are for a lawyer and are not evaluated An employee or director who orders or signs 'for and on behalf of' a named company is not thereby personally liable, and is not thereby immune: P2 asks whether he personally undertook the obligation A person who dealt with a pretended or unauthorised agent has no claim against the supposed principal unless P3 is shown (sections 235, 237)
+The claimant must show at least one of these. Section 230: an agent who contracts on behalf of a disclosed principal is not personally bound, absent a contract to that effect; the presumptions in that section (principal abroad, principal undisclosed, principal who cannot be sued) are for a lawyer and are not evaluated An employee or director who orders or signs 'for and on behalf of' a named company is not thereby personally liable, and is not thereby immune: P2 asks whether he personally undertook the obligation A person who dealt with a pretended or unauthorised agent has no claim against the supposed principal unless P3 is shown (sections 235, 237) N1 and N2 are the respondent's answers on who is bound. They decide the matter only when none of P1-P3 is established: a personal undertaking (P2) or authority (P3) that is established prevails over N1
 
 Not formalised, always left unresolved: apparent authority on disputed conduct (section 237); liability of a pretended agent to the person misled (section 235); lifting the corporate veil.
 

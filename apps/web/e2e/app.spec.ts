@@ -675,6 +675,20 @@ test.describe('provider failure', () => {
   })
 })
 
+test('the start form offers the experimental symbolic mode with its warning, and the run started from it completes', async ({ page, request }) => {
+  const s = await parties(request)
+  await as(page, s.a, `/cases/${s.caseId}?tab=Proceedings`)
+  await expect(page.getByRole('alert')).toHaveCount(0)                 // no warning on the ordinary modes
+  await page.getByRole('radio', { name: 'symbolic (experimental)' }).check()
+  await expect(page.getByRole('alert')).toContainText('EXPERIMENTAL. The rule templates were drafted by the system\'s authors and have not been reviewed by a lawyer.')
+  await expect(page.getByRole('region', { name: 'What this mode does' })).toContainText('Advocates\' openings and debate')     // what it omits
+  await page.getByRole('button', { name: 'Start proceeding' }).click()
+  await completed(page)
+  await expect(page.getByRole('region', { name: 'Rule evaluation' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Rule evaluation' }).getByRole('row', { name: /Respondent may show on who is bound N1\./ })).toBeVisible()
+  expect(await noOverflow(page)).toBe(true)
+})
+
 test('symbolic mode shows the rule evaluation, who is bound, what needs review and that the rule is provisional', async ({ page, request }) => {
   test.setTimeout(120_000)
   const s = await parties(request)

@@ -1,0 +1,977 @@
+{
+ "library_version": 3,
+ "status": "PROVISIONAL candidates found by matching section numbers in the corpus. Not reviewed by a lawyer. A case listed here names the section; whether it states a rule that applies to the template is for the reviewer.",
+ "corpus": {
+  "judgments": 619,
+  "with_numbered_paragraphs": 487,
+  "with_reporter_headnote": 497
+ },
+ "rules": {
+  "IN-CIV-PARTY-001": {
+   "version": 2,
+   "title": "Who is bound: own capacity, representative capacity, agency and guarantee",
+   "provisions": {
+    "contract-act-1872:126": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:128": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:182": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:186": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:188": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:226": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:230": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:233": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:235": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:237": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    }
+   }
+  },
+  "IN-CIV-DEBT-001": {
+   "version": 2,
+   "title": "Recovery of a sum due under an agreement (invoice, fee, price, loan)",
+   "provisions": {
+    "contract-act-1872:37": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:73": {
+     "judgments_naming_it": 7,
+     "candidates": [
+      {
+       "key": "kailash-nath-2015",
+       "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+       "citation": "2015 1 SCR 627",
+       "neutral_citation": "2015 INSC 22",
+       "court": "Supreme Court of India",
+       "decided": "2015-01-09",
+       "bench_strength": 2,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "kailash-nath-2015",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [],
+        "requires_review": false
+       },
+       "subsequent_treatment": {
+        "status": "treated_without_adverse_note",
+        "coverage": "Checked against 608 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": [
+         {
+          "by": "sc-2019-insc-286",
+          "by_citation": "2019 4 SCR 885",
+          "decided": "2019-02-27",
+          "treatment": "referred_to",
+          "review_status": "unreviewed"
+         }
+        ]
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "murlidhar-chiranjilal-1961",
+       "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+       "citation": "1962 1 SCR 653",
+       "neutral_citation": "1961 INSC 125",
+       "court": "Supreme Court of India",
+       "decided": "1961-03-29",
+       "bench_strength": null,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "murlidhar-chiranjilal-1961",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 617 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delive",
+         "report_pages": [],
+         "kind": "reporter_headnote_summary",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "sc-2019-insc-1395",
+       "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+       "citation": "2019 15 SCR 295",
+       "neutral_citation": "2019 INSC 1395",
+       "court": "Supreme Court of India",
+       "decided": "2019-12-18",
+       "bench_strength": 3,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "sc-2019-insc-1395",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 120 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [],
+       "paragraphs_naming_the_section": [
+        {
+         "paragraph": "17",
+         "page": 306,
+         "passage_id": "sc-2019-insc-1395#17",
+         "role_by_cue_phrase": "party_submission",
+         "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        }
+       ],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      }
+     ]
+    }
+   }
+  },
+  "IN-CIV-REFUND-001": {
+   "version": 2,
+   "title": "Return of money paid (refund, deposit, advance, booking amount)",
+   "provisions": {
+    "contract-act-1872:37": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:73": {
+     "judgments_naming_it": 7,
+     "candidates": [
+      {
+       "key": "kailash-nath-2015",
+       "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+       "citation": "2015 1 SCR 627",
+       "neutral_citation": "2015 INSC 22",
+       "court": "Supreme Court of India",
+       "decided": "2015-01-09",
+       "bench_strength": 2,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "kailash-nath-2015",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [],
+        "requires_review": false
+       },
+       "subsequent_treatment": {
+        "status": "treated_without_adverse_note",
+        "coverage": "Checked against 608 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": [
+         {
+          "by": "sc-2019-insc-286",
+          "by_citation": "2019 4 SCR 885",
+          "decided": "2019-02-27",
+          "treatment": "referred_to",
+          "review_status": "unreviewed"
+         }
+        ]
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "murlidhar-chiranjilal-1961",
+       "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+       "citation": "1962 1 SCR 653",
+       "neutral_citation": "1961 INSC 125",
+       "court": "Supreme Court of India",
+       "decided": "1961-03-29",
+       "bench_strength": null,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "murlidhar-chiranjilal-1961",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 617 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delive",
+         "report_pages": [],
+         "kind": "reporter_headnote_summary",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "sc-2019-insc-1395",
+       "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+       "citation": "2019 15 SCR 295",
+       "neutral_citation": "2019 INSC 1395",
+       "court": "Supreme Court of India",
+       "decided": "2019-12-18",
+       "bench_strength": 3,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "sc-2019-insc-1395",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 120 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [],
+       "paragraphs_naming_the_section": [
+        {
+         "paragraph": "17",
+         "page": 306,
+         "passage_id": "sc-2019-insc-1395#17",
+         "role_by_cue_phrase": "party_submission",
+         "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        }
+       ],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      }
+     ]
+    }
+   }
+  },
+  "IN-CIV-SUPPLY-001": {
+   "version": 2,
+   "title": "Failure to deliver or perform, or defective goods or services",
+   "provisions": {
+    "contract-act-1872:73": {
+     "judgments_naming_it": 7,
+     "candidates": [
+      {
+       "key": "kailash-nath-2015",
+       "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+       "citation": "2015 1 SCR 627",
+       "neutral_citation": "2015 INSC 22",
+       "court": "Supreme Court of India",
+       "decided": "2015-01-09",
+       "bench_strength": 2,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "kailash-nath-2015",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [],
+        "requires_review": false
+       },
+       "subsequent_treatment": {
+        "status": "treated_without_adverse_note",
+        "coverage": "Checked against 608 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": [
+         {
+          "by": "sc-2019-insc-286",
+          "by_citation": "2019 4 SCR 885",
+          "decided": "2019-02-27",
+          "treatment": "referred_to",
+          "review_status": "unreviewed"
+         }
+        ]
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "murlidhar-chiranjilal-1961",
+       "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+       "citation": "1962 1 SCR 653",
+       "neutral_citation": "1961 INSC 125",
+       "court": "Supreme Court of India",
+       "decided": "1961-03-29",
+       "bench_strength": null,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "murlidhar-chiranjilal-1961",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 617 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delive",
+         "report_pages": [],
+         "kind": "reporter_headnote_summary",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "sc-2019-insc-1395",
+       "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+       "citation": "2019 15 SCR 295",
+       "neutral_citation": "2019 INSC 1395",
+       "court": "Supreme Court of India",
+       "decided": "2019-12-18",
+       "bench_strength": 3,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "sc-2019-insc-1395",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 120 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [],
+       "paragraphs_naming_the_section": [
+        {
+         "paragraph": "17",
+         "page": 306,
+         "passage_id": "sc-2019-insc-1395#17",
+         "role_by_cue_phrase": "party_submission",
+         "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        }
+       ],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      }
+     ]
+    },
+    "sale-of-goods-act-1930:57": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "sale-of-goods-act-1930:59": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    }
+   }
+  },
+  "IN-CIV-DELAY-001": {
+   "version": 2,
+   "title": "Agreed damages for delay or breach",
+   "provisions": {
+    "contract-act-1872:74": {
+     "judgments_naming_it": 3,
+     "candidates": [
+      {
+       "key": "sc-2019-insc-286",
+       "title": "MAHANAGAR TELEPHONE NIGAM LTD. v. TATA COMMUNICATIONS LTD.",
+       "citation": "2019 4 SCR 885",
+       "neutral_citation": "2019 INSC 286",
+       "court": "Supreme Court of India",
+       "decided": "2019-02-27",
+       "bench_strength": 2,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "sc-2019-insc-286",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 383 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "1.1 Section 70 occurs in Chapter V of the Contract Act, which chapter is headed, “of certain relations resembling [2019] 4 S.C.R. 885 885 A B C D E F G H 886 SUPREME COURT REPORTS [2019] 4 S.C.R. those created by contract”. There are five sections that are contained in this Chapter. Each of them is posited on the fact that there is, in fact, no contractual relationship between the parties claiming under this Chapter. For example, under Section 68, if a person incapable of entering into a contract is supplied necessaries by another person, then the person who has furnished such supplies becomes entitled to be reimbursed from the property of the person so incapable of entering into the contrac",
+         "report_pages": [
+          2019,
+          2019,
+          895,
+          1960,
+          1968,
+          2015
+         ],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "maula-bux-1969",
+       "title": "MAULA BUX v. UNION OF INDIA",
+       "citation": "1970 1 SCR 928",
+       "neutral_citation": "1969 INSC 189",
+       "court": "Supreme Court of India",
+       "decided": "1969-08-19",
+       "bench_strength": null,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "maula-bux-1969",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it.",
+         "The report itself uses treatment language ('disapproved', SCR p. 928); that may refer to other cases."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 615 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "928 MAULABUX v. UNION OF INDIA August 19, 1969 A [J.C. SHAH, ACTING C.J., V. RAMASWAMI AND A. N. GROVER, JJ.) B Indian Contract A ct (9 of 1872), s. 14-Deposit of money a.r guarantee for due performance of contract for mpply of goods­ Breach of contract-Forfeiture of deposit-Proo/ of Joss suffered when necessary-Scope of :'iection-\"Whether or not actual damage or loss is proved to have been caused thereby'', meaning of-Earnest money, lvhat is. The appellant entered into a contract with the respondent to supply some goods and deposited a certain amount as security for due perfor­ mance of the contract. It was stipulated that the amounts were to stand forfeited in case the appellant neglected ",
+         "report_pages": [],
+         "kind": "reporter_headnote_summary",
+         "review_status": "unreviewed"
+        },
+        {
+         "text": "(i) Earnest money is a deposit made by a purchaser to be a;ir~:..:d toward~ part pavment of the price when the contract is completed and 1il1 then as evidcnclnJ? an intention on the part of the purchaser to buy pr<>- perty or goods. Forfeiture of earnest money under a contract for sate of property, if the amount is reasonable, docs not fall within s. 74 of the Contract Act. [ 933 D ). Kunwar Chiraniit Singh v. Har Swarup, A.l.R. 1926 P.C. I, relied on.",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "sc-2018-insc-88",
+       "title": "WG CDR. ASHWINI KUMAR HANDA (RETD.) v. UNION OF INDIA & ORS.",
+       "citation": "2018 1 SCR 873",
+       "neutral_citation": "2018 INSC 88",
+       "court": "Supreme Court of India",
+       "decided": "2018-02-01",
+       "bench_strength": 2,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "sc-2018-insc-88",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 559 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [],
+       "paragraphs_naming_the_section": [
+        {
+         "paragraph": "8",
+         "page": 878,
+         "passage_id": "sc-2018-insc-88#8",
+         "role_by_cue_phrase": "unclassified",
+         "text": "8. He also relied upon two more judgments in support of his\nsubmission that clause of liquidated damages can be contractually\nincorporated, which would be enforceable in law.  These are:\n(i)   Oil & Natural Gas Corporation Ltd. v. Saw Pipes Ltd. 2\n“(1)  Terms of the contract are required to be taken into\nconsideration before arriving at the conclusion whether the party\nclaiming damages is entitled to the same.\n(2)  If the terms are clear and unambiguous stipulating the liquidated\ndamages in case"
+        }
+       ],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      }
+     ]
+    },
+    "contract-act-1872:55": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:73": {
+     "judgments_naming_it": 7,
+     "candidates": [
+      {
+       "key": "kailash-nath-2015",
+       "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+       "citation": "2015 1 SCR 627",
+       "neutral_citation": "2015 INSC 22",
+       "court": "Supreme Court of India",
+       "decided": "2015-01-09",
+       "bench_strength": 2,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "kailash-nath-2015",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [],
+        "requires_review": false
+       },
+       "subsequent_treatment": {
+        "status": "treated_without_adverse_note",
+        "coverage": "Checked against 608 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": [
+         {
+          "by": "sc-2019-insc-286",
+          "by_citation": "2019 4 SCR 885",
+          "decided": "2019-02-27",
+          "treatment": "referred_to",
+          "review_status": "unreviewed"
+         }
+        ]
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "murlidhar-chiranjilal-1961",
+       "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+       "citation": "1962 1 SCR 653",
+       "neutral_citation": "1961 INSC 125",
+       "court": "Supreme Court of India",
+       "decided": "1961-03-29",
+       "bench_strength": null,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "murlidhar-chiranjilal-1961",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 617 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delive",
+         "report_pages": [],
+         "kind": "reporter_headnote_summary",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "sc-2019-insc-1395",
+       "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+       "citation": "2019 15 SCR 295",
+       "neutral_citation": "2019 INSC 1395",
+       "court": "Supreme Court of India",
+       "decided": "2019-12-18",
+       "bench_strength": 3,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "sc-2019-insc-1395",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 120 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [],
+       "paragraphs_naming_the_section": [
+        {
+         "paragraph": "17",
+         "page": 306,
+         "passage_id": "sc-2019-insc-1395#17",
+         "role_by_cue_phrase": "party_submission",
+         "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        }
+       ],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      }
+     ]
+    }
+   }
+  },
+  "IN-CIV-CONTRACT-000": {
+   "version": 2,
+   "title": "Claim under an agreement (general)",
+   "provisions": {
+    "contract-act-1872:37": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:73": {
+     "judgments_naming_it": 7,
+     "candidates": [
+      {
+       "key": "kailash-nath-2015",
+       "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+       "citation": "2015 1 SCR 627",
+       "neutral_citation": "2015 INSC 22",
+       "court": "Supreme Court of India",
+       "decided": "2015-01-09",
+       "bench_strength": 2,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "kailash-nath-2015",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [],
+        "requires_review": false
+       },
+       "subsequent_treatment": {
+        "status": "treated_without_adverse_note",
+        "coverage": "Checked against 608 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": [
+         {
+          "by": "sc-2019-insc-286",
+          "by_citation": "2019 4 SCR 885",
+          "decided": "2019-02-27",
+          "treatment": "referred_to",
+          "review_status": "unreviewed"
+         }
+        ]
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "murlidhar-chiranjilal-1961",
+       "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+       "citation": "1962 1 SCR 653",
+       "neutral_citation": "1961 INSC 125",
+       "court": "Supreme Court of India",
+       "decided": "1961-03-29",
+       "bench_strength": null,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "murlidhar-chiranjilal-1961",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 617 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delive",
+         "report_pages": [],
+         "kind": "reporter_headnote_summary",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "sc-2019-insc-1395",
+       "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+       "citation": "2019 15 SCR 295",
+       "neutral_citation": "2019 INSC 1395",
+       "court": "Supreme Court of India",
+       "decided": "2019-12-18",
+       "bench_strength": 3,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "sc-2019-insc-1395",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 120 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [],
+       "paragraphs_naming_the_section": [
+        {
+         "paragraph": "17",
+         "page": 306,
+         "passage_id": "sc-2019-insc-1395#17",
+         "role_by_cue_phrase": "party_submission",
+         "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        }
+       ],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      }
+     ]
+    }
+   }
+  },
+  "IN-CIV-CONSUMER-001": {
+   "version": 1,
+   "title": "Consumer complaint: defective goods, deficient service, or a refund the seller's terms allow",
+   "provisions": {
+    "consumer-protection-act-2019:2": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "consumer-protection-act-2019:35": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "consumer-protection-act-2019:39": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "consumer-protection-act-2019:69": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    }
+   }
+  },
+  "IN-CIV-DEPOSIT-TN-001": {
+   "version": 1,
+   "title": "Refund of a tenancy security deposit (Tamil Nadu)",
+   "provisions": {
+    "tn-tenancy-act-2017:11": {
+     "judgments_naming_it": 0,
+     "candidates": []
+    },
+    "contract-act-1872:73": {
+     "judgments_naming_it": 7,
+     "candidates": [
+      {
+       "key": "kailash-nath-2015",
+       "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+       "citation": "2015 1 SCR 627",
+       "neutral_citation": "2015 INSC 22",
+       "court": "Supreme Court of India",
+       "decided": "2015-01-09",
+       "bench_strength": 2,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "kailash-nath-2015",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [],
+        "requires_review": false
+       },
+       "subsequent_treatment": {
+        "status": "treated_without_adverse_note",
+        "coverage": "Checked against 608 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": [
+         {
+          "by": "sc-2019-insc-286",
+          "by_citation": "2019 4 SCR 885",
+          "decided": "2019-02-27",
+          "treatment": "referred_to",
+          "review_status": "unreviewed"
+         }
+        ]
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "murlidhar-chiranjilal-1961",
+       "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+       "citation": "1962 1 SCR 653",
+       "neutral_citation": "1961 INSC 125",
+       "court": "Supreme Court of India",
+       "decided": "1961-03-29",
+       "bench_strength": null,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "murlidhar-chiranjilal-1961",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Bench strength could not be read from the report; do not rank this against another Supreme Court decision without checking.",
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 617 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delive",
+         "report_pages": [],
+         "kind": "reporter_headnote_summary",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      },
+      {
+       "key": "sc-2019-insc-1395",
+       "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+       "citation": "2019 15 SCR 295",
+       "neutral_citation": "2019 INSC 1395",
+       "court": "Supreme Court of India",
+       "decided": "2019-12-18",
+       "bench_strength": 3,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "sc-2019-insc-1395",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 120 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [],
+       "paragraphs_naming_the_section": [
+        {
+         "paragraph": "17",
+         "page": 306,
+         "passage_id": "sc-2019-insc-1395#17",
+         "role_by_cue_phrase": "party_submission",
+         "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        }
+       ],
+       "ratio_or_obiter": "not classified: for the reviewer",
+       "material_facts": "not extracted: read the report"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

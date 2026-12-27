@@ -32,8 +32,9 @@ export interface Argument {
   uncertainty: string; verification: string
 }
 export interface Question { id: string; to_side: Side; question: string; why: string; answer: string | null; source?: string }
-export type Mode = 'express' | 'standard' | 'comprehensive'
-export interface Modes { modes: Record<Mode, { target: string; stages: string[]; model_calls: string; performs: string[]; omits: string[] }>; always_on: string[] }
+export type Mode = 'express' | 'standard' | 'comprehensive' | 'symbolic'
+type ModeInfo = { target: string; model_calls: string; performs: string[]; omits: string[]; warning?: string }
+export interface Modes { modes: Record<string, ModeInfo>; always_on: string[]; experimental?: Record<string, ModeInfo> }
 export interface ProceedingEvent { id: number; type: string; payload: { stage?: string; agent?: string; seconds?: number; tokens?: number; problems?: string[]; status?: string; waiting_for?: string }; at: string }
 export interface Summary {
   id: string; case_id: string; kind: string; parent_id: string | null; status: string; stage: string | null; stages: string[]
@@ -42,6 +43,8 @@ export interface Summary {
 }
 export interface Condition { status: string; extent: string; contradicted: boolean; source: string; passage: string; note: string; review?: { agreed: boolean; judge_status: string } }
 export interface Symbolic {
+  advocacy?: { challenges: { by: string; id: string; should_be: string; standing: string; after?: string }[]; state_before_argument: string; state_after_argument: string }
+  candidate_authorities?: { key: string; title: string; citation: string | null; court: string; decided: string; names_provision: string; subsequent_treatment: string }[]
   rule: string; rule_version: number; legal_review_status: string; provisional_template_choice: boolean
   conditions: Record<string, Condition>; condition_text: Record<string, string>; burden: Record<string, string>
   evaluation: { state: string; basis: string }; conflicts: string[]; unsettled: string[]

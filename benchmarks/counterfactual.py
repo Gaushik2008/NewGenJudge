@@ -93,7 +93,7 @@ def main() -> None:
             new = run(variant)
             ok, note = holds(kind, base, new, e.get("side"), e.get("title"))
             row = {"case": name, "change": kind, "document": e.get("title"), "base": base["state"], "after": new["state"], "relationship_holds": ok,
-                   "note": note, "model": new["model"], "tokens": base["tokens"] + new["tokens"], "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                   "note": note, "model": new["model"], "tokens": new["tokens"], "base_tokens": base["tokens"], "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
             with out.open("a") as f:
                 f.write(json.dumps(row) + "\n")
             print(json.dumps(row), flush=True)

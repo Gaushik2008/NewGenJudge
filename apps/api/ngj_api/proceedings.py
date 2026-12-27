@@ -47,9 +47,21 @@ def summary(p: Proceeding) -> dict:
             "has_report": "report" in st}
 
 
+EXPERIMENTAL_MODES = {"symbolic": {
+    "target": "under a minute on a fast hosted provider (a target, not a promise)",
+    "model_calls": "2 independent readings of fixed legal conditions; a third only where they differ",
+    "performs": ["The dispute is matched to a provisional rule template", "Two independent readings of each condition against the record",
+                 "A result that follows from the conditions by rule; who is bound is decided first"],
+    "omits": ["Advocates' openings and debate", "Retrieval of judgments", "Cross-examination questions", "ReverseTrial", "Stress test",
+              "Label-swap bias test", "Independent review"],
+    "warning": "EXPERIMENTAL. The rule templates were drafted by the system's authors and have not been reviewed by a lawyer. "
+               "They are not law. Only money claims, refunds, supply, delay, consumer complaints and Tamil Nadu deposits have a template; "
+               "anything else falls to a general contract template.",
+}}
+
+
 class Start(BaseModel):
-    # "symbolic" is experimental: it can be started through the API and its result is shown in the courtroom, but it is not
-    # listed among the modes the interface offers (GET /modes)
+    # "symbolic" is experimental: GET /modes lists it apart from the three modes, with its warning
     mode: str = Field("comprehensive", pattern="^(express|standard|comprehensive|symbolic)$")
     max_rounds: int = Field(2, ge=1, le=4)
     skip_human: bool = False
@@ -59,7 +71,7 @@ class Start(BaseModel):
 @router.get("/modes")
 def modes():
     """What each execution mode does and leaves out. The safeguards in `always_on` run in every mode."""
-    return {"modes": MODES, "always_on": ALWAYS_ON}
+    return {"modes": MODES, "always_on": ALWAYS_ON, "experimental": EXPERIMENTAL_MODES}
 
 
 _start_limit = RateLimit(limit=30, window_seconds=3600)  # each run costs model time: cap starts per address
