@@ -27,7 +27,7 @@ def main() -> None:
         chance = sum(pa[k] * pb[k] for k in pa) / n ** 2
         run = next(r for r in reversed(runs) if r["dataset"] == f"cases-{v}.jsonl")
         got = {a["id"]: a["hybrid"] for a in (json.loads(run["answers"]) if isinstance(run["answers"], str) else run["answers"])}
-        acc = lambda lab, ids: f"{sum(got[i] == lab[i] for i in ids)} of {len(ids)}"
+        acc = lambda lab, ids, got=got: f"{sum(got[i] == lab[i] for i in ids)} of {len(ids)}"
         out.append({"dataset": f"cases-{v}.jsonl", "items": n, "labels_agree": len(same), "cohens_kappa": round((len(same) / n - chance) / (1 - chance), 3),
                     "accept_or_not_agree": sum((first[i] == GOOD) == (second[i] == GOOD) for i in first),
                     "disagreements": dict(Counter(f"{first[i]} / {second[i]}" for i in first if first[i] != second[i])),

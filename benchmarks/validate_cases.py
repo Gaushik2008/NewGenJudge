@@ -33,7 +33,7 @@ def main() -> None:
             assert all(e["stance"] in ("admitted", "disputed") and e["side"] in ("A", "B") for e in d["evidence"]), "stance/side"
             _limit.hits.clear()
             demo.build(client, d)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001  any failure makes the file invalid; it is reported, not swallowed
             bad += 1
             print("INVALID", f, "|", type(e).__name__, str(e)[:200], "|", getattr(getattr(e, "response", None), "text", "")[:300])
     print(len(sys.argv) - 1 - bad, "valid,", bad, "invalid")
