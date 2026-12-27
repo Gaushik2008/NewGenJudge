@@ -351,7 +351,8 @@ def s_intake(c: Ctx):
                        "JUDGE-FIRST (experimental): a preliminary assessment is made before argument, challenged by both advocates, "
                        "and a separate final assessment is made on the full record. " if c.mode == "judge_first" else
                        "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result "
-                       "follows from the conditions by rule; no advocates take part. " if c.mode == "symbolic"
+                       "follows from the conditions by rule; " + ("each advocate may challenge a condition on words in the record, which sends it "
+                                                                   "to a fresh reading. " if c.opt.get("advocacy") else "no advocates take part. ") if c.mode == "symbolic"
                        else f"{c.mode.upper()} MODE: a shorter proceeding. ") + "Omitted: " + "; ".join(omits) + ".")
     c.state.update(one_sided="B" not in sides, labels=labels, mode=c.mode)
 

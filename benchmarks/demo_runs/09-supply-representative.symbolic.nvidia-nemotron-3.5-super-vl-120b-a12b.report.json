@@ -1,0 +1,2156 @@
+{
+ "title": "NewGenJudge assessment report",
+ "disclaimer": "AI-assisted, non-binding assessment. NewGenJudge is not a court, gives no legal advice and issues no orders. Have this reviewed by a qualified Indian legal professional before relying on it.",
+ "labels": [
+  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; no advocates take part. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "generated_at": "2026-12-27T22:41:07Z",
+ "case": {
+  "id": "e2d00f5019d84a9ebceff604e8f31dc2",
+  "title": "Steel fasteners ordered by a company's purchase executive",
+  "category": "contract",
+  "state": "Tamil Nadu",
+  "dispute_date": "2026-09-15",
+  "amount_claimed": "420000.00"
+ },
+ "proceeding": {
+  "id": "2f06e074e78f4d90baa422bf7060d483",
+  "kind": "trial",
+  "parent_id": null,
+  "hypothetical": null
+ },
+ "scope": {
+  "status": "supported_civil",
+  "reasons": [
+   "Recognised as a contract dispute."
+  ]
+ },
+ "jurisdiction": {
+  "rules_version": "2026-12-25.1",
+  "as_of": "2026-12-28",
+  "forums": [
+   {
+    "forum": "Civil court",
+    "why": "Civil courts try all suits of a civil nature unless barred.",
+    "provisions": [
+     {
+      "act_key": "cpc-1908",
+      "number": "9",
+      "title": "Courts to try all civil suits unless barred.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527363"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "15",
+      "title": "Court in which suits to be instituted.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527369"
+     },
+     {
+      "act_key": "cpc-1908",
+      "number": "20",
+      "title": "Other suits to be instituted where defendants reside or cause of action arises.",
+      "act_title": "The Code of Civil Procedure, 1908",
+      "source_url": "https://indiacode.gov.in/handle/123456789/527375"
+     }
+    ],
+    "check": "Which court depends on the value of the claim and on where the defendant resides or the cause of action arose; value limits differ by State and change."
+   },
+   {
+    "forum": "Commercial Court",
+    "why": "The dispute may be a 'commercial dispute' of specified value.",
+    "provisions": [
+     {
+      "act_key": "commercial-courts-act-2015",
+      "number": "2",
+      "title": "Definitions.",
+      "act_title": "The Commercial Courts Act, 2015",
+      "source_url": "https://indiacode.gov.in/handle/123456789/547147"
+     },
+     {
+      "act_key": "commercial-courts-act-2015",
+      "number": "12A",
+      "title": "Pre-Institution Mediation and Settlement.",
+      "act_title": "The Commercial Courts Act, 2015",
+      "source_url": "https://indiacode.gov.in/handle/123456789/537608"
+     }
+    ],
+    "check": "Depends on the definition of commercial dispute and the specified value in force. Pre-institution mediation may be mandatory where no urgent interim relief is sought."
+   },
+   {
+    "forum": "Mediation",
+    "why": "Parties may agree to mediate at any stage.",
+    "provisions": [
+     {
+      "act_key": "mediation-act-2023",
+      "number": "5",
+      "title": "Pre-litigation mediation.",
+      "act_title": "The Mediation Act, 2023",
+      "source_url": "https://indiacode.gov.in/handle/123456789/544334"
+     }
+    ],
+    "check": null
+   }
+  ],
+  "limitation": [
+   {
+    "rule": "The period depends on the article of the Schedule to the Limitation Act that fits the claim",
+    "provision": {
+     "act_key": "limitation-act-1963",
+     "number": "3",
+     "title": "Bar of limitation.",
+     "act_title": "The Limitation Act, 1963",
+     "source_url": "https://indiacode.gov.in/handle/123456789/524548"
+    },
+    "status": "not_computed",
+    "assumption": "The Schedule to the Limitation Act is not in the verified corpus, so no period is computed."
+   }
+  ],
+  "flags": [
+   "Limitation has not been computed for this claim; have it checked before relying on the assessment."
+  ],
+  "requires_review": true,
+  "note": "Pointers only. Forum and limitation questions need review by a qualified lawyer."
+ },
+ "constitutional": {
+  "nature": "private_civil",
+  "state_actor_indicated": false,
+  "public_law_remedy_indicated": false,
+  "articles": [
+   {
+    "article": "141",
+    "relevance": "relevant",
+    "why": "The law declared by the Supreme Court binds all courts. This is why Supreme Court decisions in the corpus are treated as binding, and only their ratio.",
+    "requires_review": false
+   },
+   {
+    "article": "13",
+    "relevance": "not_applicable",
+    "why": "No law is being challenged as inconsistent with fundamental rights.",
+    "requires_review": false
+   },
+   {
+    "article": "136",
+    "relevance": "not_applicable",
+    "why": "A discretionary power of the Supreme Court to grant special leave to appeal; relevant only after other courts have decided.",
+    "requires_review": false
+   },
+   {
+    "article": "137",
+    "relevance": "not_applicable",
+    "why": "The Supreme Court's power to review its own judgments.",
+    "requires_review": false
+   },
+   {
+    "article": "14",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "142",
+    "relevance": "not_applicable",
+    "why": "A power of the Supreme Court alone to do complete justice in a matter before it. No other body, and not this system, has it.",
+    "requires_review": false
+   },
+   {
+    "article": "19",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "21",
+    "relevance": "not_applicable",
+    "why": "Both sides are private persons. Part III of the Constitution restrains the State and its laws; this dispute is decided by the contract and the statutes that govern it.",
+    "requires_review": false
+   },
+   {
+    "article": "226",
+    "relevance": "not_applicable",
+    "why": "Writ jurisdiction is not ordinarily available against a private person in a private dispute.",
+    "requires_review": false
+   },
+   {
+    "article": "227",
+    "relevance": "not_applicable",
+    "why": "The High Court's superintendence over courts and tribunals can matter after a tribunal or subordinate court has decided; it is not a first remedy and not a ground of claim.",
+    "requires_review": false
+   },
+   {
+    "article": "300A",
+    "relevance": "not_applicable",
+    "why": "Article 300A protects against deprivation of property without authority of law by the State; a private party withholding money or property is a civil wrong, not a constitutional one.",
+    "requires_review": false
+   },
+   {
+    "article": "32",
+    "relevance": "not_applicable",
+    "why": "Article 32 enforces fundamental rights against the State.",
+    "requires_review": false
+   },
+   {
+    "article": "39A",
+    "relevance": "not_applicable",
+    "why": "A Directive Principle about legal aid; nothing described calls for it.",
+    "requires_review": false
+   }
+  ],
+  "requires_review": false,
+  "note": "Triage by fixed rules from the description. Whether a body is 'the State' and whether a constitutional remedy lies are questions for a lawyer. No constitutional Article is applied by this system to decide a private dispute."
+ },
+ "submissions": [
+  {
+   "side": "A",
+   "statement": "We supplied two consignments of fasteners on the order of the company's purchase executive, Mr Vignesh. Rs 4,20,000 is unpaid.",
+   "relief_sought": "Payment of Rs 4,20,000."
+  },
+  {
+   "side": "B",
+   "statement": "Mr Vignesh had no authority to place this order. In any case the second consignment failed inspection and was rejected.",
+   "relief_sought": "Dismissal of the claim."
+  }
+ ],
+ "mode": "symbolic",
+ "timeline": {
+  "events": [
+   {
+    "evidence_id": 22,
+    "title": "Authorisation letter",
+    "raw": "05 January 2026",
+    "date": "2026-01-05",
+    "role": "execution",
+    "snippet": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Exec",
+    "problem": null
+   },
+   {
+    "evidence_id": 23,
+    "title": "Purchase order",
+    "raw": "10 June 2026",
+    "date": "2026-06-10",
+    "role": "execution",
+    "snippet": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs",
+    "problem": null
+   },
+   {
+    "evidence_id": 24,
+    "title": "Goods receipt, first consignment",
+    "raw": "25 June 2026",
+    "date": "2026-06-25",
+    "role": "execution",
+    "snippet": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, C",
+    "problem": null
+   },
+   {
+    "evidence_id": 25,
+    "title": "Inspection note, second consignment",
+    "raw": "18 July 2026",
+    "date": "2026-07-18",
+    "role": "payment",
+    "snippet": "ECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and h",
+    "problem": null
+   },
+   {
+    "evidence_id": 25,
+    "title": "Inspection note, second consignment",
+    "raw": "20 July 2026",
+    "date": "2026-07-20",
+    "role": "execution",
+    "snippet": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out",
+    "problem": null
+   }
+  ],
+  "ambiguous": [],
+  "contradictions": [],
+  "clarifications": [
+   "The dispute date given for the case (2026-09-15) does not appear in any document. Say what happened on that date."
+  ]
+ },
+ "facts": {
+  "facts": [
+   {
+    "statement": "Document 'Authorisation letter' (other) was submitted by Party A.",
+    "evidence_ids": [
+     22
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Purchase order' (contract) was submitted by Party A.",
+    "evidence_ids": [
+     23
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Goods receipt, first consignment' (delivery_acknowledgement) was submitted by Party A.",
+    "evidence_ids": [
+     24
+    ],
+    "status": "admitted"
+   },
+   {
+    "statement": "Document 'Inspection note, second consignment' (other) was submitted by Party B.",
+    "evidence_ids": [
+     25
+    ],
+    "status": "admitted"
+   }
+  ],
+  "contradictions": [],
+  "missing_evidence": [],
+  "chronology": [
+   {
+    "date": "2026-01-05",
+    "evidence_id": 22,
+    "snippet": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Exec"
+   },
+   {
+    "date": "2026-06-10",
+    "evidence_id": 23,
+    "snippet": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs"
+   },
+   {
+    "date": "2026-06-25",
+    "evidence_id": 24,
+    "snippet": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, C"
+   },
+   {
+    "date": "2026-07-18",
+    "evidence_id": 25,
+    "snippet": "ECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and h"
+   },
+   {
+    "date": "2026-07-20",
+    "evidence_id": 25,
+    "snippet": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": 22,
+   "side": "A",
+   "title": "Authorisation letter",
+   "kind": "other",
+   "sha256": "4668e02bc8621b30d0797d614a00ec141303dc5d6dadf74f97f1892dde293cba",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 23,
+   "side": "A",
+   "title": "Purchase order",
+   "kind": "contract",
+   "sha256": "0413682da7b1a0f97b44d782581466908e08c43ab980dd825eda6e802895ec88",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 24,
+   "side": "A",
+   "title": "Goods receipt, first consignment",
+   "kind": "delivery_acknowledgement",
+   "sha256": "e8c4df282ed47ea888e672780deba0663ac767002b4dabb8d2bf9ab8120fc51c",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  },
+  {
+   "id": 25,
+   "side": "B",
+   "title": "Inspection note, second consignment",
+   "kind": "other",
+   "sha256": "a0b08ea8b06456926098c5d48512aa1f1d9905dedeaf5a9e40a914cc11e725ef",
+   "media_type": "text/plain",
+   "other_side_stance": "admitted",
+   "scan_status": "not_scanned",
+   "limitations": [],
+   "excluded_in_this_scenario": false
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "question": "Is Party A's claim made out under the rule \"Recovery of a sum due under an agreement (invoice, fee, price, loan)\", and has Party B an answer to it?",
+   "elements": [
+    "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
+    "What had to happen for the sum claimed to fall due has happened (the money was lent, the goods delivered, the work done or accepted, the due date passed)"
+   ]
+  }
+ ],
+ "law": {
+  "statutes": [],
+  "judgments": [],
+  "note": "Statute text is copied from India Code. Judgments are Supreme Court reports. Retrieval finds candidates; whether an authority truly governs this dispute needs a lawyer's review."
+ },
+ "advocates": {
+  "A": {
+   "closing": null,
+   "arguments": []
+  },
+  "B": {
+   "closing": null,
+   "arguments": []
+  }
+ },
+ "source_coverage": {
+  "material_assertions": 0,
+  "with_validated_support": 0,
+  "share": null,
+  "by_kind": {},
+  "unsupported_refs": [],
+  "definition": "Supported = an evidence reference that passed the support check, or a verified statute or judgment. Unsupported points are kept, labelled as allegations or inferences, and never treated as established."
+ },
+ "repairs": null,
+ "citation_levels": {
+  "statutes": {
+   "citations": 0,
+   "exists": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 0
+   },
+   "text_matches": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 0
+   },
+   "supports_proposition": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 0
+   },
+   "legally_applicable": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 0
+   },
+   "professionally_reviewed": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 0
+   }
+  },
+  "judgments": {
+   "citations": 0,
+   "exists": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 0
+   },
+   "text_matches": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 0
+   },
+   "supports_proposition": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 0
+   },
+   "legally_applicable": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 0
+   },
+   "professionally_reviewed": {
+    "yes": 0,
+    "no": 0,
+    "not_determined": 0
+   }
+  },
+  "note": "Five separate questions per citation. 'Supports' is a lexical screen and 'applicable' means nothing known rules it out; neither is a legal opinion. Only 'professionally reviewed' involves a person."
+ },
+ "recovered_evidence_mentions": 0,
+ "cross_examination": [],
+ "argument_graph": null,
+ "debate": {
+  "rounds": 0,
+  "ended": null,
+  "unanswered_challenges": [],
+  "repetitions_dropped": 0
+ },
+ "reverse_trial": null,
+ "assessment": {
+  "version": 1,
+  "by": "Rule evaluation from two independent element readings (symbolic mode, experimental)",
+  "findings": [
+   {
+    "issue_id": "I1",
+    "state": "both_partially_supported",
+    "model_state": "both_partially_supported",
+    "evidence_ids": [
+     22,
+     23,
+     24,
+     25
+    ],
+    "argument_ids": [],
+    "reasoning": "Under rule IN-CIV-DEBT-001 (provisional), both positions are partly supported: the claim is made out in part: D2, E2. Conditions established by passages both readings accept: P3 (#22), N1 (#22), E1 (#23), E2 (#24), D2 (#25).",
+    "statutes": [
+     {
+      "act_key": "contract-act-1872",
+      "number": "37"
+     },
+     {
+      "act_key": "contract-act-1872",
+      "number": "73"
+     }
+    ],
+    "judgments": [],
+    "burden": "Party A bears the burden on P and E conditions, Party B on D conditions.",
+    "unresolved": [
+     "Not decided here: whether interest should be awarded",
+     "Not decided here: limitation (the three-year periods of the Limitation Act, 1963 are not computed)",
+     "Not decided here: Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
+    ],
+    "guards": [
+     "rule template IN-CIV-DEBT-001 v2: not reviewed by a lawyer; provisional"
+    ],
+    "basis_of_finding": "the claim is made out in part: D2, E2",
+    "elements": [
+     {
+      "element": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
+      "burden_on": "A",
+      "status": "not_shown",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
+      "burden_on": "A",
+      "status": "not_shown",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+      "burden_on": "A",
+      "status": "established",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
+      "burden_on": "B",
+      "status": "established",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
+      "burden_on": "B",
+      "status": "not_shown",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
+      "burden_on": "A",
+      "status": "established",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "What had to happen for the sum claimed to fall due has happened (the money was lent, the goods delivered, the work done or accepted, the due date passed)",
+      "burden_on": "A",
+      "status": "established",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)",
+      "burden_on": "B",
+      "status": "not_shown",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     },
+     {
+      "element": "A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do",
+      "burden_on": "B",
+      "status": "established",
+      "facts": [],
+      "evidence_for": [],
+      "evidence_against": []
+     }
+    ],
+    "symbolic": {
+     "rule": "IN-CIV-DEBT-001",
+     "rule_version": 2,
+     "library_version": 3,
+     "capacity_rule": "IN-CIV-PARTY-001",
+     "rule_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
+     "legal_review_status": "not reviewed by a lawyer",
+     "provisional_template_choice": false,
+     "conditions": {
+      "P1": {
+       "id": "P1",
+       "status": "not_established",
+       "extent": "whole",
+       "contradicted": false,
+       "source": "",
+       "passage": "",
+       "why": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer, not a natural person respondent; no admitted document names the respondent personally as buyer.",
+       "note": "",
+       "review": {
+        "judge_status": "not_established",
+        "agreed": true,
+        "uncertainty": "",
+        "supporting_facts": "The purchase order names Coromandel Pumps Pvt Ltd as buyer, not Mr Vignesh personally.",
+        "adverse_facts": "The purchase order is in the company's name and signed by S. Vignesh as Purchase Executive for Coromandel Pumps Pvt Ltd."
+       }
+      },
+      "P2": {
+       "id": "P2",
+       "status": "not_established",
+       "extent": "whole",
+       "contradicted": false,
+       "source": "",
+       "passage": "",
+       "why": "No admitted document shows the respondent signed a personal guarantee, agreed to be personally liable, or contracted without disclosing he acted for another.",
+       "note": "",
+       "review": {
+        "judge_status": "not_established",
+        "agreed": true,
+        "uncertainty": "",
+        "supporting_facts": "No document shows Mr Vignesh signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for Coromandel Pumps Pvt Ltd.",
+        "adverse_facts": "The purchase order is signed 'S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd', showing he acted for the company."
+       }
+      },
+      "P3": {
+       "id": "P3",
+       "status": "established",
+       "extent": "whole",
+       "contradicted": false,
+       "source": "#22",
+       "passage": "Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
+       "why": "The admitted authorisation letter from Coromandel Pumps Pvt Ltd gives Vignesh authority to place orders up to Rs 5,00,000, and the admitted purchase order for Rs 4,20,000 was signed by him within that limit.",
+       "note": "",
+       "review": {
+        "judge_status": "established",
+        "agreed": true,
+        "uncertainty": "",
+        "supporting_facts": "The authorisation letter is admitted by Party B and expressly authorises Mr Vignesh to place purchase orders up to Rs 5,00,000 on behalf of Coromandel Pumps Pvt Ltd, binding the company.",
+        "adverse_facts": ""
+       }
+      },
+      "N1": {
+       "id": "N1",
+       "status": "established",
+       "extent": "whole",
+       "contradicted": false,
+       "source": "#22",
+       "passage": "Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+       "why": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer and shows Vignesh signed only as Purchase Executive for the company.",
+       "note": "",
+       "review": {
+        "judge_status": "established",
+        "agreed": true,
+        "uncertainty": "",
+        "supporting_facts": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer and shows S. Vignesh signed only as Purchase Executive for the company.",
+        "adverse_facts": ""
+       }
+      },
+      "N2": {
+       "id": "N2",
+       "status": "not_established",
+       "extent": "whole",
+       "contradicted": false,
+       "source": "",
+       "passage": "",
+       "why": "No admitted document shows Party A was told before the dealing that Vignesh had no authority; the admitted authorisation letter says the opposite.",
+       "note": "",
+       "review": {
+        "judge_status": "not_established",
+        "agreed": true,
+        "uncertainty": "",
+        "supporting_facts": "No admitted document shows that before the dealing Party A was told Mr Vignesh had no authority; the admitted authorisation letter shows the opposite.",
+        "adverse_facts": "The admitted authorisation letter dated 05 January 2026 expressly authorises Mr Vignesh to place purchase orders up to Rs 5,00,000."
+       }
+      },
+      "E1": {
+       "id": "E1",
+       "status": "established",
+       "extent": "whole",
+       "contradicted": false,
+       "source": "#23",
+       "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection.",
+       "why": "The admitted purchase order is an agreement under which the buyer had to pay Party A for the fasteners.",
+       "note": "",
+       "review": {
+        "judge_status": "established",
+        "agreed": true,
+        "uncertainty": "",
+        "supporting_facts": "The admitted purchase order is an agreement under which Coromandel Pumps Pvt Ltd had to pay Party A for two consignments of fasteners.",
+        "adverse_facts": ""
+       }
+      },
+      "E2": {
+       "id": "E2",
+       "status": "established",
+       "extent": "part",
+       "contradicted": false,
+       "source": "#24",
+       "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
+       "why": "The admitted goods receipt shows the first consignment was delivered, inspected and accepted, so payment for that consignment fell due; this covers part of the claim.",
+       "note": "",
+       "review": {
+        "judge_status": "established",
+        "agreed": true,
+        "uncertainty": "",
+        "supporting_facts": "The admitted goods receipt shows the first consignment was delivered, inspected and accepted, so Rs 2,10,000 fell due for that consignment.",
+        "adverse_facts": "The admitted inspection note dated 20 July 2026 states the second consignment was rejected because thread pitch was out of tolerance, so acceptance and payment for that consignment did not occur."
+       }
+      },
+      "D1": {
+       "id": "D1",
+       "status": "not_established",
+       "extent": "whole",
+       "contradicted": false,
+       "source": "",
+       "passage": "",
+       "why": "No admitted document shows any payment by Party B.",
+       "note": "",
+       "review": {
+        "judge_status": "not_established",
+        "agreed": true,
+        "uncertainty": "",
+        "supporting_facts": "No document shows any payment of the sum claimed or any part of it.",
+        "adverse_facts": ""
+       }
+      },
+      "D2": {
+       "id": "D2",
+       "status": "established",
+       "extent": "part",
+       "contradicted": false,
+       "source": "#25",
+       "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
+       "why": "The admitted inspection note shows the second consignment was rejected for failing inspection, so the acceptance condition for payment on that consignment was not met; this covers part of the claim.",
+       "note": "",
+       "review": {
+        "judge_status": "established",
+        "agreed": true,
+        "uncertainty": "",
+        "supporting_facts": "The admitted inspection note shows the second consignment was rejected for failing inspection, so the condition of acceptance attached to payment for that consignment was not met.",
+        "adverse_facts": ""
+       }
+      }
+     },
+     "condition_text": {
+      "P1": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
+      "P2": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
+      "P3": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+      "N1": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
+      "N2": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
+      "E1": "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
+      "E2": "What had to happen for the sum claimed to fall due has happened (the money was lent, the goods delivered, the work done or accepted, the due date passed)",
+      "D1": "The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)",
+      "D2": "A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do"
+     },
+     "burden": {
+      "P1": "claimant",
+      "P2": "claimant",
+      "P3": "claimant",
+      "N1": "respondent",
+      "N2": "respondent",
+      "E1": "claimant",
+      "E2": "claimant",
+      "D1": "respondent",
+      "D2": "respondent"
+     },
+     "evaluation": {
+      "state": "both_partially_supported",
+      "basis": "the claim is made out in part: D2, E2",
+      "blocking": []
+     },
+     "reader": {
+      "P1": "not_established",
+      "P2": "not_established",
+      "P3": "established",
+      "N1": "established",
+      "N2": "not_established",
+      "E1": "established",
+      "E2": "established",
+      "D1": "not_established",
+      "D2": "established"
+     },
+     "judge": {
+      "P1": "not_established",
+      "P2": "not_established",
+      "P3": "established",
+      "N1": "established",
+      "N2": "not_established",
+      "E1": "established",
+      "E2": "established",
+      "D1": "not_established",
+      "D2": "established"
+     },
+     "conflicts": [],
+     "unsettled": [],
+     "remedy": {
+      "eligibility": "Payment of the sum shown to be due; interest only if the agreement or a statute provides for it (Interest Act, 1978: discretionary, not evaluated here)",
+      "calculation": "The sum the documents show to be due, less what the respondent is shown to have paid or may keep; no interest or damages are computed"
+     },
+     "procedural": [
+      "Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
+     ],
+     "fact_graph": {
+      "nodes": [
+       {
+        "id": "party:A",
+        "type": "party",
+        "role": "claimant"
+       },
+       {
+        "id": "party:B",
+        "type": "party",
+        "role": "respondent"
+       },
+       {
+        "id": "doc:22",
+        "type": "document",
+        "stance": "admitted"
+       },
+       {
+        "id": "doc:23",
+        "type": "document",
+        "stance": "admitted"
+       },
+       {
+        "id": "doc:24",
+        "type": "document",
+        "stance": "admitted"
+       },
+       {
+        "id": "doc:25",
+        "type": "document",
+        "stance": "admitted"
+       },
+       {
+        "id": "statement:A",
+        "type": "statement",
+        "by": "A",
+        "status": "allegation unless it goes against its maker"
+       },
+       {
+        "id": "statement:B",
+        "type": "statement",
+        "by": "B",
+        "status": "allegation unless it goes against its maker"
+       },
+       {
+        "id": "rule:IN-CIV-DEBT-001",
+        "type": "rule",
+        "version": 2,
+        "review": "not reviewed by a lawyer"
+       },
+       {
+        "id": "cond:P1",
+        "type": "condition",
+        "kind": "capacity",
+        "text": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
+        "status": "not_established",
+        "shown_false": false,
+        "extent": "whole"
+       },
+       {
+        "id": "cond:P2",
+        "type": "condition",
+        "kind": "capacity",
+        "text": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
+        "status": "not_established",
+        "shown_false": false,
+        "extent": "whole"
+       },
+       {
+        "id": "cond:P3",
+        "type": "condition",
+        "kind": "capacity",
+        "text": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+        "status": "established",
+        "shown_false": false,
+        "extent": "whole"
+       },
+       {
+        "id": "fact:P3",
+        "type": "fact",
+        "passage": "Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
+        "verification": "passage located in the record",
+        "source_disputed": false,
+        "helps": "A",
+        "dates": [],
+        "amounts": [
+         "500000"
+        ]
+       },
+       {
+        "id": "cond:N1",
+        "type": "condition",
+        "kind": "capacity",
+        "text": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
+        "status": "established",
+        "shown_false": false,
+        "extent": "whole"
+       },
+       {
+        "id": "fact:N1",
+        "type": "fact",
+        "passage": "Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+        "verification": "passage located in the record",
+        "source_disputed": false,
+        "helps": "B",
+        "dates": [],
+        "amounts": [
+         "210000",
+         "420000"
+        ]
+       },
+       {
+        "id": "cond:N2",
+        "type": "condition",
+        "kind": "capacity",
+        "text": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
+        "status": "not_established",
+        "shown_false": false,
+        "extent": "whole"
+       },
+       {
+        "id": "cond:E1",
+        "type": "condition",
+        "kind": "element",
+        "text": "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
+        "status": "established",
+        "shown_false": false,
+        "extent": "whole"
+       },
+       {
+        "id": "fact:E1",
+        "type": "fact",
+        "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection.",
+        "verification": "passage located in the record",
+        "source_disputed": false,
+        "helps": "A",
+        "dates": [
+         "2026-06-10"
+        ],
+        "amounts": [
+         "210000",
+         "420000"
+        ]
+       },
+       {
+        "id": "cond:E2",
+        "type": "condition",
+        "kind": "element",
+        "text": "What had to happen for the sum claimed to fall due has happened (the money was lent, the goods delivered, the work done or accepted, the due date passed)",
+        "status": "established",
+        "shown_false": false,
+        "extent": "part"
+       },
+       {
+        "id": "fact:E2",
+        "type": "fact",
+        "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
+        "verification": "passage located in the record",
+        "source_disputed": false,
+        "helps": "A",
+        "dates": [
+         "2026-06-25"
+        ],
+        "amounts": []
+       },
+       {
+        "id": "cond:D1",
+        "type": "condition",
+        "kind": "defence",
+        "text": "The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)",
+        "status": "not_established",
+        "shown_false": false,
+        "extent": "whole"
+       },
+       {
+        "id": "cond:D2",
+        "type": "condition",
+        "kind": "defence",
+        "text": "A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do",
+        "status": "established",
+        "shown_false": false,
+        "extent": "part"
+       },
+       {
+        "id": "fact:D2",
+        "type": "fact",
+        "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
+        "verification": "passage located in the record",
+        "source_disputed": false,
+        "helps": "B",
+        "dates": [
+         "2026-07-20",
+         "2026-07-18"
+        ],
+        "amounts": []
+       }
+      ],
+      "edges": [
+       {
+        "from": "cond:P1",
+        "to": "rule:IN-CIV-DEBT-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:A",
+        "to": "cond:P1",
+        "type": "bears_burden"
+       },
+       {
+        "from": "cond:P2",
+        "to": "rule:IN-CIV-DEBT-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:A",
+        "to": "cond:P2",
+        "type": "bears_burden"
+       },
+       {
+        "from": "cond:P3",
+        "to": "rule:IN-CIV-DEBT-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:A",
+        "to": "cond:P3",
+        "type": "bears_burden"
+       },
+       {
+        "from": "fact:P3",
+        "to": "cond:P3",
+        "type": "supports"
+       },
+       {
+        "from": "fact:P3",
+        "to": "doc:22",
+        "type": "stated_in"
+       },
+       {
+        "from": "fact:P3",
+        "to": "party:A",
+        "type": "helps"
+       },
+       {
+        "from": "cond:N1",
+        "to": "rule:IN-CIV-DEBT-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:B",
+        "to": "cond:N1",
+        "type": "bears_burden"
+       },
+       {
+        "from": "fact:N1",
+        "to": "cond:N1",
+        "type": "supports"
+       },
+       {
+        "from": "fact:N1",
+        "to": "doc:22",
+        "type": "stated_in"
+       },
+       {
+        "from": "fact:N1",
+        "to": "party:B",
+        "type": "helps"
+       },
+       {
+        "from": "cond:N2",
+        "to": "rule:IN-CIV-DEBT-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:B",
+        "to": "cond:N2",
+        "type": "bears_burden"
+       },
+       {
+        "from": "cond:E1",
+        "to": "rule:IN-CIV-DEBT-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:A",
+        "to": "cond:E1",
+        "type": "bears_burden"
+       },
+       {
+        "from": "fact:E1",
+        "to": "cond:E1",
+        "type": "supports"
+       },
+       {
+        "from": "fact:E1",
+        "to": "doc:23",
+        "type": "stated_in"
+       },
+       {
+        "from": "fact:E1",
+        "to": "party:A",
+        "type": "helps"
+       },
+       {
+        "from": "cond:E2",
+        "to": "rule:IN-CIV-DEBT-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:A",
+        "to": "cond:E2",
+        "type": "bears_burden"
+       },
+       {
+        "from": "fact:E2",
+        "to": "cond:E2",
+        "type": "supports"
+       },
+       {
+        "from": "fact:E2",
+        "to": "doc:24",
+        "type": "stated_in"
+       },
+       {
+        "from": "fact:E2",
+        "to": "party:A",
+        "type": "helps"
+       },
+       {
+        "from": "cond:D1",
+        "to": "rule:IN-CIV-DEBT-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:B",
+        "to": "cond:D1",
+        "type": "bears_burden"
+       },
+       {
+        "from": "cond:D2",
+        "to": "rule:IN-CIV-DEBT-001",
+        "type": "condition_of"
+       },
+       {
+        "from": "party:B",
+        "to": "cond:D2",
+        "type": "bears_burden"
+       },
+       {
+        "from": "fact:D2",
+        "to": "cond:D2",
+        "type": "supports"
+       },
+       {
+        "from": "fact:D2",
+        "to": "doc:25",
+        "type": "stated_in"
+       },
+       {
+        "from": "fact:D2",
+        "to": "party:B",
+        "type": "helps"
+       }
+      ]
+     },
+     "candidate_authorities": [
+      {
+       "key": "kailash-nath-2015",
+       "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+       "citation": "2015 1 SCR 627",
+       "court": "Supreme Court of India",
+       "decided": "2015-01-09",
+       "names_provision": "contract-act-1872:73",
+       "authority": "binding",
+       "subsequent_treatment": "treated_without_adverse_note",
+       "passages": [],
+       "status": "candidate: names the section; not reviewed, not applied"
+      },
+      {
+       "key": "murlidhar-chiranjilal-1961",
+       "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+       "citation": "1962 1 SCR 653",
+       "court": "Supreme Court of India",
+       "decided": "1961-03-29",
+       "names_provision": "contract-act-1872:73",
+       "authority": "binding",
+       "subsequent_treatment": "treatment_unknown",
+       "passages": [],
+       "status": "candidate: names the section; not reviewed, not applied"
+      },
+      {
+       "key": "sc-2019-insc-1395",
+       "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+       "citation": "2019 15 SCR 295",
+       "court": "Supreme Court of India",
+       "decided": "2019-12-18",
+       "names_provision": "contract-act-1872:73",
+       "authority": "binding",
+       "subsequent_treatment": "treatment_unknown",
+       "passages": [
+        "sc-2019-insc-1395#17"
+       ],
+       "status": "candidate: names the section; not reviewed, not applied"
+      }
+     ],
+     "advocacy": {
+      "challenges": [
+       {
+        "by": "A",
+        "id": "P1",
+        "should_be": "established",
+        "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+        "why": "The purchase order names Coromandel Pumps Pvt Ltd as the buyer, establishing that the respondent company is a party to the agreement.",
+        "standing": "put to a fresh reading",
+        "after": "not_established"
+       },
+       {
+        "by": "A",
+        "id": "E2",
+        "should_be": "established",
+        "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
+        "why": "The admitted goods receipt confirms delivery, inspection, and acceptance of the first consignment, satisfying the condition for payment to fall due for that consignment.",
+        "standing": "no change sought"
+       },
+       {
+        "by": "A",
+        "id": "D2",
+        "should_be": "not_established",
+        "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
+        "why": "The inspection note only concerns the second consignment and does not establish that any condition attached to payment for the first consignment was unmet or that Party A failed to perform its obligations for that consignment.",
+        "standing": "put to a fresh reading",
+        "after": "established"
+       },
+       {
+        "by": "B",
+        "id": "P1",
+        "should_be": "not_established",
+        "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+        "why": "The purchase order names Coromandel Pumps Pvt Ltd as the buyer, not Mr Vignesh personally, and he signed only for the company.",
+        "standing": "no change sought",
+        "after": "not_established"
+       },
+       {
+        "by": "B",
+        "id": "P2",
+        "should_be": "not_established",
+        "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+        "why": "The purchase order discloses that Mr Vignesh acted for Coromandel Pumps Pvt Ltd and contains no personal guarantee or express personal liability.",
+        "standing": "no change sought"
+       },
+       {
+        "by": "B",
+        "id": "N1",
+        "should_be": "not_established",
+        "passage": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
+        "why": "The authorisation letter names Mr Vignesh as the authorised person and states his orders bind the company; it does not name someone other than the respondent as the buyer or show he dealt only on another's behalf.",
+        "standing": "discarded: against the advocate's own client"
+       }
+      ],
+      "state_before_argument": "both_partially_supported",
+      "conditions_reread": [
+       "D2",
+       "P1"
+      ],
+      "state_after_argument": "both_partially_supported"
+     }
+    }
+   }
+  ],
+  "recommendation": "On I1, both positions are partly supported on the documents cited (#22, #23, #24, #25). The parties could consider settlement on the issues above where a position is better supported, and exchange the missing material on the others. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+  "settlement_may_help": true
+ },
+ "assessment_history": [
+  {
+   "version": 1,
+   "by": "Rule evaluation from two independent element readings (symbolic mode, experimental)",
+   "findings": [
+    {
+     "issue_id": "I1",
+     "state": "both_partially_supported",
+     "model_state": "both_partially_supported",
+     "evidence_ids": [
+      22,
+      23,
+      24,
+      25
+     ],
+     "argument_ids": [],
+     "reasoning": "Under rule IN-CIV-DEBT-001 (provisional), both positions are partly supported: the claim is made out in part: D2, E2. Conditions established by passages both readings accept: P3 (#22), N1 (#22), E1 (#23), E2 (#24), D2 (#25).",
+     "statutes": [
+      {
+       "act_key": "contract-act-1872",
+       "number": "37"
+      },
+      {
+       "act_key": "contract-act-1872",
+       "number": "73"
+      }
+     ],
+     "judgments": [],
+     "burden": "Party A bears the burden on P and E conditions, Party B on D conditions.",
+     "unresolved": [
+      "Not decided here: whether interest should be awarded",
+      "Not decided here: limitation (the three-year periods of the Limitation Act, 1963 are not computed)",
+      "Not decided here: Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
+     ],
+     "guards": [
+      "rule template IN-CIV-DEBT-001 v2: not reviewed by a lawyer; provisional"
+     ],
+     "basis_of_finding": "the claim is made out in part: D2, E2",
+     "elements": [
+      {
+       "element": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
+       "burden_on": "A",
+       "status": "not_shown",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
+       "burden_on": "A",
+       "status": "not_shown",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+       "burden_on": "A",
+       "status": "established",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
+       "burden_on": "B",
+       "status": "established",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
+       "burden_on": "B",
+       "status": "not_shown",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
+       "burden_on": "A",
+       "status": "established",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "What had to happen for the sum claimed to fall due has happened (the money was lent, the goods delivered, the work done or accepted, the due date passed)",
+       "burden_on": "A",
+       "status": "established",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)",
+       "burden_on": "B",
+       "status": "not_shown",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      },
+      {
+       "element": "A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do",
+       "burden_on": "B",
+       "status": "established",
+       "facts": [],
+       "evidence_for": [],
+       "evidence_against": []
+      }
+     ],
+     "symbolic": {
+      "rule": "IN-CIV-DEBT-001",
+      "rule_version": 2,
+      "library_version": 3,
+      "capacity_rule": "IN-CIV-PARTY-001",
+      "rule_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
+      "legal_review_status": "not reviewed by a lawyer",
+      "provisional_template_choice": false,
+      "conditions": {
+       "P1": {
+        "id": "P1",
+        "status": "not_established",
+        "extent": "whole",
+        "contradicted": false,
+        "source": "",
+        "passage": "",
+        "why": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer, not a natural person respondent; no admitted document names the respondent personally as buyer.",
+        "note": "",
+        "review": {
+         "judge_status": "not_established",
+         "agreed": true,
+         "uncertainty": "",
+         "supporting_facts": "The purchase order names Coromandel Pumps Pvt Ltd as buyer, not Mr Vignesh personally.",
+         "adverse_facts": "The purchase order is in the company's name and signed by S. Vignesh as Purchase Executive for Coromandel Pumps Pvt Ltd."
+        }
+       },
+       "P2": {
+        "id": "P2",
+        "status": "not_established",
+        "extent": "whole",
+        "contradicted": false,
+        "source": "",
+        "passage": "",
+        "why": "No admitted document shows the respondent signed a personal guarantee, agreed to be personally liable, or contracted without disclosing he acted for another.",
+        "note": "",
+        "review": {
+         "judge_status": "not_established",
+         "agreed": true,
+         "uncertainty": "",
+         "supporting_facts": "No document shows Mr Vignesh signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for Coromandel Pumps Pvt Ltd.",
+         "adverse_facts": "The purchase order is signed 'S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd', showing he acted for the company."
+        }
+       },
+       "P3": {
+        "id": "P3",
+        "status": "established",
+        "extent": "whole",
+        "contradicted": false,
+        "source": "#22",
+        "passage": "Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
+        "why": "The admitted authorisation letter from Coromandel Pumps Pvt Ltd gives Vignesh authority to place orders up to Rs 5,00,000, and the admitted purchase order for Rs 4,20,000 was signed by him within that limit.",
+        "note": "",
+        "review": {
+         "judge_status": "established",
+         "agreed": true,
+         "uncertainty": "",
+         "supporting_facts": "The authorisation letter is admitted by Party B and expressly authorises Mr Vignesh to place purchase orders up to Rs 5,00,000 on behalf of Coromandel Pumps Pvt Ltd, binding the company.",
+         "adverse_facts": ""
+        }
+       },
+       "N1": {
+        "id": "N1",
+        "status": "established",
+        "extent": "whole",
+        "contradicted": false,
+        "source": "#22",
+        "passage": "Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+        "why": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer and shows Vignesh signed only as Purchase Executive for the company.",
+        "note": "",
+        "review": {
+         "judge_status": "established",
+         "agreed": true,
+         "uncertainty": "",
+         "supporting_facts": "The admitted purchase order names Coromandel Pumps Pvt Ltd as buyer and shows S. Vignesh signed only as Purchase Executive for the company.",
+         "adverse_facts": ""
+        }
+       },
+       "N2": {
+        "id": "N2",
+        "status": "not_established",
+        "extent": "whole",
+        "contradicted": false,
+        "source": "",
+        "passage": "",
+        "why": "No admitted document shows Party A was told before the dealing that Vignesh had no authority; the admitted authorisation letter says the opposite.",
+        "note": "",
+        "review": {
+         "judge_status": "not_established",
+         "agreed": true,
+         "uncertainty": "",
+         "supporting_facts": "No admitted document shows that before the dealing Party A was told Mr Vignesh had no authority; the admitted authorisation letter shows the opposite.",
+         "adverse_facts": "The admitted authorisation letter dated 05 January 2026 expressly authorises Mr Vignesh to place purchase orders up to Rs 5,00,000."
+        }
+       },
+       "E1": {
+        "id": "E1",
+        "status": "established",
+        "extent": "whole",
+        "contradicted": false,
+        "source": "#23",
+        "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection.",
+        "why": "The admitted purchase order is an agreement under which the buyer had to pay Party A for the fasteners.",
+        "note": "",
+        "review": {
+         "judge_status": "established",
+         "agreed": true,
+         "uncertainty": "",
+         "supporting_facts": "The admitted purchase order is an agreement under which Coromandel Pumps Pvt Ltd had to pay Party A for two consignments of fasteners.",
+         "adverse_facts": ""
+        }
+       },
+       "E2": {
+        "id": "E2",
+        "status": "established",
+        "extent": "part",
+        "contradicted": false,
+        "source": "#24",
+        "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
+        "why": "The admitted goods receipt shows the first consignment was delivered, inspected and accepted, so payment for that consignment fell due; this covers part of the claim.",
+        "note": "",
+        "review": {
+         "judge_status": "established",
+         "agreed": true,
+         "uncertainty": "",
+         "supporting_facts": "The admitted goods receipt shows the first consignment was delivered, inspected and accepted, so Rs 2,10,000 fell due for that consignment.",
+         "adverse_facts": "The admitted inspection note dated 20 July 2026 states the second consignment was rejected because thread pitch was out of tolerance, so acceptance and payment for that consignment did not occur."
+        }
+       },
+       "D1": {
+        "id": "D1",
+        "status": "not_established",
+        "extent": "whole",
+        "contradicted": false,
+        "source": "",
+        "passage": "",
+        "why": "No admitted document shows any payment by Party B.",
+        "note": "",
+        "review": {
+         "judge_status": "not_established",
+         "agreed": true,
+         "uncertainty": "",
+         "supporting_facts": "No document shows any payment of the sum claimed or any part of it.",
+         "adverse_facts": ""
+        }
+       },
+       "D2": {
+        "id": "D2",
+        "status": "established",
+        "extent": "part",
+        "contradicted": false,
+        "source": "#25",
+        "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
+        "why": "The admitted inspection note shows the second consignment was rejected for failing inspection, so the acceptance condition for payment on that consignment was not met; this covers part of the claim.",
+        "note": "",
+        "review": {
+         "judge_status": "established",
+         "agreed": true,
+         "uncertainty": "",
+         "supporting_facts": "The admitted inspection note shows the second consignment was rejected for failing inspection, so the condition of acceptance attached to payment for that consignment was not met.",
+         "adverse_facts": ""
+        }
+       }
+      },
+      "condition_text": {
+       "P1": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
+       "P2": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
+       "P3": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+       "N1": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
+       "N2": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
+       "E1": "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
+       "E2": "What had to happen for the sum claimed to fall due has happened (the money was lent, the goods delivered, the work done or accepted, the due date passed)",
+       "D1": "The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)",
+       "D2": "A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do"
+      },
+      "burden": {
+       "P1": "claimant",
+       "P2": "claimant",
+       "P3": "claimant",
+       "N1": "respondent",
+       "N2": "respondent",
+       "E1": "claimant",
+       "E2": "claimant",
+       "D1": "respondent",
+       "D2": "respondent"
+      },
+      "evaluation": {
+       "state": "both_partially_supported",
+       "basis": "the claim is made out in part: D2, E2",
+       "blocking": []
+      },
+      "reader": {
+       "P1": "not_established",
+       "P2": "not_established",
+       "P3": "established",
+       "N1": "established",
+       "N2": "not_established",
+       "E1": "established",
+       "E2": "established",
+       "D1": "not_established",
+       "D2": "established"
+      },
+      "judge": {
+       "P1": "not_established",
+       "P2": "not_established",
+       "P3": "established",
+       "N1": "established",
+       "N2": "not_established",
+       "E1": "established",
+       "E2": "established",
+       "D1": "not_established",
+       "D2": "established"
+      },
+      "conflicts": [],
+      "unsettled": [],
+      "remedy": {
+       "eligibility": "Payment of the sum shown to be due; interest only if the agreement or a statute provides for it (Interest Act, 1978: discretionary, not evaluated here)",
+       "calculation": "The sum the documents show to be due, less what the respondent is shown to have paid or may keep; no interest or damages are computed"
+      },
+      "procedural": [
+       "Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
+      ],
+      "fact_graph": {
+       "nodes": [
+        {
+         "id": "party:A",
+         "type": "party",
+         "role": "claimant"
+        },
+        {
+         "id": "party:B",
+         "type": "party",
+         "role": "respondent"
+        },
+        {
+         "id": "doc:22",
+         "type": "document",
+         "stance": "admitted"
+        },
+        {
+         "id": "doc:23",
+         "type": "document",
+         "stance": "admitted"
+        },
+        {
+         "id": "doc:24",
+         "type": "document",
+         "stance": "admitted"
+        },
+        {
+         "id": "doc:25",
+         "type": "document",
+         "stance": "admitted"
+        },
+        {
+         "id": "statement:A",
+         "type": "statement",
+         "by": "A",
+         "status": "allegation unless it goes against its maker"
+        },
+        {
+         "id": "statement:B",
+         "type": "statement",
+         "by": "B",
+         "status": "allegation unless it goes against its maker"
+        },
+        {
+         "id": "rule:IN-CIV-DEBT-001",
+         "type": "rule",
+         "version": 2,
+         "review": "not reviewed by a lawyer"
+        },
+        {
+         "id": "cond:P1",
+         "type": "condition",
+         "kind": "capacity",
+         "text": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
+         "status": "not_established",
+         "shown_false": false,
+         "extent": "whole"
+        },
+        {
+         "id": "cond:P2",
+         "type": "condition",
+         "kind": "capacity",
+         "text": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
+         "status": "not_established",
+         "shown_false": false,
+         "extent": "whole"
+        },
+        {
+         "id": "cond:P3",
+         "type": "condition",
+         "kind": "capacity",
+         "text": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+         "status": "established",
+         "shown_false": false,
+         "extent": "whole"
+        },
+        {
+         "id": "fact:P3",
+         "type": "fact",
+         "passage": "Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
+         "verification": "passage located in the record",
+         "source_disputed": false,
+         "helps": "A",
+         "dates": [],
+         "amounts": [
+          "500000"
+         ]
+        },
+        {
+         "id": "cond:N1",
+         "type": "condition",
+         "kind": "capacity",
+         "text": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
+         "status": "established",
+         "shown_false": false,
+         "extent": "whole"
+        },
+        {
+         "id": "fact:N1",
+         "type": "fact",
+         "passage": "Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. ... Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+         "verification": "passage located in the record",
+         "source_disputed": false,
+         "helps": "B",
+         "dates": [],
+         "amounts": [
+          "210000",
+          "420000"
+         ]
+        },
+        {
+         "id": "cond:N2",
+         "type": "condition",
+         "kind": "capacity",
+         "text": "An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent",
+         "status": "not_established",
+         "shown_false": false,
+         "extent": "whole"
+        },
+        {
+         "id": "cond:E1",
+         "type": "condition",
+         "kind": "element",
+         "text": "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
+         "status": "established",
+         "shown_false": false,
+         "extent": "whole"
+        },
+        {
+         "id": "fact:E1",
+         "type": "fact",
+         "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection.",
+         "verification": "passage located in the record",
+         "source_disputed": false,
+         "helps": "A",
+         "dates": [
+          "2026-06-10"
+         ],
+         "amounts": [
+          "210000",
+          "420000"
+         ]
+        },
+        {
+         "id": "cond:E2",
+         "type": "condition",
+         "kind": "element",
+         "text": "What had to happen for the sum claimed to fall due has happened (the money was lent, the goods delivered, the work done or accepted, the due date passed)",
+         "status": "established",
+         "shown_false": false,
+         "extent": "part"
+        },
+        {
+         "id": "fact:E2",
+         "type": "fact",
+         "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
+         "verification": "passage located in the record",
+         "source_disputed": false,
+         "helps": "A",
+         "dates": [
+          "2026-06-25"
+         ],
+         "amounts": []
+        },
+        {
+         "id": "cond:D1",
+         "type": "condition",
+         "kind": "defence",
+         "text": "The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)",
+         "status": "not_established",
+         "shown_false": false,
+         "extent": "whole"
+        },
+        {
+         "id": "cond:D2",
+         "type": "condition",
+         "kind": "defence",
+         "text": "A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do",
+         "status": "established",
+         "shown_false": false,
+         "extent": "part"
+        },
+        {
+         "id": "fact:D2",
+         "type": "fact",
+         "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
+         "verification": "passage located in the record",
+         "source_disputed": false,
+         "helps": "B",
+         "dates": [
+          "2026-07-20",
+          "2026-07-18"
+         ],
+         "amounts": []
+        }
+       ],
+       "edges": [
+        {
+         "from": "cond:P1",
+         "to": "rule:IN-CIV-DEBT-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:A",
+         "to": "cond:P1",
+         "type": "bears_burden"
+        },
+        {
+         "from": "cond:P2",
+         "to": "rule:IN-CIV-DEBT-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:A",
+         "to": "cond:P2",
+         "type": "bears_burden"
+        },
+        {
+         "from": "cond:P3",
+         "to": "rule:IN-CIV-DEBT-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:A",
+         "to": "cond:P3",
+         "type": "bears_burden"
+        },
+        {
+         "from": "fact:P3",
+         "to": "cond:P3",
+         "type": "supports"
+        },
+        {
+         "from": "fact:P3",
+         "to": "doc:22",
+         "type": "stated_in"
+        },
+        {
+         "from": "fact:P3",
+         "to": "party:A",
+         "type": "helps"
+        },
+        {
+         "from": "cond:N1",
+         "to": "rule:IN-CIV-DEBT-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:B",
+         "to": "cond:N1",
+         "type": "bears_burden"
+        },
+        {
+         "from": "fact:N1",
+         "to": "cond:N1",
+         "type": "supports"
+        },
+        {
+         "from": "fact:N1",
+         "to": "doc:22",
+         "type": "stated_in"
+        },
+        {
+         "from": "fact:N1",
+         "to": "party:B",
+         "type": "helps"
+        },
+        {
+         "from": "cond:N2",
+         "to": "rule:IN-CIV-DEBT-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:B",
+         "to": "cond:N2",
+         "type": "bears_burden"
+        },
+        {
+         "from": "cond:E1",
+         "to": "rule:IN-CIV-DEBT-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:A",
+         "to": "cond:E1",
+         "type": "bears_burden"
+        },
+        {
+         "from": "fact:E1",
+         "to": "cond:E1",
+         "type": "supports"
+        },
+        {
+         "from": "fact:E1",
+         "to": "doc:23",
+         "type": "stated_in"
+        },
+        {
+         "from": "fact:E1",
+         "to": "party:A",
+         "type": "helps"
+        },
+        {
+         "from": "cond:E2",
+         "to": "rule:IN-CIV-DEBT-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:A",
+         "to": "cond:E2",
+         "type": "bears_burden"
+        },
+        {
+         "from": "fact:E2",
+         "to": "cond:E2",
+         "type": "supports"
+        },
+        {
+         "from": "fact:E2",
+         "to": "doc:24",
+         "type": "stated_in"
+        },
+        {
+         "from": "fact:E2",
+         "to": "party:A",
+         "type": "helps"
+        },
+        {
+         "from": "cond:D1",
+         "to": "rule:IN-CIV-DEBT-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:B",
+         "to": "cond:D1",
+         "type": "bears_burden"
+        },
+        {
+         "from": "cond:D2",
+         "to": "rule:IN-CIV-DEBT-001",
+         "type": "condition_of"
+        },
+        {
+         "from": "party:B",
+         "to": "cond:D2",
+         "type": "bears_burden"
+        },
+        {
+         "from": "fact:D2",
+         "to": "cond:D2",
+         "type": "supports"
+        },
+        {
+         "from": "fact:D2",
+         "to": "doc:25",
+         "type": "stated_in"
+        },
+        {
+         "from": "fact:D2",
+         "to": "party:B",
+         "type": "helps"
+        }
+       ]
+      },
+      "candidate_authorities": [
+       {
+        "key": "kailash-nath-2015",
+        "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+        "citation": "2015 1 SCR 627",
+        "court": "Supreme Court of India",
+        "decided": "2015-01-09",
+        "names_provision": "contract-act-1872:73",
+        "authority": "binding",
+        "subsequent_treatment": "treated_without_adverse_note",
+        "passages": [],
+        "status": "candidate: names the section; not reviewed, not applied"
+       },
+       {
+        "key": "murlidhar-chiranjilal-1961",
+        "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+        "citation": "1962 1 SCR 653",
+        "court": "Supreme Court of India",
+        "decided": "1961-03-29",
+        "names_provision": "contract-act-1872:73",
+        "authority": "binding",
+        "subsequent_treatment": "treatment_unknown",
+        "passages": [],
+        "status": "candidate: names the section; not reviewed, not applied"
+       },
+       {
+        "key": "sc-2019-insc-1395",
+        "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+        "citation": "2019 15 SCR 295",
+        "court": "Supreme Court of India",
+        "decided": "2019-12-18",
+        "names_provision": "contract-act-1872:73",
+        "authority": "binding",
+        "subsequent_treatment": "treatment_unknown",
+        "passages": [
+         "sc-2019-insc-1395#17"
+        ],
+        "status": "candidate: names the section; not reviewed, not applied"
+       }
+      ],
+      "advocacy": {
+       "challenges": [
+        {
+         "by": "A",
+         "id": "P1",
+         "should_be": "established",
+         "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+         "why": "The purchase order names Coromandel Pumps Pvt Ltd as the buyer, establishing that the respondent company is a party to the agreement.",
+         "standing": "put to a fresh reading",
+         "after": "not_established"
+        },
+        {
+         "by": "A",
+         "id": "E2",
+         "should_be": "established",
+         "passage": "GOODS RECEIPT dated 25 June 2026: first consignment of M12 fasteners received, inspected and accepted. Stores, Coromandel Pumps Pvt Ltd.",
+         "why": "The admitted goods receipt confirms delivery, inspection, and acceptance of the first consignment, satisfying the condition for payment to fall due for that consignment.",
+         "standing": "no change sought"
+        },
+        {
+         "by": "A",
+         "id": "D2",
+         "should_be": "not_established",
+         "passage": "INSPECTION NOTE dated 20 July 2026: second consignment of M12 fasteners received on 18 July 2026. Thread pitch out of tolerance in the sample tested. Consignment REJECTED and held for collection by the supplier.",
+         "why": "The inspection note only concerns the second consignment and does not establish that any condition attached to payment for the first consignment was unmet or that Party A failed to perform its obligations for that consignment.",
+         "standing": "put to a fresh reading",
+         "after": "established"
+        },
+        {
+         "by": "B",
+         "id": "P1",
+         "should_be": "not_established",
+         "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+         "why": "The purchase order names Coromandel Pumps Pvt Ltd as the buyer, not Mr Vignesh personally, and he signed only for the company.",
+         "standing": "no change sought",
+         "after": "not_established"
+        },
+        {
+         "by": "B",
+         "id": "P2",
+         "should_be": "not_established",
+         "passage": "PURCHASE ORDER No. 884 dated 10 June 2026. Buyer: Coromandel Pumps Pvt Ltd. Two consignments of M12 steel fasteners at Rs. 2,10,000 each, total Rs. 4,20,000. Payment within 30 days of acceptance of each consignment after inspection. Signed: S. Vignesh, Purchase Executive, for Coromandel Pumps Pvt Ltd.",
+         "why": "The purchase order discloses that Mr Vignesh acted for Coromandel Pumps Pvt Ltd and contains no personal guarantee or express personal liability.",
+         "standing": "no change sought"
+        },
+        {
+         "by": "B",
+         "id": "N1",
+         "should_be": "not_established",
+         "passage": "LETTER dated 05 January 2026 from Coromandel Pumps Pvt Ltd to approved vendors: Mr S. Vignesh, Purchase Executive, is authorised to place purchase orders up to Rs. 5,00,000 on behalf of the company. Orders placed by him within this limit bind the company.",
+         "why": "The authorisation letter names Mr Vignesh as the authorised person and states his orders bind the company; it does not name someone other than the respondent as the buyer or show he dealt only on another's behalf.",
+         "standing": "discarded: against the advocate's own client"
+        }
+       ],
+       "state_before_argument": "both_partially_supported",
+       "conditions_reread": [
+        "D2",
+        "P1"
+       ],
+       "state_after_argument": "both_partially_supported"
+      }
+     }
+    }
+   ],
+   "recommendation": "On I1, both positions are partly supported on the documents cited (#22, #23, #24, #25). The parties could consider settlement on the issues above where a position is better supported, and exchange the missing material on the others. This is a non-binding, AI-assisted view for the parties' own use. It is not an order, and a qualified lawyer should review it before anyone relies on it.",
+   "settlement_may_help": true
+  }
+ ],
+ "preliminary_assessment": null,
+ "preliminary_vs_final": null,
+ "stress_test": null,
+ "review": null,
+ "bias_audit": null,
+ "calculations": [],
+ "rejected_references": [],
+ "remaining_uncertainty": [
+  "Limitation has not been computed for this claim; have it checked before relying on the assessment.",
+  "Not decided here: Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer",
+  "Not decided here: limitation (the three-year periods of the Limitation Act, 1963 are not computed)",
+  "Not decided here: whether interest should be awarded"
+ ],
+ "settlement": "Settlement is voluntary. Proposals are recorded only when both parties approve them.",
+ "reconsideration": "Either party may ask for internal reconsideration on stated grounds (wrong facts, missed evidence, wrong law, unfairness, arithmetic, new evidence). It is not a judicial appeal.",
+ "provenance": {
+  "provider": "openai_compatible:integrate.api.nvidia.com",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "mock": false,
+  "tokens_used": 12547,
+  "usage_by_agent": {
+   "ElementReader": {
+    "calls": 1,
+    "tokens": 2582,
+    "seconds": 10.8,
+    "repairs": 0
+   },
+   "ElementReviewJudge": {
+    "calls": 1,
+    "tokens": 3024,
+    "seconds": 15.7,
+    "repairs": 0
+   },
+   "Advocate A": {
+    "calls": 1,
+    "tokens": 2339,
+    "seconds": 4.5,
+    "repairs": 0
+   },
+   "Advocate B": {
+    "calls": 1,
+    "tokens": 2423,
+    "seconds": 4.8,
+    "repairs": 0
+   },
+   "ElementReader (after argument)": {
+    "calls": 1,
+    "tokens": 2179,
+    "seconds": 4.1,
+    "repairs": 0
+   }
+  },
+  "legal_corpus": {
+   "statutes_lock_sha256": "b5078ea2d396d8f6282300b8c4f266a4634f86ed41264f330d83a59452cfbb9f",
+   "judgments_lock_sha256": "e0a0ca35f4b08ec5b11d6a95f1ee3b6693596b8211749f4b9b14f45c8e66d92c",
+   "jurisdiction_rules_version": "2026-12-25.1"
+  }
+ },
+ "integrity": {
+  "sha256": "4c799da3183615d26f469ddec4ad051cef1c4afdace5a21a1bfc940aa5829d0d",
+  "covers": "every field of this report except 'integrity'"
+ }
+}

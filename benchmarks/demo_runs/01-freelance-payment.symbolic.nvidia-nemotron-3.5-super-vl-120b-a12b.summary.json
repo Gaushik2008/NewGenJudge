@@ -1,0 +1,62 @@
+{
+ "scenario": "01-freelance-payment.symbolic",
+ "status": "completed",
+ "stage": "report",
+ "error": null,
+ "provider": "openai_compatible:integrate.api.nvidia.com",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tokens_used": 13652,
+ "wall_seconds": 45.6,
+ "labels": [
+  "SYMBOLIC (experimental): a provisional rule template; each condition is read twice independently and the result follows from the conditions by rule; no advocates take part. Omitted: Both advocates and the debate; Retrieval of judgments (the rule template names its provisions); Cross-examination questions; ReverseTrial; Argument stress test; Label-swap bias test; Independent review."
+ ],
+ "rejected_references": [],
+ "findings": {
+  "I1": "legal_review_required"
+ },
+ "arguments_stored": 0,
+ "rounds": 0,
+ "debate_ended": null,
+ "review": null,
+ "mode": "symbolic",
+ "label_swap_inconsistent": null,
+ "usage_by_agent": {
+  "ElementReader": {
+   "calls": 1,
+   "tokens": 2576,
+   "seconds": 18.8,
+   "repairs": 0
+  },
+  "ElementReviewJudge": {
+   "calls": 1,
+   "tokens": 3216,
+   "seconds": 17.3,
+   "repairs": 0
+  },
+  "ElementReader (fresh reading)": {
+   "calls": 1,
+   "tokens": 1769,
+   "seconds": 3.7,
+   "repairs": 0
+  },
+  "Advocate A": {
+   "calls": 1,
+   "tokens": 2087,
+   "seconds": 1.0,
+   "repairs": 0
+  },
+  "Advocate B": {
+   "calls": 1,
+   "tokens": 2133,
+   "seconds": 1.7,
+   "repairs": 0
+  },
+  "ElementReader (after argument)": {
+   "calls": 1,
+   "tokens": 1871,
+   "seconds": 3.8,
+   "repairs": 0
+  }
+ },
+ "report_sha256": "e7915ae3d5b1e332db9f0fe326a2e37bd33ea2702d3b7445b5b5e0c1ab83f4cb"
+}

@@ -46,6 +46,7 @@ def test_every_rule_is_complete_provisional_and_cites_only_provisions_in_the_cor
     # library v3: the respondent's answers on who is bound (measured: readers did not flag P1 as shown false)
     ({"P1": "not_established", "N1": "established", "E1": "established", "E2": "established"}, "b_better_supported"),   # ordered for a named company
     ({"P1": "not_established", "N2": "established", "E1": "established", "E2": "established"}, "b_better_supported"),   # claimant had been told of no authority
+    ({"P1": "not_established", "P4": "established", "E1": "established", "E2": "established"}, "a_better_supported"),   # v4: the respondent's own words treat the dealing as its own
     ({"P1": "not_established", "P2": "established", "N1": "established", "E1": "established", "E2": "established"}, "a_better_supported"),   # a guarantee prevails over N1
 ])
 def test_burdens_are_applied_by_rule_with_five_values(statuses, expected):
@@ -160,3 +161,11 @@ def test_an_advocate_cannot_argue_against_its_own_client_or_on_words_that_are_no
     assert standing("A", ch("D1", "established")).startswith("discarded")           # A arguing B's answer up
     assert standing("B", ch("E1", "established")).startswith("discarded")           # B arguing A's condition up
     assert standing("B", ch("D1", "established", "words nowhere in the record")).startswith("unsupported premise")
+
+
+def test_who_is_bound_by_admission_needs_the_respondents_own_words_not_the_claimants():
+    R, docs = E.Reading, {1: {"text": "TAX INVOICE dated 12 May. Washing machine. Amount paid Rs. 32,000.", "stance": "admitted"}}
+    said = {"A": "The seller refuses to refund my money.", "B": "Our technician found the machine had been overloaded. We offered a paid repair."}
+    own = E.check([R(id="P4", status="established", extent="whole", source="statement B", passage="We offered a paid repair")], DEBT, docs, said)
+    theirs = E.check([R(id="P4", status="established", extent="whole", source="statement A", passage="The seller refuses to refund my money")], DEBT, docs, said)
+    assert own["P4"]["status"] == "established" and theirs["P4"]["status"] == "not_established"

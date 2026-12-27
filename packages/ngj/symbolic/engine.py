@@ -20,6 +20,7 @@ What is not formalised (reasonableness, penalty or compensation, limitation, qua
 reported as unresolved; it is never decided here.
 """
 import json
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -57,7 +58,9 @@ def recorded_reviews() -> list[dict]:
 def load_rules() -> list[dict]:
     """The rule templates of the latest library version. Each rule carries the who-is-bound conditions of the capacity
     rule it depends on. A rule counts as reviewed only if a recorded review approves exactly this version of it."""
-    lib = max((json.loads(f.read_text()) for f in RULES_DIR.glob("civil-rules-*.json")), key=lambda x: x["version"])
+    # NGJ_RULE_LIBRARY pins a version so that a benchmark row can be repeated on the library it was measured with
+    pin = int(os.environ.get("NGJ_RULE_LIBRARY", "0"))
+    lib = max((x for x in (json.loads(f.read_text()) for f in RULES_DIR.glob("civil-rules-*.json")) if not pin or x["version"] == pin), key=lambda x: x["version"])
     approved = {(r["subject"], r["subject_version"]) for r in recorded_reviews() if r["decision"] == "approved"}
     by_id = {r["id"]: r for r in lib["rules"]}
     rules = []
