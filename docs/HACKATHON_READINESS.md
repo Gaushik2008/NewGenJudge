@@ -48,7 +48,7 @@ Scored by the authors on 26 December 2026 against the owner's new rubric, on mea
 
 | Category | Was | Now | Why |
 |---|---:|---:|---|
-| Legal knowledge and applicability | 7 | 8 | Eight templates; the who-is-bound rule measured on a real model (no wrong-party finding in 62 symbolic case-runs this round). Still every rule unreviewed |
+| Legal knowledge and applicability | 7 | 8 | Eight templates; the who-is-bound rule measured on a real model (no wrong-side finding in the 80 symbolic judge-case runs of this round). Still every rule unreviewed |
 | Historical precedent intelligence | 5 | 5 | Candidate authorities with paragraph and page for each template, but only two of the cited sections are named by any judgment held, and nothing separates ratio from obiter |
 | Evidence verification | 9 | 10 | 89 of 100 on a fresh set, 1 of 65 unsupported claims accepted. Target 98%; labels by one model pass, unreviewed; the set may be easier |
 | Judicial reasoning | 6 | 11 | Symbolic mode on fourteen untouched cases: 12 right, none wrong-side, 1 unnecessary abstention, against 4 of 12 for a single model and 2 of 6 for Express; four repeats identical; 12 of 12 counterfactual relationships. Held back: fourteen simple synthetic cases, expected answers unreviewed, experimental, unreviewed rules, eight kinds of claim only |

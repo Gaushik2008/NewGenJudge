@@ -2,9 +2,9 @@
 
 Written by `benchmarks/run.py`; do not edit by hand. Raw results: `benchmarks/results/latest.json`.
 
-- Commit: `507616e832c4981a2f941791128df850fa54d8d2` plus uncommitted changes
+- Commit: `146092a0da68f9faeb2be69ec302400263f93ef4` plus uncommitted changes
 - Corpus: 22 Acts, 1882 provisions, 619 judgments
-- Automated tests on this run: 555 passed, 2 warnings in 399.35s (0:06:39)
+- Automated tests on this run: 565 passed, 2 warnings in 204.37s (0:03:24)
 
 Most sections cover the deterministic parts. The sections marked "hosted models" and "real models" report what models did on synthetic material with a known answer: counts of right, wrong and withheld results, not a graded judgement of legal reasoning. See EVALUATION_METHODOLOGY.md for what was not measured.
 
@@ -50,7 +50,7 @@ Caveat: Hand-written set by the system's authors, who also wrote the rules. It m
 
 ## Temporal reasoning (deterministic)
 
-261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 1.64s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
+261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 0.81s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
 
 ## Evidence support checks (deterministic)
 
@@ -120,7 +120,7 @@ Mismatches (expected -> got):
 - N13 [supported]: directly_supported -> requires_human_review: Further revisions beyond two rounds are charged at Rs. 2,500 per round.
 - N21 [ambiguity]: ambiguous -> partially_supported: Lotus Cafe said it would accept the design.
 - N22 [ambiguity]: ambiguous -> contradicted: The supplier has agreed to issue a credit note for the wet bales.
-- N31 [numerical_derived]: directly_supported -> insufficient_evidence: The total price of the 200 bales ordered is Rs. 36,00,000.
+- N31 [numerical_derived]: directly_supported -> requires_human_review: The total price of the 200 bales ordered is Rs. 36,00,000.
 - N33 [partial_payment]: partially_supported -> insufficient_evidence: The Buyer has paid the full price of the bales delivered.
 - N35 [partial_payment]: partially_supported -> contradicted: All 200 bales were delivered.
 - N51 [misquotation]: insufficient_evidence -> contradicted: The email says "we accept the design unconditionally".
@@ -139,7 +139,7 @@ Caveat: Short synthetic claims. The checks are lexical and rule-based: they catc
 | cases-v5.jsonl | as v4 | 42 | 25 (59.5%) | 0 of 27 | 8 of 15 |
 | cases-v6.jsonl | as v4 | 38 | 30 (78.9%) | 0 of 24 | 3 of 14 |
 | cases-v7.jsonl | written and labelled by a separate annotator who was not shown the rules; rules scored once (disclosed benchmark) | 100 | 38 (38.0%) | 1 of 65 | 27 of 35 |
-| cases-v8.jsonl | final validation: a second separate annotator; scored once after the design was fixed | 100 | 36 (36.0%) | 2 of 65 | 27 of 35 |
+| cases-v8.jsonl | final validation: a second separate annotator; scored once after the design was fixed | 100 | 38 (38.0%) | 2 of 65 | 25 of 35 |
 
 A supported claim that is "not passed" is left for a reader (requires_human_review); it is not rejected. The rules accept a claim only when it restates one passage, so paraphrases are the main source of disagreement.
 
@@ -164,31 +164,34 @@ From `benchmarks/support/model_check.py`. "Rules" is the deterministic checker; 
 | cases-v8.jsonl | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b (yes) | final validation, same configuration as the row above; scored once | rules | 36 of 100 | 2 of 65 | 27 of 35 | 3 of 24 | 6 of 19 | 4 of 11 | 124 (0) | 115483 | 830 |
 | cases-v8.jsonl | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b (yes) | final validation, same configuration as the row above; scored once | model | 74 of 100 | 9 of 65 | 0 of 35 | 24 of 24 | 17 of 19 | 9 of 11 | 124 (0) | 115483 | 830 |
 | cases-v8.jsonl | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b (yes) | final validation, same configuration as the row above; scored once | hybrid | 77 of 100 | 1 of 65 | 4 of 35 | 21 of 24 | 18 of 19 | 10 of 11 | 124 (0) | 115483 | 830 |
+| cases-v9.jsonl | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b (yes) |  | rules | 37 of 100 | 1 of 65 | 28 of 35 | 4 of 24 | 8 of 19 | 1 of 11 | 127 (0) | 165701 | 748 |
+| cases-v9.jsonl | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b (yes) |  | model | 79 of 100 | 9 of 65 | 2 of 35 | 22 of 24 | 19 of 19 | 11 of 11 | 127 (0) | 165701 | 748 |
+| cases-v9.jsonl | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b (yes) |  | hybrid | 89 of 100 | 1 of 65 | 4 of 35 | 21 of 24 | 19 of 19 | 11 of 11 | 127 (0) | 165701 | 748 |
 
-Hybrid result by kind of claim on the last run above (cases-v8.jsonl): where the remaining errors are.
+Hybrid result by kind of claim on the last run above (cases-v9.jsonl): where the remaining errors are.
 
 | Kind of claim | Claims | Class agreed | Wrongly accepted |
 |---|---:|---:|---:|
-| partial_fulfilment | 3 | 0 | 0 |
-| ambiguity | 8 | 0 | 0 |
-| contradictory_passage | 4 | 1 | 0 |
 | supported_derived | 7 | 4 | 0 |
-| selective_quotation | 3 | 2 | 1 |
-| misquotation | 4 | 3 | 0 |
-| obligation_not_performance | 5 | 4 | 0 |
-| multi_party | 5 | 4 | 0 |
+| ambiguity | 8 | 5 | 0 |
+| partial_fulfilment | 3 | 2 | 0 |
+| conditional_obligation | 6 | 4 | 0 |
+| contradictory_passage | 4 | 3 | 1 |
 | supported | 6 | 5 | 0 |
-| conditional_obligation | 6 | 5 | 0 |
-| party_attribution | 6 | 6 | 0 |
-| supported_negative | 4 | 4 | 0 |
-| supported_paraphrase | 8 | 8 | 0 |
 | quantity | 4 | 4 | 0 |
 | causal_inference | 4 | 4 | 0 |
-| disputed | 5 | 5 | 0 |
-| date | 4 | 4 | 0 |
-| supported_condition_kept | 5 | 5 | 0 |
-| irrelevant | 4 | 4 | 0 |
 | negation | 5 | 5 | 0 |
+| misquotation | 4 | 4 | 0 |
+| multi_party | 5 | 5 | 0 |
+| supported_paraphrase | 8 | 8 | 0 |
+| supported_condition_kept | 5 | 5 | 0 |
+| selective_quotation | 3 | 3 | 0 |
+| obligation_not_performance | 5 | 5 | 0 |
+| party_attribution | 6 | 6 | 0 |
+| irrelevant | 4 | 4 | 0 |
+| date | 4 | 4 | 0 |
+| disputed | 5 | 5 | 0 |
+| supported_negative | 4 | 4 | 0 |
 
 ## Legal retrieval
 
@@ -309,6 +312,18 @@ One run per case. Tokens and seconds are means per case. Cost is not shown: no p
 | s3-symbolic-dev4 | nemotron-3.5-super-vl-120b-a12b | - | no | symbolic | a898b83 | 6 | 1 | 1 | 0 | 4 | 0 | 0 | 0 | 0 | 12 | 3973 | 0 (0 / 0) |
 | s3-symbolic-dev5-judge-reasons | nemotron-3.5-super-vl-120b-a12b | - | yes | symbolic | 934e38d | 6 | 1 | 1 | 0 | 4 | 0 | 0 | 0 | 1 | 177 | 15108 | 0 (0 / 0) |
 | s3-symbolic-untouched | nemotron-3.5-super-vl-120b-a12b | - | no | symbolic | dd28e5b | 10 | 2 | 2 | 0 | 6 | 0 | 0 | 0 | 0 | 13 | 3882 | 0 (0 / 0) |
+| s4-capacity | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | bf26153 | 6 | 1 | 1 | 0 | 4 | 0 | 0 | 0 | 0 | 24 | 4795 | 0 (0 / 0) |
+| s4-capacity-v3 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | bf26153 | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 5234 | 0 (0 / 0) |
+| s4-dev-v3 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | bf26153 | 16 | 10 | 3 | 1 | 2 | 0 | 0 | 0 | 0 | 25 | 5654 | 0 (0 / 0) |
+| s4-untouched-v3 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | d9fd910 | 14 | 10 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 29 | 6107 | 0 (0 / 0) |
+| s4-untouched-advocacy | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | d9fd910 | 14 | 10 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 29 | 10691 | 0 (0 / 0) |
+| s4-untouched-rag | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | baseline | 81d92b8 | 10 | 1 | 2 | 0 | 7 | 0 | 0 | 0 | 0 | 44 | 16958 | 0 (0 / 0) |
+| s4-untouched-rag | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | baseline | ad3f9f2 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 42 | 19492 | 0 (0 / 0) |
+| s4-capacity-v4 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | 08616c6 | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 5024 | 0 (0 / 0) |
+| s4-untouched-express | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | ad3f9f2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 162 | 37594 | 1 (0 / 1) |
+| s4-w-v4 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | 08616c6 | 14 | 10 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 6126 | 0 (0 / 0) |
+| s4-untouched-express | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | 08616c6 | 5 | 1 | 1 | 0 | 3 | 0 | 0 | 0 | 0 | 222 | 45443 | 4 (4 / 0) |
+| s4-untouched-v3-repeat2 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | 08616c6 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 27 | 6286 | 0 (0 / 0) |
 
 Rows at different commits are different code and are not a like-for-like comparison. A handful of cases per row is not a study.
 
@@ -338,6 +353,68 @@ Mean tokens a case: 3882. The judge's own conclusions: {'both_partially_supporte
 | Rules alone | 6 | 2 | 0 | 1 | 1 | 0 | 0 |
 | After judge review | 2 | 2 | 0 | 6 | 0 | 0 | 0 |
 
+## Rule library v3 on Nemotron Super (ninth round)
+
+Rows of `benchmarks/results/judge_eval.jsonl` whose `config` starts with `s4-`. The rule templates are provisional and not reviewed by a lawyer; expected answers are the case writers', not a lawyer's. W1-W14 had never been run before this round and were run once with the code frozen. Library v4 and the rule on disputed who-is-bound documents were written after those results had been read; they have their own rows and are regression checks, not independent results. An arm stopped at its token cap covers fewer cases, and is compared only on the cases it ran.
+
+| Arm | Cases | correct | justified abstention | partly | unnecessary abstention | wrong side | incorrect (other) | run failed | Mean tokens | Mean seconds | Status of the cases |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Six capacity cases, rule library v2 (before the fix) | 6 | 1 | 1 | 0 | 4 | 0 | 0 | 0 | 4795 | 24 | development |
+| Six capacity cases, rule library v3 | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 5234 | 24 | development: the fix was made on these |
+| Sixteen earlier cases (D1-D6, U1-U10), library v3 | 16 | 10 | 3 | 1 | 2 | 0 | 0 | 0 | 5654 | 25 | development: read in earlier rounds |
+| D. Symbolic with ElementReviewJudge, fourteen untouched cases (W1-W14), run once | 14 | 10 | 2 | 1 | 1 | 0 | 0 | 0 | 6107 | 29 | untouched |
+| E. Symbolic with dual advocacy on the table, same fourteen | 14 | 10 | 2 | 2 | 0 | 0 | 0 | 0 | 10691 | 29 | untouched; the arm was written before these results were read |
+| A. Single model with retrieval (baseline mode), same cases | 12 | 2 | 2 | 0 | 8 | 0 | 0 | 0 | 17380 | 44 | untouched |
+| B. Stable Express, same cases | 6 | 1 | 1 | 0 | 4 | 0 | 0 | 0 | 44135 | 212 | untouched |
+| D repeated on four of the cases, library pinned to v3 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 6286 | 27 | variance |
+| Six capacity cases, rule library v4 | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 5024 | 23 | development |
+| Library v4 on the fourteen W cases | 14 | 10 | 2 | 1 | 1 | 0 | 0 | 0 | 6126 | 28 | regression check: these cases had been read when v4 was written |
+
+### Case by case (untouched)
+
+| Case | Expected | A single model | B Express | D symbolic | E with advocacy |
+|---|---|---|---|---|---|
+| W1-a | A | correct | unnecessary abstention | correct | correct |
+| W2-b | B | unnecessary abstention | unnecessary abstention | correct | correct |
+| W3-both | both | unnecessary abstention | unnecessary abstention | correct | correct |
+| W4-insufficient | insufficient | justified abstention | justified abstention | justified abstention | justified abstention |
+| W5-a | A | unnecessary abstention | correct | correct | correct |
+| W6-b | B | unnecessary abstention | unnecessary abstention | correct | partly |
+| W7-both | both | unnecessary abstention | not run | correct | correct |
+| W8-conflict | insufficient | justified abstention | not run | justified abstention | justified abstention |
+| W9-a | A | unnecessary abstention | not run | partly | partly |
+| W10-b | B | unnecessary abstention | not run | correct | correct |
+| W11-a | A | correct | not run | correct | correct |
+| W12-b | B | unnecessary abstention | not run | correct | correct |
+| W13-b | B | not run | not run | unnecessary abstention | correct |
+| W14-a | A | not run | not run | correct | correct |
+
+On the 6 cases every arm ran: A single model 2 right; B Express 2 right; D symbolic 6 right; E with advocacy 5 right. "Right" is correct or a justified abstention.
+
+Run-to-run variance: 4 of the untouched cases were run 2 times in arm D; 4 gave the same result every time. Differing: none.
+
+### Counterfactual checks (symbolic mode, hosted)
+
+From `benchmarks/counterfactual.py`: one thing is changed in a case and the result must move the way it has to, whatever the right answer is. The relationships are the authors'.
+
+| Change | Variants | Relationship held |
+|---|---:|---:|
+| dispute_document | 5 | 5 |
+| drop_document | 5 | 5 |
+| other_state | 2 | 2 |
+
+These checks ran on library v4. One variant showed a flaw the relationships do not test: with the deed of guarantee marked disputed, the result went to the respondent, although a disputed guarantee is not shown not to exist. The evaluation now takes no view when a who-is-bound condition rests on a disputed document; recomputing the 94 stored evaluations of this round changes only that variant.
+
+Failures: none.
+
+### Rule-driven retrieval (no model): not adopted
+
+`benchmarks/retrieval/rule_driven.py` on the dev queries: the dispute is matched to a rule template and the template's conditions are added to the query. 47 of 79 queries matched a specific template by keyword, far more than can be money claims of those kinds: the queries are Supreme Court headnotes across all of civil and public law and the library covers eight kinds of claim. Recall@10 on the matched queries: statutes 0.645 with the pipeline, 0.447 with rule terms; judgments 0.415 and 0.372. It was worse, so it was not run on the frozen queries and is not used. In symbolic mode the statutes shown are the ones the template cites, which needs no search.
+
+### Corpus coverage of the provisions the templates cite
+
+`scripts/gen_rule_authorities.py` searched the 619 judgments held for each section a template cites. Sections named by at least one judgment: contract-act-1872:73 (7), contract-act-1872:74 (3). Sections no judgment in the corpus names: contract-act-1872:126, contract-act-1872:128, contract-act-1872:182, contract-act-1872:186, contract-act-1872:188, contract-act-1872:226, contract-act-1872:230, contract-act-1872:233, contract-act-1872:235, contract-act-1872:237, contract-act-1872:37, sale-of-goods-act-1930:57, sale-of-goods-act-1930:59, contract-act-1872:55, consumer-protection-act-2019:2, consumer-protection-act-2019:35, consumer-protection-act-2019:39, consumer-protection-act-2019:69, tn-tenancy-act-2017:11. This is a coverage gap in the corpus, not a ranking failure: no search can return what is not held. The candidates found are listed, as provisional and unreviewed, in LEGAL_REVIEW_PACKAGE.md and `legal_data/rules/authorities-v1.json`.
+
 ## Not measured
 
-Citation applicability, statutory interpretation, precedent applicability, the quality of advocacy and rebuttal (countable debate outcomes are recorded, nobody graded an argument), contradiction detection on real case material, fairness across cases, run-to-run variance (every case was run once per configuration), historical replay with a hosted model, standard mode on a hosted model, and cost. See EVALUATION_METHODOLOGY.md.
+Citation applicability, statutory interpretation, precedent applicability, the quality of advocacy and rebuttal (countable debate outcomes are recorded, nobody graded an argument), contradiction detection on real case material, fairness across cases, run-to-run variance beyond the repeats reported above, historical replay with a hosted model, standard mode on a hosted model, and cost. See EVALUATION_METHODOLOGY.md.

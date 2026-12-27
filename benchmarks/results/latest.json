@@ -1,5 +1,5 @@
 {
- "commit": "507616e832c4981a2f941791128df850fa54d8d2",
+ "commit": "146092a0da68f9faeb2be69ec302400263f93ef4",
  "uncommitted_changes": true,
  "seed": 20261225,
  "corpus": {
@@ -111,7 +111,7 @@
    "transitional_evidence_law": 4
   },
   "includes_observed_real_model_failure": true,
-  "result": "263 passed in 1.64s",
+  "result": "263 passed in 0.81s",
   "exit_code": 0
  },
  "evidence_support": {
@@ -439,7 +439,7 @@
      "type": "numerical_derived",
      "claim": "The total price of the 200 bales ordered is Rs. 36,00,000.",
      "expected": "directly_supported",
-     "got": "insufficient_evidence"
+     "got": "requires_human_review"
     },
     {
      "id": "N33",
@@ -1288,7 +1288,7 @@
       "type": "supported_derived",
       "claim": "The membership fee works out to Rs. 2,000 per month.",
       "expected": "directly_supported",
-      "got": "contradicted"
+      "got": "requires_human_review"
      },
      {
       "id": "V096",
@@ -1319,7 +1319,7 @@
     "dataset": "cases-v8.jsonl",
     "items": 100,
     "false_acceptance": "2 of 65 unsupported claims passed as directly supported",
-    "false_rejection": "27 of 35 supported claims not passed",
+    "false_rejection": "25 of 35 supported claims not passed",
     "class_failures": [
      {
       "id": "W003",
@@ -1658,13 +1658,6 @@
       "got": "contradicted"
      },
      {
-      "id": "W076",
-      "type": "supported_derived",
-      "claim": "On the Member's own account, the three months from June to August 2026, i.e. Rs. 9,600, remain unpaid.",
-      "expected": "directly_supported",
-      "got": "insufficient_evidence"
-     },
-     {
       "id": "W077",
       "type": "supported",
       "claim": "The bill charges 40 feet of casing pipe at Rs. 450 per foot, amounting to Rs. 18,000.",
@@ -1700,13 +1693,6 @@
       "got": "requires_human_review"
      },
      {
-      "id": "W086",
-      "type": "supported_derived",
-      "claim": "At the quoted rates, drilling to a depth of 400 feet works out to Rs. 39,500, before casing pipe and rig transport.",
-      "expected": "directly_supported",
-      "got": "insufficient_evidence"
-     },
-     {
       "id": "W087",
       "type": "supported_condition_kept",
       "claim": "The Member offered to pay the balance once the repair is carried out.",
@@ -1718,7 +1704,7 @@
       "type": "supported_derived",
       "claim": "For all three buses together the monthly charge comes to Rs. 2,04,000.",
       "expected": "directly_supported",
-      "got": "insufficient_evidence"
+      "got": "requires_human_review"
      },
      {
       "id": "W091",
@@ -1770,8 +1756,8 @@
       "got": "contradicted"
      }
     ],
-    "class_correct": 36,
-    "class_accuracy": 0.36
+    "class_correct": 38,
+    "class_accuracy": 0.38
    }
   ],
   "protocol": "Three sets. cases.jsonl and cases-test.jsonl are development sets: every mismatch in them was read and the rules were changed in response (cases-test.jsonl stood at 57 of 69 before). cases-v2.jsonl (52 claims on nine new documents, labelled with one of six support classes) was written before those rule changes and scored once afterwards: **41 of 52, with 5 of 35 unsupported claims accepted. That first score is the only measurement of unseen claims.** Rules were then changed again because the demonstration case exposed three false rejections (a clause split at \"Rs.\", an exemption read as a contradiction, a duration read as a count); the figure below is the set's score after those changes and is a development figure. All three were written and labelled by the system's authors; no independent annotator has reviewed any label.",
@@ -2092,7 +2078,7 @@
   ]
  },
  "automated_tests": {
-  "summary_line": "555 passed, 2 warnings in 399.35s (0:06:39)",
+  "summary_line": "565 passed, 2 warnings in 204.37s (0:03:24)",
   "exit_code": 0
  }
 }

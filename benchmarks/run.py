@@ -295,8 +295,9 @@ S4 = [("s4-capacity", "Six capacity cases, rule library v2 (before the fix)", "d
       ("s4-untouched-advocacy", "E. Symbolic with dual advocacy on the table, same fourteen", "untouched; the arm was written before these results were read"),
       ("s4-untouched-rag", "A. Single model with retrieval (baseline mode), same cases", "untouched"),
       ("s4-untouched-express", "B. Stable Express, same cases", "untouched"),
-      ("s4-untouched-v3-repeat2", "D repeated, second run of six of the cases", "variance"),
-      ("s4-untouched-v3-repeat3", "D repeated, third run of the same six", "variance")]
+      ("s4-untouched-v3-repeat2", "D repeated on four of the cases, library pinned to v3", "variance"),
+      ("s4-capacity-v4", "Six capacity cases, rule library v4", "development"),
+      ("s4-w-v4", "Library v4 on the fourteen W cases", "regression check: these cases had been read when v4 was written")]
 
 
 def round9_section() -> list[str]:
@@ -306,7 +307,8 @@ def round9_section() -> list[str]:
     lines = ["## Rule library v3 on Nemotron Super (ninth round)", "",
              ("Rows of `benchmarks/results/judge_eval.jsonl` whose `config` starts with `s4-`. The rule templates are provisional and not "
               "reviewed by a lawyer; expected answers are the case writers', not a lawyer's. W1-W14 had never been run before this round and "
-              "were run once with the code frozen; nothing was changed in the symbolic readers or rules after their results were read. "
+              "were run once with the code frozen. Library v4 and the rule on disputed who-is-bound documents were written after those results had been read; "
+              "they have their own rows and are regression checks, not independent results. "
               "An arm stopped at its token cap covers fewer cases, and is compared only on the cases it ran."), "",
              "| Arm | Cases | " + " | ".join(COLS) + " | Mean tokens | Mean seconds | Status of the cases |", "|---|---:|" + "---:|" * len(COLS) + "---:|---:|---|"]
     by = {}
@@ -343,6 +345,9 @@ def round9_section() -> list[str]:
                   ("From `benchmarks/counterfactual.py`: one thing is changed in a case and the result must move the way it has to, whatever the right "
                    "answer is. The relationships are the authors'."), "", "| Change | Variants | Relationship held |", "|---|---:|---:|"]
         lines += [f"| {k} | {sum(1 for x in c if x['change'] == k)} | {sum(1 for x in c if x['change'] == k and x['relationship_holds'])} |" for k in sorted({x["change"] for x in c})]
+        lines += ["", ("These checks ran on library v4. One variant showed a flaw the relationships do not test: with the deed of guarantee marked disputed, "
+                       "the result went to the respondent, although a disputed guarantee is not shown not to exist. The evaluation now takes no view when a "
+                       "who-is-bound condition rests on a disputed document; recomputing the 94 stored evaluations of this round changes only that variant.")]
         lines += ["", "Failures: " + ("; ".join(f"{x['case']} {x['change']} of \"{x['document']}\": {x['base']} to {x['after']} ({x['note']})" for x in c if not x["relationship_holds"]) or "none") + "."]
     rr = Path("benchmarks/results/retrieval_rules.jsonl")
     if rr.exists():
