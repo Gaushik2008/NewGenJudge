@@ -1,5 +1,5 @@
 {
- "library_version": 4,
+ "library_version": 5,
  "status": "PROVISIONAL candidates found by matching section numbers in the corpus. Not reviewed by a lawyer. A case listed here names the section; whether it states a rule that applies to the template is for the reviewer.",
  "corpus": {
   "judgments": 619,
@@ -8,47 +8,77 @@
  },
  "rules": {
   "IN-CIV-PARTY-001": {
-   "version": 3,
+   "version": 4,
    "title": "Who is bound: own capacity, representative capacity, agency and guarantee",
    "provisions": {
     "contract-act-1872:126": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:128": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:182": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:186": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:188": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:226": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:230": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:233": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:235": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:237": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     }
    }
@@ -59,10 +89,16 @@
    "provisions": {
     "contract-act-1872:37": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:73": {
-     "judgments_naming_it": 7,
+     "judgments_naming_it": 10,
+     "supreme_court": 9,
+     "high_court": 1,
+     "consumer_commission": 0,
      "candidates": [
       {
        "key": "kailash-nath-2015",
@@ -102,8 +138,43 @@
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        631,
+        659,
+        661,
+        665
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "[2015] 1 S.C.R. 627 M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR. (Civil Appeal No. 193 of 2015) JANUARY 09, 2015 [RANJAN GOGOi AND R.F. NARIMAN, JJ.] Contract Act, 1872 - Public auction - Earnest money - Forfeiture of - Appellant, highest bidder for plot deposited 25% A B of the bid amount-earnest money (Rs 78 lakhs) with ODA - C Balance 75% was to be deposited within three months - Extension of time for payment by DOA twice - Thereafter, several letters written by the appellant to DOA but no response - Subsequently, letter written by ODA to the appellant that his case was referred to UOI for its approval for condoning the D delay, case being one of Nazul land, which was later declared by the Central Government as non-Nazul land - On DDA's request, appellant consented to making payment of the balance amount with interest charged - After few years cancellation of all"
+         ],
+         "holdings_as_summarised": 6
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "9",
+          "page": 638,
+          "passage_id": "kailash-nath-2015#9",
+          "text": "9. By a judgment and order dated 2.9.1993, the Delhi \nHigh Court held that as the auction was held as per terms and \nC conditions of the auction, a dispute regarding the same is a \nmatter of contract and cannot be gone into in proceedings \nunder Article 226 of the Constitution. It was further observed \nthat on facts, the Court found no force in the contention raised \non behalf of the appellant reg"
+         },
+         {
+          "paragraph": "11",
+          "page": 639,
+          "passage_id": "kailash-nath-2015#11",
+          "text": "11. The learned Single Judge by a judgment and order E \ndated 10.9.2007 dismissed the appellant's suit for specific \nperformance and damages but ordered refund of the earnest \nmoney forfeited together with 9% per annum interest. The \nlearned Single Judge held:-\n\"65. Defendant No. 1 instead of following the aforesaid F \ncourse, found merit in the representations received not \nonly from the plaintif"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "murlidhar-chiranjilal-1961",
@@ -135,11 +206,38 @@
          "report_pages": [],
          "kind": "reporter_headnote_summary",
          "review_status": "unreviewed"
+        },
+        {
+         "text": "(r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if the contract had been performed, but",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        653,
+        656,
+        661
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delivered on August 5, 1947. The appellant was unable to deliver the railway receipt on the due date because booking from Kanpur to Calcutta was closed, and, therefore, cancelled the contract. The responden"
+         ],
+         "holdings_as_summarised": 3
+        },
+        "parties_submissions": [],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "sc-2019-insc-1395",
@@ -172,10 +270,69 @@
          "passage_id": "sc-2019-insc-1395#17",
          "role_by_cue_phrase": "party_submission",
          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        },
+        {
+         "paragraph": "19",
+         "page": 307,
+         "passage_id": "sc-2019-insc-1395#19",
+         "role_by_cue_phrase": "party_submission",
+         "text": "19. Learned counsel also submits that Section 73 of the Contract\nAct confers a right which is for public interest/benefit and contractual\nclause, if any, which takes away such a right unilaterally of a party is\nviolative of Section 23 of the Contract Act. The law which is made for\nan individual’s benefit can be waived by only by such individual,\nhowever, where law is for public interest or has policy element, then\nsuch rights cannot be waived by an individual person inasmuch as such\nrights are a"
         }
        ],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        306,
+        307
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "A B C D E F G H 295 M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD. (Civil Appeal No. 2153 of 2010) DECEMBER 18, 2019 [N. V. RAMANA, MOHAN M. SHANTANAGOUDAR AND AJAY RASTOGI, JJ.] Arbitration and Conciliation Act, 1996 – ss.31(3) and 34 – Contract entered into between a company and the respondent for an aquaculture unit to be set up by such company – Respondent invited tenders for carrying out certain works for construction of ponds, channels, drains and associated works – Appellant gave proposal, estimate and quotation for carrying out the work – Respondent issued work order on 15.11.94 – On 05.01.95, the respondent instructed the employees of the appellant to stop the work – Appellant claimed compensation for premature termination of the contract – Dispute referred to Arbitral Tribunal – Claim no. 3 (loss of profit), disallowed by the Arbitral Tribunal – Not questioned b"
+         ],
+         "holdings_as_summarised": 2
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "13",
+          "page": 304,
+          "passage_id": "sc-2019-insc-1395#13",
+          "text": "13. Aggrieved by the award passed by the Tribunal, an original\npetition was filed before the learned Single Judge of the High Court of\nJudicature at Madras, questioning the award under Section 34 of the\nArbitration and Conciliation Act, 1996 ( hereinafter “Arbitration Act”),\nby the respondent. The learned Single Judge, while upholding the award\nof the Tribunal, observed as under:\n“7. Thus the Arbi"
+         },
+         {
+          "paragraph": "17",
+          "page": 306,
+          "passage_id": "sc-2019-insc-1395#17",
+          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) an"
+         },
+         {
+          "paragraph": "18",
+          "page": 307,
+          "passage_id": "sc-2019-insc-1395#18",
+          "text": "18. Learned counsel further submits that the Division Bench of\nthe High Court did not hold that the evidence relied upon by the Arbitral\nTribunal, i.e. , the log books were not proper or were lacking quality.\nAs a matter of fact, there was no challenge to the same in the appeal\nfiled by the respondent under Section 37 of the Arbitration Act and only\nthe liability was questioned. The learned counse"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [
+         {
+          "paragraph": "23",
+          "page": 308,
+          "passage_id": "sc-2019-insc-1395#23",
+          "text": "23. Learned counsel for the respondent submits that Section\n34(2)(a)(iv) of the Arbitration Act clearly envisages that such an award\ncan be set aside if the award deals with a dispute not contemplated by\nor not falling within the terms of the submission to arbitration. When\nthere is a specific exclusion/prohibition in the contract, it was not open\nfor the Tribunal to travel beyond the terms of con"
+         },
+         {
+          "paragraph": "39",
+          "page": 315,
+          "passage_id": "sc-2019-insc-1395#39",
+          "text": "39. It may be noted that when the High Court concluded that\nthere was no reasoned award, then the award ceased to exist and the\nCourt was functus officio  under Section 34 of the Arbitration Act for\nhearing the challenge to the award under the provisions of Section 34\nand come to a conclusion that the arbitration award was not in terms\nof the agreement. In such case, the High Court ought to have\nc"
+         }
+        ],
+        "final_disposition": "Disposed off",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       }
      ]
     }
@@ -187,10 +344,16 @@
    "provisions": {
     "contract-act-1872:37": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:73": {
-     "judgments_naming_it": 7,
+     "judgments_naming_it": 10,
+     "supreme_court": 9,
+     "high_court": 1,
+     "consumer_commission": 0,
      "candidates": [
       {
        "key": "kailash-nath-2015",
@@ -230,8 +393,43 @@
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        631,
+        659,
+        661,
+        665
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "[2015] 1 S.C.R. 627 M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR. (Civil Appeal No. 193 of 2015) JANUARY 09, 2015 [RANJAN GOGOi AND R.F. NARIMAN, JJ.] Contract Act, 1872 - Public auction - Earnest money - Forfeiture of - Appellant, highest bidder for plot deposited 25% A B of the bid amount-earnest money (Rs 78 lakhs) with ODA - C Balance 75% was to be deposited within three months - Extension of time for payment by DOA twice - Thereafter, several letters written by the appellant to DOA but no response - Subsequently, letter written by ODA to the appellant that his case was referred to UOI for its approval for condoning the D delay, case being one of Nazul land, which was later declared by the Central Government as non-Nazul land - On DDA's request, appellant consented to making payment of the balance amount with interest charged - After few years cancellation of all"
+         ],
+         "holdings_as_summarised": 6
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "9",
+          "page": 638,
+          "passage_id": "kailash-nath-2015#9",
+          "text": "9. By a judgment and order dated 2.9.1993, the Delhi \nHigh Court held that as the auction was held as per terms and \nC conditions of the auction, a dispute regarding the same is a \nmatter of contract and cannot be gone into in proceedings \nunder Article 226 of the Constitution. It was further observed \nthat on facts, the Court found no force in the contention raised \non behalf of the appellant reg"
+         },
+         {
+          "paragraph": "11",
+          "page": 639,
+          "passage_id": "kailash-nath-2015#11",
+          "text": "11. The learned Single Judge by a judgment and order E \ndated 10.9.2007 dismissed the appellant's suit for specific \nperformance and damages but ordered refund of the earnest \nmoney forfeited together with 9% per annum interest. The \nlearned Single Judge held:-\n\"65. Defendant No. 1 instead of following the aforesaid F \ncourse, found merit in the representations received not \nonly from the plaintif"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "murlidhar-chiranjilal-1961",
@@ -263,11 +461,38 @@
          "report_pages": [],
          "kind": "reporter_headnote_summary",
          "review_status": "unreviewed"
+        },
+        {
+         "text": "(r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if the contract had been performed, but",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        653,
+        656,
+        661
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delivered on August 5, 1947. The appellant was unable to deliver the railway receipt on the due date because booking from Kanpur to Calcutta was closed, and, therefore, cancelled the contract. The responden"
+         ],
+         "holdings_as_summarised": 3
+        },
+        "parties_submissions": [],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "sc-2019-insc-1395",
@@ -300,10 +525,69 @@
          "passage_id": "sc-2019-insc-1395#17",
          "role_by_cue_phrase": "party_submission",
          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        },
+        {
+         "paragraph": "19",
+         "page": 307,
+         "passage_id": "sc-2019-insc-1395#19",
+         "role_by_cue_phrase": "party_submission",
+         "text": "19. Learned counsel also submits that Section 73 of the Contract\nAct confers a right which is for public interest/benefit and contractual\nclause, if any, which takes away such a right unilaterally of a party is\nviolative of Section 23 of the Contract Act. The law which is made for\nan individual’s benefit can be waived by only by such individual,\nhowever, where law is for public interest or has policy element, then\nsuch rights cannot be waived by an individual person inasmuch as such\nrights are a"
         }
        ],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        306,
+        307
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "A B C D E F G H 295 M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD. (Civil Appeal No. 2153 of 2010) DECEMBER 18, 2019 [N. V. RAMANA, MOHAN M. SHANTANAGOUDAR AND AJAY RASTOGI, JJ.] Arbitration and Conciliation Act, 1996 – ss.31(3) and 34 – Contract entered into between a company and the respondent for an aquaculture unit to be set up by such company – Respondent invited tenders for carrying out certain works for construction of ponds, channels, drains and associated works – Appellant gave proposal, estimate and quotation for carrying out the work – Respondent issued work order on 15.11.94 – On 05.01.95, the respondent instructed the employees of the appellant to stop the work – Appellant claimed compensation for premature termination of the contract – Dispute referred to Arbitral Tribunal – Claim no. 3 (loss of profit), disallowed by the Arbitral Tribunal – Not questioned b"
+         ],
+         "holdings_as_summarised": 2
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "13",
+          "page": 304,
+          "passage_id": "sc-2019-insc-1395#13",
+          "text": "13. Aggrieved by the award passed by the Tribunal, an original\npetition was filed before the learned Single Judge of the High Court of\nJudicature at Madras, questioning the award under Section 34 of the\nArbitration and Conciliation Act, 1996 ( hereinafter “Arbitration Act”),\nby the respondent. The learned Single Judge, while upholding the award\nof the Tribunal, observed as under:\n“7. Thus the Arbi"
+         },
+         {
+          "paragraph": "17",
+          "page": 306,
+          "passage_id": "sc-2019-insc-1395#17",
+          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) an"
+         },
+         {
+          "paragraph": "18",
+          "page": 307,
+          "passage_id": "sc-2019-insc-1395#18",
+          "text": "18. Learned counsel further submits that the Division Bench of\nthe High Court did not hold that the evidence relied upon by the Arbitral\nTribunal, i.e. , the log books were not proper or were lacking quality.\nAs a matter of fact, there was no challenge to the same in the appeal\nfiled by the respondent under Section 37 of the Arbitration Act and only\nthe liability was questioned. The learned counse"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [
+         {
+          "paragraph": "23",
+          "page": 308,
+          "passage_id": "sc-2019-insc-1395#23",
+          "text": "23. Learned counsel for the respondent submits that Section\n34(2)(a)(iv) of the Arbitration Act clearly envisages that such an award\ncan be set aside if the award deals with a dispute not contemplated by\nor not falling within the terms of the submission to arbitration. When\nthere is a specific exclusion/prohibition in the contract, it was not open\nfor the Tribunal to travel beyond the terms of con"
+         },
+         {
+          "paragraph": "39",
+          "page": 315,
+          "passage_id": "sc-2019-insc-1395#39",
+          "text": "39. It may be noted that when the High Court concluded that\nthere was no reasoned award, then the award ceased to exist and the\nCourt was functus officio  under Section 34 of the Arbitration Act for\nhearing the challenge to the award under the provisions of Section 34\nand come to a conclusion that the arbitration award was not in terms\nof the agreement. In such case, the High Court ought to have\nc"
+         }
+        ],
+        "final_disposition": "Disposed off",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       }
      ]
     }
@@ -314,7 +598,10 @@
    "title": "Failure to deliver or perform, or defective goods or services",
    "provisions": {
     "contract-act-1872:73": {
-     "judgments_naming_it": 7,
+     "judgments_naming_it": 10,
+     "supreme_court": 9,
+     "high_court": 1,
+     "consumer_commission": 0,
      "candidates": [
       {
        "key": "kailash-nath-2015",
@@ -354,8 +641,43 @@
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        631,
+        659,
+        661,
+        665
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "[2015] 1 S.C.R. 627 M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR. (Civil Appeal No. 193 of 2015) JANUARY 09, 2015 [RANJAN GOGOi AND R.F. NARIMAN, JJ.] Contract Act, 1872 - Public auction - Earnest money - Forfeiture of - Appellant, highest bidder for plot deposited 25% A B of the bid amount-earnest money (Rs 78 lakhs) with ODA - C Balance 75% was to be deposited within three months - Extension of time for payment by DOA twice - Thereafter, several letters written by the appellant to DOA but no response - Subsequently, letter written by ODA to the appellant that his case was referred to UOI for its approval for condoning the D delay, case being one of Nazul land, which was later declared by the Central Government as non-Nazul land - On DDA's request, appellant consented to making payment of the balance amount with interest charged - After few years cancellation of all"
+         ],
+         "holdings_as_summarised": 6
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "9",
+          "page": 638,
+          "passage_id": "kailash-nath-2015#9",
+          "text": "9. By a judgment and order dated 2.9.1993, the Delhi \nHigh Court held that as the auction was held as per terms and \nC conditions of the auction, a dispute regarding the same is a \nmatter of contract and cannot be gone into in proceedings \nunder Article 226 of the Constitution. It was further observed \nthat on facts, the Court found no force in the contention raised \non behalf of the appellant reg"
+         },
+         {
+          "paragraph": "11",
+          "page": 639,
+          "passage_id": "kailash-nath-2015#11",
+          "text": "11. The learned Single Judge by a judgment and order E \ndated 10.9.2007 dismissed the appellant's suit for specific \nperformance and damages but ordered refund of the earnest \nmoney forfeited together with 9% per annum interest. The \nlearned Single Judge held:-\n\"65. Defendant No. 1 instead of following the aforesaid F \ncourse, found merit in the representations received not \nonly from the plaintif"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "murlidhar-chiranjilal-1961",
@@ -387,11 +709,38 @@
          "report_pages": [],
          "kind": "reporter_headnote_summary",
          "review_status": "unreviewed"
+        },
+        {
+         "text": "(r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if the contract had been performed, but",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        653,
+        656,
+        661
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delivered on August 5, 1947. The appellant was unable to deliver the railway receipt on the due date because booking from Kanpur to Calcutta was closed, and, therefore, cancelled the contract. The responden"
+         ],
+         "holdings_as_summarised": 3
+        },
+        "parties_submissions": [],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "sc-2019-insc-1395",
@@ -424,19 +773,84 @@
          "passage_id": "sc-2019-insc-1395#17",
          "role_by_cue_phrase": "party_submission",
          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        },
+        {
+         "paragraph": "19",
+         "page": 307,
+         "passage_id": "sc-2019-insc-1395#19",
+         "role_by_cue_phrase": "party_submission",
+         "text": "19. Learned counsel also submits that Section 73 of the Contract\nAct confers a right which is for public interest/benefit and contractual\nclause, if any, which takes away such a right unilaterally of a party is\nviolative of Section 23 of the Contract Act. The law which is made for\nan individual’s benefit can be waived by only by such individual,\nhowever, where law is for public interest or has policy element, then\nsuch rights cannot be waived by an individual person inasmuch as such\nrights are a"
         }
        ],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        306,
+        307
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "A B C D E F G H 295 M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD. (Civil Appeal No. 2153 of 2010) DECEMBER 18, 2019 [N. V. RAMANA, MOHAN M. SHANTANAGOUDAR AND AJAY RASTOGI, JJ.] Arbitration and Conciliation Act, 1996 – ss.31(3) and 34 – Contract entered into between a company and the respondent for an aquaculture unit to be set up by such company – Respondent invited tenders for carrying out certain works for construction of ponds, channels, drains and associated works – Appellant gave proposal, estimate and quotation for carrying out the work – Respondent issued work order on 15.11.94 – On 05.01.95, the respondent instructed the employees of the appellant to stop the work – Appellant claimed compensation for premature termination of the contract – Dispute referred to Arbitral Tribunal – Claim no. 3 (loss of profit), disallowed by the Arbitral Tribunal – Not questioned b"
+         ],
+         "holdings_as_summarised": 2
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "13",
+          "page": 304,
+          "passage_id": "sc-2019-insc-1395#13",
+          "text": "13. Aggrieved by the award passed by the Tribunal, an original\npetition was filed before the learned Single Judge of the High Court of\nJudicature at Madras, questioning the award under Section 34 of the\nArbitration and Conciliation Act, 1996 ( hereinafter “Arbitration Act”),\nby the respondent. The learned Single Judge, while upholding the award\nof the Tribunal, observed as under:\n“7. Thus the Arbi"
+         },
+         {
+          "paragraph": "17",
+          "page": 306,
+          "passage_id": "sc-2019-insc-1395#17",
+          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) an"
+         },
+         {
+          "paragraph": "18",
+          "page": 307,
+          "passage_id": "sc-2019-insc-1395#18",
+          "text": "18. Learned counsel further submits that the Division Bench of\nthe High Court did not hold that the evidence relied upon by the Arbitral\nTribunal, i.e. , the log books were not proper or were lacking quality.\nAs a matter of fact, there was no challenge to the same in the appeal\nfiled by the respondent under Section 37 of the Arbitration Act and only\nthe liability was questioned. The learned counse"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [
+         {
+          "paragraph": "23",
+          "page": 308,
+          "passage_id": "sc-2019-insc-1395#23",
+          "text": "23. Learned counsel for the respondent submits that Section\n34(2)(a)(iv) of the Arbitration Act clearly envisages that such an award\ncan be set aside if the award deals with a dispute not contemplated by\nor not falling within the terms of the submission to arbitration. When\nthere is a specific exclusion/prohibition in the contract, it was not open\nfor the Tribunal to travel beyond the terms of con"
+         },
+         {
+          "paragraph": "39",
+          "page": 315,
+          "passage_id": "sc-2019-insc-1395#39",
+          "text": "39. It may be noted that when the High Court concluded that\nthere was no reasoned award, then the award ceased to exist and the\nCourt was functus officio  under Section 34 of the Arbitration Act for\nhearing the challenge to the award under the provisions of Section 34\nand come to a conclusion that the arbitration award was not in terms\nof the agreement. In such case, the High Court ought to have\nc"
+         }
+        ],
+        "final_disposition": "Disposed off",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       }
      ]
     },
     "sale-of-goods-act-1930:57": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "sale-of-goods-act-1930:59": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     }
    }
@@ -446,7 +860,10 @@
    "title": "Agreed damages for delay or breach",
    "provisions": {
     "contract-act-1872:74": {
-     "judgments_naming_it": 3,
+     "judgments_naming_it": 7,
+     "supreme_court": 6,
+     "high_court": 1,
+     "consumer_commission": 0,
      "candidates": [
       {
        "key": "sc-2019-insc-286",
@@ -473,6 +890,12 @@
        },
        "candidate_ratio_from_reporter_headnote": [
         {
+         "text": "A B C D E F G H 885 MAHANAGAR TELEPHONE NIGAM LTD. v. TATA COMMUNICATIONS LTD. (Civil Appeal No.1766 of 2019) FEBRUARY 27, 2019 [R. F. NARIMAN AND VINEET SARAN, JJ.] Contract Act, 1872 – ss. 74 and 70 – Compensation for breach of contract where penalty stipulated for – Claim in quantum meruit u/s. 70 when parties governed by contract – Permissibility of – Purchase Order wherein respondent was to provide last mile connectivity at two places of the appellant and levy of liquidated damages were to be limited to a maximum of 12% – Bills raised by the respondent for the services rendered amounting to Rs. 2,15,25,512/- – On account of limitation of 12%, the appellants could not have levied and ded",
+         "report_pages": [],
+         "kind": "reporter_headnote_summary",
+         "review_status": "unreviewed"
+        },
+        {
          "text": "1.1 Section 70 occurs in Chapter V of the Contract Act, which chapter is headed, “of certain relations resembling [2019] 4 S.C.R. 885 885 A B C D E F G H 886 SUPREME COURT REPORTS [2019] 4 S.C.R. those created by contract”. There are five sections that are contained in this Chapter. Each of them is posited on the fact that there is, in fact, no contractual relationship between the parties claiming under this Chapter. For example, under Section 68, if a person incapable of entering into a contract is supplied necessaries by another person, then the person who has furnished such supplies becomes entitled to be reimbursed from the property of the person so incapable of entering into the contrac",
          "report_pages": [
           2019,
@@ -487,8 +910,30 @@
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        885,
+        886,
+        895,
+        896
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "A B C D E F G H 885 MAHANAGAR TELEPHONE NIGAM LTD. v. TATA COMMUNICATIONS LTD. (Civil Appeal No.1766 of 2019) FEBRUARY 27, 2019 [R. F. NARIMAN AND VINEET SARAN, JJ.] Contract Act, 1872 – ss. 74 and 70 – Compensation for breach of contract where penalty stipulated for – Claim in quantum meruit u/s. 70 when parties governed by contract – Permissibility of – Purchase Order wherein respondent was to provide last mile connectivity at two places of the appellant and levy of liquidated damages were to be limited to a maximum of 12% – Bills raised by the respondent for the services rendered amounting to Rs. 2,15,25,512/- – On account of limitation of 12%, the appellants could not have levied and deducted an amount more than Rs. 25,83,181/-, however, the appellant proceeded to unilaterally impose rentals at their own rate of dark fibre – Appellant adjusted the amount from dues payable to the resp"
+         ],
+         "holdings_as_summarised": 1
+        },
+        "parties_submissions": [],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Dismissed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "maula-bux-1969",
@@ -530,20 +975,42 @@
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        928,
+        930,
+        932,
+        933
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "928 MAULABUX v. UNION OF INDIA August 19, 1969 A [J.C. SHAH, ACTING C.J., V. RAMASWAMI AND A. N. GROVER, JJ.) B Indian Contract A ct (9 of 1872), s. 14-Deposit of money a.r guarantee for due performance of contract for mpply of goods­ Breach of contract-Forfeiture of deposit-Proo/ of Joss suffered when necessary-Scope of :'iection-\"Whether or not actual damage or loss is proved to have been caused thereby'', meaning of-Earnest money, lvhat is. The appellant entered into a contract with the respondent to supply some goods and deposited a certain amount as security for due perfor­ mance of the contract. It was stipulated that the amounts were to stand forfeited in case the appellant neglected to perform his part of the con­ tract. When the appellant made defaults in the supply, the respondent rescinded the contract and forfeited the amount deposited. The appellaJt filed ·3 suit for recover"
+         ],
+         "holdings_as_summarised": 2
+        },
+        "parties_submissions": [],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
-       "key": "sc-2018-insc-88",
-       "title": "WG CDR. ASHWINI KUMAR HANDA (RETD.) v. UNION OF INDIA & ORS.",
-       "citation": "2018 1 SCR 873",
-       "neutral_citation": "2018 INSC 88",
+       "key": "sc-2019-insc-1187",
+       "title": "UNION OF INDIA v. ASSOCIATION OF UNIFIED TELECOM SERVICE PROVIDERS OF INDIA ETC.ETC.",
+       "citation": "2019 16 SCR 672",
+       "neutral_citation": "2019 INSC 1187",
        "court": "Supreme Court of India",
-       "decided": "2018-02-01",
-       "bench_strength": 2,
+       "decided": "2019-10-24",
+       "bench_strength": 3,
        "verification_status": "mirror_sourced_official_reporter",
        "authority": {
-        "key": "sc-2018-insc-88",
+        "key": "sc-2019-insc-1187",
         "status": "binding",
         "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
         "flags": [
@@ -553,30 +1020,280 @@
        },
        "subsequent_treatment": {
         "status": "treatment_unknown",
-        "coverage": "Checked against 559 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "coverage": "Checked against 168 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [],
+       "paragraphs_naming_the_section": [],
+       "pages_naming_the_section": [
+        795
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "A B C D E F G H 672 SUPREME COURT REPORTS [2019] 16 S.C.R. UNION OF INDIA v. ASSOCIATION OF UNIFIED TELECOM SERVICE PROVIDERS OF INDIA ETC.ETC. (Civil Appeal Nos. 6328-6399 of 2015) OCTOBER 24, 2019 [ARUN MISHRA, S. ABDUL NAZEER AND M. R. SHAH, JJ.] Indian Telegraph Act, 1885 – Licence Agreement granted by the Govt. of India to the Telecom Service Providers – Definition of gross revenue– Telecom sector liberalized in 1994– Licenses issued to the service providers stipulated fixed licence fee payable every year – Since, fixed license fee was very high an option was given to the licensees to migrate from fixed licence fee to revenue sharing fee in 1999 – 15% Adjusted Gross Revenue (AGR) was fixed as license fee which was reduced to 8% in 2013 – Service providers ensured that they do not pay the licence fee based on even an agreed “AGR”– Department raised demands – In 2003, telecom operator"
+         ],
+         "holdings_as_summarised": 2
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "10",
+          "page": 702,
+          "passage_id": "sc-2019-insc-1187#10",
+          "text": "10. It appears that after that the licenses were issued in favour\nof the respective telecom operators. As observed hereinabove, the\ntelecom operators availed the benefit of migration package.  However,\nthereafter when the department raised the demands on the service\nproviders, in the year 2003 the Association of Basic Telecom Operators\nand respective telecom operators filed a petition before the T"
+         },
+         {
+          "paragraph": "13",
+          "page": 719,
+          "passage_id": "sc-2019-insc-1187#13",
+          "text": "13. Non-refundable deposits and notional interest on interest-\nfree loans.”\n24. TDSAT in the impugned order has held that the Gain on sale\nof Capital assets and receipt from the sale of scrap cannot be included\nin gross revenue for computation of licence fee.  However, it is required\nto be noted that the said issue was raised earlier and considered by\nthe TDSAT in its earlier order dated 30.08.200"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Disposed off",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
+      }
+     ]
+    },
+    "contract-act-1872:55": {
+     "judgments_naming_it": 4,
+     "supreme_court": 4,
+     "high_court": 0,
+     "consumer_commission": 0,
+     "candidates": [
+      {
+       "key": "sc-2018-insc-33",
+       "title": "MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LTD. v. M/S. DATAR SWITCHGEAR LIMITED & ORS.",
+       "citation": "2018 1 SCR 733",
+       "neutral_citation": "2018 INSC 33",
+       "court": "Supreme Court of India",
+       "decided": "2018-01-18",
+       "bench_strength": 2,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "sc-2018-insc-33",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 565 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": []
+       },
+       "candidate_ratio_from_reporter_headnote": [
+        {
+         "text": "A B C D E F G H 733 MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LTD. v. M/S. DATAR SWITCHGEAR LIMITED & ORS. (Civil Appeal No. 10466 of 2017) JANUARY 18, 2018 [A. K. SIKRI AND ASHOK BHUSHAN, JJ.] Arbitration and Conciliation Act, 1996 – s.34 – Contract between parties – Termination of, on ground of fundamental breach – Propriety of – Respondent no.2 awarded tender/contract by appellant, in 1993-1994, for installation of Low Tension Load Management Systems (LTLMS) at various locations – Another tender by appellant in 1996 which was for installation of 23000 numbers of LTLMS – Respondent no.2 participated in this tender also, wherein work order for installation of 11760 numbers of LTLMS",
+         "report_pages": [],
+         "kind": "reporter_headnote_summary",
+         "review_status": "unreviewed"
+        }
+       ],
+       "paragraphs_naming_the_section": [
+        {
+         "paragraph": "8",
+         "page": 741,
+         "passage_id": "sc-2018-insc-33#8",
+         "role_by_cue_phrase": "judicial_finding",
+         "text": "8. The Arbitral Tribunal, however, found no fault with the appellant\nas regards non-renewal of the LC observing that the respondent had\nterminated the contract in its entirety on April 21, 1999 whereas the LC\nwas valid upto April 30, 1999.\nThe finding regarding non-renewal of LC by the Arbitral Tribunal\nwas affirmed by the learned Single Judge (Justice D.K. Deshmukh)\nvide judgment dated August 3, 2005 when the Award was initially set\naside.  The said finding was also affirmed by the Ld. Division"
+        }
+       ],
+       "pages_naming_the_section": [
+        734,
+        742,
+        751,
+        761
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "A B C D E F G H 733 MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LTD. v. M/S. DATAR SWITCHGEAR LIMITED & ORS. (Civil Appeal No. 10466 of 2017) JANUARY 18, 2018 [A. K. SIKRI AND ASHOK BHUSHAN, JJ.] Arbitration and Conciliation Act, 1996 – s.34 – Contract between parties – Termination of, on ground of fundamental breach – Propriety of – Respondent no.2 awarded tender/contract by appellant, in 1993-1994, for installation of Low Tension Load Management Systems (LTLMS) at various locations – Another tender by appellant in 1996 which was for installation of 23000 numbers of LTLMS – Respondent no.2 participated in this tender also, wherein work order for installation of 11760 numbers of LTLMS was awarded to Respondent no.2 and balance quantities were awarded to other tenderers – In view of large scale complaints and issue of defective equipments supplied against 1993-1994 tender, Responde"
+         ],
+         "holdings_as_summarised": 3
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "2",
+          "page": 738,
+          "passage_id": "sc-2018-insc-33#2",
+          "text": "2. With the aforesaid preliminary comments on the nature of\nproceedings, we turn to the events that took place, in a chronological\nmanner, that are relevant for deciding the lis:\nEVENTS :\nThe respondent was awarded a contract for installation of Low\nTension Load Management Systems (LTLMS) at various locations by\nA\nB\nC\nD\nE\nF\nG\nH\n739\nthe appellant during the year 1993-1994.  The respondent participa"
+         },
+         {
+          "paragraph": "3",
+          "page": 740,
+          "passage_id": "sc-2018-insc-33#3",
+          "text": "3. During the execution of the said contract, some issues arose\nbetween the parties.  As per the respondents, the appellant primarily\ncommitted two kinds of breaches, namely, the appellant did not supply\nthe list of location where the contract objects had to be installed and,\nfurther, the appellant also did not renew the Letter of Credit (LC) through\nwhich the lease rentals were being paid for the"
+         },
+         {
+          "paragraph": "13",
+          "page": 743,
+          "passage_id": "sc-2018-insc-33#13",
+          "text": "13. Before adverting to the arguments that are advanced by Mr.\nVikas Singh, learned senior counsel appearing for the appellant and reply\nthereto of Mr. Rafique Dada, learned senior counsel who appeared for\nthe respondent, it would be wise to scan through the impugned judgment\nof the Division Bench in order to understand and appreciate the line of\nMAHARASHTRA STATE ELECTRICITY DISTRIBUTION CO.\nLTD."
+         }
+        ],
+        "judicial_findings": [
+         {
+          "paragraph": "8",
+          "page": 741,
+          "passage_id": "sc-2018-insc-33#8",
+          "text": "8. The Arbitral Tribunal, however, found no fault with the appellant\nas regards non-renewal of the LC observing that the respondent had\nterminated the contract in its entirety on April 21, 1999 whereas the LC\nwas valid upto April 30, 1999.\nThe finding regarding non-renewal of LC by the Arbitral Tribunal\nwas affirmed by the learned Single Judge (Justice D.K. Deshmukh)\nvide judgment dated August 3, "
+         }
+        ],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Dismissed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
+      },
+      {
+       "key": "sc-2018-insc-323",
+       "title": "THE ANDHRA PRADESH INDUSTRIAL INFRASTRUCTURE CORPORATION LIMITED AND v. S. N. RAJ KUMAR AND ANOTHER",
+       "citation": "2018 3 SCR 455",
+       "neutral_citation": "2018 INSC 323",
+       "court": "Supreme Court of India",
+       "decided": "2018-04-10",
+       "bench_strength": 2,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "sc-2018-insc-323",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [
+         "Subsequent treatment unknown: no later judgment in this corpus discusses it."
+        ],
+        "requires_review": true
+       },
+       "subsequent_treatment": {
+        "status": "treatment_unknown",
+        "coverage": "Checked against 527 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
         "notes": []
        },
        "candidate_ratio_from_reporter_headnote": [],
        "paragraphs_naming_the_section": [
         {
-         "paragraph": "8",
-         "page": 878,
-         "passage_id": "sc-2018-insc-88#8",
+         "paragraph": "11",
+         "page": 462,
+         "passage_id": "sc-2018-insc-323#11",
          "role_by_cue_phrase": "unclassified",
-         "text": "8. He also relied upon two more judgments in support of his\nsubmission that clause of liquidated damages can be contractually\nincorporated, which would be enforceable in law.  These are:\n(i)   Oil & Natural Gas Corporation Ltd. v. Saw Pipes Ltd. 2\n“(1)  Terms of the contract are required to be taken into\nconsideration before arriving at the conclusion whether the party\nclaiming damages is entitled to the same.\n(2)  If the terms are clear and unambiguous stipulating the liquidated\ndamages in case"
+         "text": "11. The High Court has referred to Sections 5, 6, 8, 10 and 11 of\nthe Act as well as Section 23 of the Indian Contract Act, 1872 in\ncementing the aforesaid conclusion.  The High Court also relied upon\nSections 4 and 55 of the Act.  Support of the judgment of this Court in\nthe case of State of Kerala v. Cochin Chemical Refineries Ltd. 1 and\ntwo judgments of its own High Court was also taken. The matter was\nlooked into by the High Court from another angle as well.  It noted that\nin these cases, af"
         }
        ],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        462
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "A B C D E F G H 455 THE ANDHRA PRADESH INDUSTRIAL INFRASTRUCTURE CORPORATION LIMITED AND OTHERS v. S. N. RAJ KUMAR AND ANOTHER (Civil Appeal No. 3020 of 2018) APRIL 10, 2018 [A. K. SIKRI AND ASHOK BHUSHAN, JJ.] Transfer of Property Act, 1882: ss. 5, 8, 10, 11 and 55 – Allotment of industrial plots to the respondents/entrepreneurs by appellant-Corporation to construct transport offices and godowns – Allotment letters contained terms and conditions that respondents to establish their units within two years from taking possession, otherwise allotment would be cancelled – Thereafter, agreement/ sale deeds entered into between the Corporation and the respondents – Subsequently, issuance of notices for cancellation of plots since respondents failed to establish their units – Later Corporation revised its decision of cancelling the allotments and demanded payment of 50% of the prevailing market"
+         ],
+         "holdings_as_summarised": 1
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "13",
+          "page": 463,
+          "passage_id": "sc-2018-insc-323#13",
+          "text": "13. Before us, arguments of Mr. Basava Prabhu Patil, learned\nsenior counsel appearing for the appellant-Corporation, remained the\nsame which were advanced before the High Court.  It was contended\nthat even if there was a sale in favour of the respondents by execution\nof the sale deed, the seller (appellant-Corporation) could impose a\ncondition in the said sale deed, which the buyer was under oblig"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Dismissed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
+      },
+      {
+       "key": "kailash-nath-2015",
+       "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+       "citation": "2015 1 SCR 627",
+       "neutral_citation": "2015 INSC 22",
+       "court": "Supreme Court of India",
+       "decided": "2015-01-09",
+       "bench_strength": 2,
+       "verification_status": "mirror_sourced_official_reporter",
+       "authority": {
+        "key": "kailash-nath-2015",
+        "status": "binding",
+        "basis": "Law declared by the Supreme Court binds all courts in India (Constitution, Article 141). Only the ratio binds, not every observation. Article 141 reads: \"The law declared by the Supreme Court shall be binding on all courts within the territory of India.\"",
+        "flags": [],
+        "requires_review": false
+       },
+       "subsequent_treatment": {
+        "status": "treated_without_adverse_note",
+        "coverage": "Checked against 608 later judgment(s) in this corpus only. Subsequent treatment elsewhere is unknown.",
+        "notes": [
+         {
+          "by": "sc-2019-insc-286",
+          "by_citation": "2019 4 SCR 885",
+          "decided": "2019-02-27",
+          "treatment": "referred_to",
+          "review_status": "unreviewed"
+         }
+        ]
+       },
+       "candidate_ratio_from_reporter_headnote": [],
+       "paragraphs_naming_the_section": [],
+       "pages_naming_the_section": [
+        646
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "[2015] 1 S.C.R. 627 M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR. (Civil Appeal No. 193 of 2015) JANUARY 09, 2015 [RANJAN GOGOi AND R.F. NARIMAN, JJ.] Contract Act, 1872 - Public auction - Earnest money - Forfeiture of - Appellant, highest bidder for plot deposited 25% A B of the bid amount-earnest money (Rs 78 lakhs) with ODA - C Balance 75% was to be deposited within three months - Extension of time for payment by DOA twice - Thereafter, several letters written by the appellant to DOA but no response - Subsequently, letter written by ODA to the appellant that his case was referred to UOI for its approval for condoning the D delay, case being one of Nazul land, which was later declared by the Central Government as non-Nazul land - On DDA's request, appellant consented to making payment of the balance amount with interest charged - After few years cancellation of all"
+         ],
+         "holdings_as_summarised": 6
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "9",
+          "page": 638,
+          "passage_id": "kailash-nath-2015#9",
+          "text": "9. By a judgment and order dated 2.9.1993, the Delhi \nHigh Court held that as the auction was held as per terms and \nC conditions of the auction, a dispute regarding the same is a \nmatter of contract and cannot be gone into in proceedings \nunder Article 226 of the Constitution. It was further observed \nthat on facts, the Court found no force in the contention raised \non behalf of the appellant reg"
+         },
+         {
+          "paragraph": "11",
+          "page": 639,
+          "passage_id": "kailash-nath-2015#11",
+          "text": "11. The learned Single Judge by a judgment and order E \ndated 10.9.2007 dismissed the appellant's suit for specific \nperformance and damages but ordered refund of the earnest \nmoney forfeited together with 9% per annum interest. The \nlearned Single Judge held:-\n\"65. Defendant No. 1 instead of following the aforesaid F \ncourse, found merit in the representations received not \nonly from the plaintif"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       }
      ]
     },
-    "contract-act-1872:55": {
-     "judgments_naming_it": 0,
-     "candidates": []
-    },
     "contract-act-1872:73": {
-     "judgments_naming_it": 7,
+     "judgments_naming_it": 10,
+     "supreme_court": 9,
+     "high_court": 1,
+     "consumer_commission": 0,
      "candidates": [
       {
        "key": "kailash-nath-2015",
@@ -616,8 +1333,43 @@
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        631,
+        659,
+        661,
+        665
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "[2015] 1 S.C.R. 627 M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR. (Civil Appeal No. 193 of 2015) JANUARY 09, 2015 [RANJAN GOGOi AND R.F. NARIMAN, JJ.] Contract Act, 1872 - Public auction - Earnest money - Forfeiture of - Appellant, highest bidder for plot deposited 25% A B of the bid amount-earnest money (Rs 78 lakhs) with ODA - C Balance 75% was to be deposited within three months - Extension of time for payment by DOA twice - Thereafter, several letters written by the appellant to DOA but no response - Subsequently, letter written by ODA to the appellant that his case was referred to UOI for its approval for condoning the D delay, case being one of Nazul land, which was later declared by the Central Government as non-Nazul land - On DDA's request, appellant consented to making payment of the balance amount with interest charged - After few years cancellation of all"
+         ],
+         "holdings_as_summarised": 6
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "9",
+          "page": 638,
+          "passage_id": "kailash-nath-2015#9",
+          "text": "9. By a judgment and order dated 2.9.1993, the Delhi \nHigh Court held that as the auction was held as per terms and \nC conditions of the auction, a dispute regarding the same is a \nmatter of contract and cannot be gone into in proceedings \nunder Article 226 of the Constitution. It was further observed \nthat on facts, the Court found no force in the contention raised \non behalf of the appellant reg"
+         },
+         {
+          "paragraph": "11",
+          "page": 639,
+          "passage_id": "kailash-nath-2015#11",
+          "text": "11. The learned Single Judge by a judgment and order E \ndated 10.9.2007 dismissed the appellant's suit for specific \nperformance and damages but ordered refund of the earnest \nmoney forfeited together with 9% per annum interest. The \nlearned Single Judge held:-\n\"65. Defendant No. 1 instead of following the aforesaid F \ncourse, found merit in the representations received not \nonly from the plaintif"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "murlidhar-chiranjilal-1961",
@@ -649,11 +1401,38 @@
          "report_pages": [],
          "kind": "reporter_headnote_summary",
          "review_status": "unreviewed"
+        },
+        {
+         "text": "(r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if the contract had been performed, but",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        653,
+        656,
+        661
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delivered on August 5, 1947. The appellant was unable to deliver the railway receipt on the due date because booking from Kanpur to Calcutta was closed, and, therefore, cancelled the contract. The responden"
+         ],
+         "holdings_as_summarised": 3
+        },
+        "parties_submissions": [],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "sc-2019-insc-1395",
@@ -686,10 +1465,69 @@
          "passage_id": "sc-2019-insc-1395#17",
          "role_by_cue_phrase": "party_submission",
          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        },
+        {
+         "paragraph": "19",
+         "page": 307,
+         "passage_id": "sc-2019-insc-1395#19",
+         "role_by_cue_phrase": "party_submission",
+         "text": "19. Learned counsel also submits that Section 73 of the Contract\nAct confers a right which is for public interest/benefit and contractual\nclause, if any, which takes away such a right unilaterally of a party is\nviolative of Section 23 of the Contract Act. The law which is made for\nan individual’s benefit can be waived by only by such individual,\nhowever, where law is for public interest or has policy element, then\nsuch rights cannot be waived by an individual person inasmuch as such\nrights are a"
         }
        ],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        306,
+        307
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "A B C D E F G H 295 M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD. (Civil Appeal No. 2153 of 2010) DECEMBER 18, 2019 [N. V. RAMANA, MOHAN M. SHANTANAGOUDAR AND AJAY RASTOGI, JJ.] Arbitration and Conciliation Act, 1996 – ss.31(3) and 34 – Contract entered into between a company and the respondent for an aquaculture unit to be set up by such company – Respondent invited tenders for carrying out certain works for construction of ponds, channels, drains and associated works – Appellant gave proposal, estimate and quotation for carrying out the work – Respondent issued work order on 15.11.94 – On 05.01.95, the respondent instructed the employees of the appellant to stop the work – Appellant claimed compensation for premature termination of the contract – Dispute referred to Arbitral Tribunal – Claim no. 3 (loss of profit), disallowed by the Arbitral Tribunal – Not questioned b"
+         ],
+         "holdings_as_summarised": 2
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "13",
+          "page": 304,
+          "passage_id": "sc-2019-insc-1395#13",
+          "text": "13. Aggrieved by the award passed by the Tribunal, an original\npetition was filed before the learned Single Judge of the High Court of\nJudicature at Madras, questioning the award under Section 34 of the\nArbitration and Conciliation Act, 1996 ( hereinafter “Arbitration Act”),\nby the respondent. The learned Single Judge, while upholding the award\nof the Tribunal, observed as under:\n“7. Thus the Arbi"
+         },
+         {
+          "paragraph": "17",
+          "page": 306,
+          "passage_id": "sc-2019-insc-1395#17",
+          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) an"
+         },
+         {
+          "paragraph": "18",
+          "page": 307,
+          "passage_id": "sc-2019-insc-1395#18",
+          "text": "18. Learned counsel further submits that the Division Bench of\nthe High Court did not hold that the evidence relied upon by the Arbitral\nTribunal, i.e. , the log books were not proper or were lacking quality.\nAs a matter of fact, there was no challenge to the same in the appeal\nfiled by the respondent under Section 37 of the Arbitration Act and only\nthe liability was questioned. The learned counse"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [
+         {
+          "paragraph": "23",
+          "page": 308,
+          "passage_id": "sc-2019-insc-1395#23",
+          "text": "23. Learned counsel for the respondent submits that Section\n34(2)(a)(iv) of the Arbitration Act clearly envisages that such an award\ncan be set aside if the award deals with a dispute not contemplated by\nor not falling within the terms of the submission to arbitration. When\nthere is a specific exclusion/prohibition in the contract, it was not open\nfor the Tribunal to travel beyond the terms of con"
+         },
+         {
+          "paragraph": "39",
+          "page": 315,
+          "passage_id": "sc-2019-insc-1395#39",
+          "text": "39. It may be noted that when the High Court concluded that\nthere was no reasoned award, then the award ceased to exist and the\nCourt was functus officio  under Section 34 of the Arbitration Act for\nhearing the challenge to the award under the provisions of Section 34\nand come to a conclusion that the arbitration award was not in terms\nof the agreement. In such case, the High Court ought to have\nc"
+         }
+        ],
+        "final_disposition": "Disposed off",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       }
      ]
     }
@@ -701,10 +1539,16 @@
    "provisions": {
     "contract-act-1872:37": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:73": {
-     "judgments_naming_it": 7,
+     "judgments_naming_it": 10,
+     "supreme_court": 9,
+     "high_court": 1,
+     "consumer_commission": 0,
      "candidates": [
       {
        "key": "kailash-nath-2015",
@@ -744,8 +1588,43 @@
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        631,
+        659,
+        661,
+        665
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "[2015] 1 S.C.R. 627 M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR. (Civil Appeal No. 193 of 2015) JANUARY 09, 2015 [RANJAN GOGOi AND R.F. NARIMAN, JJ.] Contract Act, 1872 - Public auction - Earnest money - Forfeiture of - Appellant, highest bidder for plot deposited 25% A B of the bid amount-earnest money (Rs 78 lakhs) with ODA - C Balance 75% was to be deposited within three months - Extension of time for payment by DOA twice - Thereafter, several letters written by the appellant to DOA but no response - Subsequently, letter written by ODA to the appellant that his case was referred to UOI for its approval for condoning the D delay, case being one of Nazul land, which was later declared by the Central Government as non-Nazul land - On DDA's request, appellant consented to making payment of the balance amount with interest charged - After few years cancellation of all"
+         ],
+         "holdings_as_summarised": 6
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "9",
+          "page": 638,
+          "passage_id": "kailash-nath-2015#9",
+          "text": "9. By a judgment and order dated 2.9.1993, the Delhi \nHigh Court held that as the auction was held as per terms and \nC conditions of the auction, a dispute regarding the same is a \nmatter of contract and cannot be gone into in proceedings \nunder Article 226 of the Constitution. It was further observed \nthat on facts, the Court found no force in the contention raised \non behalf of the appellant reg"
+         },
+         {
+          "paragraph": "11",
+          "page": 639,
+          "passage_id": "kailash-nath-2015#11",
+          "text": "11. The learned Single Judge by a judgment and order E \ndated 10.9.2007 dismissed the appellant's suit for specific \nperformance and damages but ordered refund of the earnest \nmoney forfeited together with 9% per annum interest. The \nlearned Single Judge held:-\n\"65. Defendant No. 1 instead of following the aforesaid F \ncourse, found merit in the representations received not \nonly from the plaintif"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "murlidhar-chiranjilal-1961",
@@ -777,11 +1656,38 @@
          "report_pages": [],
          "kind": "reporter_headnote_summary",
          "review_status": "unreviewed"
+        },
+        {
+         "text": "(r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if the contract had been performed, but",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        653,
+        656,
+        661
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delivered on August 5, 1947. The appellant was unable to deliver the railway receipt on the due date because booking from Kanpur to Calcutta was closed, and, therefore, cancelled the contract. The responden"
+         ],
+         "holdings_as_summarised": 3
+        },
+        "parties_submissions": [],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "sc-2019-insc-1395",
@@ -814,10 +1720,69 @@
          "passage_id": "sc-2019-insc-1395#17",
          "role_by_cue_phrase": "party_submission",
          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        },
+        {
+         "paragraph": "19",
+         "page": 307,
+         "passage_id": "sc-2019-insc-1395#19",
+         "role_by_cue_phrase": "party_submission",
+         "text": "19. Learned counsel also submits that Section 73 of the Contract\nAct confers a right which is for public interest/benefit and contractual\nclause, if any, which takes away such a right unilaterally of a party is\nviolative of Section 23 of the Contract Act. The law which is made for\nan individual’s benefit can be waived by only by such individual,\nhowever, where law is for public interest or has policy element, then\nsuch rights cannot be waived by an individual person inasmuch as such\nrights are a"
         }
        ],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        306,
+        307
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "A B C D E F G H 295 M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD. (Civil Appeal No. 2153 of 2010) DECEMBER 18, 2019 [N. V. RAMANA, MOHAN M. SHANTANAGOUDAR AND AJAY RASTOGI, JJ.] Arbitration and Conciliation Act, 1996 – ss.31(3) and 34 – Contract entered into between a company and the respondent for an aquaculture unit to be set up by such company – Respondent invited tenders for carrying out certain works for construction of ponds, channels, drains and associated works – Appellant gave proposal, estimate and quotation for carrying out the work – Respondent issued work order on 15.11.94 – On 05.01.95, the respondent instructed the employees of the appellant to stop the work – Appellant claimed compensation for premature termination of the contract – Dispute referred to Arbitral Tribunal – Claim no. 3 (loss of profit), disallowed by the Arbitral Tribunal – Not questioned b"
+         ],
+         "holdings_as_summarised": 2
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "13",
+          "page": 304,
+          "passage_id": "sc-2019-insc-1395#13",
+          "text": "13. Aggrieved by the award passed by the Tribunal, an original\npetition was filed before the learned Single Judge of the High Court of\nJudicature at Madras, questioning the award under Section 34 of the\nArbitration and Conciliation Act, 1996 ( hereinafter “Arbitration Act”),\nby the respondent. The learned Single Judge, while upholding the award\nof the Tribunal, observed as under:\n“7. Thus the Arbi"
+         },
+         {
+          "paragraph": "17",
+          "page": 306,
+          "passage_id": "sc-2019-insc-1395#17",
+          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) an"
+         },
+         {
+          "paragraph": "18",
+          "page": 307,
+          "passage_id": "sc-2019-insc-1395#18",
+          "text": "18. Learned counsel further submits that the Division Bench of\nthe High Court did not hold that the evidence relied upon by the Arbitral\nTribunal, i.e. , the log books were not proper or were lacking quality.\nAs a matter of fact, there was no challenge to the same in the appeal\nfiled by the respondent under Section 37 of the Arbitration Act and only\nthe liability was questioned. The learned counse"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [
+         {
+          "paragraph": "23",
+          "page": 308,
+          "passage_id": "sc-2019-insc-1395#23",
+          "text": "23. Learned counsel for the respondent submits that Section\n34(2)(a)(iv) of the Arbitration Act clearly envisages that such an award\ncan be set aside if the award deals with a dispute not contemplated by\nor not falling within the terms of the submission to arbitration. When\nthere is a specific exclusion/prohibition in the contract, it was not open\nfor the Tribunal to travel beyond the terms of con"
+         },
+         {
+          "paragraph": "39",
+          "page": 315,
+          "passage_id": "sc-2019-insc-1395#39",
+          "text": "39. It may be noted that when the High Court concluded that\nthere was no reasoned award, then the award ceased to exist and the\nCourt was functus officio  under Section 34 of the Arbitration Act for\nhearing the challenge to the award under the provisions of Section 34\nand come to a conclusion that the arbitration award was not in terms\nof the agreement. In such case, the High Court ought to have\nc"
+         }
+        ],
+        "final_disposition": "Disposed off",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       }
      ]
     }
@@ -829,18 +1794,30 @@
    "provisions": {
     "consumer-protection-act-2019:2": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "consumer-protection-act-2019:35": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "consumer-protection-act-2019:39": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "consumer-protection-act-2019:69": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     }
    }
@@ -851,10 +1828,16 @@
    "provisions": {
     "tn-tenancy-act-2017:11": {
      "judgments_naming_it": 0,
+     "supreme_court": 0,
+     "high_court": 0,
+     "consumer_commission": 0,
      "candidates": []
     },
     "contract-act-1872:73": {
-     "judgments_naming_it": 7,
+     "judgments_naming_it": 10,
+     "supreme_court": 9,
+     "high_court": 1,
+     "consumer_commission": 0,
      "candidates": [
       {
        "key": "kailash-nath-2015",
@@ -894,8 +1877,43 @@
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        631,
+        659,
+        661,
+        665
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "[2015] 1 S.C.R. 627 M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR. (Civil Appeal No. 193 of 2015) JANUARY 09, 2015 [RANJAN GOGOi AND R.F. NARIMAN, JJ.] Contract Act, 1872 - Public auction - Earnest money - Forfeiture of - Appellant, highest bidder for plot deposited 25% A B of the bid amount-earnest money (Rs 78 lakhs) with ODA - C Balance 75% was to be deposited within three months - Extension of time for payment by DOA twice - Thereafter, several letters written by the appellant to DOA but no response - Subsequently, letter written by ODA to the appellant that his case was referred to UOI for its approval for condoning the D delay, case being one of Nazul land, which was later declared by the Central Government as non-Nazul land - On DDA's request, appellant consented to making payment of the balance amount with interest charged - After few years cancellation of all"
+         ],
+         "holdings_as_summarised": 6
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "9",
+          "page": 638,
+          "passage_id": "kailash-nath-2015#9",
+          "text": "9. By a judgment and order dated 2.9.1993, the Delhi \nHigh Court held that as the auction was held as per terms and \nC conditions of the auction, a dispute regarding the same is a \nmatter of contract and cannot be gone into in proceedings \nunder Article 226 of the Constitution. It was further observed \nthat on facts, the Court found no force in the contention raised \non behalf of the appellant reg"
+         },
+         {
+          "paragraph": "11",
+          "page": 639,
+          "passage_id": "kailash-nath-2015#11",
+          "text": "11. The learned Single Judge by a judgment and order E \ndated 10.9.2007 dismissed the appellant's suit for specific \nperformance and damages but ordered refund of the earnest \nmoney forfeited together with 9% per annum interest. The \nlearned Single Judge held:-\n\"65. Defendant No. 1 instead of following the aforesaid F \ncourse, found merit in the representations received not \nonly from the plaintif"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "murlidhar-chiranjilal-1961",
@@ -927,11 +1945,38 @@
          "report_pages": [],
          "kind": "reporter_headnote_summary",
          "review_status": "unreviewed"
+        },
+        {
+         "text": "(r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if the contract had been performed, but",
+         "report_pages": [],
+         "kind": "reporter_headnote_holding",
+         "review_status": "unreviewed"
         }
        ],
        "paragraphs_naming_the_section": [],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        653,
+        656,
+        661
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "- > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain canvas at Re. I per yard under which the delivery was to be made through railway receipt for Calcutta f. o. r. Kanpur. The cost of transport from Kanpur to Calcutta and the Jabour charges in that connection were to be borne by the respondent and it was agreed that the railway receipt would be delivered on August 5, 1947. The appellant was unable to deliver the railway receipt on the due date because booking from Kanpur to Calcutta was closed, and, therefore, cancelled the contract. The responden"
+         ],
+         "holdings_as_summarised": 3
+        },
+        "parties_submissions": [],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [],
+        "final_disposition": "Appeal(s) allowed",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       },
       {
        "key": "sc-2019-insc-1395",
@@ -964,10 +2009,69 @@
          "passage_id": "sc-2019-insc-1395#17",
          "role_by_cue_phrase": "party_submission",
          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) and relying on the\nevidence including appraisal of the log books approved by the respondent\nand held t"
+        },
+        {
+         "paragraph": "19",
+         "page": 307,
+         "passage_id": "sc-2019-insc-1395#19",
+         "role_by_cue_phrase": "party_submission",
+         "text": "19. Learned counsel also submits that Section 73 of the Contract\nAct confers a right which is for public interest/benefit and contractual\nclause, if any, which takes away such a right unilaterally of a party is\nviolative of Section 23 of the Contract Act. The law which is made for\nan individual’s benefit can be waived by only by such individual,\nhowever, where law is for public interest or has policy element, then\nsuch rights cannot be waived by an individual person inasmuch as such\nrights are a"
         }
        ],
-       "ratio_or_obiter": "not classified: for the reviewer",
-       "material_facts": "not extracted: read the report"
+       "pages_naming_the_section": [
+        306,
+        307
+       ],
+       "structure": {
+        "status": "PROVISIONAL machine classification by cue phrase and layout; not reviewed; not a statement of what the case decides",
+        "reporter_headnote": {
+         "note": "the reporter's summary, not the Court's words",
+         "facts_and_issues_as_summarised": [
+          "A B C D E F G H 295 M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD. (Civil Appeal No. 2153 of 2010) DECEMBER 18, 2019 [N. V. RAMANA, MOHAN M. SHANTANAGOUDAR AND AJAY RASTOGI, JJ.] Arbitration and Conciliation Act, 1996 – ss.31(3) and 34 – Contract entered into between a company and the respondent for an aquaculture unit to be set up by such company – Respondent invited tenders for carrying out certain works for construction of ponds, channels, drains and associated works – Appellant gave proposal, estimate and quotation for carrying out the work – Respondent issued work order on 15.11.94 – On 05.01.95, the respondent instructed the employees of the appellant to stop the work – Appellant claimed compensation for premature termination of the contract – Dispute referred to Arbitral Tribunal – Claim no. 3 (loss of profit), disallowed by the Arbitral Tribunal – Not questioned b"
+         ],
+         "holdings_as_summarised": 2
+        },
+        "parties_submissions": [
+         {
+          "paragraph": "13",
+          "page": 304,
+          "passage_id": "sc-2019-insc-1395#13",
+          "text": "13. Aggrieved by the award passed by the Tribunal, an original\npetition was filed before the learned Single Judge of the High Court of\nJudicature at Madras, questioning the award under Section 34 of the\nArbitration and Conciliation Act, 1996 ( hereinafter “Arbitration Act”),\nby the respondent. The learned Single Judge, while upholding the award\nof the Tribunal, observed as under:\n“7. Thus the Arbi"
+         },
+         {
+          "paragraph": "17",
+          "page": 306,
+          "passage_id": "sc-2019-insc-1395#17",
+          "text": "17. Learned counsel for the appellant submits that the Arbitral\nTribunal comprising of three Arbitrators has looked into the entire\nmaterial available on record and recorded a finding in reference to claim\nno. 2 (losses suffered due to unproductive use of machineries) based\non the case set up by the parties taking note of Section 73 of the Indian\nContract Act, 1872 ( hereinafter “Contract Act”) an"
+         },
+         {
+          "paragraph": "18",
+          "page": 307,
+          "passage_id": "sc-2019-insc-1395#18",
+          "text": "18. Learned counsel further submits that the Division Bench of\nthe High Court did not hold that the evidence relied upon by the Arbitral\nTribunal, i.e. , the log books were not proper or were lacking quality.\nAs a matter of fact, there was no challenge to the same in the appeal\nfiled by the respondent under Section 37 of the Arbitration Act and only\nthe liability was questioned. The learned counse"
+         }
+        ],
+        "judicial_findings": [],
+        "separate_opinions": [],
+        "candidate_obiter": [
+         {
+          "paragraph": "23",
+          "page": 308,
+          "passage_id": "sc-2019-insc-1395#23",
+          "text": "23. Learned counsel for the respondent submits that Section\n34(2)(a)(iv) of the Arbitration Act clearly envisages that such an award\ncan be set aside if the award deals with a dispute not contemplated by\nor not falling within the terms of the submission to arbitration. When\nthere is a specific exclusion/prohibition in the contract, it was not open\nfor the Tribunal to travel beyond the terms of con"
+         },
+         {
+          "paragraph": "39",
+          "page": 315,
+          "passage_id": "sc-2019-insc-1395#39",
+          "text": "39. It may be noted that when the High Court concluded that\nthere was no reasoned award, then the award ceased to exist and the\nCourt was functus officio  under Section 34 of the Arbitration Act for\nhearing the challenge to the award under the provisions of Section 34\nand come to a conclusion that the arbitration award was not in terms\nof the agreement. In such case, the High Court ought to have\nc"
+         }
+        ],
+        "final_disposition": "Disposed off",
+        "material_facts_and_legal_issues": "taken only from the reporter's summary above; the judgment's own statement of facts is not separated",
+        "applicable_exceptions": "not extracted"
+       },
+       "ratio_or_obiter": "candidate ratio = the reporter's holdings naming the section; candidate obiter = paragraphs with a cue phrase; both for the reviewer"
       }
      ]
     }

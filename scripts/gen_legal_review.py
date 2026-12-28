@@ -41,6 +41,17 @@ def main() -> None:
            ("3. Record each decision in `legal_data/reviews/reviews.json` (template beside it): approved, rejected, corrected, clarification_requested "
            "or legally_indeterminate, with your name, qualification, enrolment number and the date. A review applies to one version of one item; "
            "when a rule changes its version it needs review again."), "",
+           "## Review in this order", "",
+           ("The quickest way to record decisions is the spreadsheet `legal_data/reviews/review_sheet.csv` (`uv run python scripts/review_sheet.py export`): one row per "
+            "proposition, most important first. Fill in a decision (approved, rejected, corrected, clarification_requested or legally_indeterminate), your comments and "
+            "your name, qualification, enrolment number and the date, then run `scripts/review_sheet.py check` and `record` on it yourself. Rows left blank are ignored."), "",
+           "1. **Who is bound** (IN-CIV-PARTY-001): own name, personal undertaking or guarantee (P2), authority of a representative (P3), admission (P4), and the respondent's answers N1 and N2, including which answer defeats which condition.",
+           ("2. **How a disputed document is treated**: a condition resting only on a disputed document is neither established nor refuted, and no view is taken if the result "
+            "turns on it; a disputed guarantee never gives the respondent the better position. Is that right at this stage of a dispute?"),
+           "3. **Burdens**: each condition's burden, and the rule that an undischarged burden is not evidence for the other side.",
+           "4. **The statutory provisions** each template relies on, printed under it, and whether any is missing.",
+           "5. **Candidate precedent passages** under each template (found by section number only) and docs/PRECEDENT_COVERAGE.md: which leading authorities are missing.",
+           "6. **Expected answers** of the benchmark cases, the frozen test set first (benchmarks/legal_benchmark.json).", "",
            ("\"Expected direction\" means: A = the claimant's position is better supported on the admitted documents; B = the respondent's; "
            "both = each is supported in part; insufficient = the admitted documents do not decide it. The system gives non-binding assessments only."), "",
            f"## Part 1: rule templates (library version {lib['version']})", "", lib["status"], ""]
