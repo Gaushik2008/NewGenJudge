@@ -53,3 +53,22 @@ The common factor in R1 to R4 is that structure and conclusion are both left to 
 - 25 December, two restarts, and 26 December 03:09: the system log shows service watchdog timeouts and a device worker killed after minutes of unresponsiveness, with a local model at 7 GB or more and several other processes running. Consistent with memory exhaustion.
 - 26 December 14:41: no local model was loaded and about 4 GB was free at the last check. The log for that boot ends with the thermal daemon "terminating on user request" and services being stopped in order, which is an orderly shutdown or reboot, not a crash and not memory exhaustion; the ACPI messages before it are firmware noise that also appears on normal boots. Who or what asked for the shutdown is not recorded. The machine was then off for two hours.
 - For future runs `scripts/resource_watch.sh` logs available memory, load and every thermal zone every 30 seconds, flushed to disk, so a sudden stop can be told from an orderly one. At the time of writing the CPU zone read 81 C at a load of 21 with other work on the machine. No thermal or hardware protection was changed.
+
+## The W13 wrong-side result: how authority is handled, and where it is not (28 December 2026)
+
+Case W13: a retailer paid an advance in cash to a former salesman eighteen days after the wholesaler's written notice that he had left and could not collect money. Rule library v4 found for the retailer on one run in six. The fault was in the rule, not in a reader alone: a reader may misread, and the rule let that misreading decide.
+
+What rule library v5 (the version measured in stage 1) distinguishes, and what it does not. Every line is the authors' reading of the Contract Act as held in the corpus; no lawyer has reviewed it.
+
+| Question | How v5 handles it | Gap |
+|---|---|---|
+| Actual authority | P3: the person who dealt had the respondent's authority | The condition does not say whose document must show it. A reader took the representative's own receipt as showing authority. The record check verifies that quoted words are in the record, not who wrote them. **Not fixed in v5.** A corrected wording is drafted, unloaded and unrun, in `legal_data/rules/drafts/` |
+| Apparent authority (holding out) | Folded into P3 ("the respondent's own words or conduct led the claimant to believe so") | Not separated from actual authority; holding out on disputed conduct (section 237) is listed as not decided |
+| Terminated authority | Not a condition of its own | Termination matters only through notice (next line) |
+| Notice of termination | N2: an admitted document shows the claimant had been told. In v5 an established N2 defeats P3 | If no other P condition stands, the table takes **no view** when P3 was also read as established (the documents pull both ways), and gives the respondent the better position when no P condition is established at all. Actual authority continuing despite the notice, and ratification, are listed as not decided |
+| Personal undertaking | P2 (guarantee, express personal liability, undisclosed agency); not defeated by N1 or N2. A guarantee that is only disputed leaves the question open | The presumptions of section 230 are not evaluated |
+| Principal and agent generally | P1 (own name), N1 (an admitted document names another and the respondent acted only for them); N1 defeats P1 | Partnership, lifting the corporate veil and the pretended agent's own liability (section 235) are not decided |
+| Contradictory evidence on who is bound | A P condition and the N that answers it both established: no view, both named as blocking | Only the pairs P1/N1 and P3/N2 are modelled |
+| Is an established answer dispositive? | No answer decides by itself. N1 or N2 gives the respondent the better position only where the claimant has established no way in which the respondent is bound; exceptions the template does not decide are always listed as unresolved on the finding | Whether "respondent better supported" or "no view" is right in that position is put to the reviewer |
+
+Stage 1 showed the opposite failure of the same rule: in F14 nobody disputed who the seller was, and the table still took no view because no document tied the respondent to the shop's name. The who-is-bound rule is too weak against a misread receipt and too strict where capacity is not in issue. Both need a lawyer's decision before the rule is changed again; neither was changed during or after the stage 1 run.

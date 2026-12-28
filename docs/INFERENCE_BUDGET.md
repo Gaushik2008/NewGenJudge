@@ -10,7 +10,16 @@
 
 Ninth round 1,466,754 (docs/BENCHMARK_REPORT.md). Tenth round 29,860: the two-case adaptive pilot (22,192) and one re-run of the failing case on rule library v5 (7,668).
 
-## Proposed stages
+## Stage 1 as run (approved: 75,000 tokens)
+
+Rule library v5 frozen by hash, twelve validation cases designated beforehand, one run each. 68,591 tokens used; ten cases ran and two were not started because a further case could have passed the cap (the estimate of 6,100 tokens a case was too low for these cases: they averaged 6,859). Result: 7 of 10 right, no wrong-side finding, 2 unnecessary abstentions, 1 partly. **The acceptance bar (11 of 12) was not met.**
+
+**Recommendation: do not approve stage 2 as written.** Stage 2 compares advocacy arms, and the stage 1 misses are not about advocacy: one is the who-is-bound rule blocking a case where capacity was not in issue, one a mis-quoted passage, one an arithmetic misreading of extent. Spending 450,000 tokens on advocacy before those are dealt with would measure the wrong thing. What would be worth approving instead, in this order:
+
+1. A lawyer's decision on the two who-is-bound questions in docs/ROOT_CAUSE_AUDIT.md (no tokens).
+2. Then a repeat of stage 1 on the twelve validation cases not yet run, with whatever rule version results, fixed beforehand (about 90,000 tokens at the measured cost, so that all twelve complete).
+
+## Proposed stages (as first written; stage 2 onward not approved and not recommended in this form)
 
 Each stage is run only if the one before it met its condition. Estimates use measured costs: symbolic 6,100 tokens a case, always-on advocacy 10,700, adaptive about 8,000 (it opens about two thirds of cases), single model 17,400, Express 44,000, evidence set 166,000 a pass.
 

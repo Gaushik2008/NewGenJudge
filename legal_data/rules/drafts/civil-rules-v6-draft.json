@@ -1,0 +1,25 @@
+{
+ "status": "DRAFT, NOT LOADED, NOT RUN ON ANY MODEL, NOT REVIEWED. A proposal for a lawyer and for a later measured stage. The engine reads only legal_data/rules/civil-rules-*.json; this folder is not read.",
+ "would_be_version": 6,
+ "based_on": 5,
+ "proposed_changes": [
+  {
+   "rule": "IN-CIV-PARTY-001",
+   "condition": "P3",
+   "from": "The respondent is bound by what its agent or representative did: the person who dealt with the claimant had the respondent's authority to do so, or the respondent's own words or conduct led the claimant to believe so",
+   "to": "The respondent is bound by what its agent or representative did: a document or statement OF THE RESPONDENT ITSELF (an authorisation, an appointment, its own acknowledgement of the dealing, its acceptance of the goods or money) shows that the person who dealt with the claimant had its authority, or that the respondent held him out as having it. A receipt, order or message signed only by the representative himself does not show his authority",
+   "why": "W13: a reading took the former salesman's own receipt as showing authority. Authority must come from the principal (sections 186 to 188, 237)"
+  },
+  {
+   "rule": "IN-CIV-PARTY-001",
+   "condition": "new, for discussion only",
+   "to": "Who is bound is not in issue: the respondent's statement answers the claim on its merits and nowhere says that someone else contracted or that the person who dealt had no authority",
+   "why": "Stage 1 case F14 and an earlier demonstration: the invoice named a shop, the respondent defended the claim as the seller, nobody disputed who sold the goods, and the table took no view because no document linked 'Party B' to the shop's name. Whether silence on the point may be treated as admission is a question of pleading (Order VIII Rule 5 CPC) that the authors will not decide"
+  }
+ ],
+ "questions_for_the_reviewer": [
+  "Is notice of termination (N2) rightly treated as defeating authority by holding out, leaving actual continuing authority and ratification as open questions?",
+  "When no P condition is established and N2 is, is 'respondent better supported' right, or should the table take no view?",
+  "Should a guarantee (P2) that is only disputed leave the question open, as now, whatever else is shown?"
+ ]
+}

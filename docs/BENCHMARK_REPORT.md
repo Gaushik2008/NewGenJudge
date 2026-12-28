@@ -326,6 +326,7 @@ One run per case. Tokens and seconds are means per case. Cost is not shown: no p
 | s4-untouched-v3-repeat2 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | 08616c6 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 27 | 6286 | 0 (0 / 0) |
 | s5-adaptive-pilot | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | 7dee720 | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 38 | 11096 | 0 (0 / 0) |
 | s5-w13-v5 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | eb3dcf0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 35 | 7668 | 0 (0 / 0) |
+| s6-stage1-v5 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | 9e2e938 | 10 | 5 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 40 | 6859 | 0 (0 / 0) |
 
 Rows at different commits are different code and are not a like-for-like comparison. A handful of cases per row is not a study.
 
@@ -456,6 +457,35 @@ All disagreements between the annotators are among classes that are not accepted
 | frozen | judgments | 20 | 12 | 11 | 0 | 0.449 | 0.492 |
 
 Judgments gain about 0.04 to 0.05 on both sets; statutes lose on one and gain on the other. Multi-query retrieval is therefore not adopted for statutes, and for judgments it is a small confirmed gain that is not yet switched on (production defaults are unchanged). The targets of 0.95 and 0.90 are far off: about a third of the relevant items share no distinctive word with the facts, which no reordering can fix. No fresh query set could be built, because every qualifying report in the corpus is already in the development or frozen set. Legal applicability of what is retrieved is not measured by these labels.
+
+## Stage 1: rule library v5 on validation cases never run before (eleventh round)
+
+Twelve validation cases were designated and the rule library frozen by hash (b0f51879b7455523) in a commit made before any run. Symbolic mode, no advocacy, nvidia/nemotron-3.5-super-vl-120b-a12b, library pinned to version 5, code at commit 9e2e938. The approved budget was 75,000 tokens; a case was started only while a further case could not exceed it. **10 cases ran on 68,591 tokens; F20-a, F23-b did not run.** Expected answers are a case writer's, unreviewed.
+
+| Case | Expected | Result | Tokens | Seconds | Model calls |
+|---|---|---|---:|---:|---:|
+| F01-a | A | correct | 5809 | 28 | 2 |
+| F02-b | B | correct | 7551 | 42 | 3 |
+| F03-both | both | unnecessary abstention | 8757 | 67 | 3 |
+| F04-insufficient | insufficient | justified abstention | 6598 | 31 | 3 |
+| F07-a | A | correct | 5676 | 30 | 2 |
+| F08-b | B | correct | 8065 | 43 | 3 |
+| F13-both | both | correct | 8225 | 32 | 3 |
+| F14-a | A | unnecessary abstention | 5697 | 37 | 2 |
+| F15-insufficient | insufficient | justified abstention | 4829 | 29 | 2 |
+| F16-b | B | partly | 7384 | 66 | 3 |
+
+| | correct | justified abstention | partly | unnecessary abstention | wrong side | incorrect (other) | run failed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 10 cases | 5 | 2 | 1 | 2 | 0 | 0 | 0 |
+
+**Acceptance: not met.** 7 of 10 were correct or justified abstentions (5 correct decisive findings, 2 justified abstentions); the bar was 11 of 12, and with 2 cases not run the most this run could have reached is 9. Wrong-side findings: 0. Decisive findings with an established condition that has no passage located in the record: 0. With ten cases, zero wrong-side findings is weak evidence: it is compatible with a true rate of anything up to about one in four (95% bound).
+
+What went wrong in the three cases that were not right (stored tables, read after the run; no rule was changed):
+
+- F14-a (consumer defect, expected A): every condition of the claim was established, and no view was taken because no document linked "Party B" to the shop named on the invoice. Nobody disputed who sold the phone. The who-is-bound rule blocks a result even where capacity is not in issue. Same cause as the consumer demonstration of the ninth round.
+- F03-both (two consignments, expected both): the dispute was matched to the general contract template, one passage the reader gave was not in the document it named, so that condition became unknown, and a part-performed condition was read as not established.
+- F16-b (deposit set off, expected B): the deductions (Rs 62,000) exceed the deposit (Rs 60,000), but the reader marked the respondent's answer as covering part of the sum, so the table gave "both partly supported". An arithmetic misreading of extent.
 
 ## Not measured
 

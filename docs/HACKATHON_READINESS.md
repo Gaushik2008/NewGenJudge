@@ -64,6 +64,8 @@ Both blockers below are still present, so this is not 100 and is not claimed to 
 
 **Update after the tenth round (28 December): 58.** Judicial reasoning goes down one, 11 to 10: a live run of an already-run case found for the wrong side (the rule evaluation took a former salesman's receipt as authority despite written notice to the contrary). The fault is fixed in rule library v5, but v5 has been run once, on that case, and the case gives different results on different runs. Nothing else moves. The adaptive controller, the wider counterfactual suite and the 100-case benchmark are built and not measured, so they add nothing; the second annotator supports the existing evidence score without raising it, because old and new verifiers have not been run on the same set. The original-rubric score stays at **70**.
 
+**After stage 1 (eleventh round): still 58 and 70.** Rule library v5 on ten validation cases never run before: 7 right, no wrong-side finding, 2 unnecessary abstentions, 1 partly; the acceptance bar of 11 of 12 was not met. This is lower than the 12 of 14 on the earlier, simpler W cases, as expected of harder cases, and gives no ground for raising any row. The judicial-reasoning row was already lowered last round; it is not lowered again, because no wrong-side finding occurred and the misses are abstentions and a part result.
+
 **Critical blockers under the new rubric (they override the number):**
 
 | Blocker | Present? |

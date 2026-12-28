@@ -292,6 +292,23 @@ Hosted tokens used: 29,860, all inside the earlier authorisation (1,496,614 of 1
 | Interface | Advocacy option in the start form; the courtroom shows why argument was opened, each challenge, disclosures and what changed. Browser-tested at three widths |
 | Next hosted work | docs/INFERENCE_BUDGET.md: five stages, about 3.3 million tokens, not approved |
 
+## Eleventh round: stage 1, rule library v5 on validation cases (28 December 2026)
+
+Approved: 75,000 hosted tokens. **Used: 68,591.** Twelve cases were designated and the library frozen by hash in commit 9e2e938 before any run; nothing was changed during the run. Ten cases ran; F20-a and F23-b did not, because another case could have taken the total past the cap. The 24 frozen test cases remain unrun.
+
+| Measure | Result |
+|---|---|
+| Correct decisive findings | 5 |
+| Justified abstentions | 2 |
+| Unnecessary abstentions | 2 (F03-both, F14-a) |
+| Partly correct | 1 (F16-b) |
+| Wrong-side findings | 0 |
+| Other incorrect | 0 |
+| Decisive findings resting on a condition without a located passage | 0 |
+| Acceptance (11 of 12 right, none wrong-side) | **Not met**: 7 of 10, at most 9 of 12 |
+
+Causes, from the stored tables: who is bound blocked a case where capacity was never in dispute (F14); a quoted passage that was not in the named document, on the general template (F03); the extent of a set-off misread as part when it exceeded the deposit (F16). Analysis of the W13 mechanism is in docs/ROOT_CAUSE_AUDIT.md; a corrected wording of the authority condition is drafted in `legal_data/rules/drafts/` and is neither loaded nor run. Stage 2 has not been started and is not recommended yet (docs/INFERENCE_BUDGET.md). Both readiness scores are unchanged (70 and 58).
+
 ## Phase 11 — Front end and security hardening
 
 | Item | Status |

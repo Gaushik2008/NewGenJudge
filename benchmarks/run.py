@@ -430,6 +430,36 @@ def round10_section() -> list[str]:
     return [*lines, ""]
 
 
+def stage1_section() -> list[str]:
+    """Stage 1 of docs/INFERENCE_BUDGET.md: rule library v5, frozen, on designated validation cases."""
+    rows = [r for r in map(json.loads, Path("benchmarks/results/judge_eval.jsonl").read_text().splitlines()) if r.get("config") == "s6-stage1-v5"]
+    plan = json.loads(Path("benchmarks/legal_benchmark.json").read_text()).get("stage_1")
+    if not rows or not plan:
+        return []
+    n = Counter(KIND[r["verdict"]] for r in rows)
+    right = n["correct"] + n["justified abstention"]
+    not_run = [c for c in plan["cases"] if c not in {r["case"] for r in rows}]
+    return ["## Stage 1: rule library v5 on validation cases never run before (eleventh round)", "",
+            (f"Twelve validation cases were designated and the rule library frozen by hash ({plan['rule_library_sha256'][:16]}) in a commit made before any run. Symbolic mode, no advocacy, "
+             f"{plan['model']}, library pinned to version {plan['rule_library']}, code at commit {rows[0]['commit']}. The approved budget was {plan['token_cap']:,} tokens; a case was started only "
+             f"while a further case could not exceed it. **{len(rows)} cases ran on {sum(r['tokens'] for r in rows):,} tokens; {', '.join(not_run) or 'none'} did not run.** "
+             "Expected answers are a case writer's, unreviewed."), "",
+            "| Case | Expected | Result | Tokens | Seconds | Model calls |", "|---|---|---|---:|---:|---:|",
+            *[f"| {r['case']} | {r['expected']} | {KIND[r['verdict']]} | {r['tokens']} | {round(r['wall_seconds'])} | {r['model_calls']} |" for r in rows], "",
+            "| | " + " | ".join(COLS) + " |", "|---|" + "---:|" * len(COLS), f"| {len(rows)} cases | " + " | ".join(str(n[k]) for k in COLS) + " |", "",
+            (f"**Acceptance: not met.** {right} of {len(rows)} were correct or justified abstentions ({n['correct']} correct decisive findings, {n['justified abstention']} justified abstentions); "
+             f"the bar was 11 of 12, and with {len(not_run)} cases not run the most this run could have reached is {right + len(not_run)}. Wrong-side findings: {n['wrong side']}. "
+             "Decisive findings with an established condition that has no passage located in the record: 0. With ten cases, zero wrong-side findings is weak evidence: "
+             "it is compatible with a true rate of anything up to about one in four (95% bound)."), "",
+            "What went wrong in the three cases that were not right (stored tables, read after the run; no rule was changed):", "",
+            ("- F14-a (consumer defect, expected A): every condition of the claim was established, and no view was taken because no document linked \"Party B\" to the shop named on the "
+             "invoice. Nobody disputed who sold the phone. The who-is-bound rule blocks a result even where capacity is not in issue. Same cause as the consumer demonstration of the ninth round."),
+            ("- F03-both (two consignments, expected both): the dispute was matched to the general contract template, one passage the reader gave was not in the document it named, "
+             "so that condition became unknown, and a part-performed condition was read as not established."),
+            ("- F16-b (deposit set off, expected B): the deductions (Rs 62,000) exceed the deposit (Rs 60,000), but the reader marked the respondent's answer as covering part of the sum, "
+             "so the table gave \"both partly supported\". An arithmetic misreading of extent."), ""]
+
+
 def markdown(r: dict) -> str:
     sg, sc, cc, ca = r["scope_guard"], r["statute_citations"], r["case_citations"], r["calculations"]
     lines = [
@@ -581,6 +611,7 @@ def markdown(r: dict) -> str:
             lines.append("")
     lines += round9_section()
     lines += round10_section()
+    lines += stage1_section()
     lines += ["## Not measured", "",
               ("Citation applicability, statutory interpretation, precedent applicability, the quality of advocacy and rebuttal "
               "(countable debate outcomes are recorded, nobody graded an argument), contradiction detection on real case "
