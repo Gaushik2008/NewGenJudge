@@ -2,9 +2,9 @@
 
 Written by `benchmarks/run.py`; do not edit by hand. Raw results: `benchmarks/results/latest.json`.
 
-- Commit: `146092a0da68f9faeb2be69ec302400263f93ef4` plus uncommitted changes
+- Commit: `7acd36b59c1a32e8291f626dd1267ead7a17d97d`
 - Corpus: 22 Acts, 1882 provisions, 619 judgments
-- Automated tests on this run: 565 passed, 2 warnings in 204.37s (0:03:24)
+- Automated tests on this run: 574 passed, 2 warnings in 431.47s (0:07:11)
 
 Most sections cover the deterministic parts. The sections marked "hosted models" and "real models" report what models did on synthetic material with a known answer: counts of right, wrong and withheld results, not a graded judgement of legal reasoning. See EVALUATION_METHODOLOGY.md for what was not measured.
 
@@ -50,7 +50,7 @@ Caveat: Hand-written set by the system's authors, who also wrote the rules. It m
 
 ## Temporal reasoning (deterministic)
 
-261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 0.81s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
+261 frozen scenarios: {'parse': 132, 'convention': 24, 'invalid': 9, 'two_digit_year': 4, 'no_date': 7, 'role': 18, 'scrub': 22, 'limitation': 18, 'limitation_future': 1, 'eligibility': 6, 'commencement': 16, 'transitional_evidence_law': 4}. Result: **263 passed in 1.72s** (the file also holds two non-scenario tests). The set includes the date a real model invented during development.
 
 ## Evidence support checks (deterministic)
 
@@ -324,6 +324,8 @@ One run per case. Tokens and seconds are means per case. Cost is not shown: no p
 | s4-w-v4 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | 08616c6 | 14 | 10 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 6126 | 0 (0 / 0) |
 | s4-untouched-express | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-lightning-30b-a3b | no | express | 08616c6 | 5 | 1 | 1 | 0 | 3 | 0 | 0 | 0 | 0 | 222 | 45443 | 4 (4 / 0) |
 | s4-untouched-v3-repeat2 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | 08616c6 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 27 | 6286 | 0 (0 / 0) |
+| s5-adaptive-pilot | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | 7dee720 | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 38 | 11096 | 0 (0 / 0) |
+| s5-w13-v5 | nemotron-3.5-super-vl-120b-a12b | nemotron-3.5-super-vl-120b-a12b | no | symbolic | eb3dcf0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 35 | 7668 | 0 (0 / 0) |
 
 Rows at different commits are different code and are not a like-for-like comparison. A handful of cases per row is not a study.
 
@@ -355,7 +357,7 @@ Mean tokens a case: 3882. The judge's own conclusions: {'both_partially_supporte
 
 ## Rule library v3 on Nemotron Super (ninth round)
 
-Rows of `benchmarks/results/judge_eval.jsonl` whose `config` starts with `s4-`. The rule templates are provisional and not reviewed by a lawyer; expected answers are the case writers', not a lawyer's. W1-W14 had never been run before this round and were run once with the code frozen. Library v4 and the rule on disputed who-is-bound documents were written after those results had been read; they have their own rows and are regression checks, not independent results. An arm stopped at its token cap covers fewer cases, and is compared only on the cases it ran.
+**Read with the tenth-round section below: a later run of one of these cases found for the wrong side.** Rows of `benchmarks/results/judge_eval.jsonl` whose `config` starts with `s4-`. The rule templates are provisional and not reviewed by a lawyer; expected answers are the case writers', not a lawyer's. W1-W14 had never been run before this round and were run once with the code frozen. Library v4 and the rule on disputed who-is-bound documents were written after those results had been read; they have their own rows and are regression checks, not independent results. An arm stopped at its token cap covers fewer cases, and is compared only on the cases it ran.
 
 | Arm | Cases | correct | justified abstention | partly | unnecessary abstention | wrong side | incorrect (other) | run failed | Mean tokens | Mean seconds | Status of the cases |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -413,7 +415,47 @@ Failures: none.
 
 ### Corpus coverage of the provisions the templates cite
 
-`scripts/gen_rule_authorities.py` searched the 619 judgments held for each section a template cites. Sections named by at least one judgment: contract-act-1872:73 (7), contract-act-1872:74 (3). Sections no judgment in the corpus names: contract-act-1872:126, contract-act-1872:128, contract-act-1872:182, contract-act-1872:186, contract-act-1872:188, contract-act-1872:226, contract-act-1872:230, contract-act-1872:233, contract-act-1872:235, contract-act-1872:237, contract-act-1872:37, sale-of-goods-act-1930:57, sale-of-goods-act-1930:59, contract-act-1872:55, consumer-protection-act-2019:2, consumer-protection-act-2019:35, consumer-protection-act-2019:39, consumer-protection-act-2019:69, tn-tenancy-act-2017:11. This is a coverage gap in the corpus, not a ranking failure: no search can return what is not held. The candidates found are listed, as provisional and unreviewed, in LEGAL_REVIEW_PACKAGE.md and `legal_data/rules/authorities-v1.json`.
+`scripts/gen_rule_authorities.py` searched the 619 judgments held for each section a template cites. Sections named by at least one judgment: contract-act-1872:73 (10), contract-act-1872:74 (7), contract-act-1872:55 (4). Sections no judgment in the corpus names: contract-act-1872:126, contract-act-1872:128, contract-act-1872:182, contract-act-1872:186, contract-act-1872:188, contract-act-1872:226, contract-act-1872:230, contract-act-1872:233, contract-act-1872:235, contract-act-1872:237, contract-act-1872:37, sale-of-goods-act-1930:57, sale-of-goods-act-1930:59, consumer-protection-act-2019:2, consumer-protection-act-2019:35, consumer-protection-act-2019:39, consumer-protection-act-2019:69, tn-tenancy-act-2017:11. This is a coverage gap in the corpus, not a ranking failure: no search can return what is not held. The candidates found are listed, as provisional and unreviewed, in LEGAL_REVIEW_PACKAGE.md and `legal_data/rules/authorities-v1.json`.
+
+## Adaptive advocacy, annotator agreement and retrieval failures (tenth round)
+
+### Live pilot of adaptive advocacy: two cases, and the first wrong-side result
+
+Only the tokens left of the authorised budget were used, so this is two cases and proves nothing about benefit. It did find a fault. Case W13 (an advance paid to a former salesman after written notice that he had no authority) had given an unnecessary abstention three times and a correct result once with always-on advocacy. On this run one reading took the salesman's receipt as showing authority (P3) while the notice (N2) was also established, and rule library v4 then found for the claimant: **a wrong-side result, produced by the rule evaluation before any advocate spoke** (neither advocate raised a challenge). Library v5 makes an established answer defeat the condition it answers. One further run of the case on v5 abstained. The earlier statement that symbolic mode produced no wrong-side finding held for 80 runs and no longer holds: it is 1 in 83, and the same case has now given three different results in six runs.
+
+| Run | Case | Result | Tokens | Seconds |
+|---|---|---|---:|---:|
+| s5-adaptive-pilot | W13-b | wrong side | 12393 | 51 |
+| s5-adaptive-pilot | W6-b | correct | 9799 | 26 |
+| s5-w13-v5 | W13-b | unnecessary abstention | 7668 | 35 |
+
+### The controller applied to stored runs (no model)
+
+`benchmarks/adaptive_offline.py` on the stored tables of the fourteen W cases: the controller would open argument on 9 of 14 cases and on 16% of all conditions (always-on advocacy opens every condition of every case). Always-on advocacy changed the result on W6-b, W13-b; the controller would have opened W13-b of those. This measures selectivity only. What adaptive advocacy would decide needs a model, and the W cases had been read when the triggers were written. The three-arm comparison (independent review, always-on, adaptive) on cases not yet run is in docs/INFERENCE_BUDGET.md and has not been run.
+
+### Evidence sets: a second annotator
+
+`benchmarks/support/agreement.py`. The second annotator was a language model shown only claims and documents. Neither annotator is a lawyer. The stored verifier answers are rescored; no model was called. The eighth set was scored with the verifier before this round's changes and the ninth after, so the two rows do not compare verifiers: that needs both verifiers on the same frozen set (docs/INFERENCE_BUDGET.md).
+
+| Set | Labels agree | Cohen's kappa | Accept or not agree | Hybrid vs first labels | vs second labels | Where both agree | Unsupported accepted (both agree) | Supported not passed (both agree) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| cases-v8.jsonl | 93 of 100 | 0.91 | 100 of 100 | 77 of 100 | 82 of 100 | 77 of 93 | 0 of 58 | 4 of 35 |
+| cases-v9.jsonl | 96 of 100 | 0.949 | 100 of 100 | 89 of 100 | 91 of 100 | 88 of 96 | 1 of 61 | 4 of 35 |
+
+All disagreements between the annotators are among classes that are not accepted (partly supported, contradicted, ambiguous, insufficient); they never disagree on whether a claim is supported.
+
+### Retrieval failure analysis (no model)
+
+`benchmarks/retrieval/failure_analysis.py`. Every relevant label is put in one class. No label is missing from the corpus or excluded by date: the labels are built from the corpus, so these sets cannot show a coverage failure (docs/PRECEDENT_COVERAGE.md shows it another way). The misses divide between ranking and vocabulary. Multi-query retrieval (the query in three parts, fused by reciprocal rank) was tried on the development queries and then confirmed once on the frozen ones.
+
+| Set | Task | Found in first 10 | Ranked 11 to 50 | No shared terms | Other | Recall@10 pipeline | Recall@10 multi-query |
+|---|---|---:|---:|---:|---:|---:|---:|
+| dev | statutes | 50 | 16 | 17 | 0 | 0.627 | 0.496 |
+| dev | judgments | 21 | 10 | 11 | 0 | 0.46 | 0.512 |
+| frozen | statutes | 13 | 7 | 8 | 0 | 0.48 | 0.52 |
+| frozen | judgments | 20 | 12 | 11 | 0 | 0.449 | 0.492 |
+
+Judgments gain about 0.04 to 0.05 on both sets; statutes lose on one and gain on the other. Multi-query retrieval is therefore not adopted for statutes, and for judgments it is a small confirmed gain that is not yet switched on (production defaults are unchanged). The targets of 0.95 and 0.90 are far off: about a third of the relevant items share no distinctive word with the facts, which no reordering can fix. No fresh query set could be built, because every qualifying report in the corpus is already in the development or frozen set. Legal applicability of what is retrieved is not measured by these labels.
 
 ## Not measured
 

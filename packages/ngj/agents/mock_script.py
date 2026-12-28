@@ -68,7 +68,7 @@ def default_script(agent: str, schema, ctx: dict) -> dict:
                                               if s["side"] == side and s["relief_sought"]), "Not stated."),
                 "points": [_point(i["id"], _first_sentences(text), evidence, research, weak) for i in issues],
                 "known_weaknesses": weak, "adverse_authorities": []}
-    if name == "Challenges":
+    if name == "Challenges" and schema.__module__ != "ngj.symbolic.engine":      # the debate's challenge round; the symbolic advocates are answered below
         _, evidence = _own(view, side)
         out = []
         for a in ctx.get("targets", []):

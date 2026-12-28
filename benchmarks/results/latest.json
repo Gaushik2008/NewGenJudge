@@ -1,6 +1,6 @@
 {
- "commit": "146092a0da68f9faeb2be69ec302400263f93ef4",
- "uncommitted_changes": true,
+ "commit": "7acd36b59c1a32e8291f626dd1267ead7a17d97d",
+ "uncommitted_changes": false,
  "seed": 20261225,
  "corpus": {
   "acts": 22,
@@ -111,7 +111,7 @@
    "transitional_evidence_law": 4
   },
   "includes_observed_real_model_failure": true,
-  "result": "263 passed in 0.81s",
+  "result": "263 passed in 1.72s",
   "exit_code": 0
  },
  "evidence_support": {
@@ -2078,7 +2078,7 @@
   ]
  },
  "automated_tests": {
-  "summary_line": "565 passed, 2 warnings in 204.37s (0:03:24)",
+  "summary_line": "574 passed, 2 warnings in 431.47s (0:07:11)",
   "exit_code": 0
  }
 }

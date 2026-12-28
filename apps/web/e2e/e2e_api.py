@@ -18,7 +18,8 @@ from ngj.orchestration import runner
 
 
 def _script(agent, schema, ctx):
-    if schema.__name__ not in ("ConditionReadings", "ElementReview", "Challenges"):
+    # only the symbolic engine's schemas: the debate has its own schema called Challenges, which the default script answers
+    if schema.__module__ != "ngj.symbolic.engine" or schema.__name__ not in ("ConditionReadings", "ElementReview", "Challenges"):
         return default_script(agent, schema, ctx)
     doc = next(e for e in ctx["view"]["evidence"] if e["other_side_stance"] == "admitted")
     if schema.__name__ == "Challenges":      # B argues its answer D1 on real words and discloses what goes against it; A argues on words that are nowhere
