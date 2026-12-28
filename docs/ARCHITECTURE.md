@@ -63,6 +63,8 @@ Who is bound is decided first (rule IN-CIV-PARTY-001): the claimant must show on
 
 With the option `advocacy`, each advocate is shown the table and may challenge up to three statuses on words copied from the record. A challenge is argument, never evidence: one whose words are not in the record is an unsupported premise, one against the advocate's own client is discarded, and the rest only send the condition to a fresh reading that passes the same record check. Measured on fourteen untouched cases it changed two results, one for the better and one for the worse, at about 75% more tokens, so it is off by default.
 
+With `advocacy: "adaptive"` the advocates are called only where `symbolic.engine.triggers` finds a reason in the table, and only on those conditions; a table with no trigger costs no advocate call. An established answer on who is bound defeats the condition it answers (library v5): authority read from a document does not stand beside proof that the claimant had been told there was none.
+
 Each finding lists candidate authorities (`legal_data/rules/authorities-v1.json`): corpus judgments that name a section the template cites, found by section number. They are shown as candidates and never applied. `NGJ_RULE_LIBRARY` pins a library version so that a benchmark row can be repeated. Discretionary questions are listed on each rule as not formalised and are never decided. See docs/ROOT_CAUSE_AUDIT.md for why this layer exists and docs/LEGAL_RULES.md for the templates, all of which are provisional.
 
 ## Request path of a proceeding

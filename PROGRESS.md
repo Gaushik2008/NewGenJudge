@@ -274,6 +274,24 @@ Token ledger: judge-case rows 1,000,223; evidence set 165,701; counterfactuals 7
 
 Not done this round: the full comprehensive arm on fresh cases (about 118,000 tokens a case); statute and judgment retrieval targets (no gain found); ratio and obiter extraction; material facts and submissions of each authority; a second annotator for any label; legal review (none recorded, none claimed).
 
+## Tenth round: adaptive advocacy, a wrong-side result, coverage and review tooling (28 December 2026)
+
+Hosted tokens used: 29,860, all inside the earlier authorisation (1,496,614 of 1,500,000 in total). Everything else is non-inference work. Production defaults are unchanged.
+
+| Item | Result |
+|---|---|
+| Adaptive adversarial controller | Built. Triggers are decided by rule from the table (readers disagree, a disputed document, who is bound unclear, an answer in part or on disputed material, a part-established condition, a reading without words in the record, no view, or the user asks). Advocates are shown only the conditions opened, must disclose material against their own client, cannot argue against their client, and cannot displace a condition established on the record by argument alone. Conditions three readings could not settle still go to a person |
+| **Live pilot (two cases, the tokens that were left)** | **One wrong-side result.** It came from the rule evaluation, not from an advocate: authority (P3) and notice of no authority (N2) were both read as established and library v4 found for the claimant. Fixed in library v5; one re-run abstained. "No wrong-side finding" is no longer true of symbolic mode: 1 in 83 judge-case runs, on a case that has given three different results in six runs |
+| Controller on stored runs | Would open 9 of 14 W cases and 16% of conditions. Selectivity only; no claim of benefit |
+| Evidence sets | A second, independent annotator (a model): 93 and 96 of 100 labels agree (kappa 0.91, 0.95); they never disagree on whether a claim is supported. Old and new verifier on identical sets: not run, needs tokens |
+| Precedent coverage | Cause separated: mainly missing authorities, partly an over-strict section matcher (sections 55, 73, 74 now 4, 10 and 7 judgments). A targeted crawl of 300 official reports found no agency or guarantee authority. Matrix in docs/PRECEDENT_COVERAGE.md; structured candidates (headnote kept apart, submissions, findings, separate opinions, candidate obiter, disposition) are cue-phrase classifications, provisional |
+| Retrieval | Failure analysis: misses are ranking and vocabulary. Multi-query: judgments 0.45 to 0.49 on frozen queries, statutes inconsistent. Not switched on. Targets not met |
+| Counterfactual suite | Six new kinds of variant (payment in full, in part, disputed; irrelevant document; filed by the other side; older date) with relationships written before any run. Not run on a model |
+| Benchmark | 100 cases: 52 development, 24 validation, 24 frozen test (48 new, written by a separate model, 35 complex). No frozen case has been run. No expected answer is reviewed |
+| Reviewer workflow | `scripts/review_sheet.py`: a 148-row sheet in priority order, validation, and recording by the reviewer with identity, qualification, date and version. No review exists |
+| Interface | Advocacy option in the start form; the courtroom shows why argument was opened, each challenge, disclosures and what changed. Browser-tested at three widths |
+| Next hosted work | docs/INFERENCE_BUDGET.md: five stages, about 3.3 million tokens, not approved |
+
 ## Phase 11 — Front end and security hardening
 
 | Item | Status |

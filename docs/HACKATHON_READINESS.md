@@ -62,6 +62,8 @@ Scored by the authors on 26 December 2026 against the owner's new rubric, on mea
 
 Both blockers below are still present, so this is not 100 and is not claimed to be.
 
+**Update after the tenth round (28 December): 58.** Judicial reasoning goes down one, 11 to 10: a live run of an already-run case found for the wrong side (the rule evaluation took a former salesman's receipt as authority despite written notice to the contrary). The fault is fixed in rule library v5, but v5 has been run once, on that case, and the case gives different results on different runs. Nothing else moves. The adaptive controller, the wider counterfactual suite and the 100-case benchmark are built and not measured, so they add nothing; the second annotator supports the existing evidence score without raising it, because old and new verifiers have not been run on the same set. The original-rubric score stays at **70**.
+
 **Critical blockers under the new rubric (they override the number):**
 
 | Blocker | Present? |

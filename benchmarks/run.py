@@ -305,7 +305,7 @@ def round9_section() -> list[str]:
     rows is listed as not run."""
     rows = [json.loads(x) for x in Path("benchmarks/results/judge_eval.jsonl").read_text().splitlines()]
     lines = ["## Rule library v3 on Nemotron Super (ninth round)", "",
-             ("Rows of `benchmarks/results/judge_eval.jsonl` whose `config` starts with `s4-`. The rule templates are provisional and not "
+             ("**Read with the tenth-round section below: a later run of one of these cases found for the wrong side.** Rows of `benchmarks/results/judge_eval.jsonl` whose `config` starts with `s4-`. The rule templates are provisional and not "
               "reviewed by a lawyer; expected answers are the case writers', not a lawyer's. W1-W14 had never been run before this round and "
               "were run once with the code frozen. Library v4 and the rule on disputed who-is-bound documents were written after those results had been read; "
               "they have their own rows and are regression checks, not independent results. "
@@ -370,6 +370,63 @@ def round9_section() -> list[str]:
                    f"Sections no judgment in the corpus names: {', '.join(k for k, v in named.items() if not v)}. "
                    "This is a coverage gap in the corpus, not a ranking failure: no search can return what is not held. The candidates found are listed, "
                    "as provisional and unreviewed, in LEGAL_REVIEW_PACKAGE.md and `legal_data/rules/authorities-v1.json`.")]
+    return [*lines, ""]
+
+
+def round10_section() -> list[str]:
+    """Tenth round: the adaptive controller, the first wrong-side result, annotator agreement, retrieval failures."""
+    rows = [json.loads(x) for x in Path("benchmarks/results/judge_eval.jsonl").read_text().splitlines()]
+    lines = ["## Adaptive advocacy, annotator agreement and retrieval failures (tenth round)", ""]
+    pilot = [r for r in rows if r.get("config") in ("s5-adaptive-pilot", "s5-w13-v5")]
+    if pilot:
+        lines += ["### Live pilot of adaptive advocacy: two cases, and the first wrong-side result", "",
+                  ("Only the tokens left of the authorised budget were used, so this is two cases and proves nothing about benefit. It did find a fault. "
+                   "Case W13 (an advance paid to a former salesman after written notice that he had no authority) had given an unnecessary abstention three times and a "
+                   "correct result once with always-on advocacy. On this run one reading took the salesman's receipt as showing authority (P3) while the notice (N2) "
+                   "was also established, and rule library v4 then found for the claimant: **a wrong-side result, produced by the rule evaluation before any advocate spoke** "
+                   "(neither advocate raised a challenge). Library v5 makes an established answer defeat the condition it answers. One further run of the case on v5 "
+                   "abstained. The earlier statement that symbolic mode produced no wrong-side finding held for 80 runs and no longer holds: it is 1 in 83, and the "
+                   "same case has now given three different results in six runs."), "",
+                  "| Run | Case | Result | Tokens | Seconds |", "|---|---|---|---:|---:|"]
+        lines += [f"| {r['config']} | {r['case']} | {KIND[r['verdict']]} | {r['tokens']} | {round(r['wall_seconds'])} |" for r in pilot]
+    off = Path("benchmarks/results/adaptive_offline.json")
+    if off.exists():
+        d = json.loads(off.read_text())
+        lines += ["", "### The controller applied to stored runs (no model)", "",
+                  (f"`benchmarks/adaptive_offline.py` on the stored tables of the fourteen W cases: the controller would open argument on {d['controller_would_open']} of {d['n']} cases "
+                   f"and on {round(d['share_of_conditions_opened'] * 100)}% of all conditions (always-on advocacy opens every condition of every case). Always-on advocacy changed the result "
+                   f"on {', '.join(d['always_on_changed'])}; the controller would have opened {', '.join(d['of_those_the_controller_would_open']) or 'none'} of those. "
+                   "This measures selectivity only. What adaptive advocacy would decide needs a model, and the W cases had been read when the triggers were written. "
+                   "The three-arm comparison (independent review, always-on, adaptive) on cases not yet run is in docs/INFERENCE_BUDGET.md and has not been run.")]
+    ag = Path("benchmarks/results/annotator_agreement.json")
+    if ag.exists():
+        lines += ["", "### Evidence sets: a second annotator", "",
+                  ("`benchmarks/support/agreement.py`. The second annotator was a language model shown only claims and documents. Neither annotator is a lawyer. "
+                   "The stored verifier answers are rescored; no model was called. The eighth set was scored with the verifier before this round's changes and the ninth "
+                   "after, so the two rows do not compare verifiers: that needs both verifiers on the same frozen set (docs/INFERENCE_BUDGET.md)."), "",
+                  "| Set | Labels agree | Cohen's kappa | Accept or not agree | Hybrid vs first labels | vs second labels | Where both agree | Unsupported accepted (both agree) | Supported not passed (both agree) |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        lines += [f"| {d['dataset']} | {d['labels_agree']} of {d['items']} | {d['cohens_kappa']} | {d['accept_or_not_agree']} of {d['items']} | {d['hybrid_vs_first_labels']} | {d['hybrid_vs_second_labels']} | "
+                  f"{d['hybrid_on_claims_both_annotators_agree']} | {d['unsupported_accepted_where_both_say_unsupported']} | {d['supported_not_passed_where_both_say_supported']} |" for d in json.loads(ag.read_text())]
+        lines += ["", "All disagreements between the annotators are among classes that are not accepted (partly supported, contradicted, ambiguous, insufficient); they never disagree on whether a claim is supported."]
+    rf = Path("benchmarks/results/retrieval_failures.json")
+    if rf.exists():
+        lines += ["", "### Retrieval failure analysis (no model)", "",
+                  ("`benchmarks/retrieval/failure_analysis.py`. Every relevant label is put in one class. No label is missing from the corpus or excluded by date: "
+                   "the labels are built from the corpus, so these sets cannot show a coverage failure (docs/PRECEDENT_COVERAGE.md shows it another way). "
+                   "The misses divide between ranking and vocabulary. Multi-query retrieval (the query in three parts, fused by reciprocal rank) was tried on the development "
+                   "queries and then confirmed once on the frozen ones."), "",
+                  "| Set | Task | Found in first 10 | Ranked 11 to 50 | No shared terms | Other | Recall@10 pipeline | Recall@10 multi-query |", "|---|---|---:|---:|---:|---:|---:|---:|"]
+        for d in json.loads(rf.read_text()):
+            for t in ("statutes", "judgments"):
+                c = d["labels_by_outcome"][t]
+                other = sum(v for k, v in c.items() if k not in ("found_in_first_10", "ranked_11_to_50", "no_shared_terms"))
+                lines.append(f"| {d['dataset']} | {t} | {c.get('found_in_first_10', 0)} | {c.get('ranked_11_to_50', 0)} | {c.get('no_shared_terms', 0)} | {other} | "
+                             f"{d['recall@10'][t]['pipeline']} | {d['recall@10'][t]['multi_query']} |")
+        lines += ["", ("Judgments gain about 0.04 to 0.05 on both sets; statutes lose on one and gain on the other. Multi-query retrieval is therefore not adopted for statutes, "
+                       "and for judgments it is a small confirmed gain that is not yet switched on (production defaults are unchanged). The targets of 0.95 and 0.90 are far off: "
+                       "about a third of the relevant items share no distinctive word with the facts, which no reordering can fix. No fresh query set could be built, because "
+                       "every qualifying report in the corpus is already in the development or frozen set. Legal applicability of what is retrieved is not measured by these labels.")]
     return [*lines, ""]
 
 
@@ -523,6 +580,7 @@ def markdown(r: dict) -> str:
                 lines.append(f"| {name} | " + " | ".join(str(n[k]) for k in COLS) + " |")
             lines.append("")
     lines += round9_section()
+    lines += round10_section()
     lines += ["## Not measured", "",
               ("Citation applicability, statutory interpretation, precedent applicability, the quality of advocacy and rebuttal "
               "(countable debate outcomes are recorded, nobody graded an argument), contradiction detection on real case "
