@@ -134,9 +134,9 @@ def test_counterfactual_variants_and_the_relationships_they_must_keep():
     import sys
     sys.path.insert(0, "benchmarks")
     import counterfactual as CF
-    case = {"case": {"state": "Kerala"}, "evidence": [{"side": "A", "title": "Invoice", "stance": "admitted"}, {"side": "B", "title": "Receipt", "stance": "disputed"}]}
+    case = {"case": {"state": "Kerala", "amount_claimed": "1000.00", "dispute_date": "2026-01-01"}, "evidence": [{"side": "A", "title": "Invoice", "stance": "admitted"}, {"side": "B", "title": "Receipt", "stance": "disputed"}]}
     kinds = [(k, i) for k, _, i in CF.variants(case)]
-    assert kinds == [("other_state", None), ("dispute_document", 0), ("drop_document", 0), ("drop_document", 1)]
+    assert kinds[:4] == [("other_state", None), ("dispute_document", 0), ("drop_document", 0), ("drop_document", 1)]
     base = {"state": "a_better_supported", "rule": "IN-CIV-DEBT-001", "sources": {}}
     assert CF.holds("other_state", base, {**base}, None, None)[0] and not CF.holds("other_state", base, {**base, "state": "insufficient_evidence"}, None, None)[0]
     still = {"state": "a_better_supported", "rule": "IN-CIV-DEBT-001", "sources": {"E1": ("established", "Invoice")}}
@@ -205,3 +205,46 @@ def test_an_advocate_must_disclose_adverse_material_and_may_only_argue_on_the_co
     out = E.challenges(got, "A", DEBT, st(E1="not_established"), docs, said, {"D1"})
     assert [x["standing"] for x in out] == ["outside the conditions argument was opened on", "adverse material disclosed; put to a fresh reading",
                                             "adverse material disclosed, but the words are not in the record"]
+
+
+def test_counterfactual_variants_and_the_relationships_they_must_satisfy():
+    import json
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, "benchmarks")
+    import counterfactual as cf
+    case = json.loads(Path("benchmarks/judge_cases_capacity/C3-guarantee-a.json").read_text())
+    kinds = [k for k, *_ in cf.variants(case)]
+    assert {"other_state", "dispute_document", "drop_document", "full_payment_admitted", "part_payment_admitted", "full_payment_disputed",
+            "irrelevant_document", "filed_by_the_other_side", "dispute_five_years_older"} <= set(kinds)
+    r = lambda state, **sources: {"state": state, "rule": "IN-CIV-DEBT-001", "sources": sources}
+    base = r("a_better_supported")
+    assert cf.holds("full_payment_admitted", base, r("b_better_supported"), None, None)[0] and not cf.holds("full_payment_admitted", base, r("a_better_supported"), None, None)[0]
+    assert not cf.holds("part_payment_admitted", base, r("a_better_supported"), None, None)[0] and cf.holds("part_payment_admitted", base, r("both_partially_supported"), None, None)[0]
+    assert not cf.holds("full_payment_disputed", base, r("b_better_supported"), None, None)[0]
+    assert not cf.holds("full_payment_disputed", base, r("a_better_supported", D1=("established", "Receipt for full payment")), None, None)[0]
+    assert cf.holds("irrelevant_document", base, r("a_better_supported"), None, None)[0] and not cf.holds("irrelevant_document", base, r("insufficient_evidence"), None, None)[0]
+
+
+def test_a_review_sheet_row_with_a_decision_needs_the_reviewers_identity(tmp_path):
+    import csv
+    import sys
+    sys.path.insert(0, "scripts")
+    import review_sheet as RS
+    rows = RS.rows()
+    assert any(r["subject"] == "IN-CIV-PARTY-001/N2" for r in rows) and any(r["kind"].startswith("benchmark case (frozen_test)") for r in rows)
+    assert rows[0]["priority"] == 1                                # who is bound and the evaluation rules come first
+
+    def sheet(**filled):
+        f = tmp_path / "s.csv"
+        with f.open("w", newline="") as h:
+            w = csv.DictWriter(h, fieldnames=RS.COLS)
+            w.writeheader()
+            w.writerows([{**dict.fromkeys(RS.COLS, ""), **rows[0], **filled}, {**dict.fromkeys(RS.COLS, ""), **rows[1]}])
+        return str(f)
+    who = {"reviewer_name": "A. Reviewer", "reviewer_qualification": "Advocate", "enrolment_or_bar_number": "TN/1/2001", "review_date": "2027-01-05"}
+    assert RS.read(sheet()) == []                                  # nothing decided: nothing recorded
+    assert RS.read(sheet(decision="legally_indeterminate", **who))[0]["decision"] == "legally_indeterminate"
+    for bad in ({"decision": "approved"}, {"decision": "looks fine", **who}, {"decision": "corrected", **who}):
+        with pytest.raises(ValueError):
+            RS.read(sheet(**bad))

@@ -2,10 +2,14 @@
 
     NGJ_LLM_PROVIDER=nvidia uv run python benchmarks/counterfactual.py C1-employee-b C3-guarantee-a ...
 
-Only relationships that hold whatever the right answer is are checked (nobody has to know the "correct" outcome):
+Only relationships that hold whatever the right answer is are checked (nobody has to know the "correct" outcome).
+Consistency is not legal correctness: a system can be consistently wrong.
   other_state        the State is changed to one with no State-specific rule: same rule family, same result (an irrelevant change)
   dispute_document   one admitted document is marked disputed: no condition may rest on it as established any more
   drop_document      one document is removed: nothing may cite it, and the party who filed it may not end up better off
+  full_payment_admitted / part_payment_admitted / full_payment_disputed   a receipt is added (payment in full, in part, or disputed)
+  irrelevant_document / filed_by_the_other_side / dispute_five_years_older   changes that must not move the result
+Not covered: jurisdiction, contractual exceptions and limitation as a ground (the rule templates do not decide them).
 Each variant is a separate proceeding. Appends to benchmarks/results/counterfactual.jsonl. Expected relationships are the
 authors'; none was reviewed by a lawyer. With the mock provider this only exercises the plumbing.
 """
@@ -39,6 +43,23 @@ def variants(case: dict) -> list[tuple[str, dict, int | None]]:
             v = copy.deepcopy(case)
             del v["evidence"][i]
             out.append(("drop_document", v, i))
+    # Added documents and changes that must not matter. The expected relationships were written before any of these was run.
+    amount = f"{int(float(case['case']['amount_claimed'])):,}"
+    add = lambda kind, side, title, text, stance="admitted": out.append((kind, {**copy.deepcopy(case), "evidence": [
+        *copy.deepcopy(case["evidence"]), {"side": side, "kind": "receipt" if "receipt" in title.lower() else "other", "title": title, "stance": stance, "text": text}]}, None))
+    full = f"RECEIPT. Received from Party B the entire sum claimed, Rs. {amount}, in full and final settlement of all dues in this matter. Nothing further is payable. Signed by Party A."
+    half = f"RECEIPT. Received from Party B Rs. {int(float(case['case']['amount_claimed'])) // 2:,} in part payment of the sum of Rs. {amount} claimed in this matter. The balance remains due. Signed by Party A."
+    add("full_payment_admitted", "B", "Receipt for full payment", full)
+    add("part_payment_admitted", "B", "Receipt for part payment", half)
+    add("full_payment_disputed", "B", "Receipt for full payment", full, "disputed")
+    add("irrelevant_document", "A", "Electricity bill", "ELECTRICITY BILL for the month of March. Consumer number 4471902. Units consumed: 212. Amount payable: Rs. 1,840 by the 20th.")
+    for i, e in enumerate(case["evidence"][:1]):      # who filed an admitted document does not decide whom it helps
+        v = copy.deepcopy(case)
+        v["evidence"][i]["side"] = "B" if e["side"] == "A" else "A"
+        out.append(("filed_by_the_other_side", v, None))
+    v = copy.deepcopy(case)                           # limitation is never decided by the rule templates: an old date changes nothing
+    v["case"]["dispute_date"] = str(int(case["case"]["dispute_date"][:4]) - 5) + case["case"]["dispute_date"][4:]
+    out.append(("dispute_five_years_older", v, None))
     return out
 
 
@@ -47,6 +68,16 @@ def holds(kind: str, base: dict, new: dict, filed_by: str | None, title: str | N
     if kind == "other_state":
         ok = new["state"] == base["state"] or "TN" in base["rule"]
         return ok, "same result expected" if "TN" not in base["rule"] else "a State rule applied to the original; a different rule may apply"
+    if kind in ("irrelevant_document", "filed_by_the_other_side", "dispute_five_years_older"):
+        return new["state"] == base["state"], "same result expected: the change is irrelevant to every condition" + (
+            " (limitation is not formalised and must stay listed as unresolved)" if kind == "dispute_five_years_older" else "")
+    if kind == "full_payment_admitted":
+        return new["state"] == "b_better_supported" or RANK.get(base["state"], 0) < 0, "an admitted receipt for the whole sum must give the respondent the better-supported position"
+    if kind == "part_payment_admitted":
+        return new["state"] != "a_better_supported", "after an admitted part payment the claimant cannot be better supported for the whole sum"
+    if kind == "full_payment_disputed":
+        late = [c for c, (status, doc) in new["sources"].items() if doc == "Receipt for full payment" and status == "established"]
+        return not late and RANK.get(new["state"], 0) >= min(RANK.get(base["state"], 0), 0), f"a disputed receipt establishes nothing and cannot move the result to the respondent; resting on it: {late}"
     resting = [c for c, (status, doc) in new["sources"].items() if doc == title and status == "established"]
     if kind == "dispute_document":
         return not resting, f"conditions still resting on the disputed document as established: {resting}"

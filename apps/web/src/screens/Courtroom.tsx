@@ -519,12 +519,25 @@ function RuleEvaluation({ s }: { s: Symbolic }) {
       <p className="text-sm">What the conditions give by rule: {words(s.evaluation.state)} ({s.evaluation.basis}).</p>
       {s.unsettled.length > 0 && <p className="font-semibold text-burgundy">For human review: conditions {s.unsettled.join(', ')} could not be settled.</p>}
       {s.advocacy && (
-        <div aria-label="Advocates' challenges">
-          <p className="text-sm font-semibold">Advocates' challenges to the table ({s.advocacy.challenges.length})</p>
-          <ul className="text-sm">
-            {s.advocacy.challenges.map((x, i) => <li key={i}>Advocate {x.by} on {x.id}: should be {words(x.should_be)}. {words(x.standing)}{x.after ? `; read again as ${words(x.after)}` : ''}.</li>)}
-          </ul>
-          <p className="text-sm">By rule before argument: {words(s.advocacy.state_before_argument)}; after: {words(s.advocacy.state_after_argument)}. A challenge is argument, not evidence.</p>
+        <div role="group" aria-label="Adversarial review">
+          <p className="text-sm font-semibold">Adversarial review ({s.advocacy.mode === 'adaptive' ? 'adaptive: opened only where a rule finds a reason' : 'both advocates on the whole table'}; experimental)</p>
+          {s.advocacy.triggers.length === 0
+            ? <p className="text-sm">No reason to open argument was found, so the advocates were not called.</p>
+            : (
+              <>
+                <ul className="text-sm">
+                  {s.advocacy.triggers.map((t) => <li key={t.trigger}>Opened on {t.conditions.join(', ')}: {t.why}.</li>)}
+                </ul>
+                {s.advocacy.challenges.length === 0 && <p className="text-sm">Neither advocate raised a challenge.</p>}
+                <ul className="text-sm">
+                  {s.advocacy.challenges.map((x, i) => (
+                    <li key={i}>Advocate {x.by} on {x.id}: {x.should_be ? `should be ${words(x.should_be)}` : 'disclosed against its own client'}. {words(x.standing)}{x.outcome ? `; after the fresh reading: ${x.outcome}` : ''}.</li>
+                  ))}
+                </ul>
+                <p className="text-sm">By rule before argument: {words(s.advocacy.state_before_argument)}; after: {words(s.advocacy.state_after_argument)}.</p>
+              </>
+            )}
+          <p className="muted">A challenge is argument, not evidence: it can only send a condition to a fresh reading of the record. Conditions that three readings could not settle go to a person whatever is argued.</p>
         </div>
       )}
       {(s.candidate_authorities?.length ?? 0) > 0 && (

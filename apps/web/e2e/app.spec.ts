@@ -686,7 +686,31 @@ test('the start form offers the experimental symbolic mode with its warning, and
   await completed(page)
   await expect(page.getByRole('region', { name: 'Rule evaluation' })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Rule evaluation' }).getByRole('row', { name: /Respondent may show on who is bound N1\./ })).toBeVisible()
+  // the form's default for this mode is adaptive advocacy; this table gives the controller no reason, so no advocate is called
+  await expect(page.getByRole('group', { name: 'Adversarial review' })).toContainText('No reason to open argument was found, so the advocates were not called.')
   expect(await noOverflow(page)).toBe(true)
+})
+
+test('symbolic mode with both advocates shows why argument was opened, each challenge, disclosure against the client and what it changed', async ({ page, request }) => {
+  test.setTimeout(120_000)
+  const s = await parties(request)
+  const p = await (await request.post(`${API}/cases/${s.caseId}/proceedings`, { headers: s.a.headers, data: { skip_human: true, mode: 'symbolic', advocacy: 'always' } })).json()
+  await expect.poll(async () => (await get(request, s.a, `/proceedings/${p.id}`)).status, { timeout: 30_000 }).toBe('completed')
+  await as(page, s.a, `/proceedings/${p.id}`)
+  for (const width of [1440, 820, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    const review = page.getByRole('group', { name: 'Adversarial review' })
+    await expect(review).toContainText('both advocates on the whole table; experimental')
+    await expect(review).toContainText(/Opened on .*D1.*: adversarial analysis was requested for the whole table\./)
+    await expect(review).not.toContainText(/Opened on [^:]*E2/)                       // the condition three readings could not settle is for a person, not for argument
+    await expect(review).toContainText('Advocate B on D1: should be established. put to a fresh reading; after the fresh reading: unchanged.')
+    await expect(review).toContainText('Advocate B on E1: disclosed against its own client. adverse material disclosed; put to a fresh reading')
+    await expect(review).toContainText("Advocate A on E1: should be disputed. discarded: against the advocate's own client.")
+    await expect(review).toContainText('A challenge is argument, not evidence')
+    await expect(page.getByRole('region', { name: 'Rule evaluation' }).getByText(/For human review: conditions E2 could not be settled/)).toBeVisible()
+    expect(await noOverflow(page), `overflow at ${width}px`).toBe(true)
+  }
+  expect((await (await request.post(`${API}/cases/${s.caseId}/proceedings`, { headers: s.a.headers, data: { mode: 'symbolic', advocacy: 'sometimes' } })).status())).toBe(422)
 })
 
 test('symbolic mode shows the rule evaluation, who is bound, what needs review and that the rule is provisional', async ({ page, request }) => {

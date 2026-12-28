@@ -51,6 +51,7 @@ EXPERIMENTAL_MODES = {"symbolic": {
     "target": "under a minute on a fast hosted provider (a target, not a promise)",
     "model_calls": "2 independent readings of fixed legal conditions; a third only where they differ",
     "performs": ["The dispute is matched to a provisional rule template", "Two independent readings of each condition against the record",
+                 "Optional: both advocates challenge the table, on every condition or only where a rule finds a reason (adaptive)",
                  "A result that follows from the conditions by rule; who is bound is decided first"],
     "omits": ["Advocates' openings and debate", "Retrieval of judgments", "Cross-examination questions", "ReverseTrial", "Stress test",
               "Label-swap bias test", "Independent review"],
@@ -66,6 +67,8 @@ class Start(BaseModel):
     max_rounds: int = Field(2, ge=1, le=4)
     skip_human: bool = False
     label_swap_test: bool = True
+    # symbolic mode only: whether the two advocates may challenge the rule table. adaptive = only where a rule finds a reason
+    advocacy: str = Field("off", pattern="^(off|adaptive|always)$")
 
 
 @router.get("/modes")

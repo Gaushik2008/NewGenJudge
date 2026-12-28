@@ -18,9 +18,14 @@ from ngj.orchestration import runner
 
 
 def _script(agent, schema, ctx):
-    if schema.__name__ not in ("ConditionReadings", "ElementReview"):
+    if schema.__name__ not in ("ConditionReadings", "ElementReview", "Challenges"):
         return default_script(agent, schema, ctx)
     doc = next(e for e in ctx["view"]["evidence"] if e["other_side_stance"] == "admitted")
+    if schema.__name__ == "Challenges":      # B argues its answer D1 on real words and discloses what goes against it; A argues on words that are nowhere
+        words = " ".join(doc["text"].split()[:6])
+        return {"items": [{"id": "D1", "should_be": "established", "passage": words if agent == "Advocate B" else "words that are not in the record", "why": "scripted"}]
+                if agent == "Advocate B" else [{"id": "E1", "should_be": "disputed", "passage": "words that are not in the record", "why": "scripted"}],
+                "adverse": [{"id": "E1", "passage": words}] if agent == "Advocate B" else []}
     yes = {"status": "established", "extent": "whole", "source": f"#{doc['id']}", "passage": " ".join(doc["text"].split()[:6])}
     e2 = {"ElementReader": yes, "ElementReviewJudge": {"status": "not_established", "extent": "none"}}.get(agent, {"status": "unknown", "extent": "none"})
     rule = ctx["rule"]

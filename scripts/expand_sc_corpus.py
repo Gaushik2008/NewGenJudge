@@ -51,6 +51,7 @@ def main() -> None:
     ap.add_argument("--target", type=int, default=480)
     ap.add_argument("--years", type=int, nargs="+", required=True)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--require", default="", help="keep a report only if its first five pages also match this pattern (targeted coverage, e.g. agency and guarantee)")
     args = ap.parse_args()
     mirror = EscrMirror()
     lock = json.loads(LOCK.read_text())
@@ -73,6 +74,8 @@ def main() -> None:
         digest = hashlib.sha256(data).hexdigest()
         if not topics or sum(len(p) for p in pages) < 4000:
             return member, {"kept": False, "why": "not in scope", "score": score}
+        if args.require and len(re.findall(args.require, "\n".join(pages[:5]), re.IGNORECASE)) < 2:
+            return member, {"kept": False, "why": "in scope, outside the targeted pattern", "score": score, "targeted": args.require[:40]}
         with _lock:
             if digest in have_sha or row["case_id"] in have_nc or added >= args.target:
                 return member, {"kept": False, "why": "duplicate or target reached"}
@@ -91,7 +94,7 @@ def main() -> None:
             "decision_date": f"{y}-{m}-{d}", "disposal_nature": row["disposal_nature"],
             "bench": bench, "bench_strength": len(bench) or None, "metadata_judge": row["judge"],
             "source": {**where, "bucket": BUCKET, "origin": "Supreme Court of India e-SCR (scr.sci.gov.in)",
-                       "metadata_scraped_at": row["scraped_at"], "page_kind": "scr", "selected_by": "expand_sc_corpus topic filter"},
+                       "metadata_scraped_at": row["scraped_at"], "page_kind": "scr", "selected_by": "expand_sc_corpus topic filter" + (f", targeted: {args.require}" if args.require else "")},
             "pdf_sha256": digest, "verification_status": "mirror_sourced_official_reporter",
             "retrieved_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "pages": [{"scr_page": first_page + i, "text": t} for i, t in enumerate(pages)],

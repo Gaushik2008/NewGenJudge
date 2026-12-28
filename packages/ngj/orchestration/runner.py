@@ -1113,7 +1113,7 @@ def s_symbolic(c: Ctx):
     st, conflicts = E.reconcile(rule, first, second)
     open_ids = E.settle(rule, st, first, second, read("ElementReader (fresh reading)", E.READER, E.ConditionReadings, conflicts), conflicts) if conflicts else []
     advocacy = None
-    mode_adv = c.opt.get("advocacy")          # True: both advocates on the whole table; "adaptive": only where the controller finds a trigger
+    mode_adv = {"off": None, "always": True}.get(c.opt.get("advocacy"), c.opt.get("advocacy"))    # True: the whole table; "adaptive": only where the controller finds a trigger
     trig = E.triggers(rule, st, conflicts, open_ids) if mode_adv == "adaptive" else \
         [{"trigger": "user_requested", "why": E.TRIGGERS["user_requested"], "conditions": sorted(set(st) - set(open_ids))}] if mode_adv else []
     if mode_adv:
@@ -1141,7 +1141,7 @@ def s_symbolic(c: Ctx):
             for i, r in E.check(got.items, sub, docs, said).items():
                 st[i], outcome = E.after_argument(st[i], r)
                 for x in raised:
-                    if x["id"] == i:
+                    if x["id"] == i and "put to a fresh reading" in x["standing"]:      # a discarded challenge sent nothing to the reading
                         x["after"], x["outcome"] = r["status"], outcome
         advocacy.update(challenges=raised, conditions_reread=put)
     sym = E.evaluate(rule, st)

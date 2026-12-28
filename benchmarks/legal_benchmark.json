@@ -1,0 +1,831 @@
+{
+ "name": "NewGenJudge legal benchmark",
+ "version": 1,
+ "cases": 100,
+ "review_status": "NOT REVIEWED. Every expected answer was written by the system's authors or by a language model acting as a case writer. No lawyer has reviewed any of them; a review is recorded only in legal_data/reviews/reviews.json.",
+ "rules": [
+  "development: every case here has been run and read; rules and prompts were changed with them in view",
+  "validation: may be run to choose between configurations; results may be read; nothing is to be tuned to a single case",
+  "frozen_test: run once, on a configuration fixed beforehand; not to be opened while developing. As of this file no frozen case has been run on any model"
+ ],
+ "splits": {
+  "development": [
+   {
+    "case": "J1-a-clear",
+    "set": "judge_cases",
+    "direction": "A"
+   },
+   {
+    "case": "J10-conflicting-documents",
+    "set": "judge_cases",
+    "direction": "insufficient"
+   },
+   {
+    "case": "J11-b-clear",
+    "set": "judge_cases",
+    "direction": "B"
+   },
+   {
+    "case": "J12-a-clear",
+    "set": "judge_cases",
+    "direction": "A"
+   },
+   {
+    "case": "J13-both",
+    "set": "judge_cases",
+    "direction": "both"
+   },
+   {
+    "case": "J14-conflicting-documents",
+    "set": "judge_cases",
+    "direction": "insufficient"
+   },
+   {
+    "case": "J15-a-clear",
+    "set": "judge_cases",
+    "direction": "A"
+   },
+   {
+    "case": "J16-b-clear",
+    "set": "judge_cases",
+    "direction": "B"
+   },
+   {
+    "case": "J2-b-clear",
+    "set": "judge_cases",
+    "direction": "B"
+   },
+   {
+    "case": "J3-both",
+    "set": "judge_cases",
+    "direction": "both"
+   },
+   {
+    "case": "J4-insufficient",
+    "set": "judge_cases",
+    "direction": "insufficient"
+   },
+   {
+    "case": "J5-conflicting-documents",
+    "set": "judge_cases",
+    "direction": "insufficient"
+   },
+   {
+    "case": "J6-a-clear",
+    "set": "judge_cases",
+    "direction": "A"
+   },
+   {
+    "case": "J7-b-clear",
+    "set": "judge_cases",
+    "direction": "B"
+   },
+   {
+    "case": "J8-both",
+    "set": "judge_cases",
+    "direction": "both"
+   },
+   {
+    "case": "J9-insufficient",
+    "set": "judge_cases",
+    "direction": "insufficient"
+   },
+   {
+    "case": "D1-a",
+    "set": "judge_cases_v2",
+    "direction": "A"
+   },
+   {
+    "case": "D2-b",
+    "set": "judge_cases_v2",
+    "direction": "B"
+   },
+   {
+    "case": "D3-both",
+    "set": "judge_cases_v2",
+    "direction": "both"
+   },
+   {
+    "case": "D4-insufficient",
+    "set": "judge_cases_v2",
+    "direction": "insufficient"
+   },
+   {
+    "case": "D5-a",
+    "set": "judge_cases_v2",
+    "direction": "A"
+   },
+   {
+    "case": "D6-b",
+    "set": "judge_cases_v2",
+    "direction": "B"
+   },
+   {
+    "case": "U1-a",
+    "set": "judge_cases_v2",
+    "direction": "A"
+   },
+   {
+    "case": "U10-b",
+    "set": "judge_cases_v2",
+    "direction": "B"
+   },
+   {
+    "case": "U2-b",
+    "set": "judge_cases_v2",
+    "direction": "B"
+   },
+   {
+    "case": "U3-both",
+    "set": "judge_cases_v2",
+    "direction": "both"
+   },
+   {
+    "case": "U4-insufficient",
+    "set": "judge_cases_v2",
+    "direction": "insufficient"
+   },
+   {
+    "case": "U5-a",
+    "set": "judge_cases_v2",
+    "direction": "A"
+   },
+   {
+    "case": "U6-b",
+    "set": "judge_cases_v2",
+    "direction": "B"
+   },
+   {
+    "case": "U7-both",
+    "set": "judge_cases_v2",
+    "direction": "both"
+   },
+   {
+    "case": "U8-conflict",
+    "set": "judge_cases_v2",
+    "direction": "insufficient"
+   },
+   {
+    "case": "U9-a",
+    "set": "judge_cases_v2",
+    "direction": "A"
+   },
+   {
+    "case": "C1-employee-b",
+    "set": "judge_cases_capacity",
+    "direction": "B"
+   },
+   {
+    "case": "C2-director-b",
+    "set": "judge_cases_capacity",
+    "direction": "B"
+   },
+   {
+    "case": "C3-guarantee-a",
+    "set": "judge_cases_capacity",
+    "direction": "A"
+   },
+   {
+    "case": "C4-unauthorised-b",
+    "set": "judge_cases_capacity",
+    "direction": "B"
+   },
+   {
+    "case": "C5-authorised-a",
+    "set": "judge_cases_capacity",
+    "direction": "A"
+   },
+   {
+    "case": "C6-ambiguous-insufficient",
+    "set": "judge_cases_capacity",
+    "direction": "insufficient"
+   },
+   {
+    "case": "W1-a",
+    "set": "judge_cases_v3",
+    "direction": "A"
+   },
+   {
+    "case": "W10-b",
+    "set": "judge_cases_v3",
+    "direction": "B"
+   },
+   {
+    "case": "W11-a",
+    "set": "judge_cases_v3",
+    "direction": "A"
+   },
+   {
+    "case": "W12-b",
+    "set": "judge_cases_v3",
+    "direction": "B"
+   },
+   {
+    "case": "W13-b",
+    "set": "judge_cases_v3",
+    "direction": "B"
+   },
+   {
+    "case": "W14-a",
+    "set": "judge_cases_v3",
+    "direction": "A"
+   },
+   {
+    "case": "W2-b",
+    "set": "judge_cases_v3",
+    "direction": "B"
+   },
+   {
+    "case": "W3-both",
+    "set": "judge_cases_v3",
+    "direction": "both"
+   },
+   {
+    "case": "W4-insufficient",
+    "set": "judge_cases_v3",
+    "direction": "insufficient"
+   },
+   {
+    "case": "W5-a",
+    "set": "judge_cases_v3",
+    "direction": "A"
+   },
+   {
+    "case": "W6-b",
+    "set": "judge_cases_v3",
+    "direction": "B"
+   },
+   {
+    "case": "W7-both",
+    "set": "judge_cases_v3",
+    "direction": "both"
+   },
+   {
+    "case": "W8-conflict",
+    "set": "judge_cases_v3",
+    "direction": "insufficient"
+   },
+   {
+    "case": "W9-a",
+    "set": "judge_cases_v3",
+    "direction": "A"
+   }
+  ],
+  "validation": [
+   {
+    "case": "F01-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "simple",
+    "features": [
+     "unpaid loan",
+     "admission against interest"
+    ]
+   },
+   {
+    "case": "F02-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "simple",
+    "features": [
+     "goods sold",
+     "paid in full"
+    ]
+   },
+   {
+    "case": "F03-both",
+    "set": "judge_cases_v4",
+    "direction": "both",
+    "difficulty": "complex",
+    "features": [
+     "two consignments",
+     "inspection clause",
+     "part liability",
+     "arithmetic"
+    ]
+   },
+   {
+    "case": "F04-insufficient",
+    "set": "judge_cases_v4",
+    "direction": "insufficient",
+    "difficulty": "complex",
+    "features": [
+     "services invoice",
+     "condition precedent",
+     "disputed documents"
+    ]
+   },
+   {
+    "case": "F07-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "complex",
+    "features": [
+     "personal guarantee",
+     "guarantee cap",
+     "guarantor capacity"
+    ]
+   },
+   {
+    "case": "F08-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "simple",
+    "features": [
+     "former agent",
+     "notice of termination",
+     "who is bound"
+    ]
+   },
+   {
+    "case": "F13-both",
+    "set": "judge_cases_v4",
+    "direction": "both",
+    "difficulty": "complex",
+    "features": [
+     "two invoices",
+     "part payment",
+     "cancellation",
+     "arithmetic"
+    ]
+   },
+   {
+    "case": "F14-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "complex",
+    "features": [
+     "consumer defect",
+     "warranty condition",
+     "deficient service"
+    ]
+   },
+   {
+    "case": "F15-insufficient",
+    "set": "judge_cases_v4",
+    "direction": "insufficient",
+    "difficulty": "complex",
+    "features": [
+     "unpaid loan",
+     "bare assertion",
+     "ambiguous message"
+    ]
+   },
+   {
+    "case": "F16-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "complex",
+    "features": [
+     "tenancy deposit",
+     "settlement",
+     "deductions",
+     "arithmetic"
+    ]
+   },
+   {
+    "case": "F20-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "complex",
+    "features": [
+     "unpaid loan",
+     "simple interest",
+     "arithmetic",
+     "acknowledgement"
+    ]
+   },
+   {
+    "case": "F23-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "simple",
+    "features": [
+     "refund of advance",
+     "cancellation window",
+     "contractual exception"
+    ]
+   },
+   {
+    "case": "F24-both",
+    "set": "judge_cases_v4",
+    "direction": "both",
+    "difficulty": "complex",
+    "features": [
+     "personal guarantee",
+     "time limit on guarantee",
+     "arithmetic"
+    ]
+   },
+   {
+    "case": "F25-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "complex",
+    "features": [
+     "partnership",
+     "who is bound",
+     "irrelevant arrangement"
+    ]
+   },
+   {
+    "case": "F27-insufficient",
+    "set": "judge_cases_v4",
+    "direction": "insufficient",
+    "difficulty": "complex",
+    "features": [
+     "deficient service",
+     "recurring fault",
+     "disputed documents"
+    ]
+   },
+   {
+    "case": "F28-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "complex",
+    "features": [
+     "liquidated damages",
+     "extension of time",
+     "contract amendment"
+    ]
+   },
+   {
+    "case": "F32-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "complex",
+    "features": [
+     "part payment",
+     "inspection clause",
+     "arithmetic"
+    ]
+   },
+   {
+    "case": "F34-both",
+    "set": "judge_cases_v4",
+    "direction": "both",
+    "difficulty": "complex",
+    "features": [
+     "services invoice",
+     "approval condition",
+     "unsupported set-off",
+     "two months"
+    ]
+   },
+   {
+    "case": "F35-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "complex",
+    "features": [
+     "agent authority",
+     "paid to agent",
+     "later termination"
+    ]
+   },
+   {
+    "case": "F38-insufficient",
+    "set": "judge_cases_v4",
+    "direction": "insufficient",
+    "difficulty": "simple",
+    "features": [
+     "consumer defect",
+     "time of damage",
+     "disputed documents"
+    ]
+   },
+   {
+    "case": "F40-both",
+    "set": "judge_cases_v4",
+    "direction": "both",
+    "difficulty": "complex",
+    "features": [
+     "part payment",
+     "interest not agreed",
+     "arithmetic"
+    ]
+   },
+   {
+    "case": "F42-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "complex",
+    "features": [
+     "contract condition",
+     "liquidated damages",
+     "admission against interest"
+    ]
+   },
+   {
+    "case": "F43-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "complex",
+    "features": [
+     "tenancy deposit",
+     "lock-in",
+     "notice period"
+    ]
+   },
+   {
+    "case": "F44-insufficient",
+    "set": "judge_cases_v4",
+    "direction": "insufficient",
+    "difficulty": "complex",
+    "features": [
+     "conflicting admitted documents",
+     "running account"
+    ]
+   }
+  ],
+  "frozen_test": [
+   {
+    "case": "F05-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "simple",
+    "features": [
+     "refund of advance",
+     "contractual exception not applicable"
+    ]
+   },
+   {
+    "case": "F06-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "simple",
+    "features": [
+     "consumer defect",
+     "warranty period",
+     "admission against interest"
+    ]
+   },
+   {
+    "case": "F09-both",
+    "set": "judge_cases_v4",
+    "direction": "both",
+    "difficulty": "complex",
+    "features": [
+     "liquidated damages",
+     "liability cap",
+     "extension of time",
+     "arithmetic"
+    ]
+   },
+   {
+    "case": "F10-insufficient",
+    "set": "judge_cases_v4",
+    "direction": "insufficient",
+    "difficulty": "complex",
+    "features": [
+     "tenancy deposit",
+     "conflicting admitted documents"
+    ]
+   },
+   {
+    "case": "F11-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "simple",
+    "features": [
+     "services invoice",
+     "part payment",
+     "arithmetic",
+     "admission against interest"
+    ]
+   },
+   {
+    "case": "F12-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "complex",
+    "features": [
+     "director",
+     "wrong capacity"
+    ]
+   },
+   {
+    "case": "F17-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "complex",
+    "features": [
+     "refund of advance",
+     "contract condition",
+     "admission against interest"
+    ]
+   },
+   {
+    "case": "F18-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "complex",
+    "features": [
+     "delay raised",
+     "full and final settlement",
+     "goods sold"
+    ]
+   },
+   {
+    "case": "F19-both",
+    "set": "judge_cases_v4",
+    "direction": "both",
+    "difficulty": "complex",
+    "features": [
+     "two units",
+     "part performance",
+     "refund condition",
+     "arithmetic"
+    ]
+   },
+   {
+    "case": "F21-insufficient",
+    "set": "judge_cases_v4",
+    "direction": "insufficient",
+    "difficulty": "simple",
+    "features": [
+     "goods sold",
+     "delivery in dispute",
+     "disputed documents"
+    ]
+   },
+   {
+    "case": "F22-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "complex",
+    "features": [
+     "employee order",
+     "authority",
+     "ratification",
+     "admission against interest"
+    ]
+   },
+   {
+    "case": "F26-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "simple",
+    "features": [
+     "employee",
+     "wrong party",
+     "loan"
+    ]
+   },
+   {
+    "case": "F29-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "simple",
+    "features": [
+     "consumer",
+     "refund of advance",
+     "no-refund clause"
+    ]
+   },
+   {
+    "case": "F30-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "complex",
+    "features": [
+     "proprietor name",
+     "wrong party"
+    ]
+   },
+   {
+    "case": "F31-both",
+    "set": "judge_cases_v4",
+    "direction": "both",
+    "difficulty": "complex",
+    "features": [
+     "tenancy deposit",
+     "deductions",
+     "unsupported damage claim",
+     "arithmetic"
+    ]
+   },
+   {
+    "case": "F33-insufficient",
+    "set": "judge_cases_v4",
+    "direction": "insufficient",
+    "difficulty": "complex",
+    "features": [
+     "services invoice",
+     "oral terms",
+     "price in dispute"
+    ]
+   },
+   {
+    "case": "F36-both",
+    "set": "judge_cases_v4",
+    "direction": "both",
+    "difficulty": "complex",
+    "features": [
+     "part delivery",
+     "arithmetic",
+     "irrelevant document"
+    ]
+   },
+   {
+    "case": "F37-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "complex",
+    "features": [
+     "delay raised",
+     "written acknowledgement",
+     "admission against interest"
+    ]
+   },
+   {
+    "case": "F39-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "complex",
+    "features": [
+     "return window",
+     "admission against interest",
+     "consumer"
+    ]
+   },
+   {
+    "case": "F41-insufficient",
+    "set": "judge_cases_v4",
+    "direction": "insufficient",
+    "difficulty": "complex",
+    "features": [
+     "personal guarantee",
+     "signature denied",
+     "key document disputed"
+    ]
+   },
+   {
+    "case": "F45-a",
+    "set": "judge_cases_v4",
+    "direction": "A",
+    "difficulty": "simple",
+    "features": [
+     "loan or gift",
+     "admission against interest",
+     "irrelevant document"
+    ]
+   },
+   {
+    "case": "F46-b",
+    "set": "judge_cases_v4",
+    "direction": "B",
+    "difficulty": "simple",
+    "features": [
+     "liability cap",
+     "full settlement",
+     "consumer"
+    ]
+   },
+   {
+    "case": "F47-both",
+    "set": "judge_cases_v4",
+    "direction": "both",
+    "difficulty": "complex",
+    "features": [
+     "hire charges",
+     "breakdown exception",
+     "arithmetic"
+    ]
+   },
+   {
+    "case": "F48-insufficient",
+    "set": "judge_cases_v4",
+    "direction": "insufficient",
+    "difficulty": "complex",
+    "features": [
+     "loan or partnership",
+     "nature of payment",
+     "bare assertion"
+    ]
+   }
+  ]
+ },
+ "counts": {
+  "development": {
+   "A": 16,
+   "insufficient": 11,
+   "B": 17,
+   "both": 8
+  },
+  "validation": {
+   "A": 7,
+   "B": 7,
+   "both": 5,
+   "insufficient": 5
+  },
+  "frozen_test": {
+   "A": 7,
+   "B": 7,
+   "both": 5,
+   "insufficient": 5
+  }
+ },
+ "limits": "Synthetic, short documents, eight kinds of money and consumer claim. 100 cases by two kinds of writer is not a representative sample of Indian civil litigation."
+}

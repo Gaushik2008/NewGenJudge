@@ -1,0 +1,64 @@
+[
+ {
+  "dataset": "dev",
+  "queries": 79,
+  "k": 10,
+  "labels_by_outcome": {
+   "statutes": {
+    "found_in_first_10": 50,
+    "no_shared_terms": 17,
+    "ranked_11_to_50": 16
+   },
+   "judgments": {
+    "found_in_first_10": 21,
+    "no_shared_terms": 11,
+    "ranked_11_to_50": 10
+   }
+  },
+  "recall@10": {
+   "statutes": {
+    "pipeline": 0.627,
+    "multi_query": 0.496
+   },
+   "judgments": {
+    "pipeline": 0.46,
+    "multi_query": 0.512
+   }
+  },
+  "ceiling_recall@10_if_ranking_were_perfect": {
+   "statutes": 1.0,
+   "judgments": 1.0
+  }
+ },
+ {
+  "dataset": "frozen",
+  "queries": 47,
+  "k": 10,
+  "labels_by_outcome": {
+   "statutes": {
+    "found_in_first_10": 13,
+    "no_shared_terms": 8,
+    "ranked_11_to_50": 7
+   },
+   "judgments": {
+    "found_in_first_10": 20,
+    "ranked_11_to_50": 12,
+    "no_shared_terms": 11
+   }
+  },
+  "recall@10": {
+   "statutes": {
+    "pipeline": 0.48,
+    "multi_query": 0.52
+   },
+   "judgments": {
+    "pipeline": 0.449,
+    "multi_query": 0.492
+   }
+  },
+  "ceiling_recall@10_if_ranking_were_perfect": {
+   "statutes": 1.0,
+   "judgments": 1.0
+  }
+ }
+]

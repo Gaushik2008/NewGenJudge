@@ -43,7 +43,10 @@ export interface Summary {
 }
 export interface Condition { status: string; extent: string; contradicted: boolean; source: string; passage: string; note: string; review?: { agreed: boolean; judge_status: string } }
 export interface Symbolic {
-  advocacy?: { challenges: { by: string; id: string; should_be: string; standing: string; after?: string }[]; state_before_argument: string; state_after_argument: string }
+  advocacy?: {
+    mode: string; triggers: { trigger: string; why: string; conditions: string[] }[]; conditions_reread: string[]
+    challenges: { by: string; id: string; should_be: string; standing: string; after?: string; outcome?: string }[]; state_before_argument: string; state_after_argument: string
+  }
   candidate_authorities?: { key: string; title: string; citation: string | null; court: string; decided: string; names_provision: string; subsequent_treatment: string }[]
   rule: string; rule_version: number; legal_review_status: string; provisional_template_choice: boolean
   conditions: Record<string, Condition>; condition_text: Record<string, string>; burden: Record<string, string>

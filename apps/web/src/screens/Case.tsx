@@ -171,7 +171,7 @@ function StartForm({ caseId }: { caseId: string }) {
   return (
     <Load q={modes}>{({ modes: listed, always_on, experimental }) => { const all = { ...listed, ...experimental }; return (
       <Form submit="Start proceeding" reset={false} onSubmit={async (d) => {
-        const p = await api<Summary>(`/cases/${caseId}/proceedings`, 'POST', { mode, max_rounds: Number(d.get('max_rounds') ?? 2), skip_human: d.has('skip_human') })
+        const p = await api<Summary>(`/cases/${caseId}/proceedings`, 'POST', { mode, max_rounds: Number(d.get('max_rounds') ?? 2), skip_human: d.has('skip_human'), advocacy: mode === 'symbolic' ? String(d.get('advocacy') ?? 'off') : 'off' })
         navigate(`/proceedings/${p.id}`)
       }}>
         <fieldset>
@@ -191,6 +191,15 @@ function StartForm({ caseId }: { caseId: string }) {
             ['Always on', <ul>{always_on.map((x) => <li key={x}>{x}</li>)}</ul>],
           ]} />
         </section>
+        {mode === 'symbolic' && (
+          <Field label="Advocates (experimental)">
+            <select name="advocacy" defaultValue="adaptive">
+              <option value="adaptive">Adaptive: both advocates argue only where a rule finds a reason</option>
+              <option value="always">Always: both advocates may challenge every condition</option>
+              <option value="off">Off: two independent readings only</option>
+            </select>
+          </Field>
+        )}
         {mode === 'comprehensive' && (
           <>
             <Field label="Maximum debate rounds"><select name="max_rounds" defaultValue="2">{[1, 2, 3, 4].map((n) => <option key={n}>{n}</option>)}</select></Field>
