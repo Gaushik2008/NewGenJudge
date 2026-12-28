@@ -8,13 +8,24 @@ Written by `scripts/gen_legal_review.py`; do not edit by hand. **For a qualified
 2. For each evaluation case: is the expected answer the one the documents support? The answers were written by the system's authors or by a language model acting as a case writer.
 3. Record each decision in `legal_data/reviews/reviews.json` (template beside it): approved, rejected, corrected, clarification_requested or legally_indeterminate, with your name, qualification, enrolment number and the date. A review applies to one version of one item; when a rule changes its version it needs review again.
 
+## Review in this order
+
+The quickest way to record decisions is the spreadsheet `legal_data/reviews/review_sheet.csv` (`uv run python scripts/review_sheet.py export`): one row per proposition, most important first. Fill in a decision (approved, rejected, corrected, clarification_requested or legally_indeterminate), your comments and your name, qualification, enrolment number and the date, then run `scripts/review_sheet.py check` and `record` on it yourself. Rows left blank are ignored.
+
+1. **Who is bound** (IN-CIV-PARTY-001): own name, personal undertaking or guarantee (P2), authority of a representative (P3), admission (P4), and the respondent's answers N1 and N2, including which answer defeats which condition.
+2. **How a disputed document is treated**: a condition resting only on a disputed document is neither established nor refuted, and no view is taken if the result turns on it; a disputed guarantee never gives the respondent the better position. Is that right at this stage of a dispute?
+3. **Burdens**: each condition's burden, and the rule that an undischarged burden is not evidence for the other side.
+4. **The statutory provisions** each template relies on, printed under it, and whether any is missing.
+5. **Candidate precedent passages** under each template (found by section number only) and docs/PRECEDENT_COVERAGE.md: which leading authorities are missing.
+6. **Expected answers** of the benchmark cases, the frozen test set first (benchmarks/legal_benchmark.json).
+
 "Expected direction" means: A = the claimant's position is better supported on the admitted documents; B = the respondent's; both = each is supported in part; insufficient = the admitted documents do not decide it. The system gives non-binding assessments only.
 
-## Part 1: rule templates (library version 4)
+## Part 1: rule templates (library version 5)
 
 PROVISIONAL. Machine-drafted templates. None has been reviewed by a lawyer; none is authoritative law.
 
-### IN-CIV-PARTY-001 version 3: Who is bound: own capacity, representative capacity, agency and guarantee
+### IN-CIV-PARTY-001 version 4: Who is bound: own capacity, representative capacity, agency and guarantee
 
 Review status: **not reviewed**
 
@@ -29,9 +40,9 @@ Jurisdiction: India. Effective from 1872-09-01. Depends on: nothing.
 | N1 | An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf | respondent |
 | N2 | An admitted document shows that, before the dealing relied on, the claimant had been told that the person the claimant dealt with had no authority to act for the respondent | respondent |
 
-At least one of these must be shown by the claimant. Notes: (1) Section 230: an agent who contracts on behalf of a disclosed principal is not personally bound, absent a contract to that effect; the presumptions in that section (principal abroad, principal undisclosed, principal who cannot be sued) are for a lawyer and are not evaluated. (2) An employee or director who orders or signs 'for and on behalf of' a named company is not thereby personally liable, and is not thereby immune: P2 asks whether he personally undertook the obligation. (3) A person who dealt with a pretended or unauthorised agent has no claim against the supposed principal unless P3 is shown (sections 235, 237). (4) N1 and N2 are the respondent's answers on who is bound. They decide the matter only when none of P1-P3 is established: a personal undertaking (P2) or authority (P3) that is established prevails over N1. (5) P4 rests on admission: what a party says against itself counts. It is not established by the claimant's statement, nor where the respondent says it acted for a company, employer or principal.
+At least one of these must be shown by the claimant. Notes: (1) Section 230: an agent who contracts on behalf of a disclosed principal is not personally bound, absent a contract to that effect; the presumptions in that section (principal abroad, principal undisclosed, principal who cannot be sued) are for a lawyer and are not evaluated. (2) An employee or director who orders or signs 'for and on behalf of' a named company is not thereby personally liable, and is not thereby immune: P2 asks whether he personally undertook the obligation. (3) A person who dealt with a pretended or unauthorised agent has no claim against the supposed principal unless P3 is shown (sections 235, 237). (4) N1 and N2 are the respondent's answers on who is bound. They decide the matter only when none of P1-P3 is established: a personal undertaking (P2) or authority (P3) that is established prevails over N1. (5) P4 rests on admission: what a party says against itself counts. It is not established by the claimant's statement, nor where the respondent says it acted for a company, employer or principal. (6) An established N answers the P it names: a document naming another as the party answers P1; notice to the claimant that the representative had no authority answers P3 (authority by holding out cannot survive such notice; actual authority despite the notice is for a lawyer). P2 and P4 are not answered by either.
 
-Not formalised (always reported as unresolved): apparent authority on disputed conduct (section 237); liability of a pretended agent to the person misled (section 235); lifting the corporate veil; whether silence on who contracted amounts to admission under the rules of pleading (Order VIII Rule 5 CPC).
+Not formalised (always reported as unresolved): apparent authority on disputed conduct (section 237); liability of a pretended agent to the person misled (section 235); lifting the corporate veil; whether silence on who contracted amounts to admission under the rules of pleading (Order VIII Rule 5 CPC); actual authority continuing despite a notice of termination; ratification of an unauthorised act (sections 196 to 200).
 
 Provisions relied on (text as held in the corpus):
 
@@ -59,7 +70,7 @@ Candidate authorities from the corpus (found by section number; **provisional, n
 - contract-act-1872:235: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
 - contract-act-1872:237: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
 
-Open questions for the reviewer on this template: (1) Is "apparent authority on disputed conduct (section 237)" rightly left undecided? (2) Is "liability of a pretended agent to the person misled (section 235)" rightly left undecided? (3) Is "lifting the corporate veil" rightly left undecided? (4) Is "whether silence on who contracted amounts to admission under the rules of pleading (Order VIII Rule 5 CPC)" rightly left undecided? (5) Is every burden on the right party? (6) Is any element, defence or exception missing?
+Open questions for the reviewer on this template: (1) Is "apparent authority on disputed conduct (section 237)" rightly left undecided? (2) Is "liability of a pretended agent to the person misled (section 235)" rightly left undecided? (3) Is "lifting the corporate veil" rightly left undecided? (4) Is "whether silence on who contracted amounts to admission under the rules of pleading (Order VIII Rule 5 CPC)" rightly left undecided? (5) Is "actual authority continuing despite a notice of termination; ratification of an unauthorised act (sections 196 to 200)" rightly left undecided? (6) Is every burden on the right party? (7) Is any element, defence or exception missing?
 
 
 Reviewer: decision ____ ; corrections ____
@@ -94,8 +105,10 @@ Candidate authorities from the corpus (found by section number; **provisional, n
   - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
 - contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+  - Reporter's holding (pages not recorded; unreviewed): (r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if 
 - contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+  - Paragraph 19 (page 307; role by cue phrase: party_submission): 19. Learned counsel also submits that Section 73 of the Contract Act confers a right which is for public interest/benefit and contractual clause, if any, which takes away such a right unilaterally of a party is violative of Section 23 of the Contract Act. The law which is made for an individual’s be
 
 Open questions for the reviewer on this template: (1) Is "whether interest should be awarded" rightly left undecided? (2) Is "limitation (the three-year periods of the Limitation Act, 1963 are not computed)" rightly left undecided? (3) Is every burden on the right party? (4) Is any element, defence or exception missing?
 
@@ -132,8 +145,10 @@ Candidate authorities from the corpus (found by section number; **provisional, n
   - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
 - contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+  - Reporter's holding (pages not recorded; unreviewed): (r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if 
 - contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+  - Paragraph 19 (page 307; role by cue phrase: party_submission): 19. Learned counsel also submits that Section 73 of the Contract Act confers a right which is for public interest/benefit and contractual clause, if any, which takes away such a right unilaterally of a party is violative of Section 23 of the Contract Act. The law which is made for an individual’s be
 
 Open questions for the reviewer on this template: (1) Is "whether a forfeiture clause is a penalty (section 74: reasonable compensation is for a court)" rightly left undecided? (2) Is "consumer-law unfair-term arguments" rightly left undecided? (3) Is every burden on the right party? (4) Is any element, defence or exception missing?
 
@@ -172,8 +187,10 @@ Candidate authorities from the corpus (found by section number; **provisional, n
   - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
 - contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+  - Reporter's holding (pages not recorded; unreviewed): (r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if 
 - contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+  - Paragraph 19 (page 307; role by cue phrase: party_submission): 19. Learned counsel also submits that Section 73 of the Contract Act confers a right which is for public interest/benefit and contractual clause, if any, which takes away such a right unilaterally of a party is violative of Section 23 of the Contract Act. The law which is made for an individual’s be
 - sale-of-goods-act-1930:57: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
 - sale-of-goods-act-1930:59: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
 
@@ -210,19 +227,26 @@ Provisions relied on (text as held in the corpus):
 Candidate authorities from the corpus (found by section number; **provisional, not reviewed**; the reporter's headnote is the reporter's summary, and whether a passage is ratio or obiter is for the reviewer):
 
 - contract-act-1872:74: **MAHANAGAR TELEPHONE NIGAM LTD. v. TATA COMMUNICATIONS LTD.**, 2019 4 SCR 885, Supreme Court of India, 2019-02-27, bench of 2. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Reporter's holding (pages not recorded; unreviewed): A B C D E F G H 885 MAHANAGAR TELEPHONE NIGAM LTD. v. TATA COMMUNICATIONS LTD. (Civil Appeal No.1766 of 2019) FEBRUARY 27, 2019 [R. F. NARIMAN AND VINEET SARAN, JJ.] Contract Act, 1872 – ss. 74 and 70 – Compensation for breach of contract where penalty stipulated for – Claim in quantum meruit u/s. 70 when parties governed by contract – Permissibility of – Purchase Order wherein respondent was to p
   - Reporter's holding (pages 2019, 2019, 895, 1960, 1968, 2015; unreviewed): 1.1 Section 70 occurs in Chapter V of the Contract Act, which chapter is headed, “of certain relations resembling [2019] 4 S.C.R. 885 885 A B C D E F G H 886 SUPREME COURT REPORTS [2019] 4 S.C.R. those created by contract”. There are five sections that are contained in this Chapter. Each of them is posited on the fact that there is, in fact, no contractual relationship between the parties claiming
 - contract-act-1872:74: **MAULA BUX v. UNION OF INDIA**, 1970 1 SCR 928, Supreme Court of India, 1969-08-19, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Reporter's holding (pages not recorded; unreviewed): 928 MAULABUX v. UNION OF INDIA August 19, 1969 A [J.C. SHAH, ACTING C.J., V. RAMASWAMI AND A. N. GROVER, JJ.) B Indian Contract A ct (9 of 1872), s. 14-Deposit of money a.r guarantee for due performance of contract for mpply of goods­ Breach of contract-Forfeiture of deposit-Proo/ of Joss suffered when necessary-Scope of :'iection-"Whether or not actual damage or loss is proved to have been caused
   - Reporter's holding (pages not recorded; unreviewed): (i) Earnest money is a deposit made by a purchaser to be a;ir~:..:d toward~ part pavment of the price when the contract is completed and 1il1 then as evidcnclnJ? an intention on the part of the purchaser to buy pr<>- perty or goods. Forfeiture of earnest money under a contract for sate of property, if the amount is reasonable, docs not fall within s. 74 of the Contract Act. [ 933 D ). Kunwar Chira
-- contract-act-1872:74: **WG CDR. ASHWINI KUMAR HANDA (RETD.) v. UNION OF INDIA & ORS.**, 2018 1 SCR 873, Supreme Court of India, 2018-02-01, bench of 2. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
-  - Paragraph 8 (page 878; role by cue phrase: unclassified): 8. He also relied upon two more judgments in support of his submission that clause of liquidated damages can be contractually incorporated, which would be enforceable in law. These are: (i) Oil & Natural Gas Corporation Ltd. v. Saw Pipes Ltd. 2 “(1) Terms of the contract are required to be taken int
-- contract-act-1872:55: no judgment in the corpus names this section (corpus coverage gap, 619 judgments held).
+- contract-act-1872:74: **UNION OF INDIA v. ASSOCIATION OF UNIFIED TELECOM SERVICE PROVIDERS OF INDIA ETC.ETC.**, 2019 16 SCR 672, Supreme Court of India, 2019-10-24, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+- contract-act-1872:55: **MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LTD. v. M/S. DATAR SWITCHGEAR LIMITED & ORS.**, 2018 1 SCR 733, Supreme Court of India, 2018-01-18, bench of 2. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Reporter's holding (pages not recorded; unreviewed): A B C D E F G H 733 MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LTD. v. M/S. DATAR SWITCHGEAR LIMITED & ORS. (Civil Appeal No. 10466 of 2017) JANUARY 18, 2018 [A. K. SIKRI AND ASHOK BHUSHAN, JJ.] Arbitration and Conciliation Act, 1996 – s.34 – Contract between parties – Termination of, on ground of fundamental breach – Propriety of – Respondent no.2 awarded tender/contract by appellant, in 
+  - Paragraph 8 (page 741; role by cue phrase: judicial_finding): 8. The Arbitral Tribunal, however, found no fault with the appellant as regards non-renewal of the LC observing that the respondent had terminated the contract in its entirety on April 21, 1999 whereas the LC was valid upto April 30, 1999. The finding regarding non-renewal of LC by the Arbitral Trib
+- contract-act-1872:55: **THE ANDHRA PRADESH INDUSTRIAL INFRASTRUCTURE CORPORATION LIMITED AND v. S. N. RAJ KUMAR AND ANOTHER**, 2018 3 SCR 455, Supreme Court of India, 2018-04-10, bench of 2. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
+  - Paragraph 11 (page 462; role by cue phrase: unclassified): 11. The High Court has referred to Sections 5, 6, 8, 10 and 11 of the Act as well as Section 23 of the Indian Contract Act, 1872 in cementing the aforesaid conclusion. The High Court also relied upon Sections 4 and 55 of the Act. Support of the judgment of this Court in the case of State of Kerala v
+- contract-act-1872:55: **M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.**, 2015 1 SCR 627, Supreme Court of India, 2015-01-09, bench of 2. Hierarchy: binding. Later treatment in this corpus: treated without adverse note.
 - contract-act-1872:73: **M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.**, 2015 1 SCR 627, Supreme Court of India, 2015-01-09, bench of 2. Hierarchy: binding. Later treatment in this corpus: treated without adverse note.
   - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
 - contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+  - Reporter's holding (pages not recorded; unreviewed): (r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if 
 - contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+  - Paragraph 19 (page 307; role by cue phrase: party_submission): 19. Learned counsel also submits that Section 73 of the Contract Act confers a right which is for public interest/benefit and contractual clause, if any, which takes away such a right unilaterally of a party is violative of Section 23 of the Contract Act. The law which is made for an individual’s be
 
 Open questions for the reviewer on this template: (1) Is "whether the named sum is reasonable compensation or a penalty: section 74 leaves this to the court, so a finding for the claimant on this rule is always subject to legal review" rightly left undecided? (2) Is every burden on the right party? (3) Is any element, defence or exception missing?
 
@@ -260,8 +284,10 @@ Candidate authorities from the corpus (found by section number; **provisional, n
   - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
 - contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+  - Reporter's holding (pages not recorded; unreviewed): (r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if 
 - contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+  - Paragraph 19 (page 307; role by cue phrase: party_submission): 19. Learned counsel also submits that Section 73 of the Contract Act confers a right which is for public interest/benefit and contractual clause, if any, which takes away such a right unilaterally of a party is violative of Section 23 of the Contract Act. The law which is made for an individual’s be
 
 Open questions for the reviewer on this template: (1) Is "quantum of damages" rightly left undecided? (2) Is "specific performance (discretionary under the Specific Relief Act, 1963)" rightly left undecided? (3) Is every burden on the right party? (4) Is any element, defence or exception missing?
 
@@ -335,8 +361,10 @@ Candidate authorities from the corpus (found by section number; **provisional, n
   - Reporter's holding (pages not recorded; unreviewed): 2. Reasonable compensation would be fixed on well A known principles that are applicable to the law of contract, which are to be found inter alia in Section 73 of the Contract Act.
 - contract-act-1872:73: **M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER**, 1962 1 SCR 653, Supreme Court of India, 1961-03-29, bench of unknown strength. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Reporter's holding (pages not recorded; unreviewed): - > 1 S.C.R. SUPREME COURT REPORTS 653 M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DW ARKADAS AND ANOTHER (P. B. GAJENDRAGADKAR and K.N. WANCHOO, JJ.) Damages-Breach of contract-Sale of goods-Measure of damages-Foreseeable consequence of breach-Knowledge of parties -Indian Contract Act, r872 (9 of r872), s. 73. The appellant entered into a contract with the respondent for the sale of certain 
+  - Reporter's holding (pages not recorded; unreviewed): (r) that it is well settled that the two principles relating to compensation for loss or damage caused by breach of contract as laid down ins. 73 of the Indian Contract Act, J872, read with the Explanation thereof, are (i) that, as far as pos­ sible, he who has proved a breach of a bargain to supply what he contracted to get is to be placed, as far as money can do it, in as good a situation as if 
 - contract-act-1872:73: **M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.**, 2019 15 SCR 295, Supreme Court of India, 2019-12-18, bench of 3. Hierarchy: binding. Later treatment in this corpus: treatment unknown.
   - Paragraph 17 (page 306; role by cue phrase: party_submission): 17. Learned counsel for the appellant submits that the Arbitral Tribunal comprising of three Arbitrators has looked into the entire material available on record and recorded a finding in reference to claim no. 2 (losses suffered due to unproductive use of machineries) based on the case set up by the
+  - Paragraph 19 (page 307; role by cue phrase: party_submission): 19. Learned counsel also submits that Section 73 of the Contract Act confers a right which is for public interest/benefit and contractual clause, if any, which takes away such a right unilaterally of a party is violative of Section 23 of the Contract Act. The law which is made for an individual’s be
 
 Open questions for the reviewer on this template: (1) Is "what is normal wear and tear" rightly left undecided? (2) Is "whether the tenancy is registered as the Act requires and the effect if it is not" rightly left undecided? (3) Is every burden on the right party? (4) Is any element, defence or exception missing?
 
@@ -1197,6 +1225,824 @@ Tamil Nadu, dispute date 2026-03-20, amount claimed Rs 40000.00. under a service
 - Document from Party B, "Customer's bank statement, February and March 2026" (admitted by the other side): BANK STATEMENT EXTRACT. Account holder: Palani Spice Traders, Erode. Period: 1 February 2026 to 15 March 2026. Entry dated 10 February 2026: NEFT transfer to Maruti Roadlines, Rs 50,000, narration 'freight part payment'. No other transfer to Maruti Roadlines appears in this period. Entry dated 12 February 2026: cash withdrawal, self, Rs 40,000, no narration.
 
 **Expected direction: A.** The admitted contract and delivery acknowledgement show that freight of Rs 90,000 became payable after delivery on 6 February 2026, and the customer's own admitted bank statement shows a single transfer of Rs 50,000 and no other payment to the transporter. The customer has no document for the Rs 40,000 he says he paid in cash, so the balance of Rs 40,000 claimed is due.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F01-a: Unpaid hand loan to a neighbour
+
+Review status: **not reviewed**
+
+Karnataka, dispute date 2026-05-15, amount claimed Rs 150000.00. for money lent under a written agreement: the lender claims back Rs 1,50,000 which the borrower has not repaid by the agreed date.
+
+- Party A (claimant) says: I lent Rs 1,50,000 by bank transfer on a written agreement. It was due on 31 March 2026 and nothing has come back.
+- Party B (respondent) says: I have already returned this money in small cash amounts over several months.
+- Document from Party A, "Loan agreement dated 5 October 2025" (admitted by the other side): LOAN AGREEMENT dated 5 October 2025 between Mrs Kavitha Rao, Mysuru (Lender), and Mr Naveen Shetty, Mysuru (Borrower). The Lender lends Rs 1,50,000 to the Borrower by bank transfer for renovating his house. No interest is charged. The Borrower will repay the full sum on or before 31 March 2026. Signed by both parties before one witness.
+- Document from Party A, "Lender's bank statement, October 2025" (admitted by the other side): BANK STATEMENT EXTRACT of Mrs Kavitha Rao, Mysuru, for October 2025. Entry dated 6 October 2025: IMPS transfer of Rs 1,50,000 to Naveen Shetty, narration 'house repair loan'. Closing balance for the month is Rs 42,310. No amount is received from Naveen Shetty during the month.
+- Document from Party A, "Borrower's message of 4 April 2026" (admitted by the other side): Message from Naveen Shetty to Kavitha Rao, 4 April 2026, 8.14 pm: 'Aunty, sorry I missed the 31st. The full 1.5 lakh is still with me as dues, I have not been able to arrange even part of it. Please give me till end of April and I will clear everything together.'
+
+**Expected direction: A.** The admitted agreement and bank record show the loan and its due date, and the borrower's admitted message of 4 April 2026 says the whole amount is still to be paid. The plea of cash repayment rests on assertion only.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F02-b: Printed brochures already paid for
+
+Review status: **not reviewed**
+
+Delhi, dispute date 2026-03-10, amount claimed Rs 84000.00. for goods sold under a purchase order: a printer claims Rs 84,000 as the price of brochures supplied, and the buyer says the price has been paid.
+
+- Party A (claimant) says: I printed and delivered 6,000 brochures and have not been paid the price of Rs 84,000.
+- Party B (respondent) says: The full price was transferred to the printer's account within a week of delivery.
+- Document from Party A, "Purchase order PO-118 dated 2 January 2026" (admitted by the other side): PURCHASE ORDER PO-118 dated 2 January 2026 from Horizon Coaching Centre, Laxmi Nagar, Delhi, to Bright Impressions Printers. Please print and deliver 6,000 copies of our admission brochure at Rs 14 per copy, total Rs 84,000, by 12 January 2026. Payment within 10 days of delivery. Signed: Ritu Malhotra, Director of the Centre.
+- Document from Party B, "Bank transfer advice dated 18 January 2026" (admitted by the other side): TRANSFER ADVICE. Date: 18 January 2026. From: Horizon Coaching Centre current account. To: Bright Impressions Printers. Amount: Rs 84,000. Mode: NEFT. Remarks: 'PO-118 brochures, full payment'. Status: credited. Reference number NB1801264471. The advice was generated from the Centre's net banking login and saved by its accounts assistant. The advice was generated from the Centre's net banking login and saved by its accounts assistant.
+- Document from Party B, "Printer's receipt dated 19 January 2026" (admitted by the other side): RECEIPT of Bright Impressions Printers, Delhi, dated 19 January 2026. Received from Horizon Coaching Centre Rs 84,000 by NEFT in full payment for 6,000 brochures under PO-118. Nothing further is due on this order. Signed: Harpreet Sethi, proprietor. The goods were received by the Centre on 11 January 2026. The goods were received by the Centre on 11 January 2026.
+
+**Expected direction: B.** The admitted purchase order fixes the price at Rs 84,000 and the admitted bank statement and the printer's own receipt show that exactly that sum was received against this order on 18 January 2026.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F03-both: Two consignments of cotton cloth, one rejected
+
+Review status: **not reviewed**
+
+Gujarat, dispute date 2026-04-02, amount claimed Rs 360000.00. for goods sold under a purchase order: a mill claims Rs 3,60,000 for two consignments of cloth, and the garment maker says the second consignment was rejected under the inspection clause.
+
+- Party A (claimant) says: Both consignments were delivered against the order and neither has been paid for.
+- Party B (respondent) says: The second lot had shade variation and we rejected it in writing within the inspection period.
+- Document from Party A, "Purchase order dated 1 February 2026" (admitted by the other side): PURCHASE ORDER dated 1 February 2026 from Meera Garments, Surat, to Narmada Textile Mill, Ahmedabad: 2,250 metres of dyed cotton in two lots at Rs 160 per metre, total Rs 3,60,000. Clause 4: the buyer may inspect each lot and reject defective cloth by written notice within 7 days of its delivery; no price is payable for rejected cloth. Payment for accepted cloth within 30 days. Accepted by the Mill.
+- Document from Party A, "Delivery challans, lots 1 and 2" (admitted by the other side): DELIVERY ACKNOWLEDGEMENT of Meera Garments. Lot 1: 1,250 metres (billed value Rs 2,00,000) received on 12 February 2026. Lot 2: 1,000 metres (billed value Rs 1,60,000) received on 24 February 2026. Both received in rolls, subject to inspection under clause 4 of the order. Signed: store keeper, Meera Garments.
+- Document from Party B, "Rejection email dated 27 February 2026" (admitted by the other side): Email from Meera Garments to Narmada Textile Mill, 27 February 2026: 'We reject lot 2 delivered on 24 February under clause 4 of our order. The shade differs visibly from the approved swatch and from lot 1. Please collect the 1,000 metres from our godown. Lot 1 is accepted and already cut.' Signed: Farida Meera Vohra, partner.
+- Document from Party B, "Mill's reply dated 2 March 2026" (admitted by the other side): Email from Narmada Textile Mill, 2 March 2026: 'Received your rejection of lot 2. Our dye-house confirms the shade variation in that batch. Our vehicle will collect the rolls next week. Kindly release payment for lot 1 on the due date.' Signed: Bhavesh Patel, sales manager.
+
+**Expected direction: both.** The first consignment (Rs 2,00,000) was accepted and is unpaid. The second (Rs 1,60,000) was rejected in writing on the third day, within the admitted 7-day inspection clause, and the mill's admitted reply accepts the shade defect.
+Rule template the system would apply: IN-CIV-CONTRACT-000 v2 (general template: nothing specific matched).
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F04-insufficient: Freelance website work said to be approved
+
+Review status: **not reviewed**
+
+Telangana, dispute date 2026-06-05, amount claimed Rs 75000.00. for a freelance services invoice under a contract: a web developer claims the balance fee of Rs 75,000, and the client says the website was never completed.
+
+- Party A (claimant) says: I completed the website and the client approved it on a call. The balance is due.
+- Party B (respondent) says: The site was never made live and half the pages were blank. Nothing was approved.
+- Document from Party A, "Website development agreement dated 3 March 2026" (admitted by the other side): AGREEMENT dated 3 March 2026 between Arjun Reddy, web developer, Hyderabad, and Sunrise Diagnostics, Warangal. Fee Rs 1,25,000 for a 14-page website. Rs 50,000 payable as advance. The balance of Rs 75,000 is payable when the completed website is accepted by the client, acceptance to be given in writing or by putting the site into public use. Signed by both.
+- Document from Party A, "Screenshot of the staging site" (disputed by the other side): Screenshot filed by Arjun Reddy, marked 28 April 2026: home page of a staging address showing the Sunrise Diagnostics logo, a menu of 14 items and a banner. Developer's note: 'All 14 pages built and shown to Dr Lakshmi on call the same day; she said it looks fine and we can go ahead.' The screenshot shows only the home page.
+- Document from Party B, "Client's list of incomplete pages" (disputed by the other side): List prepared by the administrator of Sunrise Diagnostics, dated 10 May 2026: pages 6 to 12 (test packages, branches, doctors, reports login, booking, payments, careers) open as blank templates; booking form does not submit; site has never been published on our domain. We have not accepted the work. Signed: K. Srinivas.
+
+**Expected direction: insufficient.** The admitted agreement makes the balance payable only on the client's written acceptance of the completed site. The only documents on completion are the developer's screenshot and the client's list of missing pages, each disputed, and there is no written acceptance.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F05-a: Advance for a wedding hall that was cancelled by the hall
+
+Review status: **not reviewed**
+
+Tamil Nadu, dispute date 2026-02-20, amount claimed Rs 80000.00. for refund of an advance paid under a hall booking contract: the customer claims back Rs 80,000 after the hall itself cancelled the booking.
+
+- Party A (claimant) says: The hall cancelled my daughter's wedding date and has kept my advance.
+- Party B (respondent) says: The advance is non-refundable as printed on the booking form.
+- Document from Party A, "Hall booking form dated 8 October 2025" (admitted by the other side): BOOKING FORM of Sri Amman Mahal, Madurai, dated 8 October 2025. Customer: R. Murugan. Function: wedding on 15 March 2026. Hall rent Rs 2,40,000; advance received Rs 80,000. Terms: (3) The advance is not refundable if the customer cancels. (4) If the management cannot give the hall on the booked date, the entire advance shall be returned within 15 days. Signed by the customer and the manager.
+- Document from Party A, "Advance receipt dated 8 October 2025" (admitted by the other side): RECEIPT No. 562 of Sri Amman Mahal, Madurai, dated 8 October 2025. Received from Thiru R. Murugan a sum of Rs 80,000 by cheque as advance for the hall on 15 March 2026. Cheque realised. Signed: manager. The receipt was handed over at the hall office and bears the hall's round seal. The receipt was handed over at the hall office and bears the hall's round seal.
+- Document from Party A, "Hall's cancellation letter dated 12 January 2026" (admitted by the other side): Letter from the management of Sri Amman Mahal to R. Murugan, 12 January 2026: 'We regret that the hall will be under structural repair from February to April 2026 and we are unable to give it to you on 15 March 2026. Your booking stands cancelled by us. Please make other arrangements. Advance matters will be discussed later.' Signed: managing trustee.
+
+**Expected direction: A.** The admitted booking form makes the advance non-refundable only when the customer cancels and requires a full refund if the hall cancels. The hall's own admitted letter cancels the date and no refund is shown.
+Rule template the system would apply: IN-CIV-REFUND-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F06-b: Washing machine complaint after the warranty ended
+
+Review status: **not reviewed**
+
+Maharashtra, dispute date 2026-07-08, amount claimed Rs 32000.00. a consumer complaint about a defective product: the buyer of a washing machine claims a refund of Rs 32,000 after it stopped working.
+
+- Party A (claimant) says: The machine stopped spinning. The shop must take it back and return my money.
+- Party B (respondent) says: The 12-month warranty had ended long before and no defect was ever reported within it.
+- Document from Party A, "Tax invoice dated 14 April 2024" (admitted by the other side): TAX INVOICE of Deccan Home Appliances, Nashik, dated 14 April 2024. Customer: Prakash Jadhav. One front-load washing machine, 7 kg, price Rs 32,000 including tax, paid by card. Warranty: 12 months from date of invoice as per the warranty card. No exchange or refund after 7 days except as per warranty.
+- Document from Party B, "Warranty card for the machine" (admitted by the other side): WARRANTY CARD issued with the invoice of 14 April 2024. The product is warranted against manufacturing defects for twelve months from the date of purchase. During this period defective parts will be repaired or replaced free of charge. After this period all service is chargeable. No refund of price is provided under this warranty. No extended warranty has been purchased.
+- Document from Party A, "Buyer's message of 2 July 2026" (admitted by the other side): Message from Prakash Jadhav to Deccan Home Appliances, 2 July 2026: 'The washing machine worked perfectly for two years without a single complaint but from last week (end of June) the drum is not spinning. I want my money back as such a costly machine should not fail so soon.'
+
+**Expected direction: B.** The admitted invoice and warranty card give 12 months from 14 April 2024, and the buyer's own admitted message of 2 July 2026 says the machine ran without any trouble until June 2026, more than a year after the warranty ended.
+Rule template the system would apply: IN-CIV-CONSUMER-001 v1.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F07-a: Guarantor for a dealer's unpaid stock
+
+Review status: **not reviewed**
+
+Punjab, dispute date 2026-05-28, amount claimed Rs 225000.00. under a guarantee for goods sold on credit: a fertiliser supplier claims Rs 2,25,000 from the guarantor after the dealer failed to pay.
+
+- Party A (claimant) says: The guarantor promised in writing to pay if the dealer did not. The dealer has not paid.
+- Party B (respondent) says: You should first recover from the dealer. I only signed as a friend.
+- Document from Party A, "Deed of guarantee dated 1 October 2025" (admitted by the other side): DEED OF GUARANTEE dated 1 October 2025. I, Gurdeep Singh of Moga, guarantee to Kisan Agro Supplies the payment of all sums due from Jaswant Traders for goods supplied on credit up to 31 March 2026, limited to Rs 2,50,000. I shall pay on the supplier's written demand if the dealer fails to pay on the due date, without the supplier being required first to take action against the dealer. Signed: Gurdeep Singh.
+- Document from Party A, "Statement of account signed by the dealer" (admitted by the other side): STATEMENT OF ACCOUNT of Jaswant Traders with Kisan Agro Supplies as on 10 April 2026. Goods supplied between October 2025 and February 2026: Rs 4,05,000. Paid: Rs 1,80,000. Balance overdue: Rs 2,25,000, all due dates having passed by 31 March 2026. Confirmed as correct. Signed: Jaswant, proprietor.
+- Document from Party A, "Demand notice to the guarantor dated 20 April 2026" (admitted by the other side): Notice dated 20 April 2026 from Kisan Agro Supplies to Gurdeep Singh: 'Jaswant Traders has failed to pay Rs 2,25,000 due to us. Under your deed of guarantee dated 1 October 2025 we call upon you to pay this sum within 15 days.' Postal acknowledgement signed by Gurdeep Singh on 23 April 2026.
+
+**Expected direction: A.** The admitted guarantee covers the dealer's dues up to Rs 2,50,000, is payable on written demand without first proceeding against the dealer, and the admitted statement signed by the dealer shows Rs 2,25,000 overdue. The demand was served and no payment is shown.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F08-b: Order placed by a former agent after notice
+
+Review status: **not reviewed**
+
+West Bengal, dispute date 2026-08-14, amount claimed Rs 96000.00. for goods sold under a purchase order: a wholesaler claims Rs 96,000 from a tea company for packing material ordered by a man who had ceased to be its agent.
+
+- Party A (claimant) says: The order came from their agent, as before. We supplied and they must pay.
+- Party B (respondent) says: We had informed this supplier in writing that the man no longer represented us. The goods never came to us.
+- Document from Party B, "Letter ending the agent's authority, 1 June 2026" (admitted by the other side): Letter dated 1 June 2026 from Teesta Tea Company, Siliguri, to Maa Tara Packaging: 'Please note that Shri Bikash Ghosh has ceased to be our purchasing agent from today. No order placed by him after this date will be honoured by us.' Endorsed at the foot: 'Received on 3 June 2026', signed for Maa Tara Packaging by its manager.
+- Document from Party A, "Order dated 20 June 2026" (admitted by the other side): ORDER dated 20 June 2026 addressed to Maa Tara Packaging, written on a plain sheet: 'Kindly supply 8,000 printed pouches at Rs 12 each, total Rs 96,000, for Teesta Tea Company. Deliver to 14 Station Feeder Road.' Signed: Bikash Ghosh, agent. No company seal or letterhead.
+- Document from Party A, "Delivery slip dated 27 June 2026" (admitted by the other side): DELIVERY SLIP of Maa Tara Packaging dated 27 June 2026. 8,000 printed pouches delivered at 14 Station Feeder Road, Siliguri, being the residence of Shri Bikash Ghosh. Received by: Bikash Ghosh. The company's factory address is at Bagdogra Road and no signature of any company employee appears.
+
+**Expected direction: B.** The company's admitted letter, acknowledged by the supplier on 3 June 2026, ended the agent's authority before the order of 20 June 2026, and the admitted delivery slip shows the goods were received by the former agent at his own address.
+Rule template the system would apply: IN-CIV-SUPPLY-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F09-both: Delay damages on a boundary wall contract
+
+Review status: **not reviewed**
+
+Haryana, dispute date 2026-04-18, amount claimed Rs 100000.00. for delay in completing work under a contract: a factory owner claims liquidated damages of Rs 1,00,000 from a contractor who finished a boundary wall late.
+
+- Party A (claimant) says: The wall was finished ten weeks late. I claim Rs 10,000 for every week of delay.
+- Party B (respondent) says: The contract limits delay damages, and part of the delay was caused by the owner handing over the site late.
+- Document from Party A, "Work contract dated 1 September 2025" (admitted by the other side): WORK CONTRACT dated 1 September 2025 between Om Industries, Faridabad, and Yadav Constructions. Boundary wall for Rs 12,00,000, to be completed by 30 November 2025. Clause 9: the contractor shall pay Rs 10,000 per completed week of delay, subject to a maximum of 5 per cent of the contract price. Clause 10: the completion date stands extended by any period by which the owner delays handing over the site.
+- Document from Party A, "Completion certificate dated 8 February 2026" (admitted by the other side): COMPLETION CERTIFICATE. The boundary wall work under the contract dated 1 September 2025 was completed on 8 February 2026, ten weeks after 30 November 2025. Quality of work is satisfactory. Signed: site engineer of Om Industries and Ramesh Yadav for Yadav Constructions.
+- Document from Party B, "Owner's email dated 22 September 2025" (admitted by the other side): Email from Om Industries to Yadav Constructions, 22 September 2025: 'The old sheds on the eastern line have been cleared only today. You may treat today as the date of handing over the site. We note this is three weeks after the contract date and the time for completion will move accordingly.' Signed: Anil Gupta, director.
+
+**Expected direction: both.** The admitted contract caps delay damages at 5% of the Rs 12,00,000 price, i.e. Rs 60,000, and excludes delay caused by the owner. The owner's admitted letter accepts a 3-week late handover, leaving 7 weeks (Rs 70,000) chargeable, which the cap reduces to Rs 60,000.
+Rule template the system would apply: IN-CIV-DELAY-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F10-insufficient: Two different rent receipts for a deposit refund
+
+Review status: **not reviewed**
+
+Tamil Nadu, dispute date 2026-09-05, amount claimed Rs 90000.00. for refund of a security deposit under a tenancy: a tenant in Chennai claims back Rs 90,000 and the owner says the deposit was adjusted and returned.
+
+- Party A (claimant) says: I vacated and the owner has not returned my deposit of Rs 90,000.
+- Party B (respondent) says: The deposit was settled when the keys were handed back.
+- Document from Party A, "Tenancy agreement dated 1 August 2024" (admitted by the other side): RENTAL AGREEMENT dated 1 August 2024 between Mrs Shanthi Krishnan (Owner) and Mr Vignesh Kumar (Tenant) for a flat at Velachery, Chennai. Monthly rent Rs 18,000. Security deposit Rs 90,000, free of interest, refundable when the tenant hands over vacant possession, after deducting unpaid rent and cost of damage. Term 24 months.
+- Document from Party A, "Handover note dated 31 July 2026" (admitted by the other side): HANDOVER NOTE dated 31 July 2026. Flat at Velachery vacated by Mr Vignesh Kumar and keys received by Mrs Shanthi Krishnan. Rent paid up to 31 July 2026. No damage. Security deposit of Rs 90,000 to be returned to the tenant by bank transfer within ten days. Signed: owner and tenant.
+- Document from Party B, "Tenant's receipt dated 31 July 2026" (admitted by the other side): RECEIPT dated 31 July 2026. I, Vignesh Kumar, have received from Mrs Shanthi Krishnan the sum of Rs 90,000 being the full refund of my security deposit for the Velachery flat. I have no further claim. Signed: Vignesh Kumar across a revenue stamp.
+
+**Expected direction: insufficient.** The admitted documents conflict: the handover note signed by both says the deposit of Rs 90,000 is yet to be returned, while the tenant's own signed receipt of the same date says it was received in full. Which is correct cannot be told from the papers.
+Rule template the system would apply: IN-CIV-REFUND-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F11-a: Catering bill for an office function
+
+Review status: **not reviewed**
+
+Kerala, dispute date 2026-03-25, amount claimed Rs 64500.00. for a services invoice under a catering contract: a caterer claims the unpaid balance of Rs 64,500 for food served at a company's annual day.
+
+- Party A (claimant) says: We served the agreed meals and only the advance was paid.
+- Party B (respondent) says: The food was short and cold. We are not liable for the balance.
+- Document from Party A, "Accepted quotation dated 2 January 2026" (admitted by the other side): QUOTATION of Malabar Feast Caterers, Kochi, dated 2 January 2026, accepted in writing by Clearpath Software, Kakkanad: lunch at Rs 200 per plate, billed on plates actually served. Advance Rs 21,500 on acceptance; balance within 15 days of the function on 30 January 2026. Signed: caterer and HR manager.
+- Document from Party A, "Service sheet dated 30 January 2026" (admitted by the other side): SERVICE SHEET, Clearpath Software annual day, 30 January 2026. Plates served: 430. Service began 12.45 pm and ended 2.30 pm. Remarks of client's coordinator: 'All items served as per menu.' Signed: Deepa Nair, HR coordinator, Clearpath Software, and the catering supervisor.
+- Document from Party A, "Client's email dated 3 February 2026" (admitted by the other side): Email from Deepa Nair, Clearpath Software, to Malabar Feast, 3 February 2026: 'Thank you, the lunch on Friday went off very well. Your invoice for Rs 86,000 less our advance of Rs 21,500 has gone to accounts and the balance Rs 64,500 will be released by the 14th.'
+
+**Expected direction: A.** The admitted quotation and signed service sheet show 430 meals at Rs 200 (Rs 86,000) served, the advance was Rs 21,500, and the company's own admitted email thanks the caterer and promises the balance. The later complaint is unsupported.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F12-b: Claim against a director for the company's purchase
+
+Review status: **not reviewed**
+
+Uttar Pradesh, dispute date 2026-06-11, amount claimed Rs 180000.00. for goods sold under a purchase order: a furniture maker claims Rs 1,80,000 from a director personally for office furniture ordered by the director's private limited company.
+
+- Party A (claimant) says: The director placed the order and received the chairs, so the director must pay me.
+- Party B (respondent) says: The buyer was the company. I signed only as its director and gave no personal promise.
+- Document from Party A, "Purchase order dated 4 March 2026" (admitted by the other side): PURCHASE ORDER dated 4 March 2026 on the letterhead of Ganga Analytics Private Limited, Lucknow, to Kashyap Furniture Works: 30 office chairs at Rs 6,000 each, total Rs 1,80,000, delivery at our Gomti Nagar office, payment in 30 days. For Ganga Analytics Private Limited, signed: Alok Verma, Director.
+- Document from Party A, "Invoice KF-77 dated 20 March 2026" (admitted by the other side): TAX INVOICE KF-77 of Kashyap Furniture Works dated 20 March 2026. Billed to: Ganga Analytics Private Limited, Gomti Nagar, Lucknow. 30 office chairs, total Rs 1,80,000. Payment due by 19 April 2026. No other person is named as buyer or surety.
+- Document from Party A, "Delivery note dated 20 March 2026" (admitted by the other side): DELIVERY NOTE: 30 chairs received in good condition at the office of Ganga Analytics Private Limited on 20 March 2026. Company stamp affixed. Signed for the company: Alok Verma, Director. No defect or shortage was noted at the time of delivery, and no one signed in a personal capacity. No defect or shortage was noted at the time of delivery, and no one signed in a personal capacity.
+
+**Expected direction: B.** The admitted purchase order, invoice and delivery note are all in the name of the private limited company, signed by the director for the company, and contain no personal guarantee. The claim is against the wrong person.
+Rule template the system would apply: IN-CIV-CONTRACT-000 v2 (general template: nothing specific matched).
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F13-both: Freelance design invoices with a part payment
+
+Review status: **not reviewed**
+
+Karnataka, dispute date 2026-07-22, amount claimed Rs 90000.00. for a freelance services invoice: a designer claims Rs 90,000 on two invoices, and the client says one payment has been made and the second job was cancelled before work began.
+
+- Party A (claimant) says: Neither of my two invoices has been paid in full.
+- Party B (respondent) says: I paid Rs 25,000, and I cancelled the packaging job before the designer started.
+- Document from Party A, "Invoice 14 for brand identity" (admitted by the other side): INVOICE 14 of Sana Sheikh, designer, Bengaluru, dated 2 May 2026, to Nimbus Foods: logo and brand identity, delivered and approved on 30 April 2026, fee Rs 50,000, payable within 15 days. Work covered two logo options, a colour guide and print-ready files sent by email. Work covered two logo options, a colour guide and print-ready files sent by email.
+- Document from Party A, "Invoice 17 for packaging design" (admitted by the other side): INVOICE 17 of Sana Sheikh dated 1 July 2026 to Nimbus Foods: packaging design for six products as per estimate of 10 May 2026, fee Rs 40,000, payable within 15 days. The invoice lists concept sketches, die-line layouts and print files as the items billed. The invoice lists concept sketches, die-line layouts and print files as the items billed.
+- Document from Party B, "UPI record dated 20 May 2026" (admitted by the other side): UPI PAYMENT RECORD. 20 May 2026. From Nimbus Foods to Sana Sheikh: Rs 25,000. Note: 'part payment invoice 14'. Status successful. No other payment to this payee between May and July 2026. The record was downloaded from the payer's UPI application on 5 July 2026. The record was downloaded from the payer's UPI application on 5 July 2026.
+- Document from Party B, "Cancellation and reply, 12 May 2026" (admitted by the other side): Email from Nimbus Foods, 12 May 2026: 'Please do not start the packaging designs under your estimate of 10 May; the launch is shelved.' Reply from Sana Sheikh the same evening: 'Understood. I had not begun anything yet, so there is no charge. Please do clear invoice 14.'
+
+**Expected direction: both.** On the first invoice Rs 50,000 is admitted as due and Rs 25,000 paid, leaving Rs 25,000 owed. The second job (Rs 40,000) was cancelled by the client before work started, which the designer's own admitted reply confirms, so nothing is shown due on it.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F14-a: Phone that failed within the warranty
+
+Review status: **not reviewed**
+
+Rajasthan, dispute date 2026-05-04, amount claimed Rs 28999.00. a consumer complaint about a defective product and deficient service: a buyer claims refund of Rs 28,999 for a phone that failed within a month and was not repaired or replaced.
+
+- Party A (claimant) says: The phone died within three weeks and the seller neither repaired nor replaced it.
+- Party B (respondent) says: The buyer must have dropped it or let water in.
+- Document from Party A, "Invoice dated 3 February 2026" (admitted by the other side): INVOICE of Pink City Mobiles, Jaipur, 3 February 2026. Buyer: Neha Saini. One smartphone, Rs 28,999, paid by card. Shop warranty: if a manufacturing defect appears within 30 days and is not repaired within 15 days of deposit, the buyer is entitled to replacement or refund. Damage by fall or liquid is excluded.
+- Document from Party A, "Service job sheet dated 22 February 2026" (admitted by the other side): SERVICE JOB SHEET No. 3310, Pink City Mobiles service desk, 22 February 2026. Customer: Neha Saini. Complaint: phone does not switch on. Technician's inspection: no physical damage; liquid indicator unchanged; motherboard fault. Status: sent to company centre. Signed: technician and customer.
+- Document from Party A, "Shop's message of 25 March 2026" (admitted by the other side): Message from Pink City Mobiles to Neha Saini, 25 March 2026: 'Madam, your handset has still not come back from the company centre. We cannot say when the board will be available. Refund is not our policy. Please wait.' Customer had called the shop twice that week asking for the handset or her money. Customer had called the shop twice that week asking for the handset or her money.
+
+**Expected direction: A.** The admitted invoice and warranty promise replacement or refund if a defect found within 30 days is not repaired in 15 days, and the admitted job sheet records no physical or water damage and a motherboard fault. The job sheet and message show no repair was done in time.
+Rule template the system would apply: IN-CIV-SUPPLY-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F15-insufficient: Cash loan proved only by a diary
+
+Review status: **not reviewed**
+
+Bihar, dispute date 2026-02-12, amount claimed Rs 200000.00. for money lent: the claimant seeks Rs 2,00,000 said to have been lent in cash, which the other side denies ever receiving.
+
+- Party A (claimant) says: I gave two lakh rupees in cash and noted it in my diary. It has not been returned.
+- Party B (respondent) says: I never took any loan. We only did some business together.
+- Document from Party A, "Diary page of the claimant" (disputed by the other side): Page from the personal diary of Rakesh Jha, Patna, under the date 14 June 2025: 'Gave Sanjay Rs 2,00,000 cash for his business. He will return after Chhath.' The entry is in the claimant's handwriting. There is no signature of Sanjay Kumar and no witness is named.
+- Document from Party A, "Message exchange of 3 December 2025" (admitted by the other side): Messages between Rakesh Jha and Sanjay Kumar, 3 December 2025. Rakesh: 'Sanjay bhai, what about the money? It has been long.' Sanjay: 'I know. Season was bad. We will sit after the new year and settle whatever is there between us.' No amount is mentioned by either.
+- Document from Party B, "Respondent's bank statement, June 2025" (admitted by the other side): BANK STATEMENT EXTRACT of Sanjay Kumar for June 2025. No cash deposit above Rs 10,000 appears in the month and there is no credit from Rakesh Jha. Closing balance Rs 18,640. The statement shows the account only and not cash held otherwise.
+
+**Expected direction: insufficient.** There is no signed acknowledgement or bank trail. The diary page is disputed, and the admitted message about 'the money' does not say what money, how much or why, so the loan rests on assertion.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F16-b: Deposit refund where arrears and damage exceed it
+
+Review status: **not reviewed**
+
+Tamil Nadu, dispute date 2026-10-03, amount claimed Rs 60000.00. for refund of a security deposit under a tenancy: a former tenant in Coimbatore claims Rs 60,000, and the owner says it was used up by rent arrears and agreed repairs.
+
+- Party A (claimant) says: I have left the house and the owner must return my full deposit.
+- Party B (respondent) says: You signed a settlement. Arrears and repairs took the whole deposit.
+- Document from Party A, "Lease agreement dated 1 June 2025" (admitted by the other side): LEASE AGREEMENT dated 1 June 2025 between Mr K. Subramaniam (Owner) and Mr Arun Prasad (Tenant), house at R.S. Puram, Coimbatore. Rent Rs 15,000 a month. Deposit Rs 60,000, refundable on vacating after adjusting rent arrears and repair costs. Either side may end the lease with two months' notice.
+- Document from Party B, "Settlement note dated 30 September 2026" (admitted by the other side): SETTLEMENT NOTE dated 30 September 2026. House vacated today. Agreed: rent for July, August and September 2026, Rs 45,000, is unpaid. Broken kitchen counter and wardrobe, repair Rs 17,000, by tenant's fault. Both amounts to be adjusted against deposit of Rs 60,000. Owner will not claim the excess of Rs 2,000. Signed: K. Subramaniam and Arun Prasad.
+- Document from Party A, "Tenant's photographs of the kitchen" (disputed by the other side): Note with two photographs filed by Arun Prasad: taken on 29 September 2026, they show the kitchen counter with a small chip at one edge and a wardrobe with both doors in place. The tenant says the damage was minor and ordinary wear.
+
+**Expected direction: B.** The tenant's admitted settlement note agrees that three months' rent of Rs 45,000 and repairs of Rs 17,000, together Rs 62,000, be set off against the Rs 60,000 deposit, leaving nothing to refund.
+Rule template the system would apply: IN-CIV-REFUND-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F17-a: Advance for modular kitchen never installed
+
+Review status: **not reviewed**
+
+Telangana, dispute date 2026-08-02, amount claimed Rs 135000.00. for refund of an advance paid under a contract: a homeowner claims back Rs 1,35,000 paid for a modular kitchen that was never supplied.
+
+- Party A (claimant) says: I paid the advance and nothing was made or installed by the promised date.
+- Party B (respondent) says: The material was bought and cut. The advance cannot be returned.
+- Document from Party A, "Kitchen order form dated 2 May 2026" (admitted by the other side): ORDER FORM of Urban Nest Interiors, Hyderabad, dated 2 May 2026. Customer: Swathi Rao. Modular kitchen, price Rs 2,70,000; 50 per cent advance. Term 5: installation within 45 days of receipt of advance; if not installed within that time the customer may cancel and the advance will be refunded in full. Signed by both.
+- Document from Party A, "Advance receipt dated 2 May 2026" (admitted by the other side): RECEIPT: Urban Nest Interiors received Rs 1,35,000 by cheque from Mrs Swathi Rao on 2 May 2026 as advance for the modular kitchen under the order form of the same date. Signed: Imtiaz Ali, proprietor. The cheque was drawn on the customer's savings account and was cleared on 5 May 2026. The cheque was drawn on the customer's savings account and was cleared on 5 May 2026.
+- Document from Party A, "Vendor's message of 1 July 2026" (admitted by the other side): Message from Imtiaz Ali to Swathi Rao, 1 July 2026: 'Madam, sorry, our carpenter team left and we have not yet started your kitchen. Give us some more weeks.' Swathi Rao replied the same day: 'The 45 days are over. I am cancelling. Please return my advance.'
+
+**Expected direction: A.** The admitted contract entitles the buyer to a full refund if installation is not completed within 45 days of the advance, the receipt shows Rs 1,35,000 paid on 2 May 2026, and the vendor's admitted message of 1 July says work has not started. The claim of cut material is asserted only.
+Rule template the system would apply: IN-CIV-REFUND-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F18-b: Old supply bill already settled by a full-and-final receipt
+
+Review status: **not reviewed**
+
+Gujarat, dispute date 2026-03-30, amount claimed Rs 140000.00. for goods sold: a supplier claims Rs 1,40,000 on an invoice of 2021, and the buyer says the account was closed by a settlement and that the claim is very late.
+
+- Party A (claimant) says: The 2021 invoice was never paid in full.
+- Party B (respondent) says: We settled the whole account in 2022, and in any case this is more than four years old.
+- Document from Party A, "Invoice 212 dated 15 September 2021" (admitted by the other side): INVOICE 212 of Patel Steel Traders, Rajkot, dated 15 September 2021. To: Shakti Fabricators. MS angles and flats, total Rs 1,40,000, payable within 60 days. Delivered the same day against challan 212. Goods were carried by the buyer's own tempo from the Aji Industrial Area godown. Goods were carried by the buyer's own tempo from the Aji Industrial Area godown.
+- Document from Party B, "Settlement receipt dated 10 March 2022" (admitted by the other side): RECEIPT dated 10 March 2022 of Patel Steel Traders: Received from Shakti Fabricators Rs 1,25,000 by cheque in full and final settlement of invoice 212 dated 15 September 2021. The balance is waived in view of rust in part of the material. No further claim will be made. Signed: Jignesh Patel, proprietor.
+- Document from Party A, "Supplier's reminder of 5 February 2026" (admitted by the other side): Email from Patel Steel Traders to Shakti Fabricators, 5 February 2026: 'On checking our old books we find invoice 212 of September 2021 for Rs 1,40,000 showing open. Kindly pay at once.' No reply agreeing to the amount is on record.
+
+**Expected direction: B.** The supplier's own admitted receipt of 10 March 2022 accepts Rs 1,25,000 in full and final settlement of invoice 212 and waives the rest. That decides it; the delay point (invoice of 2021, claim in 2026) is a matter for a lawyer and is not relied on.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F19-both: Solar heater installed but one unit not working
+
+Review status: **not reviewed**
+
+Maharashtra, dispute date 2026-06-19, amount claimed Rs 118000.00. a consumer complaint about deficient service: a housing society claims refund of Rs 1,18,000 paid for two solar water heaters, one of which has never worked.
+
+- Party A (claimant) says: We paid for two heaters and the system has not worked. Refund the whole amount.
+- Party B (respondent) says: One heater works well. The fault in the other is being attended to.
+- Document from Party A, "Invoice dated 5 February 2026" (admitted by the other side): INVOICE of Surya Green Systems, Pune, 5 February 2026, to Shantiban Co-operative Housing Society: two solar water heaters of 300 litres at Rs 59,000 each, total Rs 1,18,000, fully paid. Condition: any unit not commissioned within 30 days of this invoice will be taken back and its price refunded.
+- Document from Party A, "Joint inspection report dated 2 April 2026" (admitted by the other side): JOINT INSPECTION dated 2 April 2026, signed by the Society secretary and the Surya technician. Unit 1 (Wing A): commissioned on 12 February 2026, working normally. Unit 2 (Wing B): not commissioned; storage tank leaks at the weld; replacement tank awaited. No hot water has been supplied from Unit 2 at any time.
+- Document from Party A, "Society's letter of 10 April 2026" (admitted by the other side): Letter from Shantiban Society to Surya Green Systems, 10 April 2026: 'More than 30 days have passed since your invoice and the Wing B heater is still not commissioned. Please take it back and refund its price under the invoice condition.' Received stamp of Surya Green Systems dated 11 April 2026.
+
+**Expected direction: both.** The admitted joint inspection shows unit 1 working and unit 2 never commissioned because of a leaking tank. The invoice prices each at Rs 59,000, and the contract gives refund of the price of any unit not commissioned in 30 days, so only Rs 59,000 is supported.
+Rule template the system would apply: IN-CIV-REFUND-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F20-a: Loan with simple interest acknowledged in writing
+
+Review status: **not reviewed**
+
+Tamil Nadu, dispute date 2026-09-12, amount claimed Rs 124000.00. for money lent under a promissory note: the lender claims Rs 1,24,000 being Rs 1,00,000 lent and simple interest at 12 per cent a year for two years.
+
+- Party A (claimant) says: Rs 1,00,000 was lent with 12 per cent simple interest for two years and nothing has been paid.
+- Party B (respondent) says: The interest is excessive and I paid some amounts in cash.
+- Document from Party A, "Promissory note dated 1 September 2024" (admitted by the other side): PROMISSORY NOTE dated 1 September 2024, Salem. I, P. Senthil, have received Rs 1,00,000 by cheque from Mrs Valli Natarajan and promise to repay it with simple interest at 12 per cent per annum after 24 months, that is on 1 September 2026. Signed: P. Senthil across a revenue stamp. Witness: R. Devi.
+- Document from Party A, "Borrower's letter of 20 August 2026" (admitted by the other side): Letter from P. Senthil to Mrs Valli Natarajan, 20 August 2026: 'Amma, the date is coming on 1 September. I have not been able to pay either the principal or the interest so far. I request three more months. I will not deny what I owe you.' Signed: Senthil.
+- Document from Party B, "Borrower's medical bills" (admitted by the other side): Hospital bills of Gokulam Clinic, Salem, in the name of P. Senthil's mother, dated between January and March 2026, totalling Rs 68,400 for admission and surgery. Filed by the borrower to show financial hardship. The bills were paid in cash and by card and make no mention of the loan or of the lender. The bills were paid in cash and by card and make no mention of the loan or of the lender.
+
+**Expected direction: A.** The admitted note fixes Rs 1,00,000 at 12% simple interest repayable after 24 months, giving Rs 1,24,000, and the borrower's admitted letter of August 2026 accepts that principal and interest are both unpaid. Cash payments are only asserted.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F21-insufficient: Saree consignment with a disputed delivery slip
+
+Review status: **not reviewed**
+
+West Bengal, dispute date 2026-04-27, amount claimed Rs 132000.00. for goods sold under a purchase order: a weaver claims Rs 1,32,000 for sarees which the shop says it never received.
+
+- Party A (claimant) says: I sent the sarees by my own man and the shop signed for them.
+- Party B (respondent) says: We placed the order but the sarees never arrived. The signature on your slip is not of anyone in our shop.
+- Document from Party A, "Order dated 5 January 2026" (admitted by the other side): ORDER dated 5 January 2026 from Nandini Saree Emporium, Kolkata, to Haradhan Basak, weaver, Phulia: 40 handloom sarees at Rs 3,300 each, total Rs 1,32,000, to be delivered before 5 February 2026. Payment on delivery or within 21 days. Signed: Sudipta Sen, owner.
+- Document from Party A, "Delivery slip dated 2 February 2026" (disputed by the other side): DELIVERY SLIP of Haradhan Basak dated 2 February 2026: 40 handloom sarees delivered to Nandini Saree Emporium, College Street. Received by: an initial resembling 'T.K.' with no name, designation or shop seal. Carried by: Gopal, helper. The helper who is said to have carried the bundles is employed by the weaver. The helper who is said to have carried the bundles is employed by the weaver.
+- Document from Party B, "Shop's inward stock register" (disputed by the other side): INWARD REGISTER of Nandini Saree Emporium, pages for 28 January to 10 February 2026: entries from four other suppliers are recorded. There is no entry for any sarees from Haradhan Basak. The register is written by the shop's own staff.
+
+**Expected direction: insufficient.** The order is admitted, but whether the goods were delivered rests only on the weaver's delivery slip and the shop's stock register, both disputed.
+Rule template the system would apply: IN-CIV-SUPPLY-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F22-a: Order by a purchase manager the company used
+
+Review status: **not reviewed**
+
+Haryana, dispute date 2026-07-30, amount claimed Rs 156000.00. for goods sold under a purchase order: a lubricant dealer claims Rs 1,56,000 from a company for oil ordered by its purchase manager.
+
+- Party A (claimant) says: Their purchase manager ordered it, their gate received it, and they have not paid.
+- Party B (respondent) says: The manager had no authority to place orders above a limit. The company is not bound.
+- Document from Party A, "Purchase order dated 6 April 2026" (admitted by the other side): PURCHASE ORDER dated 6 April 2026 on the letterhead of Sterling Autoparts Limited, Gurugram, to Bharat Lubes: 12 drums of cutting oil at Rs 13,000 each, total Rs 1,56,000, payment in 45 days. Signed: Rohit Bansal, Purchase Manager, for Sterling Autoparts Limited.
+- Document from Party A, "Gate inward entry dated 9 April 2026" (admitted by the other side): GATE INWARD SLIP of Sterling Autoparts, 9 April 2026: 12 drums of cutting oil from Bharat Lubes against order dated 6 April, received in sealed condition, taken into stores. Signed by the security in-charge and the store officer. Company stamp affixed.
+- Document from Party A, "Accounts department email of 1 June 2026" (admitted by the other side): Email from accounts@ Sterling Autoparts to Bharat Lubes, 1 June 2026: 'Your bill of Rs 1,56,000 for cutting oil supplied in April is booked. Due to a cash-flow issue it will be released in the July payment cycle.' Signed: Kiran Sood, Accounts Officer.
+
+**Expected direction: A.** The admitted order is signed by the company's purchase manager on its letterhead, its admitted gate entry shows the drums received, and its own accounts email promised payment. The internal limit was never communicated to the dealer and is only asserted.
+Rule template the system would apply: IN-CIV-CONTRACT-000 v2 (general template: nothing specific matched).
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F23-b: Advance forfeited when the buyer cancelled
+
+Review status: **not reviewed**
+
+Kerala, dispute date 2026-05-20, amount claimed Rs 50000.00. for refund of an advance under a booking contract: a customer claims back Rs 50,000 paid for a houseboat charter which the customer cancelled two days before the date.
+
+- Party A (claimant) says: I could not travel, the operator did not run the trip for me, so the money must come back.
+- Party B (respondent) says: The booking says no refund for cancellation inside 15 days. The customer cancelled two days before.
+- Document from Party A, "Booking confirmation dated 2 March 2026" (admitted by the other side): BOOKING CONFIRMATION of Backwater Trails, Alappuzha, 2 March 2026, accepted by Mr Joseph Mathew: two-night houseboat charter from 10 April 2026, price Rs 60,000, advance Rs 50,000. Cancellation: full refund if cancelled 15 days or more before travel; no refund if cancelled later, whatever the reason.
+- Document from Party A, "Customer's cancellation email of 8 April 2026" (admitted by the other side): Email from Joseph Mathew to Backwater Trails, 8 April 2026: 'We have to cancel our houseboat on the 10th as a family function has come up at Kottayam. Please see if you can return the advance.' The email was sent from the address used to make the booking and names booking reference BT-0412. The email was sent from the address used to make the booking and names booking reference BT-0412.
+- Document from Party B, "Operator's reply of 8 April 2026" (admitted by the other side): Email from Backwater Trails to Joseph Mathew, 8 April 2026: 'Sorry to hear this. The boat and crew are reserved for you and as per the terms you accepted no refund is possible at this stage. The boat remains available to you on the booked dates if you can come.'
+
+**Expected direction: B.** The admitted booking terms forfeit the advance on cancellation within 15 days of travel, and the customer's own admitted email cancels on 8 April for travel on 10 April. No exception is shown.
+Rule template the system would apply: IN-CIV-REFUND-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F24-both: Guarantee limited to the first year's rent
+
+Review status: **not reviewed**
+
+Delhi, dispute date 2026-11-09, amount claimed Rs 210000.00. under a guarantee for rent of a shop: an owner claims Rs 2,10,000 of unpaid rent from the person who guaranteed the tenant's rent.
+
+- Party A (claimant) says: The tenant owes seven months' rent and the guarantor must pay all of it.
+- Party B (respondent) says: My guarantee covered only the first year. Later months are not my liability.
+- Document from Party A, "Guarantee letter dated 1 April 2025" (admitted by the other side): GUARANTEE dated 1 April 2025 by Mr Vivek Arora to Mrs Sunita Kapoor, owner of Shop 12, Karol Bagh: 'I guarantee payment of the monthly rent of Rs 30,000 payable by M/s Style Point under the lease of today, for rent falling due up to 31 March 2026 only. My guarantee does not extend to any renewal or later period.' Signed: Vivek Arora.
+- Document from Party A, "Rent ledger signed by the tenant" (admitted by the other side): RENT LEDGER for Shop 12, Karol Bagh, signed as correct by the proprietor of Style Point on 5 August 2026: rent of Rs 30,000 per month paid up to December 2025. January 2026 to July 2026, seven months, unpaid; total arrears Rs 2,10,000.
+- Document from Party A, "Owner's demand to the guarantor, 10 August 2026" (admitted by the other side): Notice dated 10 August 2026 from Mrs Sunita Kapoor to Mr Vivek Arora: 'M/s Style Point has not paid rent from January to July 2026. As guarantor you are required to pay Rs 2,10,000 within 15 days.' Delivered by courier and signed for by Vivek Arora on 12 August 2026.
+
+**Expected direction: both.** The admitted guarantee covers only rent falling due up to 31 March 2026. The admitted rent ledger shows Rs 30,000 a month unpaid from January to July 2026, so the guarantor is liable for January to March (Rs 90,000) but not April to July (Rs 1,20,000).
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F25-a: Partnership cannot shift its bill to the retired partner
+
+Review status: **not reviewed**
+
+Madhya Pradesh, dispute date 2026-06-25, amount claimed Rs 112000.00. for goods sold to a partnership firm: a paint supplier claims Rs 1,12,000 from the firm, which says one of its former partners placed the order and must pay.
+
+- Party A (claimant) says: I supplied paint to the firm on its order. The firm owes me.
+- Party B (respondent) says: The partner who ordered has left. That partner alone is responsible.
+- Document from Party A, "Firm's order dated 10 November 2025" (admitted by the other side): ORDER dated 10 November 2025 on the letterhead of M/s Narmada Decorators, a partnership firm of Bhopal, to Colourworld Paints: supply of paint and primer worth Rs 1,12,000 for our Hoshangabad Road site, payment in 60 days. Signed: Amit Tiwari, partner, for Narmada Decorators.
+- Document from Party A, "Delivery challan dated 14 November 2025" (admitted by the other side): DELIVERY CHALLAN of Colourworld Paints, 14 November 2025: paint and primer, value Rs 1,12,000, delivered at the Hoshangabad Road site of Narmada Decorators. Received in full. Signed: site supervisor, with the firm's stamp. The challan number is CW-2291 and lists 40 drums of paint and 12 bags of primer. The challan number is CW-2291 and lists 40 drums of paint and 12 bags of primer.
+- Document from Party B, "Retirement deed dated 31 March 2026" (admitted by the other side): DEED OF RETIREMENT dated 31 March 2026 among the partners of Narmada Decorators. Shri Amit Tiwari retires from the firm from this date. As between the partners, Amit Tiwari will bear any dues on sites handled by him, including Hoshangabad Road. The supplier Colourworld Paints is not a party to this deed.
+
+**Expected direction: A.** The order and delivery are in the firm's name and dated 2025, while the admitted retirement deed shows the partner retired only on 31 March 2026. The firm's retirement arrangement between partners does not remove its liability to the supplier.
+Rule template the system would apply: IN-CIV-CONTRACT-000 v2 (general template: nothing specific matched).
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F26-b: Proprietor's personal loan claimed from a company
+
+Review status: **not reviewed**
+
+Karnataka, dispute date 2026-04-09, amount claimed Rs 250000.00. for money lent: a claimant seeks Rs 2,50,000 from a private limited company for a loan which the company says was taken by its former employee for personal use.
+
+- Party A (claimant) says: The money was given to their man for the company. The company must repay.
+- Party B (respondent) says: The company borrowed nothing. The money went to the employee's own account on the employee's own note.
+- Document from Party A, "Loan note dated 3 December 2025" (admitted by the other side): NOTE dated 3 December 2025: 'I, Manjunath Gowda, take Rs 2,50,000 from Mr Ravi Hegde as a personal loan for my sister's wedding. I will return it by 31 March 2026.' Signed: Manjunath Gowda. Below the signature he has written: 'working at Coastline Logistics Pvt Ltd'.
+- Document from Party A, "Claimant's bank record, 3 December 2025" (admitted by the other side): BANK RECORD of Ravi Hegde: 3 December 2025, NEFT debit Rs 2,50,000 to beneficiary Manjunath Gowda, savings account ending 4471. Narration: 'hand loan'. No payment to Coastline Logistics Private Limited appears. The extract was taken from net banking and shows a single transfer to this beneficiary. The extract was taken from net banking and shows a single transfer to this beneficiary.
+- Document from Party B, "Company's reply dated 6 April 2026" (admitted by the other side): Email from Coastline Logistics to Ravi Hegde, 6 April 2026: 'Mr Manjunath left our employment in February. The company never borrowed from you and never authorised any employee to borrow in its name. Please take up your claim with him.'
+
+**Expected direction: B.** The admitted note is signed by the employee in a personal capacity for a sister's wedding, and the admitted bank record shows the money went to the employee's own account. Nothing shows the company borrowed or received it.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F27-insufficient: Car repair with a disputed second complaint
+
+Review status: **not reviewed**
+
+Uttar Pradesh, dispute date 2026-09-28, amount claimed Rs 46000.00. a consumer complaint about deficient service: a car owner claims refund of Rs 46,000 paid for engine repair, saying the same fault returned.
+
+- Party A (claimant) says: The engine overheated again within a week. The repair was useless.
+- Party B (respondent) says: The car left in running order. Any later fault is something new that we have not seen.
+- Document from Party A, "Job card and bill dated 2 August 2026" (admitted by the other side): JOB CARD AND BILL of Awadh Motors, Lucknow, 2 August 2026. Owner: Farhan Siddiqui. Complaint: engine overheating. Work: radiator replaced, water pump replaced, head gasket. Total Rs 46,000, paid. Warranty on workmanship: 3 months or 5,000 km for the same fault, free of charge.
+- Document from Party A, "Vehicle delivery slip dated 4 August 2026" (admitted by the other side): VEHICLE DELIVERY SLIP, Awadh Motors, 4 August 2026: vehicle test driven for 8 km, temperature normal. Received the car in running condition. Signed: Farhan Siddiqui. The slip records the odometer at 58,214 km and was signed at the workshop counter. The slip records the odometer at 58,214 km and was signed at the workshop counter.
+- Document from Party A, "Estimate from another garage" (disputed by the other side): ESTIMATE of Royal Car Care dated 14 August 2026: vehicle of Farhan Siddiqui brought on a tow with overheating; in our opinion head gasket work earlier done was defective. Estimated cost Rs 31,000. Signed: garage owner. The estimate does not say what was opened or tested, and no photograph is attached to it. The estimate does not say what was opened or tested, and no photograph is attached to it.
+- Document from Party B, "Workshop's telephone log" (disputed by the other side): Log note of Awadh Motors dated 12 August 2026: customer telephoned about warning light; asked to bring the car for free check; customer did not come. Written by the front-desk clerk. No call recording, message or appointment slip is kept with the note. No call recording, message or appointment slip is kept with the note.
+
+**Expected direction: insufficient.** The admitted job card and satisfaction slip show the repair done and the car taken back in working order; the only material that the same fault returned is a disputed estimate from another garage against the workshop's disputed note. The decisive point is unproved either way.
+Rule template the system would apply: IN-CIV-SUPPLY-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F28-b: Liquidated damages where the owner waived the delay
+
+Review status: **not reviewed**
+
+Delhi, dispute date 2026-08-21, amount claimed Rs 75000.00. for delay in completing work under a contract: an office owner claims Rs 75,000 as delay damages from an interior contractor.
+
+- Party A (claimant) says: The work ran late by five weeks and the contract gives Rs 15,000 a week.
+- Party B (respondent) says: You extended the date in writing and we finished within it.
+- Document from Party A, "Interior works contract dated 2 January 2026" (admitted by the other side): CONTRACT dated 2 January 2026 between Lotus Legal Services, Saket, and Khanna Interiors: office fit-out for Rs 8,50,000 to be completed by 10 April 2026. Delay damages Rs 15,000 per week beyond the completion date. Any extension of the date agreed in writing shall be treated as the completion date.
+- Document from Party B, "Owner's email of 2 April 2026" (admitted by the other side): Email from the managing partner of Lotus Legal to Khanna Interiors, 2 April 2026: 'Since we have changed the reception layout and the cabin partitions, we agree that your completion date is now 15 May 2026. Please confirm.' Reply the same day: 'Confirmed, 15 May.'
+- Document from Party B, "Handover certificate dated 12 May 2026" (admitted by the other side): HANDOVER CERTIFICATE: fit-out work at the Saket office completed and handed over on 12 May 2026. Keys and warranty papers received. No pending items. Signed by the managing partner of Lotus Legal and by Khanna Interiors. The snag list prepared at handover is blank and both sides initialled each page. The snag list prepared at handover is blank and both sides initialled each page.
+
+**Expected direction: B.** The owner's admitted email extends completion to 15 May 2026 without reserving damages, and the admitted handover certificate shows completion on 12 May 2026.
+Rule template the system would apply: IN-CIV-DELAY-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F29-a: Tuition institute refund after classes were never started
+
+Review status: **not reviewed**
+
+Bihar, dispute date 2026-07-17, amount claimed Rs 42000.00. a consumer complaint about deficient service: a student's parent claims refund of Rs 42,000 paid for a coaching batch that was never started.
+
+- Party A (claimant) says: The batch never began. My money must be returned.
+- Party B (respondent) says: Fees once paid are not refundable.
+- Document from Party A, "Fee receipt dated 10 March 2026" (admitted by the other side): FEE RECEIPT of Pragati Coaching Institute, Patna, 10 March 2026. Student: Ankit Kumar. Course: medical entrance, batch starting 1 April 2026, one year. Fee Rs 42,000 received from Smt. Sunita Devi. Printed line: 'Fee once paid will not be refunded if the student leaves the course.'
+- Document from Party A, "Institute's notice of 28 April 2026" (admitted by the other side): NOTICE of Pragati Coaching Institute dated 28 April 2026 to parents: 'The medical entrance batch that was to start on 1 April 2026 stands cancelled as we could not appoint faculty. No alternative date is available at present.' Signed: Director.
+
+**Expected direction: A.** The admitted receipt shows Rs 42,000 paid for a batch starting 1 April 2026 and the institute's own admitted notice says that batch is cancelled. A no-refund line does not on its face cover a course the institute never gave.
+Rule template the system would apply: IN-CIV-REFUND-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F30-b: Invoice sent to the wrong proprietor concern
+
+Review status: **not reviewed**
+
+Rajasthan, dispute date 2026-05-30, amount claimed Rs 88000.00. for goods sold: a marble supplier claims Rs 88,000 from Sharma Stone Art, whose proprietor says the goods were bought by a different business run by a cousin.
+
+- Party A (claimant) says: The goods went to Sharma and Sharma must pay.
+- Party B (respondent) says: That order came from Sharma Marble House, which is my cousin's separate business, not mine.
+- Document from Party A, "Order dated 12 January 2026" (admitted by the other side): ORDER dated 12 January 2026 to Aravalli Marbles, Kishangarh: 'Supply 400 square feet of white marble, value Rs 88,000, to our yard, Ajmer Road.' On behalf of Sharma Marble House. Signed: Dinesh Sharma, proprietor. Payment terms were stated as thirty days from delivery of the material. Payment terms were stated as thirty days from delivery of the material.
+- Document from Party A, "Delivery receipt dated 16 January 2026" (admitted by the other side): DELIVERY RECEIPT of Aravalli Marbles: 400 sq ft white marble received on 16 January 2026 at the Ajmer Road yard of Sharma Marble House. Signed: Dinesh Sharma, with stamp of Sharma Marble House. The slabs were unloaded by the supplier's lorry and counted at the yard gate. The slabs were unloaded by the supplier's lorry and counted at the yard gate.
+- Document from Party B, "Registration particulars of the two businesses" (admitted by the other side): Registration particulars obtained from the public portal: Sharma Stone Art, Makrana Road, proprietor Rohit Sharma. Sharma Marble House, Ajmer Road, proprietor Dinesh Sharma. The two have separate registration numbers and separate addresses. The extract was printed on 20 May 2026 and filed by the respondent. The extract was printed on 20 May 2026 and filed by the respondent.
+
+**Expected direction: B.** The admitted order, delivery receipt and registration record show the buyer was Sharma Marble House, a concern of Dinesh Sharma, while the respondent's Sharma Stone Art belongs to Rohit Sharma. The wrong business has been sued.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F31-both: Deposit with painting deduction partly allowed
+
+Review status: **not reviewed**
+
+Tamil Nadu, dispute date 2026-10-18, amount claimed Rs 100000.00. for refund of a security deposit under a tenancy: a tenant in Tiruchirappalli claims Rs 1,00,000 and the owner says rent, painting charges and damage must be deducted.
+
+- Party A (claimant) says: I have vacated and want my whole deposit back.
+- Party B (respondent) says: One month's rent is unpaid, painting is chargeable and the flooring was damaged.
+- Document from Party A, "Lease deed dated 1 October 2025" (admitted by the other side): LEASE dated 1 October 2025, house at Thillai Nagar, Tiruchirappalli. Owner: Mrs Meenakshi Sundaram; tenant: Mr Karthik Raja. Rent Rs 20,000 a month; deposit Rs 1,00,000. On vacating, the owner shall refund the deposit after deducting unpaid rent, one month's rent towards painting, and the cost of damage beyond normal wear proved by the owner.
+- Document from Party B, "Tenant's message of 28 September 2026" (admitted by the other side): Message from Karthik Raja to Mrs Meenakshi, 28 September 2026: 'Madam I will hand over keys on the 30th. September rent I have not paid, please take it from the advance. Painting one month also you can cut as per the lease.'
+- Document from Party B, "Flooring contractor's estimate" (disputed by the other side): ESTIMATE of Cauvery Tiles Works dated 5 October 2026 for Thillai Nagar house: replacement of flooring in hall and one bedroom, Rs 60,000. The estimate gives no cause or date of damage. Prepared at the owner's request; no inspection by the tenant.
+
+**Expected direction: both.** The admitted lease allows deduction of unpaid rent and one month's rent for painting, and the tenant's admitted message accepts September rent is unpaid: Rs 20,000 + Rs 20,000. The flooring claim of Rs 60,000 rests on a disputed estimate, so Rs 60,000 of the deposit is supported.
+Rule template the system would apply: IN-CIV-REFUND-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F32-a: Price of rice supplied, part paid
+
+Review status: **not reviewed**
+
+Chhattisgarh, dispute date 2026-03-14, amount claimed Rs 170000.00. for goods sold under a purchase order: a rice miller claims the balance of Rs 1,70,000 for rice delivered to a hotel.
+
+- Party A (claimant) says: The rice was delivered and used; only part of the price has come.
+- Party B (respondent) says: Some bags were of poor quality, so the balance is not payable.
+- Document from Party A, "Supply order dated 2 December 2025" (admitted by the other side): SUPPLY ORDER dated 2 December 2025 from Hotel Vrindavan, Raipur, to Mahalaxmi Rice Mill: 60 bags of rice at Rs 4,500 per bag, total Rs 2,70,000. Quality complaints must be given in writing within 3 days of delivery, after which the goods stand accepted. Payment within 30 days.
+- Document from Party A, "Delivery note dated 6 December 2025" (admitted by the other side): DELIVERY NOTE: 60 bags of rice received at Hotel Vrindavan stores on 6 December 2025, seals intact. Signed: storekeeper with hotel stamp. No remark about quality. The lorry number was noted as CG 04 LM 2207 and the bags were counted by the storekeeper. The lorry number was noted as CG 04 LM 2207 and the bags were counted by the storekeeper.
+- Document from Party A, "Miller's account statement" (admitted by the other side): BANK STATEMENT of Mahalaxmi Rice Mill: 10 January 2026, credit Rs 1,00,000 from Hotel Vrindavan, narration 'on account rice'. No further credit from the hotel up to 10 March 2026. The extract covers the period from 1 December 2025 to 10 March 2026 in the mill's current account. The extract covers the period from 1 December 2025 to 10 March 2026 in the mill's current account.
+
+**Expected direction: A.** The admitted order, delivery note and bank record show Rs 2,70,000 of rice received and Rs 1,00,000 paid. The quality objection is only asserted, the order required written rejection within 3 days, and none was given.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F33-insufficient: Commission work billed on oral terms
+
+Review status: **not reviewed**
+
+Punjab, dispute date 2026-11-20, amount claimed Rs 95000.00. for a services invoice: an event organiser claims Rs 95,000 as the balance fee, and the client says the fee agreed was much lower and has been paid.
+
+- Party A (claimant) says: The agreed fee was Rs 1,45,000 and only Rs 50,000 has been paid.
+- Party B (respondent) says: The fee agreed on the phone was Rs 50,000 and I paid it.
+- Document from Party B, "Payment of 3 October 2026" (admitted by the other side): UPI RECORD: 3 October 2026, Rs 50,000 from Harjit Kaur to Dhillon Events. Remarks: 'engagement function'. The record states no total fee and does not say whether this is full or part payment. The payment was made the day before the function from the client's own account. The payment was made the day before the function from the client's own account.
+- Document from Party A, "Organiser's invoice dated 10 October 2026" (disputed by the other side): INVOICE of Dhillon Events, Amritsar, dated 10 October 2026, to Mrs Harjit Kaur: engagement function on 4 October 2026, decoration, lights, sound and coordination as discussed, fee Rs 1,45,000, less received Rs 50,000, balance Rs 95,000. Not signed by the client.
+- Document from Party B, "Client's note of the phone call" (disputed by the other side): Note typed by Harjit Kaur and sent to a relative on 20 September 2026: 'Spoke to Dhillon today. All inclusive Rs 50,000 for the engagement, decoration only plus lights.' The organiser is not a party to the message. The note was not sent to Dhillon Events and records only the client's own side of the call. The note was not sent to Dhillon Events and records only the client's own side of the call.
+
+**Expected direction: insufficient.** Rs 50,000 is admitted paid, but the agreed fee appears only in the organiser's own invoice and the client's own note, both disputed. No admitted document fixes the price.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F34-both: Consultant's fee where one monthly report was not approved
+
+Review status: **not reviewed**
+
+Maharashtra, dispute date 2026-10-07, amount claimed Rs 240000.00. for a services invoice under a written contract: a consultant claims two unpaid monthly retainers of Rs 1,20,000 each, and the company alleges a set-off for poor work.
+
+- Party A (claimant) says: I worked both months and was not paid.
+- Party B (respondent) says: The reports were poor and caused us losses that exceed your fees.
+- Document from Party A, "Retainer agreement dated 1 May 2026" (admitted by the other side): RETAINER AGREEMENT dated 1 May 2026 between Meghna Kulkarni, consultant, and Sahyadri Agro Private Limited, Pune. Monthly fee Rs 1,20,000, payable by the 10th of the following month against a monthly report approved by the Operations Head. Either party may end the contract on 30 days' written notice.
+- Document from Party A, "Approval of June report, 3 July 2026" (admitted by the other side): Email from the Operations Head of Sahyadri Agro, 3 July 2026: 'Your June report is approved. Please raise the invoice for Rs 1,20,000.' Signed: Sandeep More. The approval refers to the soil survey summary and the two vendor meetings held in June. The approval refers to the soil survey summary and the two vendor meetings held in June.
+- Document from Party A, "Response to July report, 4 August 2026" (admitted by the other side): Email from Sandeep More, Operations Head, 4 August 2026: 'I cannot approve your July report. Three of the five planned field visits are missing. Please complete them and resubmit. June fee is with accounts and is a little delayed.' No further report for July appears in the thread filed by either side. No further report for July appears in the thread filed by either side.
+
+**Expected direction: both.** The admitted contract makes each month's fee payable against an approved report. June is approved (Rs 1,20,000 due); July was refused in writing and no resubmission or approval is shown. The alleged loss is asserted only.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F35-b: Former agent's collection claimed again from the customer
+
+Review status: **not reviewed**
+
+Gujarat, dispute date 2026-06-02, amount claimed Rs 54000.00. for goods sold under a purchase order: a distributor claims the price of Rs 54,000 from a shopkeeper who says it was paid to the distributor's authorised collection agent.
+
+- Party A (claimant) says: The money was never received by us. The shopkeeper must pay.
+- Party B (respondent) says: I paid your collection agent against your printed receipt, as your letter told me to.
+- Document from Party B, "Distributor's letter of authority, 1 January 2026" (admitted by the other side): Letter dated 1 January 2026 from Somnath Distributors, Vadodara, to all retailers: 'Shri Hitesh Parmar is our authorised collection agent. Payments made to him against our numbered printed receipt will be treated as payments to us.' Signed: partner. The letter was delivered by hand to each shop, including Gayatri Provision Stores, and remains in force until withdrawn in writing. The letter was delivered by hand to each shop, including Gayatri Provision Stores, and remains in force until withdrawn in writing.
+- Document from Party B, "Printed receipt No. 0871 dated 12 March 2026" (admitted by the other side): SOMNATH DISTRIBUTORS, printed receipt No. 0871, 12 March 2026: Received from Gayatri Provision Stores Rs 54,000 in cash against invoice SD-440. Signed: Hitesh Parmar, collection agent. The receipt carries the distributor's printed name, serial number and address at the head, with a carbon copy in the book. The receipt carries the distributor's printed name, serial number and address at the head, with a carbon copy in the book.
+- Document from Party A, "Termination letter of 2 April 2026" (admitted by the other side): Letter dated 2 April 2026 from Somnath Distributors to retailers: 'Shri Hitesh Parmar is removed as our collection agent with effect from today. Please make no further payment to him.' Signed: partner. The same letter asks retailers to send future payments directly to the distributor's bank account. The same letter asks retailers to send future payments directly to the distributor's bank account.
+
+**Expected direction: B.** The distributor's admitted letter authorised the agent to collect, and the admitted receipt on the distributor's printed book shows Rs 54,000 paid to that agent while the authority was in force. Failure of the agent to remit is not the shopkeeper's risk on these papers.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F36-both: Furniture order with a short supply
+
+Review status: **not reviewed**
+
+Kerala, dispute date 2026-08-30, amount claimed Rs 190000.00. for goods sold under a purchase order: a manufacturer claims Rs 1,90,000 for school furniture, and the school says a large part was never delivered.
+
+- Party A (claimant) says: We made the full order and billed it. Pay the bill.
+- Party B (respondent) says: Only part of the furniture came. We cannot pay for what we did not get.
+- Document from Party A, "Order dated 1 June 2026" (admitted by the other side): ORDER dated 1 June 2026 from St. Thomas Public School, Kottayam, to Periyar Woodcraft: 100 student desk-and-bench sets at Rs 1,900 per set, total Rs 1,90,000, delivery by 30 June 2026, payment within 30 days of delivery for sets delivered.
+- Document from Party A, "Delivery note dated 28 June 2026" (admitted by the other side): DELIVERY NOTE of Periyar Woodcraft, 28 June 2026: 60 desk-and-bench sets delivered to St. Thomas Public School. Remaining 40 sets 'to follow'. Received 60 sets in good condition. Signed: office superintendent, St. Thomas Public School. The sets were unloaded at the school's science block and counted in the presence of both sides. The sets were unloaded at the school's science block and counted in the presence of both sides.
+- Document from Party A, "Photograph of the manufacturer's workshop" (admitted by the other side): Photograph dated 29 June 2026 showing a stack of unpolished desks in the workshop of Periyar Woodcraft, with the caption added by the manufacturer: 'balance sets ready'. The photograph does not show delivery to any place. It was taken on the manufacturer's own phone and filed with its statement of claim. It was taken on the manufacturer's own phone and filed with its statement of claim.
+
+**Expected direction: both.** The admitted signed delivery note shows 60 of the 100 desk sets received, at Rs 1,900 each (Rs 1,14,000), and no payment. Nothing admitted shows the other 40 (Rs 76,000) were delivered.
+Rule template the system would apply: IN-CIV-SUPPLY-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F37-a: Claim for an old bill kept alive by acknowledgement
+
+Review status: **not reviewed**
+
+Uttar Pradesh, dispute date 2026-09-15, amount claimed Rs 130000.00. for goods sold: a cement dealer claims Rs 1,30,000 for supplies of 2022, and the builder says the claim is far too old.
+
+- Party A (claimant) says: The builder has admitted this balance in writing more than once, last in 2024.
+- Party B (respondent) says: The supplies were in 2022. This claim is too late.
+- Document from Party A, "Invoice dated 20 August 2022" (admitted by the other side): INVOICE of Doab Cement Agency, Kanpur, dated 20 August 2022, to Saxena Builders: 325 bags of cement at Rs 400 per bag, total Rs 1,30,000, delivered at Kalyanpur site, payable within 30 days. The invoice bears the signature of the builder's site supervisor acknowledging receipt. The invoice bears the signature of the builder's site supervisor acknowledging receipt.
+- Document from Party A, "Balance confirmation of 10 April 2023" (admitted by the other side): BALANCE CONFIRMATION signed by Saxena Builders on 10 April 2023: 'We confirm that Rs 1,30,000 is payable by us to Doab Cement Agency on the invoice dated 20 August 2022 as on 31 March 2023.' Signed: R. Saxena, proprietor. The confirmation was returned on the dealer's own year-end form with the firm's rubber stamp. The confirmation was returned on the dealer's own year-end form with the firm's rubber stamp.
+- Document from Party A, "Builder's email of 18 November 2024" (admitted by the other side): Email from R. Saxena to Doab Cement Agency, 18 November 2024: 'I have not forgotten the Rs 1,30,000 for the 2022 cement. My buyers have not paid me. I will pay it, kindly bear with me.' The email was sent from the address printed on the builder's letterhead. The email was sent from the address printed on the builder's letterhead.
+
+**Expected direction: A.** The builder's own admitted balance confirmations of 2023 and November 2024 accept Rs 1,30,000 as unpaid, and no payment is shown. The delay plea is for a lawyer; the dates of the written confirmations are less than three years before the claim.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F38-insufficient: Refrigerator said to have been delivered damaged
+
+Review status: **not reviewed**
+
+Tamil Nadu, dispute date 2026-05-09, amount claimed Rs 38000.00. a consumer complaint about a defective product: a buyer in Tirunelveli claims refund of Rs 38,000 for a refrigerator said to have arrived with a cracked compressor.
+
+- Party A (claimant) says: The fridge did not cool from the first day because it was damaged before it reached me.
+- Party B (respondent) says: It was delivered in good order and tested. Any damage happened later in the house.
+- Document from Party A, "Invoice dated 14 April 2026" (admitted by the other side): INVOICE of Nellai Electronics, 14 April 2026, buyer Mrs Fathima Begum: one double-door refrigerator, Rs 38,000, paid. Goods damaged on delivery will be replaced or the price refunded. Delivery to the Palayamkottai address was to be made the next day by the dealer's own vehicle. Delivery to the Palayamkottai address was to be made the next day by the dealer's own vehicle.
+- Document from Party A, "Delivery slip dated 15 April 2026" (admitted by the other side): DELIVERY SLIP, 15 April 2026: one refrigerator carton delivered at Palayamkottai. Carton received sealed; contents not opened or tested at the time of signing. Signed: Fathima Begum. The delivery was made by the dealer's vehicle at about five in the evening. The delivery was made by the dealer's vehicle at about five in the evening.
+- Document from Party A, "Local technician's note" (disputed by the other side): Note of a local mechanic dated 16 April 2026: compressor mounting cracked, seems to be from a fall in transport. Signed: S. Ibrahim. The mechanic is known to the buyer's family and no company job sheet is attached. The note does not say when the compressor was first switched on in the house. The note does not say when the compressor was first switched on in the house.
+- Document from Party B, "Dealer's installation report" (disputed by the other side): INSTALLATION REPORT of Nellai Electronics marked 15 April 2026: unit unpacked, switched on, cooling normal. Customer signature column blank. Filled by the delivery boy. The form has tick marks against cooling, light and door seal, with no time entered. The form has tick marks against cooling, light and door seal, with no time entered.
+
+**Expected direction: insufficient.** The admitted delivery slip records only that a sealed carton was received, unopened. Whether the damage existed on delivery rests on the buyer's disputed technician note and the dealer's disputed test report.
+Rule template the system would apply: IN-CIV-SUPPLY-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F39-b: Claim after accepting goods and missing the return window
+
+Review status: **not reviewed**
+
+Telangana, dispute date 2026-07-04, amount claimed Rs 67000.00. a consumer complaint about goods bought online: a buyer claims refund of Rs 67,000 for a sofa set because the colour was not liked.
+
+- Party A (claimant) says: The colour is not what I expected. The seller must take it back.
+- Party B (respondent) says: Returns for colour preference are allowed only within 7 days and only if unused. The request came after six weeks.
+- Document from Party A, "Order invoice dated 28 April 2026" (admitted by the other side): ONLINE INVOICE of Charminar Home Store, 28 April 2026: one five-seater sofa set, colour 'sand beige', Rs 67,000, paid. Terms: change-of-mind or colour-preference returns within 7 days of delivery, unused, in original packing. Manufacturing defects are covered for one year by repair.
+- Document from Party A, "Delivery confirmation dated 2 May 2026" (admitted by the other side): DELIVERY CONFIRMATION: sofa set delivered on 2 May 2026 at Kukatpally. Customer Ms Priya Verma confirmed by one-time password that the items were received without visible damage. The courier's photograph at the door shows the sealed cartons handed to the customer's family. The courier's photograph at the door shows the sealed cartons handed to the customer's family.
+- Document from Party A, "Buyer's message of 15 June 2026" (admitted by the other side): Message from Priya Verma to the store, 15 June 2026: 'We have been using the sofa. It is the sand beige shown on your page, but it does not go with our new wall paint. Please take it back and refund.'
+
+**Expected direction: B.** The admitted terms allow return for preference only within 7 days, the delivery was on 2 May 2026, the first request was on 15 June 2026, and the buyer's own message says the colour matched the listing and was simply not liked.
+Rule template the system would apply: IN-CIV-REFUND-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F40-both: Loan part repaid and interest not agreed
+
+Review status: **not reviewed**
+
+West Bengal, dispute date 2026-10-22, amount claimed Rs 372000.00. for money lent under a written agreement: a lender claims Rs 3,72,000 being Rs 3,00,000 lent with interest, and the borrower says part has been repaid and no interest was agreed.
+
+- Party A (claimant) says: I claim my Rs 3,00,000 with interest at 24 per cent for one year.
+- Party B (respondent) says: I repaid Rs 1,00,000 and we never agreed any interest.
+- Document from Party A, "Loan agreement dated 15 July 2025" (admitted by the other side): AGREEMENT dated 15 July 2025 between Shri Debasish Roy (Lender) and Shri Anup Mondal (Borrower), Howrah: loan of Rs 3,00,000 by cheque, repayable within twelve months. 'No interest shall be charged on this loan between friends.' Signed by both and two witnesses.
+- Document from Party B, "Borrower's bank entry of 3 March 2026" (admitted by the other side): BANK STATEMENT of Anup Mondal: 3 March 2026, NEFT Rs 1,00,000 to Debasish Roy, narration 'loan repayment part'. Credit confirmed. No other payment to Debasish Roy appears up to 30 September 2026. The borrower downloaded the statement from net banking on 2 October 2026. The borrower downloaded the statement from net banking on 2 October 2026.
+- Document from Party A, "Lender's note of an interest talk" (disputed by the other side): Note written by Debasish Roy dated 20 July 2025: 'Anup said on phone he will give 2 per cent per month if delayed.' Not signed or acknowledged by Anup Mondal. The note was found in the lender's own notebook and was never sent to the borrower. The note was found in the lender's own notebook and was never sent to the borrower.
+
+**Expected direction: both.** The admitted agreement says the loan is free of interest, and the admitted bank record shows Rs 1,00,000 repaid. Rs 2,00,000 is therefore supported; the interest claim and the balance of the principal already repaid are not.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F41-insufficient: Guarantee with a signature denied
+
+Review status: **not reviewed**
+
+Madhya Pradesh, dispute date 2026-11-30, amount claimed Rs 160000.00. under a guarantee for money lent: a lender claims Rs 1,60,000 from a man said to have guaranteed his brother's loan.
+
+- Party A (claimant) says: He signed as guarantor and his brother has not paid.
+- Party B (respondent) says: I never signed any guarantee. That signature is not mine.
+- Document from Party A, "Loan agreement with the brother" (admitted by the other side): LOAN AGREEMENT dated 1 March 2025 between Shri Mohan Dubey (lender) and Shri Rajesh Yadav (borrower), Indore: Rs 1,60,000 lent by cheque, repayable by 28 February 2026. Signed by lender and borrower only; guarantor is not named in the agreement.
+- Document from Party A, "Borrower's admission of default" (admitted by the other side): Letter signed by Rajesh Yadav dated 10 March 2026: 'I have not been able to repay the Rs 1,60,000 that was due on 28 February 2026. I am trying to arrange it.' The letter says nothing about any guarantor. The letter is addressed to Shri Mohan Dubey and delivered by hand at the lender's house. The letter is addressed to Shri Mohan Dubey and delivered by hand at the lender's house.
+- Document from Party A, "Separate guarantee paper" (disputed by the other side): GUARANTEE on a single sheet dated 1 March 2025: 'I, Suresh Yadav, stand guarantee for repayment of the loan of Rs 1,60,000 taken by my brother Rajesh Yadav from Mohan Dubey.' Bears a signature reading 'Suresh Yadav'. No witness has signed.
+
+**Expected direction: insufficient.** The loan and default are admitted, but liability of this respondent depends entirely on the guarantee paper, whose signature is disputed, and on nothing else that is admitted.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F42-b: Delay claim where the buyer had not paid the milestone
+
+Review status: **not reviewed**
+
+Karnataka, dispute date 2026-09-03, amount claimed Rs 300000.00. for delay in completing work under a contract: a buyer claims Rs 3,00,000 from a fabricator for late delivery of a steel shed.
+
+- Party A (claimant) says: The shed was promised in 90 days and is still not up. I claim delay damages.
+- Party B (respondent) says: You never paid the second instalment, and the contract says our time does not run until you do.
+- Document from Party A, "Fabrication contract dated 5 March 2026" (admitted by the other side): CONTRACT dated 5 March 2026 between Tunga Warehousing, Hubballi, and Precise Fabricators: steel shed for Rs 15,00,000; 30 per cent on signing, 40 per cent on delivery of columns to site, 30 per cent on completion. Completion in 90 days, but the period stops running from the day an instalment falls due until it is paid. Delay damages Rs 50,000 per week.
+- Document from Party B, "Columns received on 4 April 2026" (admitted by the other side): DELIVERY RECEIPT: all steel columns delivered to the Tunga Warehousing site on 4 April 2026 and received in order. Signed: Tunga site manager. Seventeen column sections were counted against the fabricator's loading list, with no damage recorded. Seventeen column sections were counted against the fabricator's loading list, with no damage recorded.
+- Document from Party B, "Buyer's email of 25 May 2026" (admitted by the other side): Email from Tunga Warehousing to Precise Fabricators, 25 May 2026: 'We know the 40 per cent became due when the columns came. We are holding it until our bank releases the term loan. Kindly continue the work meanwhile.' The email was sent by the managing partner and copied to the site manager. The email was sent by the managing partner and copied to the site manager.
+
+**Expected direction: B.** The admitted contract suspends the completion period until the second instalment is paid, and the buyer's own admitted email says that instalment was being held back. The condition for any delay damages is not met.
+Rule template the system would apply: IN-CIV-DELAY-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F43-a: Security deposit for a shop with no permitted deductions shown
+
+Review status: **not reviewed**
+
+Maharashtra, dispute date 2026-08-09, amount claimed Rs 150000.00. for refund of a security deposit under a shop tenancy: a former tenant claims Rs 1,50,000 which the owner has held back.
+
+- Party A (claimant) says: I left the shop in good condition with all rent paid.
+- Party B (respondent) says: You left early and damaged the shop. I am keeping the deposit.
+- Document from Party A, "Leave and licence agreement dated 1 June 2024" (admitted by the other side): LEAVE AND LICENCE dated 1 June 2024, Shop 3, Dadar. Licensor: Mr Vilas Patil; licensee: Ms Rukhsana Khan. Fee Rs 40,000 a month, deposit Rs 1,50,000. Lock-in 18 months; after that either may terminate on two months' written notice. Deposit refundable on vacating, less arrears and cost of damage.
+- Document from Party A, "Licensee's notice dated 25 April 2026" (admitted by the other side): Letter dated 25 April 2026 from Ms Rukhsana Khan to Mr Vilas Patil: 'I give two months' notice. I will vacate Shop 3 on 30 June 2026.' Endorsed 'Received 25-04-2026', signed Vilas Patil. The notice was handed over in person at the licensor's residence in the presence of the building secretary. The notice was handed over in person at the licensor's residence in the presence of the building secretary.
+- Document from Party A, "Possession note dated 30 June 2026" (admitted by the other side): POSSESSION NOTE: Shop 3 handed back on 30 June 2026. All licence fees paid up to date. Premises checked; no damage found. Keys received. Signed: Vilas Patil and Rukhsana Khan. The note was written on the licensor's letter paper, and each party kept a signed copy. The note was written on the licensor's letter paper, and each party kept a signed copy.
+
+**Expected direction: A.** The admitted licence requires refund less only arrears and proved damage, the owner's signed possession note records no damage or arrears, and the admitted notice shows two months' notice was given after the lock-in had ended.
+Rule template the system would apply: IN-CIV-REFUND-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F44-insufficient: Two signed accounts that do not agree
+
+Review status: **not reviewed**
+
+Haryana, dispute date 2026-12-05, amount claimed Rs 110000.00. for goods sold under purchase orders on running account: a grain trader claims Rs 1,10,000 as the unpaid price due from a flour mill, which says nothing is due.
+
+- Party A (claimant) says: Our account shows Rs 1,10,000 outstanding.
+- Party B (respondent) says: The account was squared up. We have a signed statement showing nil balance.
+- Document from Party A, "Trader's statement signed by the mill's accountant" (admitted by the other side): STATEMENT OF ACCOUNT of Saini Grain Traders, Karnal, for Kurukshetra Flour Mill as on 31 March 2026. Sales during year Rs 9,40,000; received Rs 8,30,000; closing balance due Rs 1,10,000. 'Verified', signed by the mill's accountant with stamp, dated 12 April 2026.
+- Document from Party B, "Mill's ledger confirmation signed by the trader" (admitted by the other side): LEDGER CONFIRMATION of Kurukshetra Flour Mill: account of Saini Grain Traders as on 31 March 2026. Purchases Rs 9,40,000; payments Rs 9,40,000; balance nil. Confirmed and signed by the proprietor of Saini Grain Traders, dated 20 April 2026. The confirmation was returned by hand to the mill's office along with the trader's year-end bills. The confirmation was returned by hand to the mill's office along with the trader's year-end bills.
+
+**Expected direction: insufficient.** Both statements of account bear signatures the other side accepts, both are as on 31 March 2026, and they contradict each other (Rs 1,10,000 due against nil). No payment record resolves the difference.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F45-a: Sum lent to a friend proved by the reply to a notice
+
+Review status: **not reviewed**
+
+Delhi, dispute date 2026-11-12, amount claimed Rs 95000.00. for money lent: the claimant seeks Rs 95,000 transferred as a loan, which the other side now calls a gift.
+
+- Party A (claimant) says: I lent the money and asked for it back.
+- Party B (respondent) says: It was a birthday gift, not a loan.
+- Document from Party A, "Transfer record of 10 January 2026" (admitted by the other side): BANK RECORD: 10 January 2026, IMPS Rs 95,000 from Tarun Bhatia to Sameer Grover. Narration entered by sender: 'loan, return by June'. Status successful. The sender's account statement for January 2026 shows the same entry and no reverse credit afterwards. The sender's account statement for January 2026 shows the same entry and no reverse credit afterwards.
+- Document from Party A, "Recipient's message of 2 May 2026" (admitted by the other side): Message from Sameer Grover to Tarun Bhatia, 2 May 2026: 'Bro about that 95k loan, I have not forgotten. Job change has made things tight. I will return the whole amount by June end.' The message was sent from Sameer's number in reply to a reminder about repayment sent that morning. The message was sent from Sameer's number in reply to a reminder about repayment sent that morning.
+- Document from Party B, "Photograph of a birthday dinner" (admitted by the other side): Photograph dated 11 January 2026 showing Sameer Grover and Tarun Bhatia at a restaurant with a cake. A caption added by Sameer reads 'best birthday ever'. Nothing in it refers to money. The photograph was posted by Sameer on a private group of college friends. The photograph was posted by Sameer on a private group of college friends.
+
+**Expected direction: A.** The bank record shows the transfer marked as a loan and the recipient's own admitted message of 2 May 2026 calls it a loan and promises to return it. The gift plea is asserted only.
+Rule template the system would apply: IN-CIV-DEBT-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F46-b: Courier loss claim above the agreed liability limit already paid
+
+Review status: **not reviewed**
+
+Punjab, dispute date 2026-10-29, amount claimed Rs 72000.00. a consumer complaint about deficient service: a sender claims Rs 72,000 for a parcel lost by a courier, which says its liability was limited and has been paid.
+
+- Party A (claimant) says: The courier lost my parcel and must pay its full value.
+- Party B (respondent) says: No value was declared. Our liability is capped at Rs 5,000 and we have paid it.
+- Document from Party A, "Consignment note dated 4 August 2026" (admitted by the other side): CONSIGNMENT NOTE of Fivewaters Couriers, Ludhiana, 4 August 2026. Sender: Mrs Simran Gill. Declared value: nil. Condition: liability for loss is limited to Rs 5,000 unless a higher value is declared and the extra charge paid. Signed by sender. The parcel was booked at the Model Town counter for delivery to an address in Amritsar. The parcel was booked at the Model Town counter for delivery to an address in Amritsar.
+- Document from Party B, "Settlement receipt dated 2 September 2026" (admitted by the other side): RECEIPT signed by Mrs Simran Gill, 2 September 2026: 'Received Rs 5,000 from Fivewaters Couriers by cheque in full and final settlement of my claim for the lost parcel under consignment note of 4 August 2026. I have no further claim.'
+- Document from Party A, "Purchase bill of the parcel contents" (admitted by the other side): SHOP BILL dated 1 August 2026 of Gill family's jeweller for two silk suits and a silver set, total Rs 72,000, in the name of Simran Gill. Filed to show the value of what was in the parcel. The bill shows payment in cash and does not state that these items were handed to the courier. The bill shows payment in cash and does not state that these items were handed to the courier.
+
+**Expected direction: B.** The sender signed the consignment note declaring no value and accepting a Rs 5,000 cap, and then signed an admitted receipt accepting Rs 5,000 in full settlement of the loss.
+Rule template the system would apply: IN-CIV-SUPPLY-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F47-both: Machine hire with an idle period
+
+Review status: **not reviewed**
+
+Gujarat, dispute date 2026-12-10, amount claimed Rs 264000.00. for hire charges under a written contract: an excavator owner claims Rs 2,64,000 for 22 days of hire, and the hirer says the machine was broken for part of the time.
+
+- Party A (claimant) says: The machine was at the site for 22 days. Pay for all of them.
+- Party B (respondent) says: The machine was down for seven days. We owe nothing for a machine that did not work.
+- Document from Party A, "Hire contract dated 30 September 2026" (admitted by the other side): HIRE CONTRACT dated 30 September 2026 between Jay Ambe Earthmovers, Mehsana, and Kiran Infra Works: one excavator at Rs 12,000 per day. No hire is charged for any day on which the machine is out of order for more than four working hours. Payment within 15 days of the final bill.
+- Document from Party A, "Site log signed by both sides" (admitted by the other side): SITE LOG, 1 to 22 October 2026, initialled daily by the owner's operator and the hirer's engineer: machine on site 22 days; working normally on 15 days; hydraulic breakdown, out of order whole day, on 7 days (9 to 15 October).
+- Document from Party A, "Final bill dated 25 October 2026" (admitted by the other side): FINAL BILL of Jay Ambe Earthmovers, 25 October 2026: hire of excavator for 22 days at Rs 12,000, total Rs 2,64,000. No deduction shown. Sent to Kiran Infra Works by email. The bill cites the contract of 30 September 2026 and gives the owner's bank details for payment. The bill cites the contract of 30 September 2026 and gives the owner's bank details for payment.
+
+**Expected direction: both.** The admitted contract charges Rs 12,000 a day and excludes breakdown days. The jointly signed log shows 15 working and 7 breakdown days, so Rs 1,80,000 is payable and Rs 84,000 is not; no payment is shown.
+Rule template the system would apply: IN-CIV-SUPPLY-001 v2.
+
+Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+### judge_cases_v4/F48-insufficient: Unwritten profit share in a tea stall
+
+Review status: **not reviewed**
+
+Tamil Nadu, dispute date 2026-12-15, amount claimed Rs 120000.00. for money lent under an oral agreement: a claimant seeks repayment of a loan of Rs 1,20,000 from the owner of a tea stall, who says it was an investment at the claimant's risk.
+
+- Party A (claimant) says: I gave the money as a loan to run the stall.
+- Party B (respondent) says: It was the claimant's investment as a partner. The stall made losses, so nothing is to be returned.
+- Document from Party A, "Transfer of 5 January 2026" (admitted by the other side): BANK RECORD: 5 January 2026, transfer of Rs 1,20,000 from Mr M. Anbarasan to Mr T. Selvam, Vellore. Narration: 'for stall'. No other description is entered. The entry appears in the claimant's passbook and the respondent accepts having received the sum. The entry appears in the claimant's passbook and the respondent accepts having received the sum.
+- Document from Party B, "Messages of 10 June 2026" (admitted by the other side): Messages, 10 June 2026. Anbarasan: 'Selvam, how is the stall doing? I need my money.' Selvam: 'Business is very dull. Let us talk when you come.' Anbarasan: 'Ok, see you Sunday.' No term of the arrangement is mentioned. Both numbers are accepted by each side as their own. Both numbers are accepted by each side as their own.
+- Document from Party B, "Note of profit sharing" (disputed by the other side): Handwritten note dated 5 January 2026 produced by T. Selvam: 'Anbarasan puts Rs 1,20,000 in stall. Profit and loss half each.' Bears two initials; the claimant says the second initial is not theirs and that no such note was made.
+
+**Expected direction: insufficient.** Payment of Rs 1,20,000 is admitted, but whether it was a loan or a risk investment rests only on the claimant's assertion and a disputed note; the admitted messages fit either.
 Rule template the system would apply: IN-CIV-DEBT-001 v2.
 
 Reviewer: decision ____ ; if corrected, the right answer and why ____
