@@ -827,5 +827,29 @@
    "insufficient": 5
   }
  },
- "limits": "Synthetic, short documents, eight kinds of money and consumer claim. 100 cases by two kinds of writer is not a representative sample of Indian civil litigation."
+ "limits": "Synthetic, short documents, eight kinds of money and consumer claim. 100 cases by two kinds of writer is not a representative sample of Indian civil litigation.",
+ "stage_1": {
+  "designated": "the first twelve validation cases in the order of this file, fixed before any of them was run",
+  "cases": [
+   "F01-a",
+   "F02-b",
+   "F03-both",
+   "F04-insufficient",
+   "F07-a",
+   "F08-b",
+   "F13-both",
+   "F14-a",
+   "F15-insufficient",
+   "F16-b",
+   "F20-a",
+   "F23-b"
+  ],
+  "rule_library": 5,
+  "rule_library_sha256": "b0f51879b745552328df2b1003f6afd2f41c322d64455dcc2ed506976dd9b669",
+  "code_commit": "b2ce673",
+  "mode": "symbolic, no advocacy",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "token_cap": 75000,
+  "acceptance": "zero wrong-side findings; zero unsupported decisive findings; at least 11 of 12 correct or justified abstentions"
+ }
 }
