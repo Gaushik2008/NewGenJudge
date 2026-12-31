@@ -3,12 +3,16 @@
 Uses sentence-transformers (CPU) so no case evidence leaves the machine and no hosted
 inference is required. Vectors are computed once and cached on disk under
 var/embeddings/<model>/, keyed by the SHA-256 of each passage, so they survive restarts
-and are never recomputed for unchanged text. Only statute sections and judgment passages
-are embedded: no case material, statement or evidence is ever embedded or written to this
-cache.
+and are never recomputed for unchanged text. Only statute sections, judgment pages and
+legal issues are embedded: no case material, statement or evidence is ever embedded or
+written to this cache.
 
 The model is loaded lazily and kept for the life of the process; only ONE model is loaded
 at a time. Encoding runs in bounded batches so a large corpus does not exhaust RAM.
+
+Each cache directory records a corpus fingerprint (a hash of the corpus manifest files).
+When the corpus changes, the fingerprint changes and the cache is treated as stale:
+unchanged passages are reused, new/changed passages are (re)embedded incrementally.
 
 Enabled by NGJ_LOCAL_EMBED_MODEL (e.g. BAAI/bge-small-en-v1.5, sentence-transformers/all-MiniLM-L6-v2).
 Without it, search is BM25 + issue-lexicon only (the current deterministic pipeline).
@@ -33,6 +37,23 @@ _model_name: str | None = None
 
 def passage_key(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
+
+
+def corpus_fingerprint() -> str:
+    """A hash of the corpus manifest files so the cache can detect corpus changes.
+
+    Uses the judgment and statute pack lock files plus the retrieval lexicon, which
+    collectively determine what passages exist and what they say. Stable across
+    restarts; changes when the corpus is re-ingested."""
+    parts: list[str] = []
+    root = Path("legal_data")
+    for pattern in ("manifests/*.lock.json", "lexicon/*.json"):
+        for p in sorted(root.glob(pattern)):
+            try:
+                parts.append(f"{p.name}:{hashlib.sha256(p.read_bytes()).hexdigest()[:16]}")
+            except OSError:
+                pass
+    return hashlib.sha256("|".join(parts).encode()).hexdigest()[:16]
 
 
 def _free_mb() -> int:
@@ -78,24 +99,45 @@ def embed(texts: list[str], model_name: str, batch_size: int = 32) -> np.ndarray
 
 
 class LocalVectorCache:
-    """{passage sha -> unit vector} for one local model, stored as vectors.npy + keys.json."""
+    """{passage sha -> unit vector} for one local model, stored as vectors.npy + keys.json
+    plus a corpus fingerprint so stale caches are detected and rebuilt incrementally."""
 
-    def __init__(self, model_name: str, root: Path = CACHE):
+    def __init__(self, model_name: str, root: Path = CACHE,
+                 corpus_fp: str | None = None):
         self.model_name = model_name
         safe = model_name.replace("/", "_").replace(":", "_")
         self.dir = root / safe
         self.keys: list[str] = []
         self.vectors = np.zeros((0, 1), dtype=np.float32)
         self.row: dict[str, int] = {}
+        self.corpus_fingerprint = corpus_fp or corpus_fingerprint()
+        self._loaded = False
         self._load()
 
     def _load(self) -> None:
+        if self._loaded:
+            return
         keys_path = self.dir / "keys.json"
         vec_path = self.dir / "vectors.npy"
-        if keys_path.exists() and vec_path.exists():
+        meta_path = self.dir / "meta.json"
+        meta: dict = {}
+        if meta_path.exists():
+            try:
+                meta = json.loads(meta_path.read_text())
+            except (json.JSONDecodeError, OSError):
+                meta = {}
+        stored_fp = meta.get("corpus_fingerprint")
+        self.stale = stored_fp is not None and stored_fp != self.corpus_fingerprint
+        if keys_path.exists() and vec_path.exists() and not self.stale:
             self.keys = json.loads(keys_path.read_text())
             self.vectors = np.load(vec_path)
             self.row = {k: i for i, k in enumerate(self.keys)}
+        else:
+            # Stale or missing cache: start fresh (incremental rebuild will re-add missing).
+            self.keys = []
+            self.vectors = np.zeros((0, 1), dtype=np.float32)
+            self.row = {}
+        self._loaded = True
 
     def missing(self, keys: list[str]) -> list[int]:
         return [i for i, k in enumerate(keys) if k not in self.row]
@@ -112,6 +154,11 @@ class LocalVectorCache:
         self.dir.mkdir(parents=True, exist_ok=True)
         np.save(self.dir / "vectors.npy", self.vectors)
         (self.dir / "keys.json").write_text(json.dumps(self.keys))
+        (self.dir / "meta.json").write_text(json.dumps({
+            "model": self.model_name,
+            "corpus_fingerprint": self.corpus_fingerprint,
+            "entries": len(self.keys),
+        }))
 
     def rank(self, query: np.ndarray, candidates: dict[int, str], k: int) -> list[tuple[int, float]]:
         """candidates: {document id: passage sha}. Cosine similarity, best first."""
@@ -125,15 +172,16 @@ class LocalVectorCache:
 
 
 @lru_cache(maxsize=4)
-def cache_for(model_name: str) -> LocalVectorCache:
-    return LocalVectorCache(model_name)
+def cache_for(model_name: str, corpus_fp: str | None = None) -> LocalVectorCache:
+    return LocalVectorCache(model_name, corpus_fp=corpus_fp)
 
 
 def local_semantic_ranking(query: str, candidates: dict[int, str], k: int,
-                           model_name: str, batch_size: int = 32) -> list[int]:
+                           model_name: str, batch_size: int = 32,
+                           corpus_fp: str | None = None) -> list[int]:
     """Ids ranked by local semantic similarity, or [] when the model/cache is unavailable."""
     try:
-        cache = cache_for(model_name)
+        cache = cache_for(model_name, corpus_fingerprint=corpus_fp)
         if not cache.keys:
             return []
         q = embed([query[:4000]], model_name, batch_size=batch_size)[0]

@@ -14,6 +14,13 @@ from ngj.legal_engine import embeddings
 from ngj.legal_engine.citations import SCR_PATTERN as _SCR
 from ngj.legal_engine.citations import extract
 from ngj.legal_engine.loader import LEGAL_DATA, PackIntegrityError
+from ngj.legal_engine.local_embed import (
+    LocalVectorCache,
+    corpus_fingerprint,
+    embed_corpus_passages,
+    local_semantic_ranking,
+    passage_key,
+)
 from ngj.legal_engine.search import BM25, rrf, tokens
 from ngj.precedent_engine import structure
 from ngj.precedent_engine.models import (
@@ -190,11 +197,36 @@ def search_judgments(session: Session, query: str, *, decided_before: date | Non
                          if j.key not in exclude_keys and (decided_before is None or j.decision_date < decided_before)}
     allowed_pages = {p for p, j in page_to_judgment.items() if j in allowed_judgments}
     hits = index.search(query, allowed_pages, 300)
-    texts = dict(session.execute(select(JudgmentPage.id, JudgmentPage.text).where(JudgmentPage.id.in_(allowed_pages or [0]))).all()) \
+    # Hosted semantic (requires NGJ_EMBED_MODEL + a built cache).
+    hosted_texts = dict(session.execute(select(JudgmentPage.id, JudgmentPage.text).where(JudgmentPage.id.in_(allowed_pages or [0]))).all()) \
         if get_settings().embed_model else {}
-    meaning = embeddings.semantic_ranking(query, {i: embeddings.passage_key(t) for i, t in texts.items()}, k * 6)
+    meaning = embeddings.semantic_ranking(query, {i: embeddings.passage_key(t) for i, t in hosted_texts.items()}, k * 6)
+    # Local semantic over judgment pages (requires NGJ_LOCAL_EMBED_MODEL + a built cache).
+    meaning_local = []
+    if get_settings().local_embed_model and allowed_pages:
+        page_rows = session.execute(
+            select(JudgmentPage.id, JudgmentPage.text).where(JudgmentPage.id.in_(allowed_pages))).all()
+        page_texts = {pid: t for pid, t in page_rows}
+        page_keys = {pid: passage_key(t) for pid, t in page_texts.items()}
+        cache = LocalVectorCache(get_settings().local_embed_model,
+                                 corpus_fp=corpus_fingerprint())
+        embed_corpus_passages([page_texts[pid] for pid in page_texts],
+                              get_settings().local_embed_model, cache, list(page_keys.values()))
+        meaning_local = local_semantic_ranking(query, page_keys, k * 6,
+                                               get_settings().local_embed_model,
+                                               corpus_fp=corpus_fingerprint())
+    # Combine hosted and local semantic rankings by fusing them, then fuse with BM25.
+    semantic_ids = []
     if meaning:
-        hits = embeddings.fuse([i for i, _ in hits], meaning, k=300)
+        semantic_ids += [i for i, _ in meaning]
+    if meaning_local:
+        # meaning_local returns page ids only (local_semantic_ranking returns ids).
+        semantic_ids += list(meaning_local)
+    if semantic_ids:
+        # Deduplicate preserving order: first occurrence wins.
+        seen = set()
+        semantic_ids = [i for i in semantic_ids if not (i in seen or seen.add(i))]
+        hits = embeddings.fuse([i for i, _ in hits], [(i, 1.0) for i in semantic_ids], k=300)
     best_page: dict[int, int] = {}
     for page_id, _ in hits:
         best_page.setdefault(page_to_judgment[page_id], page_id)

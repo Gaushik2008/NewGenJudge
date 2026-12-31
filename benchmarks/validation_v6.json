@@ -3,7 +3,7 @@
   "title": "Frozen validation configuration for rule library v6 (NEWGenJudge 5.2, Phase 10)",
   "status": "prepared, not executed — the proposed token budget is NOT approved",
   "created": "2026-12-31",
-  "base_commit": "9a33f1b84688755b74964da0ceeffa60c57b8f0e",
+  "base_commit": "47a32fe184b6185b998bd7778e8930ffa98521a4",
 
   "rule_library": {
     "file": "legal_data/rules/civil-rules-v6.json",
@@ -23,7 +23,8 @@
   "token_budget": {
     "proposed_maximum_tokens": 180000,
     "per_case_upper_bound_tokens": 8000,
-    "basis": "observed Stage 1 mean 6,859 tokens/case on harder F validation cases (68,591 / 10); v6 adds two reader conditions (P5, D3) but the deterministic layer adds no model calls, so 6,859 x ~1.15 plus margin"
+    "basis": "observed Stage 1 mean 6,859 tokens/case on harder F validation cases (68,591 / 10); v6 adds two reader conditions (P5, D3) but the deterministic layer adds no model calls, so 6,859 x ~1.15 plus margin. Realistic worst-case: individual Stage 1 cases were observed to exceed 8,000 tokens, so the per-case cap is a soft target, not a hard guarantee. Budget enforcement must stop additional calls when remaining budget cannot safely accommodate the next case.",
+    "note": "The suite subtotal (186,000) exceeds the proposed 180,000-token maximum. Before execution, either reduce W13 repeatability runs (6 -> 4 saves 14,000) or increase the proposed maximum. Do not execute until this is reconciled and the owner approves the budget."
   },
 
   "suites": [
@@ -69,7 +70,7 @@
     }
   ],
 
-  "subtotal_estimate_tokens": 196000,
+  "subtotal_estimate_tokens": 186000,
   "contingency_note": "Table deliberately uses upper bounds. The brief's 180,000-token ceiling is a plausible planning figure if per-case use stays near the observed 6,900. Token counts are not prices: pricing for this account has never been verified."
 
   ,

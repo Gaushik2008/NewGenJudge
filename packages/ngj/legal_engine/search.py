@@ -24,7 +24,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ngj.legal_engine import embeddings
-from ngj.legal_engine.local_embed import local_semantic_ranking
+from ngj.legal_engine.local_embed import corpus_fingerprint, local_semantic_ranking
 from ngj.legal_engine.models import Act, Provision
 from ngj.shared.config import get_settings
 
@@ -176,7 +176,8 @@ def search_provisions(session: Session, query: str, act_keys: list[str] | None =
     if allowed is not None:
         shas = {i: h for i, h in shas.items() if i in allowed}
     meaning = embeddings.semantic_ranking(query, shas, k * 3)   # [] unless hosted semantic retrieval is switched on
-    meaning_local = local_semantic_ranking(query, shas, k * 3, get_settings().local_embed_model) \
+    meaning_local = local_semantic_ranking(query, shas, k * 3, get_settings().local_embed_model,
+                                           corpus_fp=corpus_fingerprint()) \
         if get_settings().local_embed_model else []
     # Reciprocal-rank fusion over the retained rankings. The legal-issue lexicon is the
     # strongest semantic signal (it maps the query's issue to the provisions that deal with
