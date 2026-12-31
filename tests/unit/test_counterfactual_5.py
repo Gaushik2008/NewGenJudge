@@ -13,9 +13,11 @@ from ngj.identity import resolve_identity
 
 # --------------------------------------------------------------------------- authority
 def _noticed_facts(**over):
-    base = dict(notice_to_third_party="established", notice_before_dealing=True,
-                notice_ev=[{"source": "#1", "quote": "notice", "date": "2 March 2026"}],
-                terminated="established", actor="Vikas", principal="Royal Ceramics")
+    base = {
+        "notice_to_third_party": "established", "notice_before_dealing": True,
+        "notice_ev": [{"source": "#1", "quote": "notice", "date": "2 March 2026"}],
+        "terminated": "established", "actor": "Vikas", "principal": "Royal Ceramics",
+    }
     base.update(over)
     return AuthorityFacts(**base)
 
@@ -114,10 +116,10 @@ def _deposit_case(deposit="60000", deductions=("45000", "17000")):
 def test_changing_deduction_amount_moves_extent_and_refund():
     full = _deposit_case("60000", ("45000", "17000"))
     assert full.refund_due == Decimal("0.00")
-    assert arithmetic_extent(Decimal("62000"), Decimal("60000")) == "whole"
+    assert arithmetic_extent(Decimal(62000), Decimal(60000)) == "whole"
     reduced = _deposit_case("60000", ("20000",))
     assert reduced.refund_due == Decimal("40000.00")
-    assert arithmetic_extent(Decimal("20000"), Decimal("60000")) == "part"
+    assert arithmetic_extent(Decimal(20000), Decimal(60000)) == "part"
     none = _deposit_case("60000", ())
     assert none.refund_due == Decimal("60000.00")
 
@@ -126,7 +128,7 @@ def test_changing_the_deposit_base_changes_whether_a_setoff_is_whole():
     # same Rs 62,000 deductions against a larger Rs 100,000 deposit: only part covered
     r = _deposit_case("100000", ("45000", "17000"))
     assert r.refund_due == Decimal("38000.00")
-    assert arithmetic_extent(Decimal("62000"), Decimal("100000")) == "part"
+    assert arithmetic_extent(Decimal(62000), Decimal(100000)) == "part"
 
 
 def test_removing_the_rejected_line_restores_the_full_claim():
