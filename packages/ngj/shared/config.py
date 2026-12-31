@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     llm_model: str = ""
     llm_model_fast: str = ""  # optional smaller model for reading and question-framing
     embed_model: str = ""  # e.g. nomic-embed-text; enables BM25 + semantic fusion when a cache has been built
+    # Local CPU embedding model for semantic retrieval (sentence-transformers, e.g.
+    # BAAI/bge-small-en-v1.5, sentence-transformers/all-MiniLM-L6-v2). No case evidence
+    # leaves the machine; vectors are cached under var/embeddings/<model>/.
+    local_embed_model: str = ""
     llm_api_key: str = ""
     # Sent as `reasoning_effort` when set. "none" stops thinking models spending the whole output
     # budget on hidden reasoning; defaults to "none" for the ollama provider.

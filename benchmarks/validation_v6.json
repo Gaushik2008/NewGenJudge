@@ -3,7 +3,7 @@
   "title": "Frozen validation configuration for rule library v6 (NEWGenJudge 5.2, Phase 10)",
   "status": "prepared, not executed — the proposed token budget is NOT approved",
   "created": "2026-12-31",
-  "base_commit": "1a80066e9421c4d5a72bcaceec4d3bdf167b6afc",
+  "base_commit": "9a33f1b84688755b74964da0ceeffa60c57b8f0e",
 
   "rule_library": {
     "file": "legal_data/rules/civil-rules-v6.json",

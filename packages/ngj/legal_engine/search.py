@@ -24,7 +24,9 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ngj.legal_engine import embeddings
+from ngj.legal_engine.local_embed import local_semantic_ranking
 from ngj.legal_engine.models import Act, Provision
+from ngj.shared.config import get_settings
 
 _WORD = re.compile(r"[a-z0-9]+")
 _STOP = frozenset(["a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in", "is", "it", "of", "on", "or", "that", "the", "to", "was", "which", "with", "shall", "any", "such"])
@@ -173,12 +175,15 @@ def search_provisions(session: Session, query: str, act_keys: list[str] | None =
     shas = dict(session.execute(select(Provision.id, Provision.sha256).where(Provision.text != "")).all())
     if allowed is not None:
         shas = {i: h for i, h in shas.items() if i in allowed}
-    meaning = embeddings.semantic_ranking(query, shas, k * 3)   # [] unless semantic retrieval is switched on
+    meaning = embeddings.semantic_ranking(query, shas, k * 3)   # [] unless hosted semantic retrieval is switched on
+    meaning_local = local_semantic_ranking(query, shas, k * 3, get_settings().local_embed_model) \
+        if get_settings().local_embed_model else []
     # Reciprocal-rank fusion over the retained rankings. The legal-issue lexicon is the
     # strongest semantic signal (it maps the query's issue to the provisions that deal with
-    # it), so it is weighted twice: provisions the issue recognises rise toward the top
-    # without displacing provisions named in the query or strongly word-matched.
-    hits = rrf([r for r in (text, by_issue, by_issue, by_courts, meaning) if r])
+    # it), so it is weighted twice. Local semantic similarity (when NGJ_LOCAL_EMBED_MODEL is
+    # set) is an additional signal; similarity is not legal applicability, so it never
+    # displaces a provision named in the query or strongly word-matched.
+    hits = rrf([r for r in (text, by_issue, by_issue, by_courts, meaning, meaning_local) if r])
     named = []
     for c in extract(query):
         act = resolve_act(session, c.act_key) if c.kind == "statute" else None
@@ -187,7 +192,7 @@ def search_provisions(session: Session, query: str, act_keys: list[str] | None =
             named.append(pid)
     hits = ([(i, 1.0) for i in named] + [(i, s) for i, s in hits if i not in named])[:k]
     why = {i: [w for w, r in (("named in the query", named), ("wording", text), ("legal issue", by_issue), ("cited by courts on similar facts", by_courts),
-                              ("meaning", meaning)) if i in r] for i, _ in hits}
+                              ("meaning", meaning), ("local semantic", meaning_local)) if i in r] for i, _ in hits}
     by_id = {p.id: p for p in session.scalars(select(Provision).where(Provision.id.in_([i for i, _ in hits])))}
     return [{"score": round(score, 3), "matched_on": why[i], **provision_dict(by_id[i])} for i, score in hits]
 

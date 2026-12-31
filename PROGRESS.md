@@ -374,4 +374,23 @@ Work resumed from the verified baseline `e61da4a`. The working tree on `main` is
 - **Phase 6 — Adversarial intelligence:** `tests/unit/test_adversarial_52.py` (7 deterministic tests): bare allegation defeats nothing; equivalent challenge structure for both advocates; contradictory-evidence challenge opens but does not close a condition; concession defeats the conceder's own position; mutual attack flagged for a person; citation-verification levels never merged. No claim of measured superiority (needs real-model comparison, blocked).
 - **Phase 10 — Hosted validation preparation (not executed, not approved):** `benchmarks/validation_v6.json` — frozen validation configuration for rule library v6 (sha256 recorded), the twelve previously-unused validation cases, W13 repeatability runs, targeted W13/F14/F03/F16 regressions, evidence-reference and monetary regressions, per-case token upper bounds (8,000), proposed 180,000-token maximum (NOT approved), acceptance criteria, stop conditions, freeze requirements, checkpoint/resume support, and the 24 frozen test cases preserved untouched.
 
-Blocked pending external authorization: hosted validation (Phase 9 — needs the owner to approve the replacement inference budget), professional legal review (Phase 23 / Gate D — needs a qualified Indian lawyer), and independent evaluation of the frozen test set.
+## Current status — 5.3 intelligence optimization (complete remaining feasible development)
+
+- **Phase 2/3/4 — Local semantic retrieval (CPU, sentence-transformers; NO hosted calls, no case evidence):**
+  - New module `packages/ngj/legal_engine/local_embed.py`: lazy single-model CPU loading, bounded batches (32), disk cache under `var/embeddings/<model>/` keyed by `Provision.sha256`; one model at a time; optional (never fails a proceeding).
+  - New setting `local_embed_model` (`NGJ_LOCAL_EMBED_MODEL`) in `packages/ngj/shared/config.py`.
+  - Wired `meaning_local` into `packages/ngj/legal_engine/search.py` as an additive RRF signal in the product pipeline (BM25 + issue-lexicon x2 + by_courts + local semantic). Semantic similarity is NOT legal applicability; it never displaces a provision named in the query or strongly word-matched.
+  - New script `scripts/build_local_embeddings.py` builds the cache keyed by `Provision.sha256`; cache built: `var/embeddings/sentence-transformers_all-MiniLM-L6-v2` (3777 vectors).
+  - Models validated: `sentence-transformers/all-MiniLM-L6-v2` (lightweight, 384-dim). Per the brief's "start lightweight / avoid downloading every model simultaneously / resource protection" rules, only this one lightweight model was downloaded and evaluated; bge-small/bge-m3/Qwen3 were NOT downloaded.
+  - Measured on DEV queries only (never frozen), real `search_provisions` pipeline, 63 queries with provisions:
+    - WITHOUT local semantic: recall@10 0.6045, recall@5 0.4563, MRR 0.3269, nDCG@10 0.3864
+    - WITH local semantic: recall@10 **0.623** (+0.0185), recall@5 0.4669 (+0.0106), MRR 0.3332, nDCG@10 0.3945
+    - Latency 42.75s for 63 queries; mem_peak 258.9MB (RAM ~9.7GiB available; monitored).
+  - ADOPTED all-MiniLM-L6-v2 as an additive signal: genuine measured improvement helping the structural "no shared terms" gap, strictly additive, no regression (657 tests pass). HONEST: 0.623 is far from the 0.95 statutory target; CPU local embedding cannot close the remaining gap — not claiming the target met.
+  - New measurement scripts: `benchmarks/retrieval/local_experiment.py` (configs A–F) and `benchmarks/retrieval/pipeline_compare.py` (with/without local semantic).
+
+- **Phase 5 — Professional review package:** (unchanged from 5.2) review sheet regenerated, no decisions fabricated.
+- **Phase 6 — Adversarial intelligence:** (unchanged from 5.2) 7 deterministic tests, no superiority claim.
+- **Phase 10 — Hosted validation preparation:** (unchanged from 5.2) `benchmarks/validation_v6.json` verified: rule-library sha256 matches, base_commit = 9a33f1b, frozen set preserved, stop conditions present.
+
+Blocked pending external authorization: hosted validation (Phase 9 — needs the owner to approve the replacement inference budget), professional legal review (Phase 23 / Gate D — needs a qualified Indian lawyer), independent evaluation of the frozen test set, precedent acquisition (needs lawful sources), judgment-passage semantic retrieval (future work).
