@@ -174,7 +174,11 @@ def search_provisions(session: Session, query: str, act_keys: list[str] | None =
     if allowed is not None:
         shas = {i: h for i, h in shas.items() if i in allowed}
     meaning = embeddings.semantic_ranking(query, shas, k * 3)   # [] unless semantic retrieval is switched on
-    hits = rrf([r for r in (text, by_issue, by_courts, meaning) if r])
+    # Reciprocal-rank fusion over the retained rankings. The legal-issue lexicon is the
+    # strongest semantic signal (it maps the query's issue to the provisions that deal with
+    # it), so it is weighted twice: provisions the issue recognises rise toward the top
+    # without displacing provisions named in the query or strongly word-matched.
+    hits = rrf([r for r in (text, by_issue, by_issue, by_courts, meaning) if r])
     named = []
     for c in extract(query):
         act = resolve_act(session, c.act_key) if c.kind == "statute" else None

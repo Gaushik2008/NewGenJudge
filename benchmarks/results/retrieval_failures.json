@@ -36,9 +36,9 @@
   "k": 10,
   "labels_by_outcome": {
    "statutes": {
-    "found_in_first_10": 13,
-    "no_shared_terms": 8,
-    "ranked_11_to_50": 7
+    "found_in_first_10": 11,
+    "ranked_11_to_50": 9,
+    "no_shared_terms": 8
    },
    "judgments": {
     "found_in_first_10": 20,
@@ -48,8 +48,8 @@
   },
   "recall@10": {
    "statutes": {
-    "pipeline": 0.48,
-    "multi_query": 0.52
+    "pipeline": 0.4,
+    "multi_query": 0.5
    },
    "judgments": {
     "pipeline": 0.449,
