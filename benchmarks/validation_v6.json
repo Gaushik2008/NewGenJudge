@@ -1,0 +1,116 @@
+{
+  "id": "validation-v6",
+  "title": "Frozen validation configuration for rule library v6 (NEWGenJudge 5.2, Phase 10)",
+  "status": "prepared, not executed — the proposed token budget is NOT approved",
+  "created": "2026-12-31",
+  "base_commit": "1a80066e9421c4d5a72bcaceec4d3bdf167b6afc",
+
+  "rule_library": {
+    "file": "legal_data/rules/civil-rules-v6.json",
+    "sha256": "3a7554abd38e00e61d0563af085230128ac1d2279a63478a29649104918aa981",
+    "status": "candidate_unvalidated (not promoted; scripted tests alone do not promote it)"
+  },
+
+  "model_configuration": {
+    "provider": "nvidia hosted inference (endpoint not yet priced)",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "mode": "symbolic, no advocacy",
+    "temperature": 0,
+    "max_output_tokens": 4000,
+    "note": "model configuration and prompt text must be hashed and recorded before the first run; no prompt is changed after results are read"
+  },
+
+  "token_budget": {
+    "proposed_maximum_tokens": 180000,
+    "per_case_upper_bound_tokens": 8000,
+    "basis": "observed Stage 1 mean 6,859 tokens/case on harder F validation cases (68,591 / 10); v6 adds two reader conditions (P5, D3) but the deterministic layer adds no model calls, so 6,859 x ~1.15 plus margin"
+  },
+
+  "suites": [
+    {
+      "name": "previously_unused_validation_cases",
+      "description": "Twelve validation cases never run in Stage 1 (Stage 1 ran the first twelve validation cases F01-a..F23-b; these are the remaining twelve). One run each, v6 frozen beforehand.",
+      "cases": ["F24-both", "F25-a", "F27-insufficient", "F28-b", "F32-a", "F34-both", "F35-b", "F38-insufficient", "F40-both", "F42-b", "F43-a", "F44-insufficient"],
+      "count": 12,
+      "runs_per_case": 1,
+      "estimate_tokens": 96000
+    },
+    {
+      "name": "w13_repeatability",
+      "description": "Repeat W13 (authority attribution: representative's own receipt does not establish authority; s.208 notice) difficult cases to check run-to-run variance.",
+      "cases": ["W13-b"],
+      "count": 1,
+      "runs_per_case": 6,
+      "estimate_tokens": 42000
+    },
+    {
+      "name": "targeted_authority_identity_regressions",
+      "description": "Targeted regressions for the four corrected failure mechanisms (W13, F14, F03, F16).",
+      "cases": ["F14-a", "F03-both", "F16-b", "W13-b"],
+      "count": 4,
+      "runs_per_case": 1,
+      "estimate_tokens": 32000
+    },
+    {
+      "name": "evidence_reference_regressions",
+      "description": "Evidence-reference-resolution regressions (stable ids, unique-match recovery, ambiguous references stay unresolved).",
+      "cases": ["F03-both"],
+      "count": 1,
+      "runs_per_case": 1,
+      "estimate_tokens": 8000
+    },
+    {
+      "name": "monetary_reasoning_regressions",
+      "description": "Deterministic monetary reasoning regressions (deposit, set-off exceeding deposit, extent whole/part, excess not awarded).",
+      "cases": ["F16-b"],
+      "count": 1,
+      "runs_per_case": 1,
+      "estimate_tokens": 8000
+    }
+  ],
+
+  "subtotal_estimate_tokens": 196000,
+  "contingency_note": "Table deliberately uses upper bounds. The brief's 180,000-token ceiling is a plausible planning figure if per-case use stays near the observed 6,900. Token counts are not prices: pricing for this account has never been verified."
+
+  ,
+  "acceptance_criteria": [
+    "At least 11 of 12 previously-unused validation cases correct or justified abstention",
+    "Zero wrong-side findings",
+    "Zero unsupported decisive assessments",
+    "Correct deterministic reference attribution (F03 pattern)",
+    "Correct deterministic monetary calculations (F16 pattern)",
+    "All four corrected failure mechanisms (W13, F14, F03, F16) behave per their regression tests"
+  ],
+
+  "stop_conditions": [
+    "Any wrong-side finding stops the budget; investigate the cause before any further run",
+    "No stage is skipped to reach a later stage sooner",
+    "Results on unmatched case subsets are not compared",
+    "The 24 frozen test cases are never run during development and are never tuned against"
+  ],
+
+  "freeze_requirements": [
+    "Freeze code, civil-rules-v6.json by hash, model configuration and prompt hashes before the first run",
+    "Record commit, rule version, model, configuration, case version, token usage and runtime for every evaluation",
+    "Keep historical results immutable",
+    "Use identical case subsets for comparative experiments"
+  ],
+
+  "checkpoint_resume": {
+    "supported": true,
+    "note": "Each case run is checkpointed with its token usage; a run may be resumed after interruption without re-running completed cases"
+  },
+
+  "preserved_untouched_frozen_test_cases": [
+    "F05-a", "F06-b", "F09-both", "F10-insufficient", "F11-a", "F12-b", "F17-a", "F18-b",
+    "F19-both", "F21-insufficient", "F22-a", "F26-b", "F29-a", "F30-b", "F31-both", "F33-insufficient",
+    "F36-both", "F37-a", "F39-b", "F41-insufficient", "F45-a", "F46-b", "F47-both", "F48-insufficient"
+  ],
+
+  "stage_1_reference": {
+    "designated": ["F01-a", "F02-b", "F03-both", "F04-insufficient", "F07-a", "F08-b", "F13-both", "F14-a", "F15-insufficient", "F16-b", "F20-a", "F23-b"],
+    "ran": ["F01-a", "F02-b", "F03-both", "F04-insufficient", "F07-a", "F08-b", "F13-both", "F14-a", "F15-insufficient", "F16-b"],
+    "not_run": ["F20-a", "F23-b"],
+    "result": "7 of 10 right, 0 wrong-side, 2 unnecessary abstentions, 1 partly; acceptance (11 of 12) not met"
+  }
+}
