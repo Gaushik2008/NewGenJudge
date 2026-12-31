@@ -1,0 +1,1355 @@
+{
+ "library": "NewGenJudge civil rule templates",
+ "version": 6,
+ "status": "PROVISIONAL. Machine-drafted v6 incorporating the identity, authority, evidence-reference and remedy corrections. No rule has been reviewed by a lawyer; none is authoritative law; scripted tests do not validate the law.",
+ "changes": "v6 foundational corrections: (1) P3 requires a PRINCIPAL source for authority and states the self-source rule; (2) new P5 treats counterparty identity as admitted where the respondent's own words/documents/conduct treat the dealing as its own and no identity denial is made, while keeping trading-name legal form separate; (3) N2 grounded in Contract Act s.208 with third-party knowledge/acknowledgment; (4) DEBT gains a sale-of-goods rejection defence (D3, ss.41-43/55) and consignment/inspection vocabulary so a price claim with a rejected lot is not forced onto the general template; (5) money rules carry arithmetic descriptors for the deterministic remedy engine (exact Decimal, set-off cap, multi-line claims, extent reconciliation); (6) every rule carries statutory_basis with section titles, burden_assignments, relevant_precedents, unresolved_legal_questions and review_status. The identity resolver (ngj.identity), authority engine (ngj.authority + authority-decision-table-v1.json), evidence reference resolver (ngj.evidence_refs) and remedy ledger (ngj.calculation_engine.ledger) implement the same corrections deterministically.",
+ "rules": [
+  {
+   "id": "IN-CIV-PARTY-001",
+   "version": 5,
+   "kind": "capacity",
+   "title": "Who is bound: own capacity, representative capacity, agency and guarantee",
+   "jurisdiction": "India",
+   "effective_from": "1872-09-01",
+   "provisions": [
+    {
+     "act_key": "contract-act-1872",
+     "number": "126"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "128"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "182"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "186"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "188"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "226"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "230"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "233"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "235"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "237"
+    }
+   ],
+   "any_of": [
+    {
+     "id": "P1",
+     "text": "The respondent is a party to the agreement in the respondent's own name and capacity: the document names the respondent, not a company, firm, employer or other person, as the buyer, borrower, client, tenant, supplier or the like",
+     "burden": "claimant"
+    },
+    {
+     "id": "P2",
+     "text": "The respondent, though dealing for another (a company, firm, employer or principal), personally took on the obligation: signed a personal guarantee, expressly agreed to be personally liable, or contracted without disclosing that he acted for another",
+     "burden": "claimant"
+    },
+    {
+     "id": "P3",
+     "text": "The respondent is bound by what its agent or representative did: a document or statement OF THE RESPONDENT ITSELF (an authorisation or appointment, its own acknowledgement of the dealing, its acceptance of the goods or money, a principal-side course of dealing, or a holding-out by the respondent) shows that the person who dealt had its actual, implied or apparent authority. A receipt, order or message signed only by the representative himself does not show his authority; his own assertion is not a principal source (Contract Act ss.186-188, 237).",
+     "burden": "claimant"
+    },
+    {
+     "id": "P4",
+     "text": "The respondent's own statement or document treats the dealing with the claimant as the respondent's own (it speaks of itself as having sold, supplied, lent, let, employed, serviced or been paid) and does not say that the respondent acted for someone else",
+     "burden": "claimant"
+    },
+    {
+     "id": "P5",
+     "text": "Who is bound is not genuinely in issue: the respondent's own statement, documents or conduct treat the dealing as its own (it sells, supplies, lets, services or defends the transaction on the merits) and it nowhere asserts that another person contracted or that the actor lacked authority. The counterparty is then treated as admitted for this proceeding; the legal form of a trading name and any owner's personal obligation remain separate questions",
+     "burden": "claimant"
+    }
+   ],
+   "notes": [
+    "Section 230: a disclosed agent is not personally bound absent a contract to that effect; its three presumptions are not evaluated.",
+    "An employee or director ordering for a named company is not thereby personally liable, nor immune: P2 asks whether they personally undertook the obligation.",
+    "A pretended/unauthorised agent may be personally liable to the misled third party (s.235); that is a claim against the actor, not the principal.",
+    "N1 answers P1; N2 answers P3. A personal undertaking (P2) is not defeated by N1/N2. P4 and P5 rest on the respondent's own admission or conduct, never the claimant's statement alone.",
+    "SELF-SOURCE RULE (v6): the representative's own receipt, signature or assertion cannot establish authority; authority must originate with the principal (ss.186-188, 237) or a later ratification (ss.196-197).",
+    "NOTICE RULE (v6, s.208): termination is effective against a third person only once known to them; a pre-dealing written notice the third party acknowledged defeats later reliance on the former agent's authority, subject to ratification or a fresh grant.",
+    "TRADING-NAME RULE (v6): a shop or business name on an invoice identifies the trading entity but does not by itself prove who owns it; where the respondent's own conduct admits the dealing, identity as counterparty is treated as admitted (P5) while the owner's personal obligation stays open."
+   ],
+   "not_formalised": [
+    "apparent authority on genuinely disputed principal conduct (s.237) where no notice was given",
+    "liability of a pretended agent to the person misled (s.235) as a separate claim",
+    "lifting the corporate veil",
+    "the s.230 presumptions (merchant abroad, undisclosed principal, principal cannot be sued)",
+    "constructive versus actual notice of termination; the exact scope removed (orders versus cash collection)"
+   ],
+   "source": "Text of the cited provisions as ingested from India Code (legal_data/packs; checksums in statutes.lock.json)",
+   "verification_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
+   "legal_review_status": "not reviewed by a lawyer",
+   "dependencies": [],
+   "answers": [
+    {
+     "id": "N1",
+     "text": "An admitted document names someone other than the respondent (a company, firm, employer or principal) as the buyer, borrower, customer or other party who owes the obligation, and shows the respondent dealt or signed only on that other person's behalf",
+     "burden": "respondent",
+     "answers": [
+      "P1"
+     ]
+    },
+    {
+     "id": "N2",
+     "text": "An admitted document shows that, before the dealing relied on, the claimant had actual notice that the actor had no authority to act for the respondent (a withdrawal, termination or warning, including one the claimant acknowledged). Under Contract Act s.208 the termination is effective against a third person once it becomes known to that person, and such notice negates reasonable reliance on earlier holding out (s.237)",
+     "burden": "respondent",
+     "answers": [
+      "P3"
+     ]
+    }
+   ],
+   "authority_decision_table": "legal_data/rules/authority-decision-table-v1.json",
+   "identity_resolver": "ngj.identity.resolver",
+   "authority_engine": "ngj.authority.engine",
+   "unresolved_legal_questions": [
+    "Whether silence in pleadings amounts to admission under CPC Order VIII Rule 5 is not decided; P5 rests on positive conduct/merits defence, not silence alone.",
+    "Whether cash collection is within the usual scope of a sales role in a particular trade is a factual/usage question.",
+    "Whether retention of a benefit with knowledge is ratification (ss.196-197) on the specific facts.",
+    "All rules are machine drafts and require review by a qualified Indian lawyer before consequential use.",
+    "Limitation periods under the Limitation Act, 1963 are not computed except the consumer two-year period.",
+    "Whether a clause is a penalty or reasonable compensation under s.74 is for the fact-finder.",
+    "The legal form of a trading name (proprietorship, partnership, company) and an owner's personal obligation are not finally determined."
+   ],
+   "relevant_precedents": [],
+   "statutory_basis": [
+    {
+     "act_key": "contract-act-1872",
+     "section": "126",
+     "title": "\"Contract of guarantee\", \"surety\", \"principal debtor\" and \"creditor\".",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "128",
+     "title": "Surety's liability.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "182",
+     "title": "\"Agent\" and \"principal\" defined.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "186",
+     "title": "Agent's authority may be expressed or implied.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "188",
+     "title": "Extent of agent's authority.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "226",
+     "title": "Enforcement and consequences of agent's contracts.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "230",
+     "title": "Agent cannot personally enforce, nor be bound by, contracts on behalf of principal.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "233",
+     "title": "Right of person dealing with agent personally liable.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "235",
+     "title": "Liability of pretended agent.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "237",
+     "title": "Liability of principal inducing belief that agent's unauthorized acts were authorized.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    }
+   ],
+   "burden_assignments": {},
+   "review_status": "not reviewed by a lawyer",
+   "rule_id": "IN-CIV-PARTY-001"
+  },
+  {
+   "id": "IN-CIV-DEBT-001",
+   "version": 3,
+   "title": "Recovery of a sum due under an agreement (invoice, fee, price, loan)",
+   "jurisdiction": "India",
+   "effective_from": "1872-09-01",
+   "provisions": [
+    {
+     "act_key": "contract-act-1872",
+     "number": "37"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "73"
+    },
+    {
+     "act_key": "sale-of-goods-act-1930",
+     "number": "41"
+    },
+    {
+     "act_key": "sale-of-goods-act-1930",
+     "number": "42"
+    },
+    {
+     "act_key": "sale-of-goods-act-1930",
+     "number": "43"
+    },
+    {
+     "act_key": "sale-of-goods-act-1930",
+     "number": "55"
+    }
+   ],
+   "elements": [
+    {
+     "id": "E1",
+     "text": "There was an agreement between the claimant and the respondent under which the respondent had to pay the claimant money",
+     "burden": "claimant"
+    },
+    {
+     "id": "E2",
+     "text": "What had to happen for the sum claimed to fall due has happened (the money was lent, the goods delivered, the work done or accepted, the due date passed)",
+     "burden": "claimant"
+    }
+   ],
+   "defences": [
+    {
+     "id": "D1",
+     "text": "The respondent has already paid the sum claimed, or part of it (to the claimant or to a person the claimant authorised)",
+     "burden": "respondent"
+    },
+    {
+     "id": "D2",
+     "text": "A condition the agreement attaches to payment has not been met, or the claimant has not done all it had to do",
+     "burden": "respondent"
+    },
+    {
+     "id": "D3",
+     "text": "The buyer lawfully rejected the goods or a distinct part or consignment under an agreed inspection or rejection clause, or under the Sale of Goods Act, 1930 (examination s.41, acceptance s.42, rejected goods s.43), within the time and in the manner agreed, and the rejected part was not accepted; no price is due for that part, while any accepted part remains payable (price action s.55)",
+     "burden": "respondent"
+    }
+   ],
+   "remedy": {
+    "eligibility": "Payment of the sum shown to be due; interest only if the agreement or a statute provides for it (Interest Act, 1978: discretionary, not evaluated here)",
+    "calculation": "The sum the documents show to be due, less what the respondent is shown to have paid or may keep; no interest or damages are computed",
+    "arithmetic": {
+     "type": "multi_line_claim",
+     "claim_lines": "each accepted/due line (invoice, lot, consignment, milestone); a validly rejected line is excluded",
+     "payments": "sum of verified payments and permitted set-offs",
+     "formula": "sum(payable claim lines) - verified payments - established permitted set-offs",
+     "engine": "ngj.calculation_engine.ledger.RemedyLedger.compute_debt"
+    }
+   },
+   "not_formalised": [
+    "whether interest should be awarded",
+    "limitation (the three-year periods of the Limitation Act, 1963 are not computed)"
+   ],
+   "source": "Text of the cited provisions as ingested from India Code (legal_data/packs; checksums in statutes.lock.json)",
+   "verification_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
+   "legal_review_status": "not reviewed by a lawyer",
+   "dependencies": [
+    "IN-CIV-PARTY-001"
+   ],
+   "cause_of_action": {
+    "keywords": [
+     "invoice",
+     "unpaid",
+     "loan",
+     "lent",
+     "fee",
+     "fees",
+     "price",
+     "balance",
+     "payment due",
+     "outstanding",
+     "instalment",
+     "commission",
+     "salary",
+     "dues",
+     "purchase order",
+     "consignment",
+     "goods sold",
+     "accepted the goods",
+     "payment for",
+     "lot",
+     "lots",
+     "inspection",
+     "rejected",
+     "sale of goods",
+     "supplied goods",
+     "delivery of goods"
+    ],
+    "states": null
+   },
+   "procedural": [
+    "Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
+   ],
+   "exceptions": [],
+   "rule_id": "IN-CIV-DEBT-001",
+   "statutory_basis": [
+    {
+     "act_key": "contract-act-1872",
+     "section": "37",
+     "title": "Obligation of parties to contracts.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "73",
+     "title": "Compensation for loss or damage caused by breach of contract.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    }
+   ],
+   "burden_assignments": {
+    "E1": "claimant",
+    "E2": "claimant",
+    "D1": "respondent",
+    "D2": "respondent"
+   },
+   "relevant_precedents": [
+    {
+     "key": "kailash-nath-2015",
+     "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+     "citation": "2015 1 SCR 627",
+     "court": "Supreme Court of India",
+     "decided": "2015-01-09",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treated_without_adverse_note",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "murlidhar-chiranjilal-1961",
+     "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+     "citation": "1962 1 SCR 653",
+     "court": "Supreme Court of India",
+     "decided": "1961-03-29",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "sc-2019-insc-1395",
+     "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+     "citation": "2019 15 SCR 295",
+     "court": "Supreme Court of India",
+     "decided": "2019-12-18",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [
+      "sc-2019-insc-1395#17",
+      "sc-2019-insc-1395#19"
+     ],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    }
+   ],
+   "review_status": "not reviewed by a lawyer",
+   "unresolved_legal_questions": [
+    "whether interest should be awarded",
+    "limitation (the three-year periods of the Limitation Act, 1963 are not computed)",
+    "All rules are machine drafts and require review by a qualified Indian lawyer before consequential use.",
+    "Limitation periods under the Limitation Act, 1963 are not computed except the consumer two-year period.",
+    "Whether a clause is a penalty or reasonable compensation under s.74 is for the fact-finder.",
+    "The legal form of a trading name (proprietorship, partnership, company) and an owner's personal obligation are not finally determined."
+   ]
+  },
+  {
+   "id": "IN-CIV-REFUND-001",
+   "version": 3,
+   "title": "Return of money paid (refund, deposit, advance, booking amount)",
+   "jurisdiction": "India",
+   "effective_from": "1872-09-01",
+   "provisions": [
+    {
+     "act_key": "contract-act-1872",
+     "number": "37"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "73"
+    }
+   ],
+   "elements": [
+    {
+     "id": "E1",
+     "text": "The claimant paid the sum to the respondent, or to a person whose receipt binds the respondent",
+     "burden": "claimant",
+     "authority_sensitive": true,
+     "authority_note": "A payment to a representative counts as payment to the respondent only if the representative's receipt binds the respondent (actual/apparent authority, ratification, or no effective notice); see authority engine."
+    },
+    {
+     "id": "E2",
+     "text": "A term of the agreement, or an event it provides for (cancellation, withdrawal within the time allowed, vacating, non-performance by the respondent), entitles the claimant to have the sum, or part of it, returned",
+     "burden": "claimant"
+    }
+   ],
+   "defences": [
+    {
+     "id": "D1",
+     "text": "The agreement allows the respondent to keep or deduct the sum, or part of it (unpaid rent, charges, forfeiture, a non-refundable part), and the facts for that deduction are shown",
+     "burden": "respondent"
+    },
+    {
+     "id": "D2",
+     "text": "The respondent has already returned the sum, or part of it",
+     "burden": "respondent"
+    }
+   ],
+   "remedy": {
+    "eligibility": "Return of the sum less whatever the agreement allows to be kept",
+    "calculation": "The sum the documents show to be due, less what the respondent is shown to have paid or may keep; no interest or damages are computed",
+    "arithmetic": {
+     "type": "refund",
+     "base": "amount paid (deposit, advance, booking amount)",
+     "formula": "base - amounts already returned - established deductions the agreement permits",
+     "floor": 0,
+     "excess_not_awarded": true,
+     "engine": "ngj.calculation_engine.ledger.RemedyLedger.compute_refund"
+    }
+   },
+   "not_formalised": [
+    "whether a forfeiture clause is a penalty (section 74: reasonable compensation is for a court)",
+    "consumer-law unfair-term arguments"
+   ],
+   "source": "Text of the cited provisions as ingested from India Code (legal_data/packs; checksums in statutes.lock.json)",
+   "verification_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
+   "legal_review_status": "not reviewed by a lawyer",
+   "dependencies": [
+    "IN-CIV-PARTY-001"
+   ],
+   "cause_of_action": {
+    "keywords": [
+     "refund",
+     "deposit",
+     "advance",
+     "booking",
+     "return of",
+     "money back",
+     "cancellation",
+     "cancelled",
+     "withdraw",
+     "security deposit"
+    ],
+    "states": null
+   },
+   "procedural": [
+    "Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
+   ],
+   "exceptions": [],
+   "rule_id": "IN-CIV-REFUND-001",
+   "statutory_basis": [
+    {
+     "act_key": "contract-act-1872",
+     "section": "37",
+     "title": "Obligation of parties to contracts.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "73",
+     "title": "Compensation for loss or damage caused by breach of contract.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    }
+   ],
+   "burden_assignments": {
+    "E1": "claimant",
+    "E2": "claimant",
+    "D1": "respondent",
+    "D2": "respondent"
+   },
+   "relevant_precedents": [
+    {
+     "key": "kailash-nath-2015",
+     "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+     "citation": "2015 1 SCR 627",
+     "court": "Supreme Court of India",
+     "decided": "2015-01-09",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treated_without_adverse_note",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "murlidhar-chiranjilal-1961",
+     "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+     "citation": "1962 1 SCR 653",
+     "court": "Supreme Court of India",
+     "decided": "1961-03-29",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "sc-2019-insc-1395",
+     "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+     "citation": "2019 15 SCR 295",
+     "court": "Supreme Court of India",
+     "decided": "2019-12-18",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [
+      "sc-2019-insc-1395#17",
+      "sc-2019-insc-1395#19"
+     ],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    }
+   ],
+   "review_status": "not reviewed by a lawyer",
+   "unresolved_legal_questions": [
+    "whether a forfeiture clause is a penalty (section 74: reasonable compensation is for a court)",
+    "consumer-law unfair-term arguments",
+    "All rules are machine drafts and require review by a qualified Indian lawyer before consequential use.",
+    "Limitation periods under the Limitation Act, 1963 are not computed except the consumer two-year period.",
+    "Whether a clause is a penalty or reasonable compensation under s.74 is for the fact-finder.",
+    "The legal form of a trading name (proprietorship, partnership, company) and an owner's personal obligation are not finally determined."
+   ]
+  },
+  {
+   "id": "IN-CIV-SUPPLY-001",
+   "version": 2,
+   "title": "Failure to deliver or perform, or defective goods or services",
+   "jurisdiction": "India",
+   "effective_from": "1872-09-01",
+   "provisions": [
+    {
+     "act_key": "contract-act-1872",
+     "number": "73"
+    },
+    {
+     "act_key": "sale-of-goods-act-1930",
+     "number": "57"
+    },
+    {
+     "act_key": "sale-of-goods-act-1930",
+     "number": "59"
+    }
+   ],
+   "elements": [
+    {
+     "id": "E1",
+     "text": "The respondent agreed to supply, carry, repair or do something for the claimant",
+     "burden": "claimant"
+    },
+    {
+     "id": "E2",
+     "text": "The respondent did not do it, or what was supplied or done was defective, lost or short",
+     "burden": "claimant"
+    },
+    {
+     "id": "E3",
+     "text": "The agreement or the documents fix what is payable or recoverable in that event, or show the amount of the loss",
+     "burden": "claimant"
+    }
+   ],
+   "defences": [
+    {
+     "id": "D1",
+     "text": "The respondent did deliver or perform as agreed",
+     "burden": "respondent"
+    },
+    {
+     "id": "D2",
+     "text": "A term of the agreement excludes or limits the respondent's liability, and the facts it requires are shown",
+     "burden": "respondent"
+    },
+    {
+     "id": "D3",
+     "text": "The failure was caused by the claimant, or the claimant did not meet a condition (payment, notice, instructions)",
+     "burden": "respondent"
+    }
+   ],
+   "remedy": {
+    "eligibility": "The amount the agreement fixes or the loss shown; assessment of unliquidated damages is for a court",
+    "calculation": "The sum the documents show to be due, less what the respondent is shown to have paid or may keep; no interest or damages are computed",
+    "arithmetic": {
+     "type": "unliquidated",
+     "note": "quantum is for the fact-finder; the engine computes only verified sums and set-offs."
+    }
+   },
+   "not_formalised": [
+    "quantum of unliquidated damages",
+    "fitness for purpose and merchantable quality (Sale of Goods Act, section 16)"
+   ],
+   "source": "Text of the cited provisions as ingested from India Code (legal_data/packs; checksums in statutes.lock.json)",
+   "verification_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
+   "legal_review_status": "not reviewed by a lawyer",
+   "dependencies": [
+    "IN-CIV-PARTY-001"
+   ],
+   "cause_of_action": {
+    "keywords": [
+     "not delivered",
+     "non-delivery",
+     "lost",
+     "damaged",
+     "defective",
+     "defect",
+     "deficiency",
+     "repair",
+     "not working",
+     "missing",
+     "short",
+     "faulty",
+     "did not",
+     "never"
+    ],
+    "states": null
+   },
+   "procedural": [
+    "Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
+   ],
+   "exceptions": [],
+   "rule_id": "IN-CIV-SUPPLY-001",
+   "statutory_basis": [
+    {
+     "act_key": "contract-act-1872",
+     "section": "73",
+     "title": "Compensation for loss or damage caused by breach of contract.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "sale-of-goods-act-1930",
+     "section": "57",
+     "title": "Damages for non-delivery.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "sale-of-goods-act-1930",
+     "section": "59",
+     "title": "Remedy for breach of warranty.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    }
+   ],
+   "burden_assignments": {
+    "E1": "claimant",
+    "E2": "claimant",
+    "E3": "claimant",
+    "D1": "respondent",
+    "D2": "respondent",
+    "D3": "respondent"
+   },
+   "relevant_precedents": [
+    {
+     "key": "kailash-nath-2015",
+     "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+     "citation": "2015 1 SCR 627",
+     "court": "Supreme Court of India",
+     "decided": "2015-01-09",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treated_without_adverse_note",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "murlidhar-chiranjilal-1961",
+     "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+     "citation": "1962 1 SCR 653",
+     "court": "Supreme Court of India",
+     "decided": "1961-03-29",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "sc-2019-insc-1395",
+     "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+     "citation": "2019 15 SCR 295",
+     "court": "Supreme Court of India",
+     "decided": "2019-12-18",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [
+      "sc-2019-insc-1395#17",
+      "sc-2019-insc-1395#19"
+     ],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    }
+   ],
+   "review_status": "not reviewed by a lawyer",
+   "unresolved_legal_questions": [
+    "quantum of unliquidated damages",
+    "fitness for purpose and merchantable quality (Sale of Goods Act, section 16)",
+    "All rules are machine drafts and require review by a qualified Indian lawyer before consequential use.",
+    "Limitation periods under the Limitation Act, 1963 are not computed except the consumer two-year period.",
+    "Whether a clause is a penalty or reasonable compensation under s.74 is for the fact-finder.",
+    "The legal form of a trading name (proprietorship, partnership, company) and an owner's personal obligation are not finally determined."
+   ]
+  },
+  {
+   "id": "IN-CIV-DELAY-001",
+   "version": 2,
+   "title": "Agreed damages for delay or breach",
+   "jurisdiction": "India",
+   "effective_from": "1872-09-01",
+   "provisions": [
+    {
+     "act_key": "contract-act-1872",
+     "number": "74"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "55"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "73"
+    }
+   ],
+   "elements": [
+    {
+     "id": "E1",
+     "text": "The agreement fixed a date or time for performance by the respondent",
+     "burden": "claimant"
+    },
+    {
+     "id": "E2",
+     "text": "The respondent performed late, or not at all",
+     "burden": "claimant"
+    },
+    {
+     "id": "E3",
+     "text": "The agreement names a sum payable for that breach, and the sum claimed follows from it by arithmetic",
+     "burden": "claimant"
+    }
+   ],
+   "defences": [
+    {
+     "id": "D1",
+     "text": "A term of the agreement excuses the delay, and every condition of that term (such as notice within a stated time) is shown to have been met",
+     "burden": "respondent"
+    },
+    {
+     "id": "D2",
+     "text": "The claimant caused the delay or agreed to a later date",
+     "burden": "respondent"
+    }
+   ],
+   "remedy": {
+    "eligibility": "Reasonable compensation not exceeding the sum named (section 74)",
+    "calculation": "The sum the documents show to be due, less what the respondent is shown to have paid or may keep; no interest or damages are computed",
+    "arithmetic": {
+     "type": "agreed_damages_cap",
+     "cap": "sum named in the clause",
+     "note": "s.74 reasonable compensation not exceeding the named sum is for the fact-finder; the engine only checks the arithmetic of the named sum and payments."
+    }
+   },
+   "not_formalised": [
+    "whether the named sum is reasonable compensation or a penalty: section 74 leaves this to the court, so a finding for the claimant on this rule is always subject to legal review"
+   ],
+   "source": "Text of the cited provisions as ingested from India Code (legal_data/packs; checksums in statutes.lock.json)",
+   "verification_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
+   "legal_review_status": "not reviewed by a lawyer",
+   "dependencies": [
+    "IN-CIV-PARTY-001"
+   ],
+   "cause_of_action": {
+    "keywords": [
+     "delay",
+     "late",
+     "liquidated",
+     "per day",
+     "penalty",
+     "agreed damages",
+     "time of the essence"
+    ],
+    "states": null
+   },
+   "procedural": [
+    "Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
+   ],
+   "exceptions": [],
+   "rule_id": "IN-CIV-DELAY-001",
+   "statutory_basis": [
+    {
+     "act_key": "contract-act-1872",
+     "section": "74",
+     "title": "Compensation for breach of contract where penalty stipulated for.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "55",
+     "title": "Effect of failure to perform at fixed time, in contract in which time is essential.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "73",
+     "title": "Compensation for loss or damage caused by breach of contract.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    }
+   ],
+   "burden_assignments": {
+    "E1": "claimant",
+    "E2": "claimant",
+    "E3": "claimant",
+    "D1": "respondent",
+    "D2": "respondent"
+   },
+   "relevant_precedents": [
+    {
+     "key": "sc-2019-insc-286",
+     "title": "MAHANAGAR TELEPHONE NIGAM LTD. v. TATA COMMUNICATIONS LTD.",
+     "citation": "2019 4 SCR 885",
+     "court": "Supreme Court of India",
+     "decided": "2019-02-27",
+     "names_provision": "contract-act-1872:74",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "maula-bux-1969",
+     "title": "MAULA BUX v. UNION OF INDIA",
+     "citation": "1970 1 SCR 928",
+     "court": "Supreme Court of India",
+     "decided": "1969-08-19",
+     "names_provision": "contract-act-1872:74",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "sc-2019-insc-1187",
+     "title": "UNION OF INDIA v. ASSOCIATION OF UNIFIED TELECOM SERVICE PROVIDERS OF INDIA ETC.ETC.",
+     "citation": "2019 16 SCR 672",
+     "court": "Supreme Court of India",
+     "decided": "2019-10-24",
+     "names_provision": "contract-act-1872:74",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "sc-2018-insc-33",
+     "title": "MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LTD. v. M/S. DATAR SWITCHGEAR LIMITED & ORS.",
+     "citation": "2018 1 SCR 733",
+     "court": "Supreme Court of India",
+     "decided": "2018-01-18",
+     "names_provision": "contract-act-1872:55",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [
+      "sc-2018-insc-33#8"
+     ],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "sc-2018-insc-323",
+     "title": "THE ANDHRA PRADESH INDUSTRIAL INFRASTRUCTURE CORPORATION LIMITED AND v. S. N. RAJ KUMAR AND ANOTHER",
+     "citation": "2018 3 SCR 455",
+     "court": "Supreme Court of India",
+     "decided": "2018-04-10",
+     "names_provision": "contract-act-1872:55",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [
+      "sc-2018-insc-323#11"
+     ],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "kailash-nath-2015",
+     "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+     "citation": "2015 1 SCR 627",
+     "court": "Supreme Court of India",
+     "decided": "2015-01-09",
+     "names_provision": "contract-act-1872:55",
+     "authority_status": "binding",
+     "subsequent_treatment": "treated_without_adverse_note",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    }
+   ],
+   "review_status": "not reviewed by a lawyer",
+   "unresolved_legal_questions": [
+    "whether the named sum is reasonable compensation or a penalty: section 74 leaves this to the court, so a finding for the claimant on this rule is always subject to legal review",
+    "All rules are machine drafts and require review by a qualified Indian lawyer before consequential use.",
+    "Limitation periods under the Limitation Act, 1963 are not computed except the consumer two-year period.",
+    "Whether a clause is a penalty or reasonable compensation under s.74 is for the fact-finder.",
+    "The legal form of a trading name (proprietorship, partnership, company) and an owner's personal obligation are not finally determined."
+   ]
+  },
+  {
+   "id": "IN-CIV-CONTRACT-000",
+   "version": 2,
+   "title": "Claim under an agreement (general)",
+   "jurisdiction": "India",
+   "effective_from": "1872-09-01",
+   "provisions": [
+    {
+     "act_key": "contract-act-1872",
+     "number": "37"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "73"
+    }
+   ],
+   "elements": [
+    {
+     "id": "E1",
+     "text": "There was an agreement between the claimant and the respondent themselves",
+     "burden": "claimant"
+    },
+    {
+     "id": "E2",
+     "text": "The respondent did not do what that agreement required",
+     "burden": "claimant"
+    },
+    {
+     "id": "E3",
+     "text": "The agreement or the documents show what the claimant is entitled to as a result",
+     "burden": "claimant"
+    }
+   ],
+   "defences": [
+    {
+     "id": "D1",
+     "text": "The respondent did what the agreement required, in whole or in part",
+     "burden": "respondent"
+    },
+    {
+     "id": "D2",
+     "text": "The claimant did not meet a condition of the agreement, or the agreement allows what the respondent did",
+     "burden": "respondent"
+    }
+   ],
+   "remedy": {
+    "eligibility": "What the agreement provides; otherwise compensation under section 73, which is for a court to assess",
+    "calculation": "The sum the documents show to be due, less what the respondent is shown to have paid or may keep; no interest or damages are computed",
+    "arithmetic": {
+     "type": "unliquidated",
+     "note": "quantum is for the fact-finder; the engine computes only verified sums and set-offs."
+    }
+   },
+   "not_formalised": [
+    "quantum of damages",
+    "specific performance (discretionary under the Specific Relief Act, 1963)"
+   ],
+   "source": "Text of the cited provisions as ingested from India Code (legal_data/packs; checksums in statutes.lock.json)",
+   "verification_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
+   "legal_review_status": "not reviewed by a lawyer",
+   "dependencies": [
+    "IN-CIV-PARTY-001"
+   ],
+   "cause_of_action": {
+    "keywords": [],
+    "states": null
+   },
+   "procedural": [
+    "Limitation Act, 1963: the period for the claim is not computed here and must be checked by a lawyer"
+   ],
+   "exceptions": [],
+   "rule_id": "IN-CIV-CONTRACT-000",
+   "statutory_basis": [
+    {
+     "act_key": "contract-act-1872",
+     "section": "37",
+     "title": "Obligation of parties to contracts.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "73",
+     "title": "Compensation for loss or damage caused by breach of contract.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    }
+   ],
+   "burden_assignments": {
+    "E1": "claimant",
+    "E2": "claimant",
+    "E3": "claimant",
+    "D1": "respondent",
+    "D2": "respondent"
+   },
+   "relevant_precedents": [
+    {
+     "key": "kailash-nath-2015",
+     "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+     "citation": "2015 1 SCR 627",
+     "court": "Supreme Court of India",
+     "decided": "2015-01-09",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treated_without_adverse_note",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "murlidhar-chiranjilal-1961",
+     "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+     "citation": "1962 1 SCR 653",
+     "court": "Supreme Court of India",
+     "decided": "1961-03-29",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "sc-2019-insc-1395",
+     "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+     "citation": "2019 15 SCR 295",
+     "court": "Supreme Court of India",
+     "decided": "2019-12-18",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [
+      "sc-2019-insc-1395#17",
+      "sc-2019-insc-1395#19"
+     ],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    }
+   ],
+   "review_status": "not reviewed by a lawyer",
+   "unresolved_legal_questions": [
+    "quantum of damages",
+    "specific performance (discretionary under the Specific Relief Act, 1963)",
+    "All rules are machine drafts and require review by a qualified Indian lawyer before consequential use.",
+    "Limitation periods under the Limitation Act, 1963 are not computed except the consumer two-year period.",
+    "Whether a clause is a penalty or reasonable compensation under s.74 is for the fact-finder.",
+    "The legal form of a trading name (proprietorship, partnership, company) and an owner's personal obligation are not finally determined."
+   ]
+  },
+  {
+   "id": "IN-CIV-CONSUMER-001",
+   "version": 2,
+   "title": "Consumer complaint: defective goods, deficient service, or a refund the seller's terms allow",
+   "jurisdiction": "India",
+   "effective_from": "2020-07-20",
+   "provisions": [
+    {
+     "act_key": "consumer-protection-act-2019",
+     "number": "2"
+    },
+    {
+     "act_key": "consumer-protection-act-2019",
+     "number": "35"
+    },
+    {
+     "act_key": "consumer-protection-act-2019",
+     "number": "39"
+    },
+    {
+     "act_key": "consumer-protection-act-2019",
+     "number": "69"
+    }
+   ],
+   "cause_of_action": {
+    "keywords": [
+     "consumer",
+     "refund policy",
+     "warranty",
+     "defective",
+     "online order",
+     "purchased",
+     "customer",
+     "return policy",
+     "replacement"
+    ],
+    "states": null
+   },
+   "elements": [
+    {
+     "id": "E1",
+     "text": "The claimant bought goods or hired a service from the respondent for a price",
+     "burden": "claimant"
+    },
+    {
+     "id": "E2",
+     "text": "The goods were defective, the service was deficient, or an event happened for which the respondent's own terms promise a refund, replacement or repair",
+     "burden": "claimant"
+    }
+   ],
+   "defences": [
+    {
+     "id": "D1",
+     "text": "The respondent's terms exclude the remedy claimed in this situation (used or opened goods, time limit passed, damage caused by the buyer), and the facts for that exclusion are shown",
+     "burden": "respondent"
+    },
+    {
+     "id": "D2",
+     "text": "The respondent has already refunded, replaced or repaired, in whole or in part",
+     "burden": "respondent"
+    }
+   ],
+   "exceptions": [],
+   "procedural": [
+    "Section 69: a complaint must be filed within two years of the cause of action; computed separately by the jurisdiction engine from the date the party states"
+   ],
+   "remedy": {
+    "eligibility": "What the respondent's terms promise, or one of the reliefs in section 39 (for a Commission to choose)",
+    "calculation": "The price or part of it the documents show; compensation is not computed",
+    "arithmetic": {
+     "type": "price_or_promised_refund",
+     "base": "price or the refund/replacement term the respondent's own terms provide",
+     "formula": "base - refunds/replacements already made; compensation is not computed",
+     "floor": 0,
+     "engine": "ngj.calculation_engine.ledger.RemedyLedger"
+    }
+   },
+   "not_formalised": [
+    "whether a term is an unfair contract term",
+    "compensation for harassment or mental agony",
+    "which relief under section 39 is appropriate"
+   ],
+   "source": "Text of the cited provisions as ingested from India Code (legal_data/packs; checksums in statutes.lock.json)",
+   "verification_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
+   "legal_review_status": "not reviewed by a lawyer",
+   "dependencies": [
+    "IN-CIV-PARTY-001"
+   ],
+   "rule_id": "IN-CIV-CONSUMER-001",
+   "statutory_basis": [
+    {
+     "act_key": "consumer-protection-act-2019",
+     "section": "2",
+     "title": "Definitions.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "consumer-protection-act-2019",
+     "section": "35",
+     "title": "Manner in which complaint shall be made.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "consumer-protection-act-2019",
+     "section": "39",
+     "title": "Findings of District Commission.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "consumer-protection-act-2019",
+     "section": "69",
+     "title": "Limitation period.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    }
+   ],
+   "burden_assignments": {
+    "E1": "claimant",
+    "E2": "claimant",
+    "D1": "respondent",
+    "D2": "respondent"
+   },
+   "relevant_precedents": [],
+   "review_status": "not reviewed by a lawyer",
+   "unresolved_legal_questions": [
+    "whether a term is an unfair contract term",
+    "compensation for harassment or mental agony",
+    "which relief under section 39 is appropriate",
+    "All rules are machine drafts and require review by a qualified Indian lawyer before consequential use.",
+    "Limitation periods under the Limitation Act, 1963 are not computed except the consumer two-year period.",
+    "Whether a clause is a penalty or reasonable compensation under s.74 is for the fact-finder.",
+    "The legal form of a trading name (proprietorship, partnership, company) and an owner's personal obligation are not finally determined."
+   ]
+  },
+  {
+   "id": "IN-CIV-DEPOSIT-TN-001",
+   "version": 2,
+   "title": "Refund of a tenancy security deposit (Tamil Nadu)",
+   "jurisdiction": "Tamil Nadu",
+   "effective_from": "2019-02-22",
+   "provisions": [
+    {
+     "act_key": "tn-tenancy-act-2017",
+     "number": "11"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "number": "73"
+    }
+   ],
+   "cause_of_action": {
+    "keywords": [
+     "security deposit",
+     "tenant",
+     "landlord",
+     "vacated",
+     "rental agreement",
+     "lease"
+    ],
+    "states": [
+     "Tamil Nadu"
+    ]
+   },
+   "elements": [
+    {
+     "id": "E1",
+     "text": "The claimant paid a security deposit to the respondent landlord under the tenancy",
+     "burden": "claimant"
+    },
+    {
+     "id": "E2",
+     "text": "The claimant has vacated and handed back the premises",
+     "burden": "claimant"
+    }
+   ],
+   "defences": [
+    {
+     "id": "D1",
+     "text": "The tenancy agreement or the law allows the landlord to deduct sums from the deposit (rent arrears, damage beyond normal wear), and the facts and amount of the deduction are shown",
+     "burden": "respondent"
+    },
+    {
+     "id": "D2",
+     "text": "The landlord has already refunded the deposit, in whole or in part",
+     "burden": "respondent"
+    }
+   ],
+   "exceptions": [],
+   "procedural": [
+    "The commencement date of the Tamil Nadu Act of 2017 and its application to a tenancy made earlier must be checked by a lawyer; the text held is a PRS-prepared copy"
+   ],
+   "remedy": {
+    "eligibility": "Refund of the deposit after due deduction (section 11)",
+    "calculation": "Deposit less the deductions shown; no interest is computed",
+    "arithmetic": {
+     "type": "deposit_setoff",
+     "base": "security deposit",
+     "deduction_heads": [
+      "rent arrears",
+      "repair cost beyond normal wear",
+      "other contract-permitted sums"
+     ],
+     "formula": "deposit - established permitted deductions",
+     "floor": 0,
+     "extent_whole_when": "deductions >= deposit (the defence covers the whole deposit, not 'part')",
+     "excess_not_awarded": true,
+     "engine": "ngj.calculation_engine.ledger.RemedyLedger.compute_refund"
+    }
+   },
+   "not_formalised": [
+    "what is normal wear and tear",
+    "whether the tenancy is registered as the Act requires and the effect if it is not"
+   ],
+   "source": "Text of the cited provisions as ingested from India Code (legal_data/packs; checksums in statutes.lock.json); the Tamil Nadu Act is a PRS-prepared copy hosted on India Code",
+   "verification_status": "provisional: drafted by the system's authors from the text of the cited provisions as held in the corpus; not compared with commentary or case law",
+   "legal_review_status": "not reviewed by a lawyer",
+   "dependencies": [
+    "IN-CIV-PARTY-001"
+   ],
+   "rule_id": "IN-CIV-DEPOSIT-TN-001",
+   "statutory_basis": [
+    {
+     "act_key": "tn-tenancy-act-2017",
+     "section": "11",
+     "title": "Security deposit",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    },
+    {
+     "act_key": "contract-act-1872",
+     "section": "73",
+     "title": "Compensation for loss or damage caused by breach of contract.",
+     "role": "provision cited by the template; applicability to the dispute is a legal question"
+    }
+   ],
+   "burden_assignments": {
+    "E1": "claimant",
+    "E2": "claimant",
+    "D1": "respondent",
+    "D2": "respondent"
+   },
+   "relevant_precedents": [
+    {
+     "key": "kailash-nath-2015",
+     "title": "M/S. KAILASH NATH ASSOCIATES v. DELHI DEVELOPMENT AUTHORITY & ANR.",
+     "citation": "2015 1 SCR 627",
+     "court": "Supreme Court of India",
+     "decided": "2015-01-09",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treated_without_adverse_note",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "murlidhar-chiranjilal-1961",
+     "title": "M/S. MURLIDHAR CHIRANJILAL v. M/S. HARISHCHANDRA DWARKADAS AND ANOTHER",
+     "citation": "1962 1 SCR 653",
+     "court": "Supreme Court of India",
+     "decided": "1961-03-29",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    },
+    {
+     "key": "sc-2019-insc-1395",
+     "title": "M/S. DYNA TECHNOLOGIES PVT. LTD. v. M/S. CROMPTON GREAVES LTD.",
+     "citation": "2019 15 SCR 295",
+     "court": "Supreme Court of India",
+     "decided": "2019-12-18",
+     "names_provision": "contract-act-1872:73",
+     "authority_status": "binding",
+     "subsequent_treatment": "treatment_unknown",
+     "passages": [
+      "sc-2019-insc-1395#17",
+      "sc-2019-insc-1395#19"
+     ],
+     "status": "candidate: names the section; cue-classified; not reviewed, not applied"
+    }
+   ],
+   "review_status": "not reviewed by a lawyer",
+   "unresolved_legal_questions": [
+    "what is normal wear and tear",
+    "whether the tenancy is registered as the Act requires and the effect if it is not",
+    "All rules are machine drafts and require review by a qualified Indian lawyer before consequential use.",
+    "Limitation periods under the Limitation Act, 1963 are not computed except the consumer two-year period.",
+    "Whether a clause is a penalty or reasonable compensation under s.74 is for the fact-finder.",
+    "The legal form of a trading name (proprietorship, partnership, company) and an owner's personal obligation are not finally determined."
+   ]
+  }
+ ],
+ "lifecycle": "candidate_unvalidated",
+ "based_on": 5,
+ "known_v5_defect": "v5's P3 did not say whose document must show authority, so a reader could treat a representative's own receipt as proof of authority (W13 wrong-side on one run in six). v5 also blocked F14 because no document tied the respondent to a shop's trading name even though capacity was never disputed. v6 corrects the wording and adds P5; the corrections remain provisional pending lawyer review and a frozen hosted validation."
+}

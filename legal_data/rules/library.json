@@ -1,0 +1,16 @@
+{
+  "active_version": 5,
+  "candidate_version": 6,
+  "selection_precedence": "explicit load_rules(version=...) > NGJ_RULE_LIBRARY > active_version here > highest version on disk",
+  "active_reason": "v5 is the library frozen by hash (commit 9e2e938) and measured on the stage-1 validation cases (7 of 10 right, no wrong-side). v6 contains the foundational identity/authority/reference/remedy corrections but has only scripted, deterministic tests behind it and no lawyer review; per the 5.0 brief it is not promoted to a validated default on scripted tests alone. Promote active_version to 6 only after the frozen v6 hosted validation meets the acceptance bar and the rule text is frozen beforehand.",
+  "versions": [
+    {"version": 1, "file": "civil-rules-v1.json", "lifecycle": "historical", "note": "first five templates; preserved for reproducibility"},
+    {"version": 2, "file": "civil-rules-v2.json", "lifecycle": "historical", "note": "who-is-bound rule; consumer and TN deposit templates"},
+    {"version": 3, "file": "civil-rules-v3.json", "lifecycle": "historical", "note": "positive N conditions with quoted passages"},
+    {"version": 4, "file": "civil-rules-v4.json", "lifecycle": "historical", "note": "P4 respondent admission; disputed who-is-bound gives no view"},
+    {"version": 5, "file": "civil-rules-v5.json", "lifecycle": "measured_stage1_frozen", "frozen_commit": "9e2e938", "note": "stage-1 validation library; known P3 self-source defect (W13) and F14 capacity over-strictness"},
+    {"version": 6, "file": "civil-rules-v6.json", "lifecycle": "candidate_unvalidated", "built_by": "scripts/build_rules_v6.py", "note": "identity P5, principal-source P3, s.208 N2, sale rejection D3, arithmetic descriptors, full v6 metadata; deterministic tests only"}
+  ],
+  "authority_table": "authority-decision-table-v1.json",
+  "review_note": "Every rule in every version remains an unreviewed machine draft unless legal_data/reviews/reviews.json records a named, qualified approval for that exact rule version."
+}

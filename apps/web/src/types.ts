@@ -52,6 +52,29 @@ export interface Symbolic {
   conditions: Record<string, Condition>; condition_text: Record<string, string>; burden: Record<string, string>
   evaluation: { state: string; basis: string }; conflicts: string[]; unsettled: string[]
   remedy: { eligibility: string; calculation: string }; procedural: string[]
+  deterministic?: Deterministic
+}
+export interface DeterministicCorrection {
+  condition: string; field: string; before: unknown; after: unknown; reason: string; source?: string; kind?: string
+}
+export interface Deterministic {
+  identity?: {
+    posture?: Record<string, { bound_as: string; capacity_in_issue: boolean; summary: string }>
+    review_flags?: string[]; provisional_assumptions?: string[]
+    bindings?: { side: string; display_name: string; role: string; confidence: string }[]
+  }
+  authority?: {
+    row_id: string; outcome: string; binds_principal: boolean | null; p3_status: string; n2_status: string
+    payment_to_agent_binds: boolean | null; open_questions?: string[]
+  }
+  remedy?: {
+    refund_due?: string; amount_due?: string; excess_deductions?: string
+    formula?: string[]; warnings?: string[]; legal_questions?: string[]
+  } | null
+  extent_checks?: { condition_id: string; model_extent: string; arithmetic_extent: string; consistent: boolean; note: string }[]
+  reference_log?: { condition?: string; status: string; recovered: boolean; matched_doc?: string | null; note?: string }[]
+  corrections?: DeterministicCorrection[]
+  review_flags?: string[]
 }
 export interface Finding extends Refs {
   issue_id: string; state: string; reasoning: string; burden: string; unresolved: string[]; guards: string[]; argument_ids: string[]

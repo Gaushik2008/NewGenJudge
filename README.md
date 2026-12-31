@@ -17,6 +17,7 @@ neutral assessment.
 - A civil-only scope guard that refuses criminal matters.
 - Two advocates, a structured debate, cross-examination answered only by the real parties, a neutral judge that can abstain, ReverseTrial, stress test, label-swap bias test, fresh review, what-if, reconsideration, settlement.
 - Every citation an agent makes is checked against the case record and the corpus; invented ones are refused. Cited evidence is also checked for whether it backs the claim (quotations, figures, relevance), and every date a model writes is checked against the documents.
+- **Deterministic 5.0 foundation (no model call):** a Party Identity Resolver (trading names vs owners, admissions, representatives, guarantors, provenance), an Authority Verification Engine with a twelve-row Contract Act decision table (actual/implied/apparent authority, s.208 notice of termination, ratification, the rule that a representative's own receipt cannot prove authority), a stable-id Evidence Reference Resolver with logged unique-match recovery, and an exact-Decimal Remedy Ledger (deposits, set-off caps, multiple claims, whole/part extent reconciliation). A deterministic layer applies these to the symbolic condition table with an audited before/after record.
 - Three execution modes (express, standard, comprehensive) with the same safeguards.
 - One full proceeding run end to end on a real local model, with its trace committed ([docs/REAL_MODEL_RUN.md](docs/REAL_MODEL_RUN.md)).
 - Reports in JSON, Markdown, HTML and PDF with an integrity hash.
@@ -24,7 +25,8 @@ neutral assessment.
 
 ## Experimental (off by default, measured in docs/BENCHMARK_REPORT.md)
 
-- **Symbolic mode**: provisional rule templates with burdens and defences (docs/LEGAL_RULES.md); who is bound is decided first; every condition is read twice independently and the result follows by rule. On fourteen cases never run before, with the hosted model: 12 right, none for the wrong party, about 6,100 tokens and 29 seconds a case, against 4 of 12 for a single model with retrieval. The templates are unreviewed by any lawyer and the cases are simple and synthetic. A later run of one of those cases found for the wrong side (1 in 83 runs; corrected in rule library v5, which is itself barely tested). Offered in the start form with that warning, with optional adaptive advocacy that is built but unmeasured. Coverage of precedents: docs/PRECEDENT_COVERAGE.md. Proposed further measurement: docs/INFERENCE_BUDGET.md.
+- **Symbolic mode**: provisional rule templates with burdens and defences (docs/LEGAL_RULES.md); who is bound is decided first; every condition is read twice independently and the result follows by rule, then the deterministic 5.0 layer checks identity, authority, references and money. On fourteen cases never run before, with the hosted model: 12 right, none for the wrong party, about 6,100 tokens and 29 seconds a case, against 4 of 12 for a single model with retrieval. The templates are unreviewed by any lawyer and the cases are simple and synthetic. A later run of one of those cases found for the wrong side (1 in 83 runs; rule library v5 narrowed that defect). **Library v6** adds the root-cause corrections (principal-source authority P3, capacity-admission P5, s.208 notice N2, a sale-of-goods rejection defence D3 and arithmetic descriptors) and is shipped as a selectable **candidate** (`NGJ_RULE_LIBRARY=6`); the measured **v5 stays the active default** until a frozen v6 validation and lawyer review. Offered in the start form with the provisional warning, with optional adaptive advocacy that is built but unmeasured. Coverage of precedents: docs/PRECEDENT_COVERAGE.md. Proposed further measurement: docs/INFERENCE_BUDGET.md.
+- **Tests:** 638 pytest tests (unit, integration, security; SQLite locally, PostgreSQL in CI) and 40 Playwright browser tests, all passing on the 5.0 deterministic foundation; `ruff check .` and the production web build are clean.
 - **Judge-first mode** and four assessment options: measured, not adopted.
 - Why they exist and what failed before: docs/ROOT_CAUSE_AUDIT.md.
 
@@ -56,7 +58,7 @@ The default database is SQLite under `var/` and the default model provider is a 
 | `apps/api` | FastAPI service |
 | `apps/worker` | Background worker |
 | `apps/web` | React front end |
-| `packages/ngj` | Engines: legal, precedent, evidence, debate, jurisdiction, calculation, agents, orchestration, security |
+| `packages/ngj` | Engines: legal, precedent, evidence, evidence_refs, identity, authority, debate, jurisdiction, calculation (incl. the remedy ledger), symbolic (incl. the deterministic layer and issue compiler), agents, orchestration, security |
 | `legal_data` | Public legal source manifests (no private case material) |
 | `infrastructure/migrations` | Alembic migrations |
 | `tests`, `benchmarks` | Tests and evaluation sets |

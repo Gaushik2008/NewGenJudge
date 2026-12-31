@@ -494,6 +494,68 @@ function Actions({ p, c, party, final }: { p: Proceeding; c: Case | undefined; p
   )
 }
 
+// NewGenJudge 5.0 deterministic layer: identity, authority, reference recovery and exact money.
+// Read-only presentation of code that ran without a model; every correction carries its reason.
+function DeterministicChecks({ d }: { d: NonNullable<Symbolic['deterministic']> }) {
+  const b = d.identity?.posture?.B
+  const bBinding = d.identity?.bindings?.find((x) => x.side === 'B')
+  const auth = d.authority
+  const money = d.remedy
+  const recoveries = (d.reference_log ?? []).filter((r) => r.recovered)
+  const extentFixes = (d.extent_checks ?? []).filter((x) => !x.consistent)
+  const corrections = d.corrections ?? []
+  const flags = d.review_flags ?? []
+  if (!b && !auth && !money && corrections.length === 0) return null
+  const moneyLine = money
+    ? (money.refund_due !== undefined
+        ? `Refund due ${money.refund_due}` + (money.excess_deductions && money.excess_deductions !== '0.00' ? `; deductions exceed the deposit by ${money.excess_deductions} (not awarded)` : '')
+        : money.amount_due !== undefined ? `Amount due ${money.amount_due}` : '')
+    : ''
+  return (
+    <section aria-label="Deterministic identity, authority and money checks" className="my-2 border-t pt-2">
+      <h6 className="font-semibold text-sm">Deterministic checks (identity · authority · references · money; no model call)</h6>
+      <ul className="text-sm">
+        {b && (
+          <li>
+            <span className="muted">Identity:</span>{' '}
+            {bBinding?.display_name ? `${bBinding.display_name} — ` : ''}{b.bound_as.replaceAll('_', ' ')}
+            {b.capacity_in_issue ? '; capacity is in issue and left for review' : '; counterparty identity treated as admitted for this proceeding'}
+            {bBinding?.role ? ` (${bBinding.role})` : ''}.
+          </li>
+        )}
+        {auth && auth.row_id !== 'AUTH-00' && (
+          <li>
+            <span className="muted">Authority:</span> {auth.row_id} — {auth.outcome.replaceAll('_', ' ')}
+            {auth.binds_principal === true ? '; the act binds the principal' : ''}
+            {auth.binds_principal === false ? '; the act does not bind the principal' : ''}
+            {auth.payment_to_agent_binds === false ? '; a payment to that representative does not discharge the payer as against the principal' : ''}.
+          </li>
+        )}
+        {moneyLine && <li><span className="muted">Money (exact arithmetic):</span> {moneyLine}.</li>}
+        {extentFixes.map((x) => (
+          <li key={x.condition_id}>
+            <span className="muted">Extent corrected:</span> {x.condition_id} read as “{x.model_extent}” but the figures give “{x.arithmetic_extent}” ({x.note}).
+          </li>
+        ))}
+        {recoveries.map((r, i) => (
+          <li key={`ref-${i}`}><span className="muted">Reference recovered:</span> {r.condition ?? 'a passage'} was located in {r.matched_doc ?? 'another document'} from its unique verified match and logged.</li>
+        ))}
+        {corrections.slice(0, 8).map((c, i) => (
+          <li key={`c-${i}`}><span className="muted">Correction {c.condition} · {c.field}:</span> {c.reason}.</li>
+        ))}
+        {flags.slice(0, 4).map((f, i) => <li key={`f-${i}`} className="text-burgundy">Review flag: {f}</li>)}
+      </ul>
+      {money?.formula && money.formula.length > 0 && (
+        <details className="text-sm">
+          <summary className="cursor-pointer muted">Calculation formula</summary>
+          <ul>{money.formula.map((f, i) => <li key={i}>{f}</li>)}</ul>
+        </details>
+      )}
+      <p className="muted">These checks apply fixed rules and arithmetic to the record; they are provisional aids and not a legal finding. A trading name does not by itself prove its owner, and disputed authority goes to a person.</p>
+    </section>
+  )
+}
+
 // Symbolic mode (experimental): the rule's conditions, who bears each, what the record shows, and where the two readings differed.
 function RuleEvaluation({ s }: { s: Symbolic }) {
   const group = (id: string) => (id.startsWith('P') ? 'Who is bound' : id.startsWith('E') ? 'Claimant must show' : id.startsWith('N') ? 'Respondent may show on who is bound' : 'Respondent may show')
@@ -518,6 +580,7 @@ function RuleEvaluation({ s }: { s: Symbolic }) {
       </div>
       <p className="text-sm">What the conditions give by rule: {words(s.evaluation.state)} ({s.evaluation.basis}).</p>
       {s.unsettled.length > 0 && <p className="font-semibold text-burgundy">For human review: conditions {s.unsettled.join(', ')} could not be settled.</p>}
+      {s.deterministic && <DeterministicChecks d={s.deterministic} />}
       {s.advocacy && (
         <div role="group" aria-label="Adversarial review">
           <p className="text-sm font-semibold">Adversarial review ({s.advocacy.mode === 'adaptive' ? 'adaptive: opened only where a rule finds a reason' : 'both advocates on the whole table'}; experimental)</p>

@@ -731,6 +731,8 @@ test('symbolic mode shows the rule evaluation, who is bound, what needs review a
     await expect(rule.getByRole('row', { name: /Claimant must show E2\./ })).toContainText('readings differed')
     await expect(rule.getByText(/For human review: conditions E2 could not be settled/)).toBeVisible()
     await expect(page.getByRole('region', { name: 'Assessment by issue' })).toContainText(/legal review requi/)
+    await expect(rule.getByRole('region', { name: 'Deterministic identity, authority and money checks' })).toBeVisible()
+    await expect(rule.getByText(/Deterministic checks/)).toBeVisible()
     await expect(rule.getByText(/%/)).toHaveCount(0)                                         // no confidence figures
     expect(await noOverflow(page), `overflow at ${width}px`).toBe(true)
   }

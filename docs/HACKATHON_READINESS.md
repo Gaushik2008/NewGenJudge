@@ -111,3 +111,17 @@ No blocker is present, but the absence of blockers is not readiness for real use
 4. Running the Docker stack once.
 
 Qualified Indian legal professional review remains necessary before any consequential real-world use.
+
+## 5.0 deterministic-foundation update (31 December 2026): scores unchanged at 70 and 58
+
+No hosted model was run in this round, so **both scores stay exactly 70/100 (original rubric) and 58/100 (new-architecture rubric)**. Per the scoring rule, deterministic code and scripted tests do not raise a row that is scored on measured model/legal outcomes.
+
+What changed is the engineering foundation the rubric rows depend on, all verified locally:
+
+- **Judicial reasoning (20):** the four recorded root causes now have deterministic guard rails — principal-source authority with the representative self-source rule and s.208 notice (W13), capacity-by-admission with the trading-name/owner distinction (F14), unique-match reference recovery (F03), and exact set-off/extent arithmetic (F16). The four cases replay to their expected directions under scripted fault injection; the wrong-side risk is reduced in the deterministic layer but **not re-measured on a model**.
+- **Legal knowledge (15):** candidate rule library **v6** with full per-rule metadata (statutory basis with section titles, burdens, defences, exceptions, dependencies, provisional precedents, unresolved questions, review status) and a twelve-row authority decision table. v6 is an explicit **unvalidated candidate**; the measured v5 remains the active default. Rules remain unreviewed by any lawyer, so the critical blocker "materially unreliable legal rules pending review" and "missing professional validation" **remain**.
+- **Evidence verification (15):** a stable-id reference resolver with validation, logged unique-match recovery and ambiguity refusal is added alongside the existing hybrid verifier; the 98% accuracy target and the old/new identical-set comparison are still unmet and still need hosted runs.
+- **Testing (5):** 574 → **638 pytest tests** and **40 browser tests**, all green; ruff and the production web build clean. This strengthens the testing row's evidence but the row is scored on independent/lawyer-reviewed evaluation, which still does not exist, so the numeric score is not changed.
+- **UI/UX (5):** a new courtroom panel shows identity posture, authority row, money arithmetic, extent/reference corrections and review flags at the three tested widths; the broader §25 list (issue tree, argument graph, precedent inspector polish, accessibility audit) is only partly addressed and no screen-reader audit was performed.
+
+The two critical blockers named above are unchanged. The system is still not 10/100 and is not claimed to be.

@@ -65,7 +65,18 @@ With the option `advocacy`, each advocate is shown the table and may challenge u
 
 With `advocacy: "adaptive"` the advocates are called only where `symbolic.engine.triggers` finds a reason in the table, and only on those conditions; a table with no trigger costs no advocate call. An established answer on who is bound defeats the condition it answers (library v5): authority read from a document does not stand beside proof that the claimant had been told there was none.
 
-Each finding lists candidate authorities (`legal_data/rules/authorities-v1.json`): corpus judgments that name a section the template cites, found by section number. They are shown as candidates and never applied. `NGJ_RULE_LIBRARY` pins a library version so that a benchmark row can be repeated. Discretionary questions are listed on each rule as not formalised and are never decided. See docs/ROOT_CAUSE_AUDIT.md for why this layer exists and docs/LEGAL_RULES.md for the templates, all of which are provisional.
+Each finding lists candidate authorities (`legal_data/rules/authorities-v1.json`): corpus judgments that name a section the template cites, found by section number. They are shown as candidates and never applied. `NGJ_RULE_LIBRARY` pins a library version so that a benchmark row can be repeated; `legal_data/rules/library.json` records the active (measured v5) and candidate (v6) pointers, and `load_rules(version=...)` selects one. Discretionary questions are listed on each rule as not formalised and are never decided. See docs/ROOT_CAUSE_AUDIT.md for why this layer exists and docs/LEGAL_RULES.md for the templates, all of which are provisional.
+
+## Deterministic 5.0 foundation
+
+Four model-free engines sit beside the symbolic table and are orchestrated by `packages/ngj/symbolic/deterministic.py` after the two readings and before the final rule evaluation. Every table change is an audited `Correction` (condition, field, before/after, reason, source); disputed or ambiguous material is left for a person.
+
+- `ngj.identity.resolver` builds a provenance-bearing entity/relationship graph (natural persons, companies, partnerships, trading names, representatives, principals, guarantors), binds A/B to contract roles, and separates express/conduct/pleading admission from silence and unchallenged allegation. A trading name identifies the trading entity but never proves its owner by itself.
+- `ngj.authority.engine` derives authority facts from the record and applies `legal_data/rules/authority-decision-table-v1.json` (twelve rows, Contract Act ss.126-237). The representative self-source rule and the s.208 third-party-notice rule drive the W13/C4 outcome; a principal's own letter drives actual authority (C5); ratification and fresh grant are the later cures.
+- `ngj.evidence_refs.resolver` assigns stable content-addressed ids to documents/pages/paragraphs/sentences, validates a reference (existence, quotation, speaker, party, dates, amounts), and recovers a wrong document only on a unique verified match, writing a recovery log; ambiguity is never silently resolved.
+- `ngj.calculation_engine.ledger` is exact-`Decimal` money arithmetic with three separated layers — legal permission, factual establishment, arithmetic — plus set-off caps, multiple claim lines, alternative scenarios and `check_extent`, which reconciles a model's whole/part label with the figures.
+
+The issue compiler (`ngj.symbolic.issues`) ranks multiple causes of action with a per-term selection log, keeps the requested relief out of the factual conditions, and escalates weak matches. The runner stores the identity/authority/reference/remedy result under `finding.symbolic.deterministic` and the compiler summary under `finding.symbolic.issue_compiler`; the courtroom renders a read-only panel. None of these engines calls a model or decides the law.
 
 ## Request path of a proceeding
 

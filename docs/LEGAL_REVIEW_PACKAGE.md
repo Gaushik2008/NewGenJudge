@@ -2046,3 +2046,16 @@ Tamil Nadu, dispute date 2026-12-15, amount claimed Rs 120000.00. for money lent
 Rule template the system would apply: IN-CIV-DEBT-001 v2.
 
 Reviewer: decision ____ ; if corrected, the right answer and why ____
+
+---
+
+## 5.0 addendum: v6 and the priority legal questions (31 December 2026)
+
+`scripts/review_sheet.py` now reads rule library **v6** (`civil-rules-v6.json`) and the new **authority decision table** (`authority-decision-table-v1.json`). v6 is an unreviewed machine draft and the active default remains the measured v5; a reviewer's decision on v6 is what would justify promotion. The highest-priority questions, matching the stage-1 failures, are:
+
+1. **W13 / authority:** Is the self-source rule correctly stated (a representative's own receipt cannot prove authority), and is the s.208 analysis right that a written termination notice acknowledged by the third party defeats later reliance on the former agent's apparent authority, subject only to ratification (ss.196-197) or a fresh grant? Is any distinction needed between authority to *take orders* and authority to *collect cash*?
+2. **F14 / identity:** When the respondent's own documents and merits defence treat a shop trading name as its own and nobody denies identity, may the counterparty relationship be treated as admitted for the proceeding (P5/P4), and what remains necessary to fix the trading name's legal owner (proprietor/partner/director) and any personal liability? How should silence in pleadings be treated under CPC Order VIII Rule 5?
+3. **F03 / rejection:** Are the v6 D3 rejection conditions and the Sale of Goods Act ss.41-43/55 framing correct for an inspection-clause rejection of a distinct consignment, and is the accepted/rejected-lot split the right remedy structure?
+4. **F16 / set-off:** Is the deposit set-off arithmetic and the "whole defence when deductions reach/exceed the deposit" treatment correct, and how should an express waiver of the excess be recorded? Is any deduction (e.g. repairs) legally permissible without proof of fault?
+
+Reviewer identity, qualification, enrolment/bar number, date and the exact rule/condition version remain mandatory; anonymous or incomplete reviews are refused by `ngj.symbolic.engine.recorded_reviews`. No approval has been recorded and none is implied by the deterministic tests.

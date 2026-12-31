@@ -39,3 +39,21 @@ Smallest useful step: stage 1 on 12 validation cases, one run each (about 75,000
 - The frozen test set is run once, on a configuration fixed in writing beforehand. No rule, prompt or trigger is changed after its results are read and then reported as tested.
 - No stage is skipped to reach stage 4 sooner. A wrong-side result at any stage stops the plan.
 - Results on unmatched case subsets are not compared.
+
+## 5.0 deterministic round (30–31 December 2026): 0 hosted tokens
+
+The identity, authority, evidence-reference and remedy engines, rule library v6, the deterministic layer, 64 new tests and the UI panel were all built and verified **without a single hosted model call**. The prior authorization remains effectively exhausted (3,386 tokens left of 1,500,000; the separate 75,000-token Stage 1 approval used 68,591). Nothing below is approved or spent.
+
+## Proposed v6 replacement validation — recalculated from observed consumption (not approved)
+
+Observed per-case means already in this file: symbolic W/capacity cases **6,107** tokens (ninth round); the harder Stage 1 F validation cases **6,859** tokens (68,591 / 10). v6 adds two conditions (P5, D3) to the reader/judge prompts but the deterministic layer adds **no model calls**, so a realistic per-case upper bound is about **8,000 tokens** (6,859 × ~1.15 plus margin); capacity repeats are bounded at **7,000**.
+
+| Suite (per brief §21–22) | Cases/runs | Upper bound each | Estimate |
+|---|---:|---:|---:|
+| Previously unused validation cases, v6 frozen beforehand | 12 | 8,000 | 96,000 |
+| W13 repeatability runs | 6 | 7,000 | 42,000 |
+| Targeted regression runs (W13, F14, F03, F16) | 4 | 8,000 | 32,000 |
+| Contingency (~15% of subtotal) | — | — | 26,000 |
+| **Total proposed new authorization** | | | **≈ 196,000 tokens** |
+
+The brief's 180,000 figure remains a plausible planning ceiling if per-case use stays near the observed 6,900; the table above deliberately uses upper bounds. Before any run: freeze code, `civil-rules-v6.json` by hash, model configuration and the exact case list; keep the 24 frozen test cases untouched; require ≥11 of 12 correct-or-justified-abstention, **zero wrong-side and zero unsupported decisive findings**, correct deterministic money and reference attribution; stop the budget if any wrong-side finding occurs. Report repeatability and the targeted regression separately. Token counts are not prices: pricing for this account has never been verified.

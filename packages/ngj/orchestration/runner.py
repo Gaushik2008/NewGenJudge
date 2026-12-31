@@ -1095,9 +1095,13 @@ def s_symbolic(c: Ctx):
     reader and the Element Review Judge, neither shown the other's answer), a fresh third reading of only the conditions
     they differ on, and a result that follows from the conditions by rule, so a label cannot contradict them."""
     from ngj.symbolic import engine as E
+    from ngj.symbolic.issues import compile_issues
     view = c.view("neutral")
     said = {s["side"]: s["text"] for s in view.statements}
-    rule, provisional = E.compile_issue(f"{c.case.title} {c.case.summary} " + " ".join(said.values()), c.case.state)
+    issue_text = f"{c.case.title} {c.case.summary} " + " ".join(said.values())
+    compilation = compile_issues(issue_text, c.case.state, E.load_rules())
+    rule, provisional = compilation.primary, compilation.provisional
+    c.state["issue_compilation"] = compilation.model_dump(mode="json")
     c.state["issues"] = [{"id": "I1", "question": f"Is Party A's claim made out under the rule \"{rule['title']}\", and has Party B an answer to it?",
                           "elements": [x["text"] for x in rule["elements"]]}]
     docs = c.evidence_rows(sorted(view.citable_evidence_ids))
@@ -1144,7 +1148,28 @@ def s_symbolic(c: Ctx):
                     if x["id"] == i and "put to a fresh reading" in x["standing"]:      # a discarded challenge sent nothing to the reading
                         x["after"], x["outcome"] = r["status"], outcome
         advocacy.update(challenges=raised, conditions_reread=put)
+    # NewGenJudge 5.0 deterministic layer: identity resolution, authority verification, stable
+    # evidence references (with unique-match recovery) and exact remedy/extent reconciliation.
+    # It is pure code, makes no model call, and records every table correction with a reason.
+    deterministic = None
+    if c.opt.get("deterministic_layer", True):
+        from ngj.symbolic.deterministic import deterministic_review
+        _amount = getattr(c.case, "amount_claimed", None)
+        deterministic = deterministic_review(
+            rule, st, docs, said,
+            context=f"{c.case.title} {c.case.summary or ''}",
+            case_amount=str(_amount) if _amount is not None else None)
+        st = deterministic.table
     sym = E.evaluate(rule, st)
+    if deterministic is not None:
+        # the layer's own evaluation is computed on the same corrected table; keep the runner's
+        # evaluate as the single source of the state and surface any divergence as a guard
+        if deterministic.evaluation.get("state") != sym["state"]:
+            guards_pending = f"deterministic layer state {deterministic.evaluation.get('state')} differs from rule evaluation {sym['state']}"
+        else:
+            guards_pending = ""
+    else:
+        guards_pending = ""
     if advocacy:
         advocacy["state_after_argument"] = sym["state"]
     blocked = sorted(set(open_ids) & (set(sym["blocking"]) | {x["id"] for x in rule["defences"]}))
@@ -1155,6 +1180,13 @@ def s_symbolic(c: Ctx):
     guards += ["no specific rule template matched this dispute; the general template was used"] if provisional else []
     guards += [f"condition {i} was read differently by the reader and the reviewing judge and a fresh reading settled it" for i in conflicts if i not in open_ids]
     guards += [f"condition {i} could not be settled by three readings; referred for review" for i in open_ids]
+    if deterministic is not None:
+        if guards_pending:
+            guards.append(guards_pending)
+        if deterministic.corrections:
+            guards.append("deterministic layer corrected: " + "; ".join(
+                f"{x.condition} {x.field} ({x.reason[:70]})" for x in deterministic.corrections[:6]))
+        guards += [f"deterministic review flag: {f}" for f in deterministic.review_flags[:4]]
     used = sorted({int(r["source"][1:]) for r in st.values() if re.fullmatch(r"#\d+", r["source"]) and r["status"] in ("established", "disputed")})
     unresolved = [f"Condition {i} ({text[i]}): {st[i]['note']}" for i in open_ids] + \
         [f"Condition {i} is {st[i]['status'].replace('_', ' ')}: {text[i]}" for i in sym["blocking"] if i not in open_ids] + \
@@ -1175,12 +1207,20 @@ def s_symbolic(c: Ctx):
                       "facts": [], "evidence_for": [], "evidence_against": []} for x in E.conditions(rule) if st[x["id"]]["status"] != "inapplicable"],
         "symbolic": {"rule": rule["id"], "rule_version": rule["version"], "library_version": rule["library_version"], "capacity_rule": rule["capacity_rule"],
                      "rule_status": rule["verification_status"], "legal_review_status": rule["legal_review_status"],
-                     "provisional_template_choice": provisional, "conditions": st, "condition_text": text,
+                     "provisional_template_choice": provisional,
+                     "issue_compiler": {"primary": compilation.primary_rule_id, "escalate": compilation.escalate,
+                                        "escalation_reason": compilation.escalation_reason,
+                                        "selection_log": compilation.selection_log,
+                                        "alternatives": [c.rule_id for c in compilation.candidates if c.primary is False and c.score >= 2][:3],
+                                        "causes_of_action": compilation.causes_of_action},
+                     "conditions": st, "condition_text": text,
                      "burden": {x["id"]: x["burden"] for x in E.conditions(rule)}, "evaluation": sym,
                      "reader": {k: v["status"] for k, v in first.items()}, "judge": {k: v["status"] for k, v in second.items()},
                      "conflicts": conflicts, "unsettled": open_ids, "remedy": rule["remedy"], "procedural": rule["procedural"]}}
     finding["symbolic"]["fact_graph"] = E.fact_graph(rule, st, docs, said)
     finding["symbolic"]["candidate_authorities"] = [x for r in (rule["id"], rule["capacity_rule"]) for x in E.candidate_authorities(r)][:6]
+    if deterministic is not None:
+        finding["symbolic"]["deterministic"] = deterministic.model_dump(mode="json", exclude={"table"})
     if advocacy:
         finding["symbolic"]["advocacy"] = advocacy
     c.state["judge_research"] = {"query": "", "issues": [], "statutes": [], "judgments": []}

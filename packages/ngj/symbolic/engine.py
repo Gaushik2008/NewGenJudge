@@ -22,7 +22,7 @@ reported as unresolved; it is never decided here.
 import json
 import os
 import re
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 from typing import Literal
 
@@ -54,13 +54,30 @@ def recorded_reviews() -> list[dict]:
     return reviews
 
 
-@lru_cache
-def load_rules() -> list[dict]:
-    """The rule templates of the latest library version. Each rule carries the who-is-bound conditions of the capacity
+REGISTRY = RULES_DIR / "library.json"
+
+
+def registry() -> dict:
+    return json.loads(REGISTRY.read_text()) if REGISTRY.exists() else {}
+
+
+def resolve_library_version(version: int | None = None) -> int:
+    """Explicit argument > NGJ_RULE_LIBRARY pin > registry active pointer > highest on disk (0)."""
+    if version is not None:
+        return int(version)
+    pin = os.environ.get("NGJ_RULE_LIBRARY")
+    if pin:
+        return int(pin)
+    active = int(registry().get("active_version", 0) or 0)
+    return active
+
+
+@cache
+def load_rules_for(resolved_version: int = 0) -> list[dict]:
+    """The rule templates of one library version. Each rule carries the who-is-bound conditions of the capacity
     rule it depends on. A rule counts as reviewed only if a recorded review approves exactly this version of it."""
-    # NGJ_RULE_LIBRARY pins a version so that a benchmark row can be repeated on the library it was measured with
-    pin = int(os.environ.get("NGJ_RULE_LIBRARY", "0"))
-    lib = max((x for x in (json.loads(f.read_text()) for f in RULES_DIR.glob("civil-rules-*.json")) if not pin or x["version"] == pin), key=lambda x: x["version"])
+    lib = max((x for x in (json.loads(f.read_text()) for f in RULES_DIR.glob("civil-rules-*.json"))
+               if not resolved_version or x["version"] == resolved_version), key=lambda x: x["version"])
     approved = {(r["subject"], r["subject_version"]) for r in recorded_reviews() if r["decision"] == "approved"}
     by_id = {r["id"]: r for r in lib["rules"]}
     rules = []
@@ -75,8 +92,14 @@ def load_rules() -> list[dict]:
         r["capacity"] = [x for d in deps for x in [*d.get("any_of", []), *d.get("answers", [])]]
         r["capacity_rule"] = deps[0]["id"] if deps else None
         r["library_version"] = lib["version"]
+        r["library_lifecycle"] = lib.get("lifecycle", "")
         rules.append(r)
     return rules
+
+
+def load_rules(version: int | None = None) -> list[dict]:
+    """Load the active library, or a pinned ``version`` (also honours NGJ_RULE_LIBRARY)."""
+    return load_rules_for(resolve_library_version(version))
 
 
 def conditions(rule: dict) -> list[dict]:
@@ -84,17 +107,16 @@ def conditions(rule: dict) -> list[dict]:
 
 
 def compile_issue(text: str, state: str | None = None) -> tuple[dict, bool]:
-    """Pick the rule template for a dispute from its own words and its State. Returns (rule, provisional): provisional
-    when nothing specific matched and the general template is used. shortcut: keyword scoring over seven templates;
-    replace with a reviewed cause-of-action classifier when the library grows."""
-    low = text.lower()
-    usable = [r for r in load_rules() if not r["cause_of_action"]["states"] or state in r["cause_of_action"]["states"]]
-    scored = sorted(((sum(len(re.findall(r"\b" + re.escape(w), low)) for w in r["cause_of_action"]["keywords"]) +
-                      (2 if r["cause_of_action"]["states"] else 0) * bool(any(w in low for w in r["cause_of_action"]["keywords"])), -n, r)
-                     for n, r in enumerate(usable)), key=lambda t: (t[0], t[1]), reverse=True)
-    best = scored[0]
-    general = next(r for r in load_rules() if not r["cause_of_action"]["keywords"])
-    return (best[2], False) if best[0] > 0 else (general, True)
+    """Pick the primary rule template from the dispute's own words and its State.
+
+    Legacy two-value wrapper around :func:`ngj.symbolic.issues.compile_issues`, which also
+    returns ranked alternatives, selection reasons, separated relief and escalation.
+    Returns ``(rule, provisional)``; ``provisional`` is true for the general fallback or a
+    weak/ambiguous match.
+    """
+    from ngj.symbolic.issues import compile_issues
+    compilation = compile_issues(text, state, load_rules())
+    return compilation.legacy()
 
 
 @lru_cache

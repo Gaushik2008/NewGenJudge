@@ -490,3 +490,24 @@ What went wrong in the three cases that were not right (stored tables, read afte
 ## Not measured
 
 Citation applicability, statutory interpretation, precedent applicability, the quality of advocacy and rebuttal (countable debate outcomes are recorded, nobody graded an argument), contradiction detection on real case material, fairness across cases, run-to-run variance beyond the repeats reported above, historical replay with a hosted model, standard mode on a hosted model, and cost. See EVALUATION_METHODOLOGY.md.
+
+---
+
+## 5.0 deterministic addendum (31 December 2026; hand-maintained, not a hosted benchmark)
+
+The generated sections above are unchanged. This addendum records **deterministic** verification of the root-cause fixes; no hosted model was called, the 24 frozen test cases were not run, and no expected label was altered.
+
+**Automated checks on the final tree:** `pytest -q` → **638 passed** (574 at the `e61da4a` baseline + 64 new tests); Playwright → **40 passed** (3.9 min, mock provider, isolated port); `ruff check .` clean; `pnpm build` clean.
+
+**Four priority cases replayed with scripted readings that reproduce the recorded faults** (`tests/unit/test_deterministic_layer.py`):
+
+| Case | Scripted fault | Deterministic outcome | Expected |
+|---|---|---|---|
+| W13-b | P3 authority from the salesman's own receipt; E1 via that receipt | AUTH-06 (s.208 notice): P3 downgraded, payment element non-binding; `b_better_supported` | B |
+| F14-a | all capacity conditions unresolved though identity was never disputed | identity admission P4/P5 fills capacity; `a_better_supported` | A |
+| F03-both | rejection passage cited against the purchase order | reference recovered `#1 → #3` (unique match, logged); D3 part; `both_partially_supported`; ledger Rs 2,00,000 due | both |
+| F16-b | set-off established but labelled `part` | Rs 62,000 vs Rs 60,000 → extent corrected to `whole`; refund 0; excess Rs 2,000 not awarded; `b_better_supported` | B |
+
+**Other deterministic evidence:** identity resolver tests over the six capacity packets (employee/director → N1, guarantee → P2, notice → N2, principal letter → P3, ambiguous → abstain); authority decision-table tests including every cited section's presence in the corpus; reference resolver recovery/ambiguity tests; remedy ledger 14 tests including 400 seeded random invariants and boundary values (0, one rupee under/over, exact, excess).
+
+**What this does not show:** that a real model now reads these cases correctly, that v6 rules are legally correct (all remain unreviewed machine drafts), or any improvement in hosted accuracy, recall or token use. The scripted readings are deliberately the faulty ones; the tests prove the deterministic guard rails and arithmetic, not model performance. Old and new evidence verifiers were not compared on identical frozen sets (that comparison still needs hosted tokens).
