@@ -20,7 +20,7 @@ apps/web  (React, Vite)  ──/api──▶  apps/api (FastAPI)  ──▶  Pos
 | One Python distribution (`packages/ngj`) with sub-packages, not ten installable packages | Same boundaries, no packaging overhead. Each sub-package imports only what it needs. |
 | A database-checkpointed stage runner instead of LangGraph | The pipeline is a fixed sequence with one loop and two pause points. A row with `stage` + JSON checkpoint gives durable execution, pause/resume, cancellation and crash recovery in about 100 lines and one fewer dependency. |
 | Deterministic code wherever a rule exists | Scope guard, jurisdiction pointers, authority ranking, arithmetic, reference checking and the bias procedural checks are plain code with tests. Models are used only to read, argue and assess. |
-| BM25 in process memory, no vector store yet | The corpus is about 1,800 provisions and 700 judgment pages. See the `shortcut:` note in `legal_engine/search.py` for when to move to PostgreSQL full-text and pgvector. |
+| BM25 in process memory, no vector store yet | The corpus holds 1,895 provisions (1,882 with text) across 23 Acts and 12,076 judgment pages across 620 judgments. See the `shortcut:` note in `legal_engine/search.py` for when to move to PostgreSQL full-text and pgvector. |
 | No transaction held across a model call | A model call can take minutes. Each stage commits before calling out; an unfinished stage is purged on retry (`purge_partial`). |
 | Opaque bearer session tokens, hashed at rest | Revocable server-side; no cookie, so no CSRF surface. |
 | Agents see disclosed material only | Whatever an advocate reads can surface in an argument the other side reads, so confidential submissions, undisclosed evidence and settlement ranges are never placed in any prompt. |

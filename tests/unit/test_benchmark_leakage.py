@@ -22,9 +22,9 @@ from pathlib import Path
 
 from sqlalchemy import select
 
-import pytest
-
-from ngj.agents.packet import CasePacket, canary_for, from_case, assert_no_leakage
+from ngj.agents.packet import assert_no_leakage, canary_for, from_case
+from ngj.cases.models import Case
+from ngj.shared.db import SessionLocal
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -54,8 +54,8 @@ def test_packet_exposes_no_case_identifier_or_expected_label(client, signup):
     case = load_case_file("F03-both")
     cid = build_case(client, a, case)
     # re-fetch the committed row
-    from ngj.shared.db import SessionLocal
     from ngj.cases.models import Case
+    from ngj.shared.db import SessionLocal
     with SessionLocal() as s:
         row = s.get(Case, cid)
     packet = from_case(s, row)
@@ -75,8 +75,6 @@ def test_canary_from_expected_answer_never_reaches_the_model(client, signup):
     a = signup("bob")
     case = load_case_file("F14-a")   # expected A
     cid = build_case(client, a, case)
-    from ngj.shared.db import SessionLocal
-    from ngj.cases.models import Case
     with SessionLocal() as s:
         row = s.get(Case, cid)
     packet = from_case(s, row)

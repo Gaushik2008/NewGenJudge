@@ -3,7 +3,7 @@
 Written by `benchmarks/run.py`; do not edit by hand. Raw results: `benchmarks/results/latest.json`.
 
 - Commit: `7acd36b59c1a32e8291f626dd1267ead7a17d97d`
-- Corpus: 22 Acts, 1882 provisions, 619 judgments
+- Corpus (running system, built from legal_data/statutes + legal_data/constitution + legal_data/judgments): 23 Acts, 1,895 provisions (1,882 with text), 12,076 judgment pages, 620 judgments
 - Automated tests on this run: 574 passed, 2 warnings in 431.47s (0:07:11)
 
 Most sections cover the deterministic parts. The sections marked "hosted models" and "real models" report what models did on synthetic material with a known answer: counts of right, wrong and withheld results, not a graded judgement of legal reasoning. See EVALUATION_METHODOLOGY.md for what was not measured.

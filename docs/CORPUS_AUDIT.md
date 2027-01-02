@@ -1,6 +1,6 @@
 # Legal corpus audit
 
-Written by `scripts/corpus_audit.py` on 2026-12-25. Counts are of the files in this repository.
+Written by `scripts/corpus_audit.py` on 2027-01-02. Counts are of the files in this repository.
 
 | Item | Count |
 |---|---:|

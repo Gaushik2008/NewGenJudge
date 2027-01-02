@@ -12,7 +12,7 @@ neutral assessment.
 
 ## What works today
 
-- Statute corpus from India Code (20 Acts, 1,817 sections), 13 Articles of the Constitution from the official PDF, and 20 Supreme Court reports, all checksummed.
+- Statute corpus from India Code (22 Acts including the Tamil Nadu tenancy Act and the Madras City Civil Court Act, plus the Constitution of India from legal_data/constitution/), 1,895 provisions (1,882 with text), 12,076 judgment pages, 620 judgments, all checksummed.
 - Accounts, two-party cases, consent, invitations, confidential submissions, evidence with integrity checks.
 - A civil-only scope guard that refuses criminal matters.
 - Two advocates, a structured debate, cross-examination answered only by the real parties, a neutral judge that can abstain, ReverseTrial, stress test, label-swap bias test, fresh review, what-if, reconsideration, settlement.
