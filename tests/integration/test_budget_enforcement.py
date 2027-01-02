@@ -64,7 +64,7 @@ def test_manifest_is_the_single_authoritative_budget_source():
     assert tb["proposed_maximum_tokens"] == manifest["total_with_contingency_tokens"] == 210000
     assert manifest["subtotal_estimate_tokens"] == total == 170000
     assert tb["contingency_tokens"] == 40000
-    assert manifest["base_commit"] == "7d69f61e0cd54dd4b4bf880ec583f883b2146c6c"
+    assert manifest["base_commit"] == "d9b10526c8c3c324f9368e55148720925b0c3836"
     stages = {s["name"] for s in manifest["suites"]}
     assert stages == {"previously_unused_validation_cases",
                       "targeted_authority_identity_regressions", "w13_repeatability"}

@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -49,9 +50,7 @@ from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
 
-from ngj.debate_engine.models import Proceeding
 from ngj.legal_engine.loader import load_packs
-from ngj.orchestration.runner import advance
 from ngj.precedent_engine.corpus import load_judgments
 from ngj.shared.config import get_settings
 from ngj.shared.db import SessionLocal
@@ -303,10 +302,9 @@ def main() -> int:
                      if s["name"] == "previously_unused_validation_cases" for c in s["cases"]}
     stage_a = [r for r in results if r["case"] in stage_a_cases]
     wrong_side = [r for r in results if r["verdict"] == "wrong_side"]
-    acceptable = [r for r in results if r.get("acceptable")]
     summary = {
         "manifest": manifest["id"],
-        "commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
+        "commit": subprocess.run(["git", "rev-parse", "HEAD"], check=False, capture_output=True,
                                  text=True).stdout.strip(),
         "rule_library": str(rule_library),
         "rule_library_sha256": args.rule_library_sha256,
