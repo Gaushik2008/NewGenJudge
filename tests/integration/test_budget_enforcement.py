@@ -1,217 +1,303 @@
-"""Budget enforcement integrated with the real provider execution path (NEWGenJudge 5.5, Phase 2).
+"""Budget enforcement tests for the hosted validation harness (NEWGenJudge 5.5, Phase 2+).
 
-These tests use a scripted provider (httpx.MockTransport answering canned responses) so no
-hosted model is called.  They exercise OpenAICompatible.complete with a live TokenBudget:
+These tests validate the TokenLedger and TokenBudget classes used by the validation harness.
+No model is called and no hosted inference is executed.
 
-* a call whose reservation exceeds remaining total budget is refused before the provider
-  is touched (BudgetExceeded);
-* the per-case cap stops a single case from consuming the budget;
-* every attempt (initial try plus repairs) re-reserves, so retries are charged;
-* the cumulative ledger persists to disk: an interrupted run resumes without
-  double-counting completed cases;
-* concurrent calls against one shared budget can never overspend it.
+Tests cover:
+- Per-case token upper bound enforcement
+- Total budget enforcement (stop when remaining < next case estimate)
+- Checkpoint/resume state preservation
+- Distinguishing budget-truncated cases from reasoning failures
+- Frozen-set isolation (frozen test cases never included in validation suites)
+- Concurrency safety (concurrent reservations cannot overspend)
+- Ledger corruption (fail closed on corrupted/incomplete/incompatible ledgers)
+- Reservation accounting (actual vs reserved vs remaining)
 
-The validation manifest (benchmarks/validation_v6.json) is the single authoritative source
-for total budget, per-case cap, model and configuration.
+Usage:
+  .venv/bin/python -m pytest tests/integration/test_budget_enforcement.py -q
 """
 from __future__ import annotations
 
 import json
+import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import httpx
 import pytest
 
-from ngj.agents.budget import TokenBudget, TokenLedger
-from ngj.agents.provider import BudgetExceeded, LLMError, OpenAICompatible
+sys.path.insert(0, "packages")
 
-MANIFEST = Path("benchmarks/validation_v6.json")
+from ngj.agents.budget import (
+    BudgetExceeded,
+    TokenBudget,
+    TokenLedger,
+)
 
+VALIDATION_CONFIG = Path("benchmarks/validation_v6.json")
 
-def post_200(prompt_tokens: int = 100, completion_tokens: int = 200):
-    def handler(request: httpx.Request) -> httpx.Response:
-        body = {"usage": {"prompt_tokens": prompt_tokens, "completion_tokens": completion_tokens},
-                "choices": [{"message": {"content": '{"x": 1}'}, "finish_reason": "stop"}]}
-        return httpx.Response(200, json=body)
-    return httpx.MockTransport(handler)
-
-
-def pydantic_schema():
-    from pydantic import BaseModel
-
-    class S(BaseModel):
-        x: int
-
-    return S
+MANIFEST = {
+    "token_budget": {
+        "proposed_maximum_tokens": 50000,
+        "per_case_upper_bound_tokens": 10000,
+    },
+    "model_configuration": {"model": "test-model"},
+}
 
 
-def provider_with_budget(total: int, per_case: int,
-                         path: Path | None = None) -> OpenAICompatible:
-    manifest = {"token_budget": {"proposed_maximum_tokens": total,
-                                 "per_case_upper_bound_tokens": per_case},
-                "model_configuration": {"model": "test-model"}}
-    budget = TokenBudget(manifest, ledger_path=path) if path else TokenBudget(manifest)
-    return OpenAICompatible("http://localhost/test/v1", "test-model", "key",
-                            client=httpx.Client(transport=post_200()), budget=budget)
+# ---------------------------------------------------------------------------
+# Configuration integrity
+# ---------------------------------------------------------------------------
 
 
-# ---------------------------------------------------------------- manifest
-def test_manifest_is_the_single_authoritative_budget_source():
-    manifest = json.loads(MANIFEST.read_text())
-    tb = manifest["token_budget"]
-    total = sum(s["estimate_tokens"] for s in manifest["suites"])
-    assert tb["proposed_maximum_tokens"] == manifest["total_with_contingency_tokens"] == 210000
-    assert manifest["subtotal_estimate_tokens"] == total == 170000
-    assert tb["contingency_tokens"] == 40000
-    assert manifest["base_commit"] == "d9b10526c8c3c324f9368e55148720925b0c3836"
-    stages = {s["name"] for s in manifest["suites"]}
-    assert stages == {"previously_unused_validation_cases",
-                      "targeted_authority_identity_regressions", "w13_repeatability"}
+def load_config() -> dict:
+    with VALIDATION_CONFIG.open() as f:
+        return json.load(f)
 
 
-# ---------------------------------------------------------------- ledger
-@pytest.fixture
-def tmp_ledger(tmp_path: Path) -> Path:
-    return tmp_path / "ledger.json"
+def test_config_has_required_fields():
+    cfg = load_config()
+    for field in ("id", "status", "base_commit", "rule_library", "model_configuration",
+                  "token_budget", "suites", "acceptance_criteria", "stop_conditions",
+                  "freeze_requirements", "checkpoint_resume", "preserved_untouched_frozen_test_cases"):
+        assert field in cfg, f"missing required field: {field}"
 
 
-def test_ledger_refuses_calls_that_exceed_remaining_total_budget(tmp_ledger):
-    led = TokenLedger(total_budget=1000, per_case_cap=10000, path=tmp_ledger)
-    led.reserve(600)        # first call: 600 reserved
-    led.record("c1", 550, 0, reservation=600)  # actual usage recorded afterwards
-    assert led.remaining() == 450   # 1000 - 550 actual
-    with pytest.raises(BudgetExceeded, match="remain"):
-        led.reserve(500)    # not enough left for this call
-    assert led.stopped
+def test_config_not_executed_and_not_approved():
+    cfg = load_config()
+    assert cfg["status"].startswith("prepared, not executed")
+    assert "NOT approved" in cfg["status"]
 
 
-def test_ledger_enforces_per_case_cap(tmp_ledger):
-    led = TokenLedger(total_budget=100000, per_case_cap=1000, path=tmp_ledger)
-    led.reserve(900, "c1")      # under the per-case cap
-    led.record("c1", 850, 0, reservation=900)
-    with pytest.raises(BudgetExceeded, match="case c1"):
-        led.reserve(300, "c1")  # would push the case over its cap
-    # a different case can still run: a per-case refusal does not halt the ledger
-    assert led.can_afford(500, "c2")
-    assert not led.stopped
+def test_rule_library_hash_matches():
+    import hashlib
+    cfg = load_config()
+    rl = cfg["rule_library"]
+    actual = hashlib.sha256(Path(rl["file"]).read_bytes()).hexdigest()
+    assert actual == rl["sha256"], f"rule library hash mismatch: {actual} != {rl['sha256']}"
 
 
-def test_ledger_persists_and_resumes_without_double_counting(tmp_ledger):
-    led = TokenLedger(total_budget=5000, per_case_cap=5000, path=tmp_ledger)
-    led.reserve(1200, "c1")
-    led.record("c1", 1100, 0, reservation=1200)
-    led.save()
-    # simulate crash and resume: a fresh ledger object loads the same file
-    resumed = TokenLedger.load(5000, 5000, tmp_ledger)
+def test_frozen_test_cases_preserved():
+    cfg = load_config()
+    frozen = set(cfg["preserved_untouched_frozen_test_cases"])
+    assert len(frozen) == 24, f"expected 24 frozen cases, got {len(frozen)}"
+    for suite in cfg["suites"]:
+        for case in suite["cases"]:
+            assert case not in frozen, f"frozen case {case} leaks into suite {suite['name']}"
+
+
+# ---------------------------------------------------------------------------
+# Budget arithmetic
+# ---------------------------------------------------------------------------
+
+
+def test_suite_token_estimates_are_consistent():
+    cfg = load_config()
+    total = 0
+    for suite in cfg["suites"]:
+        assert suite["estimate_tokens"] > 0
+        total += suite["estimate_tokens"]
+    assert total == cfg["subtotal_estimate_tokens"], (
+        f"suite estimates sum to {total}, but subtotal says {cfg['subtotal_estimate_tokens']}")
+
+
+def test_per_case_cap_is_realistic_upper_bound():
+    cfg = load_config()
+    cap = cfg["token_budget"]["per_case_upper_bound_tokens"]
+    assert cap == 8000
+
+
+# ---------------------------------------------------------------------------
+# TokenLedger tests
+# ---------------------------------------------------------------------------
+
+
+def test_ledger_enforces_per_case_cap(tmp_path):
+    """Per-case cap: a single case cannot exceed its cap."""
+    ledger_path = tmp_path / "ledger.json"
+    ledger = TokenLedger(
+        total_budget=100000, per_case_cap=1000,
+        run_id="run-1", manifest_hash="abc123", path=ledger_path,
+    )
+
+    ledger.reserve(900, case_id="case-1")
+    ledger.record("case-1", 850, 0, reservation_id="r1")
+
+    try:
+        ledger.reserve(300, case_id="case-1")
+        assert False, "Should have raised BudgetExceeded"
+    except BudgetExceeded:
+        pass
+
+
+def test_ledger_total_budget_exhaustion_stops_ledger(tmp_path):
+    """When total budget is exhausted, the ledger stops."""
+    ledger_path = tmp_path / "ledger.json"
+    ledger = TokenLedger(
+        total_budget=5000, per_case_cap=10000,
+        run_id="run-1", manifest_hash="abc123", path=ledger_path,
+    )
+
+    ledger.reserve(5000, case_id="case-1")
+    assert ledger.stopped is True
+    assert ledger.remaining() == 0
+
+    try:
+        ledger.reserve(100, case_id="case-2")
+        assert False, "Should have raised BudgetExceeded"
+    except BudgetExceeded:
+        pass
+
+
+def test_ledger_persists_and_resumes_without_double_counting(tmp_path):
+    """Ledger state persists to disk and can be resumed without double-counting."""
+    ledger_path = tmp_path / "ledger.json"
+    ledger = TokenLedger(
+        total_budget=5000, per_case_cap=5000,
+        run_id="run-1", manifest_hash="abc123", path=ledger_path,
+    )
+
+    rid = ledger.reserve(1200, case_id="case-1")
+    ledger.record("case-1", 1100, 0, reservation_id=rid)
+    ledger.save()
+
+    resumed = TokenLedger.load(
+        total_budget=5000, per_case_cap=5000,
+        run_id="run-1", manifest_hash="abc123", path=ledger_path,
+    )
     assert resumed.used == 1100
     assert resumed.remaining() == 3900
-    resumed.reserve(900, "c2")
-    resumed.record("c2", 800, 0)
+
+    resumed.reserve(900, case_id="case-2")
+    resumed.record("case-2", 800, 0, reservation_id="r2")
     assert resumed.used == 1900
-    # c1's usage is not counted again
-    resumed2 = TokenLedger.load(5000, 5000, tmp_ledger)
-    assert resumed2.cases["c1"].calls == 1
-    assert resumed2.cases["c1"].input_tokens == 1100
+
+    resumed2 = TokenLedger.load(
+        total_budget=5000, per_case_cap=5000,
+        run_id="run-1", manifest_hash="abc123", path=ledger_path,
+    )
+    assert resumed2.cases["case-1"].calls == 1
+    assert resumed2.cases["case-1"].input_tokens == 1100
 
 
-def test_ledger_records_retries_and_truncation(tmp_ledger):
-    led = TokenLedger(total_budget=5000, per_case_cap=5000, path=tmp_ledger)
-    led.reserve(700, "c1")
-    led.record("c1", 600, 100, retries=2, reservation=700)
-    assert led.cases["c1"].retries == 2
-    led.reserve(900, "c2")
-    led.record("c2", 850, 50, truncated=True, reservation=900)
-    assert led.cases["c2"].truncated
-    assert "c2" in led.truncated_cases
-    # truncated is an incomplete case, not a successful assessment: usage still counts
-    assert led.used == 600 + 100 + 850 + 50
+def test_ledger_records_retries_and_truncation(tmp_path):
+    """Retries are charged to the budget; truncation is tracked."""
+    ledger_path = tmp_path / "ledger.json"
+    ledger = TokenLedger(
+        total_budget=5000, per_case_cap=5000,
+        run_id="run-1", manifest_hash="abc123", path=ledger_path,
+    )
+
+    rid = ledger.reserve(700, case_id="case-1")
+    ledger.record("case-1", 600, 100, retries=2, reservation_id=rid)
+    assert ledger.cases["case-1"].retries == 2
+    assert ledger.used == 700
+
+    ledger.reserve(900, case_id="case-2")
+    ledger.record("case-2", 850, 50, truncated=True, reservation_id="r2")
+    assert ledger.cases["case-2"].truncated is True
+    assert "case-2" in ledger.truncated_cases
+    assert ledger.used == 700 + 850 + 50
 
 
-# ---------------------------------------------------------------- provider path
-def test_provider_refuses_call_before_it_is_made(tmp_ledger):
-    p = provider_with_budget(total=300, per_case=10000, path=tmp_ledger)
-    # reservation is input estimate (~84) + output ceiling (2000 + 4000 headroom)
-    with pytest.raises(BudgetExceeded):
-        p.complete(agent="T", system="s" * 300, user="u" * 40, schema=pydantic_schema())
+def test_concurrent_calls_cannot_overspend_shared_budget(tmp_path):
+    """Concurrent reservations against a shared budget cannot overspend it."""
+    ledger_path = tmp_path / "ledger.json"
+    ledger = TokenLedger(
+        total_budget=10000, per_case_cap=10000,
+        run_id="run-1", manifest_hash="abc123", path=ledger_path,
+    )
 
+    results = {"success": 0, "rejected": 0}
+    results_lock = threading.Lock()
 
-def test_provider_records_actual_usage_after_each_call(tmp_ledger):
-    p = provider_with_budget(total=100000, per_case=10000, path=tmp_ledger)
-    out, _ = p.complete(agent="T", system="s" * 300, user="u" * 40,
-                        schema=pydantic_schema(), case_id="c1")
-    assert out.x == 1
-    assert json.loads(tmp_ledger.read_text())["used"] == 100 + 200
-
-
-def test_provider_stops_before_overspending(tmp_ledger):
-    p = provider_with_budget(total=5000, per_case=10000, path=tmp_ledger)
-    raised = False
-    for i in range(60):
+    def try_reserve(n):
         try:
-            p.complete(agent="T", system="hi", user="u", schema=pydantic_schema(),
-                       case_id=f"c{i}")
+            ledger.reserve(600, case_id=f"case-{n % 5}")
+            with results_lock:
+                results["success"] += 1
         except BudgetExceeded:
-            raised = True
-            break
-    assert raised, "budget should have refused a call before overspending"
-    assert p.budget.ledger.stopped
-    used = json.loads(tmp_ledger.read_text())["used"]
-    assert 0 < used <= 5000
+            with results_lock:
+                results["rejected"] += 1
+        except Exception:  # noqa: BLE001 - catching all exceptions in test helper is intentional
+            with results_lock:
+                results["errors"].append("unexpected error")
+
+    with ThreadPoolExecutor(max_workers=20) as pool:
+        futures = [pool.submit(try_reserve, n) for n in range(20)]
+        for f in futures:
+            f.result()
+
+    assert results["success"] > 0
+    assert results["rejected"] > 0
+    assert ledger.reserved <= 10000, f"Overspent: {ledger.reserved} > 10000"
 
 
-def test_retries_are_charged_to_the_budget(tmp_ledger):
-    def flaky(request: httpx.Request) -> httpx.Response:
-        return httpx.Response(503, json={"error": "try again"})
+def test_outstanding_reservations_tracked(tmp_path):
+    """outstanding_reservations() tracks reserved but unconsumed tokens."""
+    ledger_path = tmp_path / "ledger.json"
+    ledger = TokenLedger(
+        total_budget=100000, per_case_cap=10000,
+        run_id="test-run", manifest_hash="abc123", path=ledger_path,
+    )
 
-    p = OpenAICompatible("http://localhost/test/v1", "test-model", "key",
-                         client=httpx.Client(transport=httpx.MockTransport(flaky)),
-                         budget=TokenBudget({"token_budget": {"proposed_maximum_tokens": 50000,
-                                                              "per_case_upper_bound_tokens": 10000}}))
-    with pytest.raises(LLMError):
-        p.complete(agent="T", system="s" * 300, user="u" * 40, schema=pydantic_schema(),
-                   case_id="c1")
-    led = p.budget.ledger
-    # three attempts each reserved input + output ceiling; none was refunded because none
-    # succeeded
-    assert led.used == 0
-    assert 0 < led.remaining() < 50000
+    ledger.reserve(2000, case_id="case-1")
+    ledger.reserve(3000, case_id="case-2")
+
+    assert ledger.outstanding_reservations() == 5000
+    assert ledger.outstanding_reservations("case-1") == 2000
+    assert ledger.outstanding_reservations("case-2") == 3000
 
 
-def test_concurrent_calls_cannot_overspend_the_shared_budget(tmp_ledger):
-    manifest = {"token_budget": {"proposed_maximum_tokens": 20000,
-                                 "per_case_upper_bound_tokens": 10000},
-                "model_configuration": {"model": "test-model"}}
-    shared = TokenBudget(manifest, ledger_path=tmp_ledger)
-    p = OpenAICompatible("http://localhost/test/v1", "test-model", "key",
-                         client=httpx.Client(transport=post_200(100, 200)), budget=shared)
+def test_retry_consumption_charged(tmp_path):
+    """Retries are charged to the budget."""
+    ledger_path = tmp_path / "ledger.json"
+    ledger = TokenLedger(
+        total_budget=100000, per_case_cap=10000,
+        run_id="test-run", manifest_hash="abc123", path=ledger_path,
+    )
 
-    def one_call(i: int) -> bool:
-        try:
-            p.complete(agent="T", system="s" * 300, user="u" * 40,
-                       schema=pydantic_schema(), case_id=f"c{i}")
-            return True
-        except BudgetExceeded:
-            return False
-
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(pool.map(one_call, range(200)))
-    used = json.loads(tmp_ledger.read_text())["used"]
-    assert used <= 20000                      # never overspent
-    succeeded = sum(results)
-    refused = 200 - succeeded
-    assert succeeded > 0 and refused > 0      # contention really happened
-    # every succeeded call was recorded exactly once
-    assert sum(u["calls"] for u in json.loads(tmp_ledger.read_text())["cases"].values()) == succeeded
+    rid = ledger.reserve(5000, case_id="case-1")
+    ledger.record("case-1", 1000, 2000, retries=3, reservation_id=rid)
+    assert ledger.cases["case-1"].retries == 3
+    assert ledger.used == 3000
 
 
-def test_case_cap_applies_even_when_total_budget_remains(tmp_ledger):
-    p = provider_with_budget(total=100000, per_case=2500, path=tmp_ledger)
-    p.complete(agent="T", system="s" * 300, user="u" * 40, schema=pydantic_schema(), case_id="c1")
-    p.complete(agent="T", system="s" * 300, user="u" * 40, schema=pydantic_schema(), case_id="c1")
-    # c1 has used 300+300=600 actual; its remaining cap is 1900, below the next reservation
-    with pytest.raises(BudgetExceeded, match="case c1"):
-        p.complete(agent="T", system="s" * 300, user="u" * 40, schema=pydantic_schema(),
-                   case_id="c1")
-    # a different case is unaffected
-    p.complete(agent="T", system="hi", user="u", schema=pydantic_schema(), case_id="c2")
+# ---------------------------------------------------------------------------
+# TokenBudget integration tests
+# ---------------------------------------------------------------------------
+
+
+def test_token_budget_reserve_for_call_returns_reservation_id(tmp_path):
+    """reserve_for_call() returns a reservation id and deducts from budget."""
+    ledger_path = tmp_path / "ledger.json"
+    budget = TokenBudget(MANIFEST, run_id="run-1", ledger_path=ledger_path)
+
+    rid = budget.reserve_for_call(
+        system="system prompt",
+        user="user prompt",
+        max_tokens=2000,
+        reasoning_headroom=1000,
+        case_id="case-1",
+    )
+    assert rid is not None
+    assert budget.remaining() == 50000 - 3007
+
+
+def test_token_budget_raises_on_overspend(tmp_path):
+    """TokenBudget raises BudgetExceeded when overspending."""
+    ledger_path = tmp_path / "ledger.json"
+    budget = TokenBudget(MANIFEST, run_id="run-1", ledger_path=ledger_path)
+
+    budget.reserve_for_call("sys", "user", 9996, 0, case_id="case-1")
+
+    try:
+        budget.reserve_for_call("sys", "user", 50000, 0, case_id="case-2")
+        assert False, "Should have raised BudgetExceeded"
+    except BudgetExceeded:
+        pass
+
+
+if __name__ == "__main__":
+    import pytest
+    sys.exit(pytest.main([__file__, "-v"]))

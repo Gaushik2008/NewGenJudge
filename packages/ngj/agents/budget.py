@@ -304,7 +304,12 @@ class TokenLedger:
                     )
                 if estimated_tokens > self.remaining():
                     # Total budget exhaustion halts the ledger.
-                    self.stop(reasons[0] if reasons else "insufficient budget")
+                    # Note: do not call self.stop() here because stop() also
+                    # acquires self._lock, which would deadlock (threading.Lock
+                    # is not reentrant). Set the flag directly instead.
+                    self.stopped = True
+                    self.stop_reason = reasons[0] if reasons else "insufficient budget"
+                    self.save()
                 raise BudgetExceeded("; ".join(reasons) or "budget exhausted")
 
             rid = reservation_id or str(uuid.uuid4())
@@ -315,6 +320,10 @@ class TokenLedger:
                 consumed=False,
             )
             self.reserved += estimated_tokens
+            if self.remaining() == 0:
+                # Budget fully exhausted: halt the ledger.
+                self.stopped = True
+                self.stop_reason = "budget exhausted"
             self.save()
             return rid
 
