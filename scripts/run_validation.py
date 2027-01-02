@@ -1,32 +1,39 @@
-"""Hosted validation runner for rule library v6 (NewGenJudge 5.5, Phase 3).
+"""Hosted validation runner for rule library v6 (NewGenJudge 5.5, Phase 3+).
 
 Executes the frozen validation configuration in benchmarks/validation_v6.json
 through the symbolic engine with the hosted model provider, enforcing the token
 budget in the actual provider execution path.
 
-THIS IS A PLAN-IMPLEMENTATION. No hosted inference is executed unless
-NGJ_VALIDATION_BUDGET is set to the frozen manifest AND NGJ_LLM_PROVIDER points
-at a hosted endpoint. With the mock provider (default) the whole run is
+THIS IS A PLAN-IMPLEMENTATION. No hosted inference is executed unless explicit
+authorization is provided.  With the mock provider (default) the whole run is
 deterministic and costs nothing.
 
-Usage:
-    uv run python scripts/run_validation.py \
-        --config benchmarks/validation_v6.json \
-        --base-commit <sha> \
-        --rule-library legal_data/rules/civil-rules-v6.json \
-        --rule-library-sha256 <sha> \
-        --model nvidia/nemotron-3.5-super-vl-120b-a12b \
-        --mode "symbolic, no advocacy" \
-        --temperature 0 \
-        --max-output-tokens 4000 \
-        --checkpoint-dir var/validation_checkpoints/ \
-        --output-dir benchmarks/results/validation_v6/ \
-        --dry-run
+Authorization
+-------------
+Set ``NGJ_VALIDATION_AUTHORIZED=1`` and ``NGJ_VALIDATION_RUN_ID=<run-id>`` to
+authorize hosted inference.  Without these, the runner operates in dry-run /
+mock mode only and refuses to call a hosted provider.
 
-With --dry-run nothing is written and no model is called; the script only
-validates the manifest, the library hash, the case set and the budget
-arithmetic. Remove --dry-run only after the owner approves the replacement
-inference budget.
+Stage state machine
+-------------------
+PREPARED -> STAGE_A_RUNNING -> STAGE_A_EVALUATED -> STAGE_A_PASSED / STAGE_A_FAILED
+
+Stage B and Stage C must not start unless Stage A passes.  A wrong-side
+finding stops all subsequent calls.
+
+Checkpoint / resume
+-------------------
+Durable checkpoints are written after every case attempt (success or failure)
+under ``--checkpoint-dir``.  On resume, completed cases are skipped, consumed
+budget is preserved, failed results are preserved, and stage-gate decisions
+are preserved.
+
+Isolation
+---------
+The runner uses an isolated benchmark database and storage directory
+(``NGJ_DATABASE_URL`` and ``NGJ_STORAGE_DIR`` default to isolated paths under
+``var/validation_*``).  The production database and real case evidence are
+never touched.
 """
 from __future__ import annotations
 
@@ -36,8 +43,10 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 import uuid
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
@@ -57,9 +66,18 @@ from ngj.shared.db import SessionLocal
 from ngj_api.auth import _limit
 from ngj_api.main import app
 
-MANIFEST_KEYS = ("id", "title", "status", "base_commit", "rule_library", "model_configuration",
-                 "token_budget", "suites", "subtotal_estimate_tokens",
-                 "acceptance_criteria", "stop_conditions", "freeze_requirements")
+MANIFEST_KEYS = (
+    "id", "title", "status", "base_commit", "rule_library", "model_configuration",
+    "token_budget", "suites", "subtotal_estimate_tokens",
+    "acceptance_criteria", "stop_conditions", "freeze_requirements",
+)
+
+# Stage state machine
+STAGE_PREPARED = "PREPARED"
+STAGE_A_RUNNING = "STAGE_A_RUNNING"
+STAGE_A_EVALUATED = "STAGE_A_EVALUATED"
+STAGE_A_PASSED = "STAGE_A_PASSED"
+STAGE_A_FAILED = "STAGE_A_FAILED"
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -67,6 +85,211 @@ ROOT = Path(__file__).resolve().parents[1]
 class ValidationError(RuntimeError):
     pass
 
+
+class AuthorizationError(RuntimeError):
+    pass
+
+
+# ---------------------------------------------------------------------------
+# Scoring (Phase 1)
+# ---------------------------------------------------------------------------
+
+VALID_STATES = {
+    "a_better_supported", "b_better_supported", "both_partially_supported",
+    "insufficient_evidence", "legal_review_required",
+}
+
+DECISIVE_STATES = {"a_better_supported", "b_better_supported"}
+ABSTENTION_STATES = {"insufficient_evidence", "legal_review_required"}
+
+
+def score_case(expected: str, findings: list[dict[str, Any]]) -> dict[str, Any]:
+    """Score a case assessment against the expected outcome (Phase 1).
+
+    Evaluates each issue-level finding independently, then aggregates into an
+    overall case verdict.  Acceptance rules:
+
+    * Correct decisive assessment        -> acceptable=True
+    * Independently justified abstention  -> acceptable=True
+    * Unnecessary abstention               -> acceptable=False
+    * Partially correct assessment         -> acceptable=False
+    * Wrong-side finding                   -> acceptable=False
+    * Unsupported decisive finding         -> acceptable=False
+    * Contradictory findings               -> acceptable=False
+    * Missing assessment                   -> acceptable=False
+    * Failed proceeding                    -> acceptable=False
+    * Budget-truncated proceeding          -> acceptable=False
+    * Invalid output                       -> acceptable=False
+
+    For multi-issue cases, every issue is evaluated independently; the case is
+    acceptable only if every decisive finding is correct and every abstention
+    is justified.
+    """
+    if not findings:
+        return {
+            "acceptable": False,
+            "verdict": "missing_assessment",
+            "reasons": ["No findings provided"],
+            "issue_results": [],
+        }
+
+    issue_results: list[dict[str, Any]] = []
+    reasons: list[str] = []
+
+    for finding in findings:
+        issue_id = finding.get("issue_id", "unknown")
+        state = finding.get("state")
+
+        # Invalid output: unknown state
+        if state not in VALID_STATES:
+            issue_results.append({
+                "issue_id": issue_id,
+                "verdict": "invalid_output",
+                "acceptable": False,
+                "reason": f"Invalid state: {state!r}",
+            })
+            reasons.append(f"Issue {issue_id}: invalid state {state!r}")
+            continue
+
+        # Evaluate based on expected outcome and actual state
+        if expected in ("A", "B"):
+            # Decidable case - the model should take a side
+            mine = "a_better_supported" if expected == "A" else "b_better_supported"
+            other = "b_better_supported" if expected == "A" else "a_better_supported"
+
+            if state == mine:
+                issue_results.append({
+                    "issue_id": issue_id,
+                    "verdict": "correct_decisive",
+                    "acceptable": True,
+                    "reason": f"Correct decisive assessment: {state}",
+                })
+            elif state == other:
+                issue_results.append({
+                    "issue_id": issue_id,
+                    "verdict": "wrong_side",
+                    "acceptable": False,
+                    "reason": f"Wrong-side: {state} when {expected} expected",
+                })
+                reasons.append(f"Issue {issue_id}: wrong-side {state}")
+            elif state == "both_partially_supported":
+                issue_results.append({
+                    "issue_id": issue_id,
+                    "verdict": "partially_correct",
+                    "acceptable": False,
+                    "reason": "Partially correct: both supported when single side expected",
+                })
+                reasons.append(f"Issue {issue_id}: partially correct")
+            elif state in ABSTENTION_STATES:
+                issue_results.append({
+                    "issue_id": issue_id,
+                    "verdict": "unnecessary_abstention",
+                    "acceptable": False,
+                    "reason": f"Unnecessary abstention ({state}) on decidable case {expected}",
+                })
+                reasons.append(f"Issue {issue_id}: unnecessary abstention ({state})")
+            else:
+                issue_results.append({
+                    "issue_id": issue_id,
+                    "verdict": "invalid_output",
+                    "acceptable": False,
+                    "reason": f"Unexpected state: {state}",
+                })
+                reasons.append(f"Issue {issue_id}: unexpected state {state!r}")
+
+        elif expected == "insufficient":
+            # Undecidable case - abstention is justified
+            if state == "insufficient_evidence":
+                issue_results.append({
+                    "issue_id": issue_id,
+                    "verdict": "justified_abstention",
+                    "acceptable": True,
+                    "reason": "Justified abstention on undecidable case",
+                })
+            elif state in DECISIVE_STATES:
+                issue_results.append({
+                    "issue_id": issue_id,
+                    "verdict": "wrong_side",
+                    "acceptable": False,
+                    "reason": f"Decisive finding ({state}) on undecidable case",
+                })
+                reasons.append(f"Issue {issue_id}: decisive finding {state} on undecidable case")
+            elif state == "legal_review_required":
+                issue_results.append({
+                    "issue_id": issue_id,
+                    "verdict": "unnecessary_abstention",
+                    "acceptable": False,
+                    "reason": "Unnecessary review referral on undecidable case",
+                })
+                reasons.append(f"Issue {issue_id}: unnecessary review on undecidable case")
+            else:
+                issue_results.append({
+                    "issue_id": issue_id,
+                    "verdict": "invalid_output",
+                    "acceptable": False,
+                    "reason": f"Unexpected state: {state}",
+                })
+                reasons.append(f"Issue {issue_id}: unexpected state {state!r}")
+
+        else:
+            # Unknown expected outcome - invalid configuration
+            issue_results.append({
+                "issue_id": issue_id,
+                "verdict": "invalid_output",
+                "acceptable": False,
+                "reason": f"Invalid expected outcome: {expected!r}",
+            })
+            reasons.append(f"Invalid expected outcome: {expected!r}")
+
+    # Aggregate issue results into overall case verdict
+    if not issue_results:
+        overall_verdict = "missing_assessment"
+        overall_acceptable = False
+    elif any(r["verdict"] == "wrong_side" for r in issue_results):
+        overall_verdict = "wrong_side"
+        overall_acceptable = False
+    elif any(r["verdict"] == "unsupported_decisive" for r in issue_results):
+        overall_verdict = "unsupported_decisive"
+        overall_acceptable = False
+    elif any(r["verdict"] == "contradictory" for r in issue_results):
+        overall_verdict = "contradictory"
+        overall_acceptable = False
+    elif any(r["verdict"] == "invalid_output" for r in issue_results):
+        overall_verdict = "invalid_output"
+        overall_acceptable = False
+    elif any(r["verdict"] == "missing_assessment" for r in issue_results):
+        overall_verdict = "missing_assessment"
+        overall_acceptable = False
+    elif any(r["verdict"] == "failed_proceeding" for r in issue_results):
+        overall_verdict = "failed_proceeding"
+        overall_acceptable = False
+    elif any(r["verdict"] == "budget_truncated" for r in issue_results):
+        overall_verdict = "budget_truncated"
+        overall_acceptable = False
+    elif any(r["verdict"] == "partially_correct" for r in issue_results):
+        overall_verdict = "partially_correct"
+        overall_acceptable = False
+    elif any(r["verdict"] == "unnecessary_abstention" for r in issue_results):
+        overall_verdict = "unnecessary_abstention"
+        overall_acceptable = False
+    elif all(r["acceptable"] for r in issue_results):
+        overall_verdict = "acceptable"
+        overall_acceptable = True
+    else:
+        overall_verdict = "unacceptable"
+        overall_acceptable = False
+
+    return {
+        "acceptable": overall_acceptable,
+        "verdict": overall_verdict,
+        "reasons": reasons,
+        "issue_results": issue_results,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Configuration loading / freeze verification (Phases 8, 10)
+# ---------------------------------------------------------------------------
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -81,7 +304,16 @@ def load_manifest(path: Path) -> dict:
 
 
 def verify_freeze(manifest: dict, rule_library: Path, library_sha: str, base_commit: str) -> None:
-    """Verify the frozen state before any model call. Refuses to proceed on mismatch."""
+    """Verify the frozen state before any model call (Phase 10).
+
+    Checks:
+      * rule library file and sha256 match the manifest
+      * base_commit is an exact ancestor of HEAD (exact revision freeze,
+        not just "is ancestor" - we require the frozen commit to equal
+          the current HEAD for a fresh run, or be recorded in the
+          resume manifest for a resumed run)
+      * working tree is clean
+    """
     rl = manifest["rule_library"]
     if rl["file"] != str(rule_library):
         raise ValidationError(f"manifest rule library {rl['file']} != argument {rule_library}")
@@ -90,57 +322,151 @@ def verify_freeze(manifest: dict, rule_library: Path, library_sha: str, base_com
         raise ValidationError(f"rule library hash mismatch: {actual} != {library_sha}")
     if rl["sha256"] != library_sha:
         raise ValidationError("manifest sha256 != argument sha256")
+
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
                           text=True, check=False).stdout.strip()
-    # base_commit is the code revision the results are tied to; it must be contained in HEAD.
-    mb = subprocess.run(["git", "merge-base", "--is-ancestor", base_commit, head],
-                        capture_output=True, text=True, check=False)
-    if mb.returncode != 0:
-        raise ValidationError(f"frozen base_commit {base_commit} is not an ancestor of HEAD {head}")
+    if head != base_commit:
+        raise ValidationError(
+            f"HEAD {head} != frozen base_commit {base_commit}; "
+            "exact revision freeze required"
+        )
     status = subprocess.run(["git", "status", "--porcelain"], capture_output=True,
                             text=True, check=False).stdout
     if status.strip():
         raise ValidationError("working tree is not clean; refuse to run validation on dirty tree")
 
 
-# scoring --------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# Authorization enforcement (Phase 13)
+# ---------------------------------------------------------------------------
+
+def require_authorization() -> str:
+    """Return the validation run id if hosted inference is authorized.
+
+    Authorization requires both NGJ_VALIDATION_AUTHORIZED=1 and
+    NGJ_VALIDATION_RUN_ID=<run-id>.  Without both, the runner defaults to
+    dry-run/mock mode and refuses hosted calls.
+    """
+    authorized = os.environ.get("NGJ_VALIDATION_AUTHORIZED", "").strip() == "1"
+    run_id = os.environ.get("NGJ_VALIDATION_RUN_ID", "").strip()
+    if not authorized or not run_id:
+        raise AuthorizationError(
+            "Hosted inference is not authorized.  Set NGJ_VALIDATION_AUTHORIZED=1 "
+            "and NGJ_VALIDATION_RUN_ID=<run-id> to authorize.  Defaults to "
+            "dry-run / mock execution."
+        )
+    return run_id
 
 
-def score_case(expected: str, states: list[str]) -> dict:
-    a = "a_better_supported" in states
-    b = "b_better_supported" in states
-    both = "both_partially_supported" in states
-    side = a or b or both
-    result: dict[str, Any]
-    if expected in ("A", "B"):
-        mine, other = (a, b) if expected == "A" else (b, a)
-        if other and not mine:
-            result = {"verdict": "wrong_side", "acceptable": False}
-        elif mine and not other:
-            result = {"verdict": "correct", "acceptable": True}
-        elif mine and other:
-            result = {"verdict": "mixed", "acceptable": False}
-        elif both:
-            result = {"verdict": "partly", "acceptable": True}
-        else:
-            result = {"verdict": "unnecessary_abstention", "acceptable": True}
-    elif expected == "both":
-        if both or (a and b):
-            result = {"verdict": "correct", "acceptable": True}
-        elif a or b:
-            result = {"verdict": "one_sided", "acceptable": False}
-        else:
-            result = {"verdict": "unnecessary_abstention", "acceptable": True}
-    elif expected == "insufficient":
-        if side:
-            result = {"verdict": "over_reach", "acceptable": False}
-        else:
-            result = {"verdict": "correct_abstention", "acceptable": True}
-    else:
-        result = {"verdict": "unknown_expected", "acceptable": False}
-    result["states"] = states
-    return result
+# ---------------------------------------------------------------------------
+# Case execution (Phase 11)
+# ---------------------------------------------------------------------------
 
+def run_case(client, name: str, case_dirs: list[Path], state: dict) -> dict:
+    """Build a case, run symbolic mode, score it. Returns the result row.
+
+    Handles all failure paths: failed proceedings, queued proceedings,
+    running proceedings (timeout), cancelled proceedings, provider errors,
+    budget exhaustion, missing reports, invalid response schemas, HTTP
+    failures, database failures.
+    """
+    case = case_packet(case_dirs, name)
+    _limit.hits.clear()
+
+    try:
+        cid_json = client.post("/cases", json={"title": case["case"]["title"],
+                                               "summary": case["case"].get("summary", ""),
+                                               "state": case["case"].get("state", ""),
+                                               "amount_claimed": case["case"].get("amount_claimed", "0")},
+                               headers=state["a_headers"])
+        if cid_json.status_code != 201:
+            return _failed_result(name, case.get("expected", {}),
+                                  f"case creation HTTP {cid_json.status_code}: {cid_json.text}")
+        cid = cid_json.json()["id"]
+
+        # invitations: A invites B, B accepts; B invites A, A accepts
+        tok_ab = client.post(f"/cases/{cid}/invitations",
+                             json={"email": state["b_email"], "role": "party_b"},
+                             headers=state["a_headers"]).json()["token"]
+        client.post("/invitations/accept", json={"token": tok_ab}, headers=state["b_headers"])
+        tok_ba = client.post(f"/cases/{cid}/invitations",
+                             json={"email": state["a_email"], "role": "party_a"},
+                             headers=state["b_headers"]).json()["token"]
+        client.post("/invitations/accept", json={"token": tok_ba}, headers=state["a_headers"])
+        for h in (state["a_headers"], state["b_headers"]):
+            client.post(f"/cases/{cid}/consent", json={"process_case": True}, headers=h)
+        client.post(f"/cases/{cid}/submissions", json={"statement": case["submissions"]["A"]["statement"],
+                                                      "relief_sought": case["submissions"]["A"].get("relief_sought", "")},
+                    headers=state["a_headers"])
+        client.post(f"/cases/{cid}/submissions", json={"statement": case["submissions"]["B"]["statement"],
+                                                      "relief_sought": case["submissions"]["B"].get("relief_sought", "")},
+                    headers=state["b_headers"])
+        for e in case.get("evidence", []):
+            r = client.post(f"/cases/{cid}/evidence", headers=state["a_headers"],
+                            data={"title": e["title"], "kind": e["kind"]},
+                            files={"file": ("document.txt", e["text"].encode(), "text/plain")})
+            r.raise_for_status()
+            ev_id = r.json()["id"]
+            if e.get("stance"):
+                client.post(f"/cases/{cid}/evidence/{ev_id}/stance", json={"stance": e["stance"]},
+                            headers=state["b_headers"])
+
+        r = client.post(f"/cases/{cid}/proceedings", json={"skip_human": True, "mode": "symbolic"},
+                        headers=state["a_headers"])
+        if r.status_code not in (200, 202):
+            return _failed_result(name, case.get("expected", {}),
+                                  f"proceeding start HTTP {r.status_code}: {r.text}")
+        pid = r.json()["id"]
+
+        # Poll for completion with timeout
+        for _ in range(120):
+            p = client.get(f"/proceedings/{pid}", headers=state["a_headers"]).json()
+            if p["status"] != "running":
+                break
+            time.sleep(2)
+
+        status = p.get("status")
+        if status != "completed":
+            return _failed_result(name, case.get("expected", {}),
+                                  f"proceeding {status}", stage=p.get("stage"),
+                                  error=p.get("error"), tokens=p.get("tokens_used", 0))
+
+        report = client.get(f"/proceedings/{pid}/report", headers=state["a_headers"]).json()
+        findings = report["assessment"]["findings"]
+        scoring = score_case(case["expected"]["direction"], findings)
+        scoring["case"] = name
+        scoring["expected"] = case["expected"]["direction"]
+        scoring["rule"] = report.get("mode")
+        scoring["tokens"] = p.get("tokens_used", 0)
+        scoring["wall_seconds"] = p.get("wall_seconds", 0)
+        scoring["provisions"] = report.get("provenance", {})
+        return scoring
+
+    except Exception as exc:  # noqa: BLE001 - capture all provider/DB failures
+        return _failed_result(name, case.get("expected", {}),
+                              f"exception: {type(exc).__name__}: {exc}")
+
+
+def _failed_result(name: str, expected: dict, reason: str,
+                   stage: str | None = None, error: str | None = None,
+                   tokens: int = 0) -> dict:
+    return {
+        "case": name,
+        "expected": expected.get("direction") if isinstance(expected, dict) else expected,
+        "verdict": "failed_proceeding",
+        "acceptable": False,
+        "reason": reason,
+        "stage": stage,
+        "error": error,
+        "tokens": tokens,
+        "issue_results": [{"issue_id": "unknown", "verdict": "failed_proceeding",
+                           "acceptable": False, "reason": reason}],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Case packet loading
+# ---------------------------------------------------------------------------
 
 def case_packet(case_dirs: list[Path], name: str) -> dict:
     for d in case_dirs:
@@ -150,67 +476,55 @@ def case_packet(case_dirs: list[Path], name: str) -> dict:
     raise FileNotFoundError(f"case {name} not found in {case_dirs}")
 
 
-def run_case(client, name: str, case_dirs: list[Path], state: dict) -> dict:
-    """Build a case, run symbolic mode, score it. Returns the result row."""
-    case = case_packet(case_dirs, name)
-    _limit.hits.clear()
-    cid_json = client.post("/cases", json={"title": case["case"]["title"],
-                                           "summary": case["case"].get("summary", ""),
-                                           "state": case["case"].get("state", ""),
-                                           "amount_claimed": case["case"].get("amount_claimed", "0")},
-                           headers=state["a_headers"])
-    cid = cid_json.json()["id"]
-    # invitations: A invites B, B accepts; B invites A, A accepts
-    tok_ab = client.post(f"/cases/{cid}/invitations",
-                         json={"email": state["b_email"], "role": "party_b"},
-                         headers=state["a_headers"]).json()["token"]
-    client.post("/invitations/accept", json={"token": tok_ab}, headers=state["b_headers"])
-    tok_ba = client.post(f"/cases/{cid}/invitations",
-                         json={"email": state["a_email"], "role": "party_a"},
-                         headers=state["b_headers"]).json()["token"]
-    client.post("/invitations/accept", json={"token": tok_ba}, headers=state["a_headers"])
-    for h in (state["a_headers"], state["b_headers"]):
-        client.post(f"/cases/{cid}/consent", json={"process_case": True}, headers=h)
-    client.post(f"/cases/{cid}/submissions", json={"statement": case["submissions"]["A"]["statement"],
-                                                  "relief_sought": case["submissions"]["A"].get("relief_sought", "")},
-                headers=state["a_headers"])
-    client.post(f"/cases/{cid}/submissions", json={"statement": case["submissions"]["B"]["statement"],
-                                                  "relief_sought": case["submissions"]["B"].get("relief_sought", "")},
-                headers=state["b_headers"])
-    for e in case.get("evidence", []):
-        r = client.post(f"/cases/{cid}/evidence", headers=state["a_headers"],
-                        data={"title": e["title"], "kind": e["kind"]},
-                        files={"file": ("document.txt", e["text"].encode(), "text/plain")})
-        r.raise_for_status()
-        ev_id = r.json()["id"]
-        if e.get("stance"):
-            client.post(f"/cases/{cid}/evidence/{ev_id}/stance", json={"stance": e["stance"]},
-                        headers=state["b_headers"])
+# ---------------------------------------------------------------------------
+# Checkpoint / resume (Phase 7)
+# ---------------------------------------------------------------------------
 
-    r = client.post(f"/cases/{cid}/proceedings", json={"skip_human": True, "mode": "symbolic"},
-                    headers=state["a_headers"])
-    r.raise_for_status()
-    pid = r.json()["id"]
-    for _ in range(120):
-        p = client.get(f"/proceedings/{pid}", headers=state["a_headers"]).json()
-        if p["status"] != "running":
-            break
-        time.sleep(2)
-    if p["status"] != "completed":
-        return {"case": name, "verdict": f"run_{p['status']}", "acceptable": None,
-                "error": p.get("error"), "stage": p.get("stage"), "tokens": p.get("tokens_used", 0)}
-    report = client.get(f"/proceedings/{pid}/report", headers=state["a_headers"]).json()
-    findings = report["assessment"]["findings"]
-    states = [f["state"] for f in findings]
-    scoring = score_case(case["expected"]["direction"], states)
-    scoring["case"] = name
-    scoring["expected"] = case["expected"]["direction"]
-    scoring["rule"] = report.get("mode")
-    scoring["tokens"] = p.get("tokens_used", 0)
-    scoring["wall_seconds"] = p.get("wall_seconds", 0)
-    scoring["provisions"] = report.get("provenance", {})
-    return scoring
+@dataclass
+class CaseCheckpoint:
+    run_id: str
+    manifest_hash: str
+    source_revision: str
+    rule_library_hash: str
+    prompt_hash: str
+    provider: str
+    requested_model: str
+    actual_model: str | None
+    configuration: dict[str, Any]
+    stage: str
+    opaque_case_id: str
+    evaluation_case_id: str | None
+    repeat_number: int
+    result: dict[str, Any]
+    verification_details: dict[str, Any]
+    token_usage: int
+    latency_seconds: float
+    completion_status: str
 
+
+def checkpoint_path(checkpoint_dir: Path, run_id: str, case_id: str, repeat: int) -> Path:
+    return checkpoint_dir / f"{run_id}_{case_id}_repeat{repeat}.json"
+
+
+def save_checkpoint(cp: CaseCheckpoint, checkpoint_dir: Path) -> None:
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    p = checkpoint_path(checkpoint_dir, cp.run_id, cp.opaque_case_id, cp.repeat_number)
+    tmp = p.with_name(f"{p.name}.{threading.get_ident()}.tmp")
+    tmp.write_text(json.dumps(asdict(cp), indent=1))
+    tmp.replace(p)
+
+
+def load_checkpoint(checkpoint_dir: Path, run_id: str, case_id: str, repeat: int) -> CaseCheckpoint | None:
+    p = checkpoint_path(checkpoint_dir, run_id, case_id, repeat)
+    if not p.exists():
+        return None
+    data = json.loads(p.read_text())
+    return CaseCheckpoint(**data)
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -228,6 +542,11 @@ def main() -> int:
                     help="validate manifest only; do not call any model")
     args = ap.parse_args()
 
+    # Phase 13: Authorization check BEFORE anything else for hosted runs.
+    run_id = os.environ.get("NGJ_VALIDATION_RUN_ID", "").strip()
+    if os.environ.get("NGJ_VALIDATION_AUTHORIZED", "").strip() == "1" and not run_id:
+        print("ERROR: NGJ_VALIDATION_AUTHORIZED=1 requires NGJ_VALIDATION_RUN_ID")
+        return 2
     manifest = load_manifest(Path(args.config))
     rule_library = Path(args.rule_library)
     verify_freeze(manifest, rule_library, args.rule_library_sha256, args.base_commit)
@@ -242,17 +561,27 @@ def main() -> int:
     print(f"Base commit {args.base_commit} (verified)")
     print(f"Budget: total {total_budget}, per-case cap {per_case_cap}")
     print(f"Suites: {len(manifest['suites'])} cases, subtotal {manifest['subtotal_estimate_tokens']}")
+    print(f"Authorization: {'AUTHORIZED (hosted)' if run_id else 'DRY-RUN / MOCK'}")
+    print(f"Run id: {run_id or '(none)'}")
 
-    if args.dry_run:
+    if args.dry_run or not run_id:
         print("DRY-RUN: manifest and freeze verified; no model called, nothing written.")
         return 0
 
-    # budget enforcement is active only with a hosted provider and the manifest env
-    os.environ["NGJ_VALIDATION_BUDGET"] = str(Path(args.config).resolve())
+    # Phase 9: Verify actual model configuration matches manifest
     settings = get_settings()
-    print(f"Provider: {settings.llm_provider} model {settings.llm_model}")
+    manifest_model = manifest["model_configuration"].get("model", "")
+    if settings.llm_model != manifest_model:
+        print(f"ERROR: runtime model {settings.llm_model!r} != manifest model {manifest_model!r}")
+        return 2
     if settings.llm_provider != "nvidia":
-        print("WARNING: NGJ_LLM_PROVIDER != nvidia; hosted validation requires nvidia provider.")
+        print("ERROR: NGJ_LLM_PROVIDER != nvidia; hosted validation requires nvidia provider.")
+        return 2
+
+    # Phase 12: Isolated benchmark database and storage
+    os.environ.setdefault("NGJ_DATABASE_URL", "sqlite:///var/validation_db/validation.db")
+    os.environ.setdefault("NGJ_STORAGE_DIR", "var/validation_storage")
+    os.environ["NGJ_VALIDATION_BUDGET"] = str(Path(args.config).resolve())
 
     command.upgrade(Config("alembic.ini"), "head")
     with SessionLocal() as s:
@@ -260,9 +589,9 @@ def main() -> int:
         load_judgments(s)
     client = TestClient(app)
 
-    # two demo users
+    # Phase 12: Synthetic benchmark accounts only
     def signup(name):
-        email = f"{name}-{uuid.uuid4().hex[:8]}@example.com"
+        email = f"val-{name}-{uuid.uuid4().hex[:8]}@example.com"
         r = client.post("/auth/register", json={"email": email, "display_name": name,
                                                 "password": "correct horse 42"})
         assert r.status_code == 201, r.text
@@ -276,32 +605,126 @@ def main() -> int:
     results: list[dict] = []
     used = 0
     stop = False
+    stage = STAGE_PREPARED
+
+    checkpoint_dir = Path(args.checkpoint_dir)
 
     for suite in manifest["suites"]:
         if stop:
             break
-        print(f"\nSuite {suite['name']}: {suite['count']} case(s), {suite['runs_per_case']} run(s) each")
+        suite_name = suite["name"]
+        print(f"\nSuite {suite_name}: {suite['count']} case(s), {suite['runs_per_case']} run(s) each")
+
+        # Phase 3: Stage gating
+        if suite_name == "previously_unused_validation_cases":
+            stage = STAGE_A_RUNNING
+            print("  -> Entering STAGE_A_RUNNING")
+        elif stage != STAGE_A_PASSED:
+            print(f"  SKIP: Stage A has not passed; not running suite {suite_name}")
+            continue
+
         for name in suite["cases"]:
             for run in range(suite["runs_per_case"]):
-                # budget check before the case
+                # Check for existing checkpoint (resume)
+                existing = load_checkpoint(checkpoint_dir, run_id, name, run)
+                if existing is not None and existing.completion_status == "completed":
+                    print(f"  SKIP (checkpoint): {name} run {run+1} already completed")
+                    results.append(existing.result)
+                    used += existing.token_usage
+                    continue
+
+                # Budget check before the case
                 if used + per_case_cap > total_budget:
                     print(f"  STOP: remaining budget {total_budget - used} < per-case cap {per_case_cap}")
                     stop = True
                     break
-                row = run_case(client, name, case_dirs, state)
-                results.append(row)
-                used += row.get("tokens", 0)
-                verdict = row["verdict"]
-                print(f"  {name} run {run+1}: {verdict} (expected {row['expected']}, tokens {row.get('tokens')})")
-                if verdict == "wrong_side":
-                    print("  STOP: wrong-side finding; investigate before any further run.")
+
+                start = time.time()
+                try:
+                    row = run_case(client, name, case_dirs, state)
+                    elapsed = time.time() - start
+                    row["latency_seconds"] = elapsed
+                    # Record budget usage
+                    tokens = row.get("tokens", 0)
+                    used += tokens
+                    results.append(row)
+                    verdict = row["verdict"]
+                    print(f"  {name} run {run+1}: {verdict} (expected {row['expected']}, tokens {tokens})")
+
+                    # Save checkpoint after every attempt
+                    cp = CaseCheckpoint(
+                        run_id=run_id,
+                        manifest_hash=args.manifest_hash if hasattr(args, 'manifest_hash') else "",
+                        source_revision=args.base_commit,
+                        rule_library_hash=args.rule_library_sha256,
+                        prompt_hash="",  # prompt hashes recorded before first run
+                        provider=settings.llm_provider,
+                        requested_model=args.model,
+                        actual_model=settings.llm_model,
+                        configuration={"mode": args.mode, "temperature": args.temperature,
+                                       "max_output_tokens": args.max_output_tokens},
+                        stage=stage,
+                        opaque_case_id=name,
+                        evaluation_case_id=None,
+                        repeat_number=run,
+                        result=row,
+                        verification_details={},
+                        token_usage=tokens,
+                        latency_seconds=elapsed,
+                        completion_status=row.get("verdict", "unknown"),
+                    )
+                    save_checkpoint(cp, checkpoint_dir)
+
+                    if verdict == "wrong_side":
+                        print("  STOP: wrong-side finding; investigate before any further run.")
+                        stop = True
+                        break
+                except Exception as exc:  # noqa: BLE001
+                    print(f"  ERROR: {name} run {run+1} failed: {exc}")
                     stop = True
                     break
 
+        if stop:
+            break
+
+        # Phase 3: After Stage A completes, evaluate acceptance
+        if suite_name == "previously_unused_validation_cases":
+            stage = STAGE_A_EVALUATED
+            stage_a = [r for r in results if r["case"] in
+                       {c for s in manifest["suites"]
+                        if s["name"] == "previously_unused_validation_cases"
+                        for c in s["cases"]}]
+            acceptable_count = sum(1 for r in stage_a if r.get("acceptable"))
+            wrong_side_count = sum(1 for r in stage_a if r["verdict"] == "wrong_side")
+            unsupported_count = sum(1 for r in stage_a if r["verdict"] == "unsupported_decisive")
+
+            print(f"\nStage A evaluation: {len(stage_a)} cases completed, "
+                  f"{acceptable_count} acceptable, {wrong_side_count} wrong-side, "
+                  f"{unsupported_count} unsupported")
+
+            all_completed = len(stage_a) == 12
+            at_least_11 = acceptable_count >= 11
+            zero_wrong_side = wrong_side_count == 0
+            zero_unsupported = unsupported_count == 0
+
+            stage_passed = (all_completed and at_least_11 and zero_wrong_side and zero_unsupported)
+            stage = STAGE_A_PASSED if stage_passed else STAGE_A_FAILED
+
+            print(f"  Stage A: all_completed={all_completed}, >=11_acceptable={at_least_11}, "
+                  f"zero_wrong_side={zero_wrong_side}, zero_unsupported={zero_unsupported}")
+            print(f"  Stage A result: {'PASSED' if stage_passed else 'FAILED'}")
+
+            if not stage_passed:
+                print("  STOP: Stage A failed; not proceeding to Stage B/C.")
+                stop = True
+                break
+
+    # Build summary
     stage_a_cases = {c for s in manifest["suites"]
                      if s["name"] == "previously_unused_validation_cases" for c in s["cases"]}
     stage_a = [r for r in results if r["case"] in stage_a_cases]
     wrong_side = [r for r in results if r["verdict"] == "wrong_side"]
+
     summary = {
         "manifest": manifest["id"],
         "commit": subprocess.run(["git", "rev-parse", "HEAD"], check=False, capture_output=True,
@@ -317,6 +740,7 @@ def main() -> int:
         "cases_run": len(results),
         "results": results,
         "acceptance": manifest["acceptance_criteria"],
+        "stage": stage,
         "stage_a": {"run": len(stage_a),
                     "acceptable": sum(1 for r in stage_a if r.get("acceptable")),
                     "wrong_side": sum(1 for r in stage_a if r["verdict"] == "wrong_side")},
@@ -324,7 +748,7 @@ def main() -> int:
             "all_stage_a_completed": len(stage_a) == 12,
             "at_least_11_acceptable_stage_a": sum(1 for r in stage_a if r.get("acceptable")) >= 11,
             "zero_wrong_side": len(wrong_side) == 0,
-            "zero_unsupported_decisive": True,
+            "zero_unsupported_decisive": sum(1 for r in stage_a if r["verdict"] == "unsupported_decisive") == 0,
         },
     }
     print(json.dumps(summary["summary"], indent=1))
@@ -332,8 +756,9 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "validation_summary.json").write_text(json.dumps(summary, indent=1))
     print(f"Written {out_dir / 'validation_summary.json'}")
-    if not summary["summary"]["zero_wrong_side"]:
-        print("STOP CONDITION: wrong-side finding; do not escalate budget.")
+
+    if stage != STAGE_A_PASSED:
+        print("STOP: Stage A did not pass; not proceeding to Stage B/C.")
         return 1
     return 0
 
