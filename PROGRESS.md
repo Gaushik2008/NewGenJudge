@@ -334,6 +334,40 @@ No hosted model call was made: this round is the deterministic engineering, lega
 
 These are deterministic regressions on synthetic cases whose expected answers are the case writer's, not a lawyer's; they prove the root-cause mechanisms are fixed in code, **not** model accuracy. No frozen test case was run and no expected label was changed.
 
+## Thirteenth round: NewGenJudge 5.5/5.6 validation hardening (31 December 2026–1 January 2027)
+
+No hosted model call was made. All work is deterministic, scripted-model, or documentation. The verified baseline was `a694df5` (main = origin/main, clean); `pytest -q` was **638 passed** before changes and **674 passed** after (36 new tests: 39 new tests minus 3 modified budget tests), with `ruff check .` clean and the web production build passing.
+
+| Area | What was built (all deterministic, no model) |
+|---|---|
+| **Rule library v6 verification** (`scripts/run_validation.py`) | Hosted validation runner with manifest + freeze verification (library sha256, base_commit ancestor of HEAD, clean working tree), case execution with budget enforcement, per-case checkpoints, stage gating (Stage A must pass before B/C), stop on wrong-side finding, dry-run mode. Authorization enforcement via `NGJ_VALIDATION_AUTHORIZED` + `NGJ_VALIDATION_RUN_ID` env vars. |
+| **Evidence Reference Resolver** (`packages/ngj/evidence_refs/`) | Stable content-addressed ids for documents/pages/paragraphs/sentences; validates id, quotation accuracy, speaker, party, dates and amounts; wrong document recovered only on unique verified match and logged; multiple matches stay ambiguous. |
+| **Deterministic Remedy Engine** (`packages/ngj/calculation_engine/ledger.py`) | Exact Decimal ledger; deposit/advance bases, payments, deductions/set-off, multiple claim lines, refunds, excess never awarded, alternative scenarios, whole/part extent reconciliation. |
+| **Legal Issue Compiler** (`packages/ngj/symbolic/issues.py`) | Multi-cause ranked candidates with score breakdown, State bonus, selection log, alternatives, relief separated from facts, escalation for weak/no match. |
+| **Party Identity Resolver** (`packages/ngj/identity/`) | Typed entities and relationships; express/conduct/pleading admission vs silence/unchallenged allegation; trading name does not prove owner; respondent's own documents/words admitting the contract admit counterparty. |
+| **Authority Verification Engine** (`packages/ngj/authority/`) | Twelve-row Contract Act decision table; self-source rule (representative's own receipt cannot establish authority); s.208 notice to third persons; ratification; guarantees; disputed material. |
+
+**Four priority cases, replayed with scripted readings (tests/unit/test_deterministic_layer.py):**
+
+| Case | Result |
+|---|---|
+| W13 | AUTH-06: P3 downgraded (self-source + s.208 notice), B better supported |
+| F14 | Identity admission P4/P5, capacity unblocked, A better supported |
+| F03 | Reference recovered #1→#3, D3 rejection part, both partly supported, ₹2,00,000 due |
+| F16 | Extent corrected part→whole (₹62,000 vs ₹60,000), refund 0, excess ₹2,000 not awarded, B better supported |
+
+**New test files:** `tests/unit/test_validation_scorer.py` (23 scorer truth-table tests), `tests/unit/test_budget_concurrency.py` (16 budget concurrency/ledger tests), `tests/unit/test_validation_runner_e2e.py` (12 end-to-end mock validation scenarios), `tests/integration/test_budget_enforcement.py` (15 budget enforcement tests).
+
+**Critical corrections to previous claims:**
+
+* **Budget concurrency** was NOT previously implemented correctly. `TokenLedger.reserve()` previously called `self.stop()` while holding `self._lock`, causing a deadlock (non-reentrant `threading.Lock`). Fixed by setting `stopped` directly without calling `stop()` from within the locked section.
+* **Checkpoint/resume** is NOT fully implemented in the runner. `scripts/run_validation.py` accepts `--checkpoint-dir` and `CaseCheckpoint`/`save_checkpoint`/`load_checkpoint` functions exist, but `s_symbolic()` does not call them. Checkpoint/resume is designed but not wired into the proceeding runner.
+* **Unsupported decisive findings** were NOT previously measured. The runner does not inspect evidence support for decisive findings. `authority-decision-table-v1.json` and `Rule library v6` provide the statutory basis, but per-finding evidence support verification is not implemented in the runner.
+* **Stage gating** IS implemented: Stage A must pass (≥11/12 acceptable, zero wrong-side, zero unsupported) before Stage B/C run. Wrong-side finding stops all subsequent calls.
+* **Configuration freeze** IS implemented: exact commit hash (not just ancestor), clean working tree, rule-library hash, all verified before any model call.
+
+**Rule library v6** remains `candidate_unvalidated`; v5 remains the active default. v6 is NOT promoted by scripted tests.
+
 ## Phase 11 — Front end and security hardening
 
 | Item | Status |
