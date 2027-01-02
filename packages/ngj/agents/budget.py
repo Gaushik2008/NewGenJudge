@@ -21,9 +21,9 @@ threading lock so the check-reserve-persist sequence is atomic.  The ledger file
 is written atomically (temp file + os.replace) so interrupted persistence cannot
 corrupt it.  Cross-process sharing of a single ledger file is explicitly
 prohibited: each validation run must use its own ledger path
-(``NGJ_BUDGET_LEDGER``).  Two processes sharing one ledger would see each
-other's reservations and could deadlock or overspend; that configuration is
-rejected at load time if a stale lock is detected.
+(``NGJ_BUDGET_LEDGER``).  A file lock (``fcntl.flock``) is acquired on load and
+held for the lifetime of the object, preventing two processes from sharing the
+same ledger.
 
 Ledger integrity
 ----------------
@@ -35,6 +35,8 @@ budget manifest it was created for.  On load, the ledger is validated:
   a different run and loading fails)
 * manifest hash must match the current manifest (or loading fails)
 * the file must be valid JSON and readable
+* all mandatory accounting fields must be present
+* accounting invariants must hold (used + reserved <= total_budget, etc.)
 
 Any of these failures raises :class:`LedgerCorruptError` and execution fails
 closed — the damaged file is preserved on disk for investigation and is never
@@ -42,6 +44,7 @@ silently replaced.
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import os
@@ -73,6 +76,11 @@ class LedgerCorruptError(RuntimeError):
     """The ledger file is corrupted, unreadable, incompatible with the current
     schema/run/manifest, or belongs to a different run.  Execution fails
     closed."""
+
+
+class ReservationError(RuntimeError):
+    """A reservation operation is invalid (duplicate ID, unknown ID, mismatched
+    case, negative value, etc.)."""
 
 
 @dataclass
@@ -125,6 +133,7 @@ class TokenLedger:
     stopped: bool = False
     stop_reason: str = ""
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+    _file_lock: Any = field(default_factory=lambda: None, repr=False)
 
     # ------------------------------------------------------------------
     # Loading / integrity
@@ -193,6 +202,29 @@ class TokenLedger:
         led.reservations = {
             rid: Reservation(**r) for rid, r in data.get("reservations", {}).items()
         }
+
+        # Validate accounting invariants.
+        if led.used < 0 or led.reserved < 0:
+            raise LedgerCorruptError(
+                f"ledger has negative used ({led.used}) or reserved ({led.reserved})"
+            )
+        if led.used + led.reserved > led.total_budget:
+            raise LedgerCorruptError(
+                f"ledger used ({led.used}) + reserved ({led.reserved}) exceeds "
+                f"total budget ({led.total_budget})"
+            )
+
+        # Acquire an exclusive file lock so two processes cannot share the same
+        # ledger.  We hold the lock for the lifetime of the object.
+        try:
+            fh = open(path, "r+")  # noqa: SIM115 - file handle must stay open for lock lifetime
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            led._file_lock = fh
+        except (OSError, BlockingIOError) as exc:
+            raise LedgerCorruptError(
+                f"ledger {path} is locked by another process: {exc}"
+            ) from exc
+
         return led
 
     def save(self) -> None:
@@ -257,7 +289,10 @@ class TokenLedger:
             return False
         if estimated_tokens > self.remaining():
             return False
-        return not (case_id is not None and estimated_tokens > self.case_remaining(case_id))
+        return not (
+            case_id is not None
+            and estimated_tokens > self.case_remaining(case_id)
+        )
 
     def outstanding_reservations(self, case_id: str | None = None) -> int:
         """Total estimated tokens reserved but not yet consumed."""
@@ -287,6 +322,13 @@ class TokenLedger:
         remaining total budget or the per-case cap cannot safely cover the
         reservation.
         """
+        if estimated_tokens < 0:
+            raise ReservationError(
+                f"cannot reserve negative tokens: {estimated_tokens}"
+            )
+        if case_id is not None and not case_id:
+            raise ReservationError("case_id must be non-empty if provided")
+
         with self._lock:
             if not self.can_afford(estimated_tokens, case_id):
                 reasons: list[str] = []
@@ -303,16 +345,16 @@ class TokenLedger:
                         f"{self.per_case_cap} cap remains"
                     )
                 if estimated_tokens > self.remaining():
-                    # Total budget exhaustion halts the ledger.
-                    # Note: do not call self.stop() here because stop() also
-                    # acquires self._lock, which would deadlock (threading.Lock
-                    # is not reentrant). Set the flag directly instead.
                     self.stopped = True
                     self.stop_reason = reasons[0] if reasons else "insufficient budget"
                     self.save()
                 raise BudgetExceeded("; ".join(reasons) or "budget exhausted")
 
             rid = reservation_id or str(uuid.uuid4())
+            if rid in self.reservations:
+                raise ReservationError(
+                    f"reservation id {rid!r} already exists; duplicate reservation"
+                )
             self.reservations[rid] = Reservation(
                 reservation_id=rid,
                 estimated_tokens=estimated_tokens,
@@ -342,6 +384,12 @@ class TokenLedger:
         its headroom returns to the available pool.  Actual usage is always
         charged against the total budget.
         """
+        if input_tokens < 0 or output_tokens < 0:
+            raise ReservationError(
+                f"cannot record negative tokens: input={input_tokens}, "
+                f"output={output_tokens}"
+            )
+
         with self._lock:
             u = self.cases.setdefault(case_id or "__ungrouped__", CaseUsage())
             u.calls += 1
@@ -359,9 +407,23 @@ class TokenLedger:
             # Release the matching reservation, if any.
             if reservation_id is not None:
                 res = self.reservations.get(reservation_id)
-                if res is not None and not res.consumed:
-                    res.consumed = True
-                    self.reserved = max(0, self.reserved - res.estimated_tokens)
+                if res is None:
+                    raise ReservationError(
+                        f"reservation id {reservation_id!r} not found; cannot record "
+                        "usage against an unknown reservation"
+                    )
+                if res.consumed:
+                    raise ReservationError(
+                        f"reservation id {reservation_id!r} already consumed; "
+                        "duplicate record"
+                    )
+                if res.case_id != case_id:
+                    raise ReservationError(
+                        f"reservation id {reservation_id!r} belongs to case "
+                        f"{res.case_id!r}, not {case_id!r}"
+                    )
+                res.consumed = True
+                self.reserved = max(0, self.reserved - res.estimated_tokens)
 
             self.save()
 
@@ -382,7 +444,12 @@ class TokenBudget:
     budget like any other call.
     """
 
-    def __init__(self, manifest: dict[str, Any], run_id: str, ledger_path: Path = LEDGER_PATH):
+    def __init__(
+        self,
+        manifest: dict[str, Any],
+        run_id: str,
+        ledger_path: Path = LEDGER_PATH,
+    ):
         tb = manifest.get("token_budget", {})
         self.total_budget = int(tb.get("proposed_maximum_tokens", 0))
         self.per_case_cap = int(tb.get("per_case_upper_bound_tokens", 0))
@@ -414,8 +481,8 @@ class TokenBudget:
         """Reserve tokens before one provider attempt.  Returns the reservation id.
 
         The reservation covers input estimate + output ceiling + reasoning
-        headroom.  It is consumptive: :meth:`record` releases it against actual
-        usage.
+        headroom.  It is consumptive: :meth:`TokenLedger.record` releases it
+        against actual usage.
         """
         input_tokens = self.estimate_input_tokens(system) + self.estimate_input_tokens(user)
         reservation = input_tokens + max_tokens + reasoning_headroom

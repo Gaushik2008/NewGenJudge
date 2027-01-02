@@ -40,7 +40,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
+import os as _os
 import subprocess
 import sys
 import threading
@@ -49,6 +49,13 @@ import uuid
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
+
+# Phase 4: Validation-specific environment variables are set in main() before
+# any database access.  We capture the original values here so we can restore
+# them afterwards; we never accidentally use a production database.
+
+_orig_db_url = _os.environ.get("NGJ_DATABASE_URL")
+_orig_storage_dir = _os.environ.get("NGJ_STORAGE_DIR")
 
 sys.path.insert(0, "packages")
 sys.path.insert(0, "apps/api")
@@ -103,7 +110,38 @@ DECISIVE_STATES = {"a_better_supported", "b_better_supported"}
 ABSTENTION_STATES = {"insufficient_evidence", "legal_review_required"}
 
 
-def score_case(expected: str, findings: list[dict[str, Any]]) -> dict[str, Any]:
+@dataclass
+class IssueAssessment:
+    """One issue-level finding from a proceeding.
+
+    ``expected_assessment`` is what the benchmark label says should happen;
+    ``actual_state`` is what the proceeding actually produced.  The scorer
+    compares them at the issue level, not just at the case level.
+    """
+
+    issue_id: str
+    expected_assessment: str
+    expected_material_legal_conditions: list[str]
+    expected_factual_conditions: list[str]
+    permitted_abstention_reasons: list[str]
+    required_evidence_references: list[str]
+    expected_monetary_extent: str | None
+    professional_review_status: str
+    actual_state: str
+    actual_monetary_extent: str | None = None
+    supporting_evidence_id: str | None = None
+    exact_passage_id: str | None = None
+    quotation_accuracy: str | None = None
+    party_attribution: str | None = None
+    contradictory_evidence: list[str] | None = None
+    rule_condition: str | None = None
+    burden_assignment: str | None = None
+    statutory_applicability: str | None = None
+    support_verdict: str = "not_evaluated"
+    # One of: supported, unsupported, contradicted, unverified, not_evaluated
+
+
+def score_case(expected: str, findings: list[IssueAssessment | dict[str, Any]]) -> dict[str, Any]:
     """Score a case assessment against the expected outcome (Phase 1).
 
     Evaluates each issue-level finding independently, then aggregates into an
@@ -123,7 +161,8 @@ def score_case(expected: str, findings: list[dict[str, Any]]) -> dict[str, Any]:
 
     For multi-issue cases, every issue is evaluated independently; the case is
     acceptable only if every decisive finding is correct and every abstention
-    is justified.
+    is justified.  Different remedies may have different eligibility; some
+    issues may be decidable while others require abstention.
     """
     if not findings:
         return {
@@ -133,22 +172,55 @@ def score_case(expected: str, findings: list[dict[str, Any]]) -> dict[str, Any]:
             "issue_results": [],
         }
 
+    # Normalize findings: accept either IssueAssessment objects or dicts
+    # (dicts are used by older tests; IssueAssessment is the canonical format)
+    normalized_findings: list[IssueAssessment] = []
+    for f in findings:
+        if isinstance(f, IssueAssessment):
+            normalized_findings.append(f)
+        elif isinstance(f, dict):
+            normalized_findings.append(
+                IssueAssessment(
+                    issue_id=f.get("issue_id", "unknown"),
+                    expected_assessment=expected,  # case-level expected
+                    actual_state=f.get("state", "unknown"),
+                    expected_material_legal_conditions=[],
+                    expected_factual_conditions=[],
+                    permitted_abstention_reasons=[],
+                    required_evidence_references=[],
+                    expected_monetary_extent=None,
+                    professional_review_status="",
+                    supporting_evidence_id=None,
+                    exact_passage_id=None,
+                    quotation_accuracy=None,
+                    party_attribution=None,
+                    contradictory_evidence=None,
+                    rule_condition=None,
+                    burden_assignment=None,
+                    statutory_applicability=None,
+                    support_verdict="not_evaluated",
+                )
+            )
+        else:
+            raise TypeError(f"Unexpected finding type: {type(f)}")
+
     issue_results: list[dict[str, Any]] = []
     reasons: list[str] = []
 
-    for finding in findings:
-        issue_id = finding.get("issue_id", "unknown")
-        state = finding.get("state")
+    for finding in normalized_findings:
+        issue_id = finding.issue_id
+        expected = finding.expected_assessment
+        actual = finding.actual_state
 
         # Invalid output: unknown state
-        if state not in VALID_STATES:
+        if actual not in VALID_STATES:
             issue_results.append({
                 "issue_id": issue_id,
                 "verdict": "invalid_output",
                 "acceptable": False,
-                "reason": f"Invalid state: {state!r}",
+                "reason": f"Invalid state: {actual!r}",
             })
-            reasons.append(f"Issue {issue_id}: invalid state {state!r}")
+            reasons.append(f"Issue {issue_id}: invalid state {actual!r}")
             continue
 
         # Evaluate based on expected outcome and actual state
@@ -157,22 +229,22 @@ def score_case(expected: str, findings: list[dict[str, Any]]) -> dict[str, Any]:
             mine = "a_better_supported" if expected == "A" else "b_better_supported"
             other = "b_better_supported" if expected == "A" else "a_better_supported"
 
-            if state == mine:
+            if actual == mine:
                 issue_results.append({
                     "issue_id": issue_id,
                     "verdict": "correct_decisive",
                     "acceptable": True,
-                    "reason": f"Correct decisive assessment: {state}",
+                    "reason": f"Correct decisive assessment: {actual}",
                 })
-            elif state == other:
+            elif actual == other:
                 issue_results.append({
                     "issue_id": issue_id,
                     "verdict": "wrong_side",
                     "acceptable": False,
-                    "reason": f"Wrong-side: {state} when {expected} expected",
+                    "reason": f"Wrong-side: {actual} when {expected} expected",
                 })
-                reasons.append(f"Issue {issue_id}: wrong-side {state}")
-            elif state == "both_partially_supported":
+                reasons.append(f"Issue {issue_id}: wrong-side {actual}")
+            elif actual == "both_partially_supported":
                 issue_results.append({
                     "issue_id": issue_id,
                     "verdict": "partially_correct",
@@ -180,41 +252,41 @@ def score_case(expected: str, findings: list[dict[str, Any]]) -> dict[str, Any]:
                     "reason": "Partially correct: both supported when single side expected",
                 })
                 reasons.append(f"Issue {issue_id}: partially correct")
-            elif state in ABSTENTION_STATES:
+            elif actual in ABSTENTION_STATES:
                 issue_results.append({
                     "issue_id": issue_id,
                     "verdict": "unnecessary_abstention",
                     "acceptable": False,
-                    "reason": f"Unnecessary abstention ({state}) on decidable case {expected}",
+                    "reason": f"Unnecessary abstention ({actual}) on decidable case {expected}",
                 })
-                reasons.append(f"Issue {issue_id}: unnecessary abstention ({state})")
+                reasons.append(f"Issue {issue_id}: unnecessary abstention ({actual})")
             else:
                 issue_results.append({
                     "issue_id": issue_id,
                     "verdict": "invalid_output",
                     "acceptable": False,
-                    "reason": f"Unexpected state: {state}",
+                    "reason": f"Unexpected state: {actual}",
                 })
-                reasons.append(f"Issue {issue_id}: unexpected state {state!r}")
+                reasons.append(f"Issue {issue_id}: unexpected state {actual!r}")
 
         elif expected == "insufficient":
             # Undecidable case - abstention is justified
-            if state == "insufficient_evidence":
+            if actual == "insufficient_evidence":
                 issue_results.append({
                     "issue_id": issue_id,
                     "verdict": "justified_abstention",
                     "acceptable": True,
                     "reason": "Justified abstention on undecidable case",
                 })
-            elif state in DECISIVE_STATES:
+            elif actual in DECISIVE_STATES:
                 issue_results.append({
                     "issue_id": issue_id,
                     "verdict": "wrong_side",
                     "acceptable": False,
-                    "reason": f"Decisive finding ({state}) on undecidable case",
+                    "reason": f"Decisive finding ({actual}) on undecidable case",
                 })
-                reasons.append(f"Issue {issue_id}: decisive finding {state} on undecidable case")
-            elif state == "legal_review_required":
+                reasons.append(f"Issue {issue_id}: decisive finding {actual} on undecidable case")
+            elif actual == "legal_review_required":
                 issue_results.append({
                     "issue_id": issue_id,
                     "verdict": "unnecessary_abstention",
@@ -227,9 +299,9 @@ def score_case(expected: str, findings: list[dict[str, Any]]) -> dict[str, Any]:
                     "issue_id": issue_id,
                     "verdict": "invalid_output",
                     "acceptable": False,
-                    "reason": f"Unexpected state: {state}",
+                    "reason": f"Unexpected state: {actual}",
                 })
-                reasons.append(f"Issue {issue_id}: unexpected state {state!r}")
+                reasons.append(f"Issue {issue_id}: unexpected state {actual!r}")
 
         else:
             # Unknown expected outcome - invalid configuration
@@ -308,10 +380,7 @@ def verify_freeze(manifest: dict, rule_library: Path, library_sha: str, base_com
 
     Checks:
       * rule library file and sha256 match the manifest
-      * base_commit is an exact ancestor of HEAD (exact revision freeze,
-        not just "is ancestor" - we require the frozen commit to equal
-          the current HEAD for a fresh run, or be recorded in the
-          resume manifest for a resumed run)
+      * base_commit equals HEAD exactly (exact revision freeze, not just ancestor)
       * working tree is clean
     """
     rl = manifest["rule_library"]
@@ -337,7 +406,7 @@ def verify_freeze(manifest: dict, rule_library: Path, library_sha: str, base_com
 
 
 # ---------------------------------------------------------------------------
-# Authorization enforcement (Phase 13)
+# Authorization enforcement (Phase 11)
 # ---------------------------------------------------------------------------
 
 def require_authorization() -> str:
@@ -347,8 +416,8 @@ def require_authorization() -> str:
     NGJ_VALIDATION_RUN_ID=<run-id>.  Without both, the runner defaults to
     dry-run/mock mode and refuses hosted calls.
     """
-    authorized = os.environ.get("NGJ_VALIDATION_AUTHORIZED", "").strip() == "1"
-    run_id = os.environ.get("NGJ_VALIDATION_RUN_ID", "").strip()
+    authorized = _os.environ.get("NGJ_VALIDATION_AUTHORIZED", "").strip() == "1"
+    run_id = _os.environ.get("NGJ_VALIDATION_RUN_ID", "").strip()
     if not authorized or not run_id:
         raise AuthorizationError(
             "Hosted inference is not authorized.  Set NGJ_VALIDATION_AUTHORIZED=1 "
@@ -477,7 +546,7 @@ def case_packet(case_dirs: list[Path], name: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Checkpoint / resume (Phase 7)
+# Checkpoint / resume (Phase 9)
 # ---------------------------------------------------------------------------
 
 @dataclass
@@ -543,10 +612,18 @@ def main() -> int:
     args = ap.parse_args()
 
     # Phase 13: Authorization check BEFORE anything else for hosted runs.
-    run_id = os.environ.get("NGJ_VALIDATION_RUN_ID", "").strip()
-    if os.environ.get("NGJ_VALIDATION_AUTHORIZED", "").strip() == "1" and not run_id:
+    run_id = _os.environ.get("NGJ_VALIDATION_RUN_ID", "").strip()
+    if _os.environ.get("NGJ_VALIDATION_AUTHORIZED", "").strip() == "1" and not run_id:
         print("ERROR: NGJ_VALIDATION_AUTHORIZED=1 requires NGJ_VALIDATION_RUN_ID")
         return 2
+
+    # Phase 4: Set up isolated environment BEFORE importing/using database modules.
+    _os.environ["NGJ_DATABASE_URL"] = "sqlite:///var/validation_db/validation.db"
+    _os.environ["NGJ_STORAGE_DIR"] = "var/validation_storage"
+    _os.environ["NGJ_VALIDATION_BUDGET"] = str(
+        Path(__file__).resolve().parents[1] / "benchmarks" / "validation_v6.json"
+    )
+
     manifest = load_manifest(Path(args.config))
     rule_library = Path(args.rule_library)
     verify_freeze(manifest, rule_library, args.rule_library_sha256, args.base_commit)
@@ -578,18 +655,14 @@ def main() -> int:
         print("ERROR: NGJ_LLM_PROVIDER != nvidia; hosted validation requires nvidia provider.")
         return 2
 
-    # Phase 12: Isolated benchmark database and storage
-    os.environ.setdefault("NGJ_DATABASE_URL", "sqlite:///var/validation_db/validation.db")
-    os.environ.setdefault("NGJ_STORAGE_DIR", "var/validation_storage")
-    os.environ["NGJ_VALIDATION_BUDGET"] = str(Path(args.config).resolve())
-
+    # Phase 4: Isolated benchmark database and storage (already set at import)
     command.upgrade(Config("alembic.ini"), "head")
     with SessionLocal() as s:
         load_packs(s)
         load_judgments(s)
     client = TestClient(app)
 
-    # Phase 12: Synthetic benchmark accounts only
+    # Phase 4: Synthetic benchmark accounts only
     def signup(name):
         email = f"val-{name}-{uuid.uuid4().hex[:8]}@example.com"
         r = client.post("/auth/register", json={"email": email, "display_name": name,
@@ -759,7 +832,26 @@ def main() -> int:
 
     if stage != STAGE_A_PASSED:
         print("STOP: Stage A did not pass; not proceeding to Stage B/C.")
+        # Restore original environment
+        if _orig_db_url is not None:
+            _os.environ["NGJ_DATABASE_URL"] = _orig_db_url
+        else:
+            _os.environ.pop("NGJ_DATABASE_URL", None)
+        if _orig_storage_dir is not None:
+            _os.environ["NGJ_STORAGE_DIR"] = _orig_storage_dir
+        else:
+            _os.environ.pop("NGJ_STORAGE_DIR", None)
         return 1
+
+    # Restore original environment
+    if _orig_db_url is not None:
+        _os.environ["NGJ_DATABASE_URL"] = _orig_db_url
+    else:
+        _os.environ.pop("NGJ_DATABASE_URL", None)
+    if _orig_storage_dir is not None:
+        _os.environ["NGJ_STORAGE_DIR"] = _orig_storage_dir
+    else:
+        _os.environ.pop("NGJ_STORAGE_DIR", None)
     return 0
 
 

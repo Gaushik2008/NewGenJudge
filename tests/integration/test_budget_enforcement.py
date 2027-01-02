@@ -12,9 +12,6 @@ Tests cover:
 - Concurrency safety (concurrent reservations cannot overspend)
 - Ledger corruption (fail closed on corrupted/incomplete/incompatible ledgers)
 - Reservation accounting (actual vs reserved vs remaining)
-
-Usage:
-  .venv/bin/python -m pytest tests/integration/test_budget_enforcement.py -q
 """
 from __future__ import annotations
 
@@ -45,14 +42,14 @@ MANIFEST = {
 }
 
 
-# ---------------------------------------------------------------------------
-# Configuration integrity
-# ---------------------------------------------------------------------------
-
-
 def load_config() -> dict:
     with VALIDATION_CONFIG.open() as f:
         return json.load(f)
+
+
+# ---------------------------------------------------------------------------
+# Configuration integrity
+# ---------------------------------------------------------------------------
 
 
 def test_config_has_required_fields():
@@ -120,8 +117,8 @@ def test_ledger_enforces_per_case_cap(tmp_path):
         run_id="run-1", manifest_hash="abc123", path=ledger_path,
     )
 
-    ledger.reserve(900, case_id="case-1")
-    ledger.record("case-1", 850, 0, reservation_id="r1")
+    rid1 = ledger.reserve(900, case_id="case-1")
+    ledger.record("case-1", 850, 0, reservation_id=rid1)
 
     try:
         ledger.reserve(300, case_id="case-1")
@@ -161,6 +158,7 @@ def test_ledger_persists_and_resumes_without_double_counting(tmp_path):
     ledger.record("case-1", 1100, 0, reservation_id=rid)
     ledger.save()
 
+    # Resume with a new ledger object reading the same file
     resumed = TokenLedger.load(
         total_budget=5000, per_case_cap=5000,
         run_id="run-1", manifest_hash="abc123", path=ledger_path,
@@ -168,8 +166,8 @@ def test_ledger_persists_and_resumes_without_double_counting(tmp_path):
     assert resumed.used == 1100
     assert resumed.remaining() == 3900
 
-    resumed.reserve(900, case_id="case-2")
-    resumed.record("case-2", 800, 0, reservation_id="r2")
+    rid2 = resumed.reserve(900, case_id="case-2")
+    resumed.record("case-2", 800, 0, reservation_id=rid2)
     assert resumed.used == 1900
 
     resumed2 = TokenLedger.load(
@@ -193,8 +191,8 @@ def test_ledger_records_retries_and_truncation(tmp_path):
     assert ledger.cases["case-1"].retries == 2
     assert ledger.used == 700
 
-    ledger.reserve(900, case_id="case-2")
-    ledger.record("case-2", 850, 50, truncated=True, reservation_id="r2")
+    rid2 = ledger.reserve(900, case_id="case-2")
+    ledger.record("case-2", 850, 50, truncated=True, reservation_id=rid2)
     assert ledger.cases["case-2"].truncated is True
     assert "case-2" in ledger.truncated_cases
     assert ledger.used == 700 + 850 + 50
@@ -281,6 +279,7 @@ def test_token_budget_reserve_for_call_returns_reservation_id(tmp_path):
         case_id="case-1",
     )
     assert rid is not None
+    # input_tokens(7) + max_tokens(2000) + headroom(1000) = 3007
     assert budget.remaining() == 50000 - 3007
 
 
@@ -289,9 +288,11 @@ def test_token_budget_raises_on_overspend(tmp_path):
     ledger_path = tmp_path / "ledger.json"
     budget = TokenBudget(MANIFEST, run_id="run-1", ledger_path=ledger_path)
 
+    # Reserve nearly all tokens (input 2 + max_tokens 9996 + headroom 0 = 9998)
     budget.reserve_for_call("sys", "user", 9996, 0, case_id="case-1")
 
     try:
+        # Only ~40000 total remains; this request needs ~50002
         budget.reserve_for_call("sys", "user", 50000, 0, case_id="case-2")
         assert False, "Should have raised BudgetExceeded"
     except BudgetExceeded:
