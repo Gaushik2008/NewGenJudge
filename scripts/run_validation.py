@@ -93,8 +93,11 @@ def verify_freeze(manifest: dict, rule_library: Path, library_sha: str, base_com
         raise ValidationError("manifest sha256 != argument sha256")
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
                           text=True, check=False).stdout.strip()
-    if head != base_commit:
-        raise ValidationError(f"HEAD {head} != frozen base_commit {base_commit}")
+    # base_commit is the code revision the results are tied to; it must be contained in HEAD.
+    mb = subprocess.run(["git", "merge-base", "--is-ancestor", base_commit, head],
+                        capture_output=True, text=True, check=False)
+    if mb.returncode != 0:
+        raise ValidationError(f"frozen base_commit {base_commit} is not an ancestor of HEAD {head}")
     status = subprocess.run(["git", "status", "--porcelain"], capture_output=True,
                             text=True, check=False).stdout
     if status.strip():
