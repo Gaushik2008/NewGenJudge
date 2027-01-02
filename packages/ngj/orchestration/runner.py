@@ -149,7 +149,8 @@ class Ctx:
         # judge cases was decided correctly against 4 of 12 with the larger model doing it; reading evidence support, the
         # smaller model reached 68 of 100 on the blind set against 81. So both stay with the main model.
         tier = "fast" if agent in ("Investigator", "CrossExaminer") else "main"
-        return {"agent": agent, "system": system, "user": user, "schema": schema, "context": context, "tier": tier}
+        return {"agent": agent, "system": system, "user": user, "schema": schema, "context": context,
+                "tier": tier, "case_id": self.case.id}
 
     def ask_many(self, jobs: list[dict]) -> list:
         if self.p.tokens_used >= self.opt["token_budget"]:

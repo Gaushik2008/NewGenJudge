@@ -10,19 +10,20 @@ import re
 import threading
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from urllib.parse import urlparse
 
 import httpx
 from pydantic import BaseModel, ValidationError
 
+from ngj.agents.budget import (  # noqa: F401  # re-exported for orchestration/runner.py
+    BudgetExceeded,
+    TokenBudget,
+)
 from ngj.shared.config import get_settings
 
 
 class LLMError(RuntimeError):
-    pass
-
-
-class BudgetExceeded(LLMError):
     pass
 
 
@@ -88,7 +89,8 @@ class OpenAICompatible:
 
     def __init__(self, base_url: str, model: str, api_key: str = "", timeout: float = 900,
                  client: httpx.Client | None = None, reasoning_effort: str = "", fast_model: str = "",
-                 max_concurrency: int = 0, requests_per_minute: int = 0, min_free_mb: int = 0):
+                 max_concurrency: int = 0, requests_per_minute: int = 0, min_free_mb: int = 0,
+                 budget: TokenBudget | None = None):
         self.base_url, self.model, self.reasoning_effort = base_url.rstrip("/"), model, reasoning_effort
         self.fast_model = fast_model or model
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
@@ -96,6 +98,7 @@ class OpenAICompatible:
         self._failures, self._open_until = 0, 0.0
         self.min_free_mb, self.unload_wait = min_free_mb, 3.0
         self.limits = limits_for(self.base_url, max_concurrency or (4 if self.is_external else 1), requests_per_minute)
+        self.budget = budget          # persistent cumulative ledger; None outside a funded validation run
         self.deep_agents, self.deep_effort = frozenset(), ""   # agents given their own reasoning effort (NGJ_LLM_DEEP_AGENTS)
         self.plain_json = False   # set when the endpoint refuses response_format; the schema then goes in the prompt
 
@@ -153,7 +156,8 @@ class OpenAICompatible:
         raise LLMError(f"provider call failed: {last!r}")
 
     def complete(self, *, agent: str, system: str, user: str, schema: type[BaseModel],
-                 context: dict | None = None, max_tokens: int = 2000, tier: str = "main") -> tuple[BaseModel, Usage]:
+                 context: dict | None = None, max_tokens: int = 2000, tier: str = "main",
+                 case_id: str | None = None) -> tuple[BaseModel, Usage]:
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         usage, started = Usage(model=self.fast_model if tier == "fast" else self.model), time.monotonic()
         # Hosted reasoning models spend output tokens on hidden reasoning before the answer (seen: 400 to 950 on a two-line
@@ -162,6 +166,10 @@ class OpenAICompatible:
         if agent in self.deep_agents:
             budget += 8000      # a reasoning agent was cut off and re-asked on almost every call at +4000 (34 repairs in 16 cases)
         for _ in range(3):  # initial try + two repairs
+            if self.budget is not None:
+                # Reserve before the call: remaining total budget and the per-case cap must
+                # both cover input plus this call's output ceiling.  Repairs re-reserve.
+                reservation = self.budget.reserve_for_call(system, user, budget, 0, case_id)
             payload = {"model": usage.model, "messages": messages, "temperature": 0.2, "max_tokens": budget}
             if self.plain_json:
                 payload["messages"] = [*messages, {"role": "user", "content": "Reply with one JSON object that matches this JSON schema "
@@ -188,6 +196,9 @@ class OpenAICompatible:
             try:
                 result = schema.model_validate(parse_json_object(content))
                 usage.seconds = time.monotonic() - started
+                if self.budget is not None:
+                    self.budget.ledger.record(case_id, usage.prompt_tokens, usage.completion_tokens,
+                                              usage.repairs, reservation)
                 return result, usage
             except (ValueError, ValidationError) as exc:
                 usage.repairs += 1
@@ -208,8 +219,10 @@ class MockProvider:
         self.calls: list[dict] = []
 
     def complete(self, *, agent: str, system: str, user: str, schema: type[BaseModel],
-                 context: dict | None = None, max_tokens: int = 2000, tier: str = "main") -> tuple[BaseModel, Usage]:
-        self.calls.append({"tier": tier, "agent": agent, "system": system, "user": user, "schema": schema.__name__})
+                 context: dict | None = None, max_tokens: int = 2000, tier: str = "main",
+                 case_id: str | None = None) -> tuple[BaseModel, Usage]:
+        self.calls.append({"tier": tier, "agent": agent, "system": system, "user": user, "schema": schema.__name__,
+                           "case_id": case_id})
         result = schema.model_validate(self.script(agent, schema, context or {}))
         return result, Usage(len(user) // 4, len(result.model_dump_json()) // 4, 0.0)
 
@@ -218,6 +231,17 @@ def get_provider():
     s = get_settings()
     if s.llm_provider == "mock":
         return MockProvider()
+    # A funded validation run loads its machine-readable manifest from the environment.
+    # The manifest fixes total budget, per-case cap, model and configuration before the
+    # first call; nothing here is changed after results are read.
+    budget = None
+    manifest_path = os.environ.get("NGJ_VALIDATION_BUDGET")
+    if manifest_path:
+        try:
+            manifest = json.loads(Path(manifest_path).read_text())
+        except (OSError, json.JSONDecodeError) as exc:
+            raise LLMError(f"NGJ_VALIDATION_BUDGET manifest {manifest_path} is unreadable: {exc}") from exc
+        budget = TokenBudget(manifest)
     if s.llm_provider in ("ollama", "openai_compatible", "nvidia"):
         # nvidia: traced on one express case, the larger model spent 6,000 to 8,000 hidden reasoning tokens on every call at
         # the endpoint's default effort and at "low" alike (75 to 120 s a call, answers cut off at the limit); with "none" the
@@ -237,7 +261,7 @@ def get_provider():
                 raise LLMError("NGJ_LLM_PROVIDER=nvidia needs NGJ_LLM_API_KEY or NVIDIA_API_KEY in the environment")
         provider = OpenAICompatible(base, model, key, reasoning_effort=effort, fast_model=fast, timeout=s.llm_timeout_seconds,
                                     max_concurrency=s.llm_max_concurrency, requests_per_minute=s.llm_requests_per_minute,
-                                    min_free_mb=s.llm_min_free_mb)
+                                    min_free_mb=s.llm_min_free_mb, budget=budget)
         # nvidia: the second evidence reader reasons before answering (blind set: 5 of 65 unsupported claims accepted without, 0 with)
         deep = s.llm_deep_agents or ("EvidenceReviewer" if s.llm_provider == "nvidia" else "")
         provider.deep_agents, provider.deep_effort = frozenset(x.strip() for x in deep.split(",") if x.strip()), s.llm_deep_effort

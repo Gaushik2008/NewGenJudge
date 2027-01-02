@@ -1,9 +1,9 @@
 {
   "id": "validation-v6",
-  "title": "Frozen validation configuration for rule library v6 (NEWGenJudge 5.2, Phase 10)",
+  "title": "Frozen validation configuration for rule library v6 (NEWGenJudge 5.5, Phase 10)",
   "status": "prepared, not executed — the proposed token budget is NOT approved",
   "created": "2026-12-31",
-  "base_commit": "47a32fe184b6185b998bd7778e8930ffa98521a4",
+  "base_commit": "7d69f61e0cd54dd4b4bf880ec583f883b2146c6c",
 
   "rule_library": {
     "file": "legal_data/rules/civil-rules-v6.json",
@@ -21,57 +21,42 @@
   },
 
   "token_budget": {
-    "proposed_maximum_tokens": 180000,
+    "proposed_maximum_tokens": 210000,
     "per_case_upper_bound_tokens": 8000,
-    "basis": "observed Stage 1 mean 6,859 tokens/case on harder F validation cases (68,591 / 10); v6 adds two reader conditions (P5, D3) but the deterministic layer adds no model calls, so 6,859 x ~1.15 plus margin. Realistic worst-case: individual Stage 1 cases were observed to exceed 8,000 tokens, so the per-case cap is a soft target, not a hard guarantee. Budget enforcement must stop additional calls when remaining budget cannot safely accommodate the next case.",
-    "note": "The suite subtotal (186,000) exceeds the proposed 180,000-token maximum. Before execution, either reduce W13 repeatability runs (6 -> 4 saves 14,000) or increase the proposed maximum. Do not execute until this is reconciled and the owner approves the budget."
+    "contingency_tokens": 40000,
+    "basis": "Observed Stage 1 mean 6,859 tokens/case on the harder F validation cases (68,591 / 10); v6 adds two reader conditions (P5, D3) but the deterministic layer adds no model calls. Stage estimates use observed means, not worst cases: A = 12 x 8,000; B = 4 x 8,000; C = 6 W13 re-runs x 7,000. Enforcement reserves the worst case per provider call (input estimate + output ceiling + reasoning headroom), so a stage's actual consumption can differ from its estimate; the contingency covers that gap plus interrupted/repeated cases. Per-case cap of 8,000 is a soft target: individual Stage 1 cases were observed to exceed 8,000 tokens. Budget enforcement stops additional calls when remaining budget cannot safely accommodate the next case. Token counts are not prices: pricing for this account has never been verified."
   },
 
   "suites": [
     {
       "name": "previously_unused_validation_cases",
-      "description": "Twelve validation cases never run in Stage 1 (Stage 1 ran the first twelve validation cases F01-a..F23-b; these are the remaining twelve). One run each, v6 frozen beforehand.",
+      "description": "Stage A: twelve validation cases never run in Stage 1 (Stage 1 ran the first twelve validation cases F01-a..F23-b; these are the remaining twelve). One run each, v6 frozen beforehand.",
       "cases": ["F24-both", "F25-a", "F27-insufficient", "F28-b", "F32-a", "F34-both", "F35-b", "F38-insufficient", "F40-both", "F42-b", "F43-a", "F44-insufficient"],
       "count": 12,
       "runs_per_case": 1,
       "estimate_tokens": 96000
     },
     {
-      "name": "w13_repeatability",
-      "description": "Repeat W13 (authority attribution: representative's own receipt does not establish authority; s.208 notice) difficult cases to check run-to-run variance.",
-      "cases": ["W13-b"],
-      "count": 1,
-      "runs_per_case": 6,
-      "estimate_tokens": 42000
-    },
-    {
       "name": "targeted_authority_identity_regressions",
-      "description": "Targeted regressions for the four corrected failure mechanisms (W13, F14, F03, F16).",
+      "description": "Stage B: targeted regressions for the four corrected failure mechanisms (W13 authority/notice, F14 admitted identity, F03 evidence reference, F16 monetary extent), one run each.",
       "cases": ["F14-a", "F03-both", "F16-b", "W13-b"],
       "count": 4,
       "runs_per_case": 1,
       "estimate_tokens": 32000
     },
     {
-      "name": "evidence_reference_regressions",
-      "description": "Evidence-reference-resolution regressions (stable ids, unique-match recovery, ambiguous references stay unresolved).",
-      "cases": ["F03-both"],
+      "name": "w13_repeatability",
+      "description": "Stage C: repeat W13 (authority attribution: representative's own receipt does not establish authority; s.208 notice) to check run-to-run variance.",
+      "cases": ["W13-b"],
       "count": 1,
-      "runs_per_case": 1,
-      "estimate_tokens": 8000
-    },
-    {
-      "name": "monetary_reasoning_regressions",
-      "description": "Deterministic monetary reasoning regressions (deposit, set-off exceeding deposit, extent whole/part, excess not awarded).",
-      "cases": ["F16-b"],
-      "count": 1,
-      "runs_per_case": 1,
-      "estimate_tokens": 8000
+      "runs_per_case": 6,
+      "estimate_tokens": 42000
     }
   ],
 
-  "subtotal_estimate_tokens": 186000,
-  "contingency_note": "Table deliberately uses upper bounds. The brief's 180,000-token ceiling is a plausible planning figure if per-case use stays near the observed 6,900. Token counts are not prices: pricing for this account has never been verified."
+  "subtotal_estimate_tokens": 170000,
+  "total_with_contingency_tokens": 210000,
+  "deduplicated": "evidence-reference and monetary-reasoning regressions removed from the hosted suites: they are deterministic (no model call) and already covered by tests/unit/test_evidence_refs.py and tests/unit/test_remedy_ledger.py, so hosting them would duplicate scripted coverage."
 
   ,
   "acceptance_criteria": [
